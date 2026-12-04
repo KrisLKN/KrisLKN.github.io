@@ -85,6 +85,23 @@
   var hiMat = new THREE.LineBasicMaterial({ color: 0xffc629, transparent: true, opacity: 0.9 });
   var hiLines = new THREE.LineSegments(new THREE.BufferGeometry(), hiMat); world.add(hiLines);
 
+  // couleurs reprises de la palette CSS (thème clair ou sombre)
+  function applyTheme() {
+    var cs = getComputedStyle(document.documentElement), v = function (k) { return cs.getPropertyValue(k).trim(); };
+    var light = document.documentElement.dataset.theme !== "dark";
+    var gc = [v("--g0"), v("--g1"), v("--g2"), v("--g3")], hub = new THREE.Color(v("--text") || "#16181d");
+    nodes.forEach(function (n, i) {
+      var col = n.kind === "hub" ? hub : new THREE.Color(gc[n.group % 4] || "#e2572b");
+      pc[i * 3] = col.r; pc[i * 3 + 1] = col.g; pc[i * 3 + 2] = col.b;
+    });
+    pg.attributes.color.needsUpdate = true;
+    pmat.blending = light ? THREE.NormalBlending : THREE.AdditiveBlending; pmat.needsUpdate = true;
+    baseMat.color.set(v("--muted") || "#5d6068"); baseMat.opacity = light ? 0.22 : 0.18;
+    hiMat.color.set(v("--accent") || "#e2572b");
+  }
+  applyTheme();
+  new MutationObserver(applyTheme).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+
   // étiquettes HTML
   nodes.forEach(function (n) {
     var el = document.createElement(n.kind === "skill" && n.links ? "button" : "span");
