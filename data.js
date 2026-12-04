@@ -1,0 +1,208 @@
+/*
+  CONTENU DU PORTFOLIO (FR / EN)
+  ------------------------------------------------------------
+  Tous les textes du site sont ici. Modifiez-les puis rechargez la page.
+  - ui      : textes fixes de l'interface (menus, titres, boutons)
+  - stats   : chiffres clés animés
+  - timeline: parcours (le premier élément "current: true" est mis en avant)
+  - projects: projets (cat = filtres ; skills = compétences liées)
+  - skills  : groupes de compétences (cliquer une compétence filtre les projets)
+*/
+window.SITE = {
+  person: {
+    first: "Kris",
+    last: "Lokoun",
+    email: "kris.lokoun.etu@univ-lille.fr",
+    linkedin: "https://www.linkedin.com/in/kris-lokoun-4a5714353/",
+    github: "https://github.com/KrisLKN",
+    cv: "assets/docs/cv.pdf"
+  },
+
+  ui: {
+    "nav.about":      { fr: "À propos", en: "About" },
+    "nav.journey":    { fr: "Parcours", en: "Journey" },
+    "nav.projects":   { fr: "Projets", en: "Projects" },
+    "nav.skills":     { fr: "Compétences", en: "Skills" },
+    "nav.contact":    { fr: "Contact", en: "Contact" },
+    "nav.cv":         { fr: "CV", en: "Resume" },
+
+    "hero.badge":     { fr: "Alternant Data Analyst · La Poste Groupe", en: "Data Analyst apprentice · La Poste Groupe" },
+    "hero.role":      { fr: "Data Analyst & Business Intelligence", en: "Data Analyst & Business Intelligence" },
+    "hero.lead":      { fr: "Je transforme des données brutes en décisions : collecte, entrepôt de données, modèles Power BI et automatisation Python, de bout en bout.",
+                        en: "I turn raw data into decisions: collection, data warehousing, Power BI models and Python automation, end to end." },
+    "hero.cta1":      { fr: "Voir mes projets", en: "See my projects" },
+    "hero.cta2":      { fr: "Télécharger mon CV", en: "Download my resume" },
+    "hero.hint":      { fr: "Bougez la souris sur les données", en: "Move your mouse over the data" },
+    "step.collect":   { fr: "Collecter", en: "Collect" },
+    "step.model":     { fr: "Modéliser", en: "Model" },
+    "step.analyse":   { fr: "Analyser", en: "Analyse" },
+    "step.share":     { fr: "Restituer", en: "Deliver" },
+
+    "about.kicker":   { fr: "À propos", en: "About" },
+    "about.title":    { fr: "La chaîne complète de la donnée", en: "The full data chain" },
+    "about.p1":       { fr: "Étudiant en 3ᵉ année de BUT Science des Données (parcours VCOD, Visualisation et Conception d'Outils Décisionnels) à l'IUT de Lille, en alternance chez La Poste Groupe.",
+                        en: "Third-year Data Science bachelor student (BUT, VCOD track: decision-support tools and visualisation) at IUT de Lille, working as an apprentice at La Poste Groupe." },
+    "about.p2":       { fr: "Je travaille sur toute la chaîne : collecte et scraping, intégration ETL, modélisation en étoile, analyse, puis restitution dans des tableaux de bord clairs que les équipes métier utilisent vraiment.",
+                        en: "I work across the whole chain: collection and scraping, ETL integration, star-schema modelling, analysis, and finally clear dashboards that business teams actually use." },
+    "about.p3":       { fr: "Ce qui me motive : rendre la donnée fiable, simple et utile, et faire gagner du temps grâce à l'automatisation.",
+                        en: "What drives me: making data reliable, simple and useful, and saving people time through automation." },
+    "about.lang":     { fr: "Langues", en: "Languages" },
+    "about.langs":    { fr: "Français (natif) · Anglais (C1)", en: "French (native) · English (C1)" },
+    "about.soft":     { fr: "Savoir-être", en: "Soft skills" },
+    "about.softs":    { fr: "Esprit d'équipe · Adaptabilité · Vulgarisation des analyses", en: "Team spirit · Adaptability · Explaining analyses clearly" },
+    "about.loc":      { fr: "Hauts-de-France", en: "Hauts-de-France, France" },
+
+    "journey.kicker": { fr: "Parcours", en: "Journey" },
+    "journey.title":  { fr: "Expérience & formation", en: "Experience & education" },
+    "journey.now":    { fr: "En cours", en: "Current" },
+
+    "projects.kicker":{ fr: "Projets", en: "Projects" },
+    "projects.title": { fr: "Réalisations choisies", en: "Selected work" },
+    "projects.all":   { fr: "Tous", en: "All" },
+    "projects.details":{ fr: "Détails", en: "Details" },
+    "projects.demo":  { fr: "Démo", en: "Demo" },
+    "projects.empty": { fr: "Aucun projet pour ce filtre.", en: "No project for this filter." },
+
+    "skills.kicker":  { fr: "Compétences", en: "Skills" },
+    "skills.title":   { fr: "Stack technique", en: "Tech stack" },
+    "skills.hint":    { fr: "Cliquez une compétence pour voir les projets où je l'ai utilisée.", en: "Click a skill to see the projects where I used it." },
+
+    "video.kicker":   { fr: "Présentation", en: "Introduction" },
+    "video.title":    { fr: "En vidéo", en: "On video" },
+    "video.play":     { fr: "Lancer la vidéo", en: "Play the video" },
+
+    "reco.kicker":    { fr: "Recommandation", en: "Recommendation" },
+
+    "contact.kicker": { fr: "Contact", en: "Contact" },
+    "contact.title":  { fr: "Travaillons ensemble", en: "Let's work together" },
+    "contact.lead":   { fr: "Un sujet data, un tableau de bord ou une automatisation à imaginer ? Écrivez-moi.", en: "A data topic, a dashboard or an automation to design? Get in touch." },
+    "contact.copy":   { fr: "Copier l'e-mail", en: "Copy email" },
+    "contact.copied": { fr: "E-mail copié", en: "Email copied" },
+    "contact.write":  { fr: "M'écrire", en: "Email me" },
+
+    "footer":         { fr: "Conçu et développé par Kris Lokoun · HTML, CSS, JavaScript, Three.js", en: "Designed and built by Kris Lokoun · HTML, CSS, JavaScript, Three.js" }
+  },
+
+  stats: [
+    { value: 5, suffix: " h → 3 min", label: { fr: "pour extraire 50+ rapports mensuels, grâce à Python", en: "to extract 50+ monthly reports, with Python" } },
+    { value: 1, suffix: " M+", label: { fr: "enregistrements centralisés dans PostgreSQL", en: "records centralised in PostgreSQL" } },
+    { value: 15000, suffix: "", label: { fr: "lignes traitées par un pipeline ETL en 3 couches", en: "rows processed by a 3-layer ETL pipeline" } },
+    { value: 29, suffix: "", label: { fr: "tests dbt au vert sur un pipeline de Machine Learning", en: "passing dbt tests on a Machine Learning pipeline" } }
+  ],
+
+  timeline: [
+    {
+      current: true,
+      when: { fr: "2026 — aujourd'hui", en: "2026 — present" },
+      title: { fr: "Alternant Data Analyst", en: "Data Analyst apprentice" },
+      org: "La Poste Groupe · BSCC DEX Hauts-de-France",
+      text: { fr: "Automatisation et intégration Power BI : industrialisation de rapports, modèles sémantiques versionnés (PBIP / TMDL) et scripts Python.",
+              en: "Power BI automation and integration: industrialised reporting, version-controlled semantic models (PBIP / TMDL) and Python scripts." },
+      tags: ["Power BI", "DAX", "Python", "PBIP / TMDL"]
+    },
+    {
+      when: { fr: "Avr. — juin 2026", en: "Apr — Jun 2026" },
+      title: { fr: "Stagiaire Data Analyst, aide à la décision", en: "Data Analyst intern, decision support" },
+      org: "Ville de Lille",
+      img: "assets/img/stage/vdl.jpg",
+      text: { fr: "Application Power Apps de collecte terrain et flux Power Automate alimentant un tableau de bord Power BI en temps réel. Cartographies décisionnelles (QGIS) des zones d'incivilités et automatisation du reporting.",
+              en: "Power Apps field-data app and Power Automate flows feeding a real-time Power BI dashboard. Decision maps (QGIS) of incivility hotspots and automated reporting." },
+      tags: ["Power Apps", "Power Automate", "Power BI", "QGIS", "VBA"]
+    },
+    {
+      when: { fr: "Juil. — août 2025", en: "Jul — Aug 2025" },
+      title: { fr: "Stagiaire Data Analyst, BI Developer", en: "Data Analyst intern, BI Developer" },
+      org: "All In One Technologies · Luxembourg",
+      img: "assets/img/stage/aio.jpg",
+      text: { fr: "Automatisation Python (Playwright) : 50+ rapports mensuels extraits en 3 min au lieu de 5 h. Centralisation de 1 M+ enregistrements (ERP, CSV, e-mails) dans PostgreSQL. Tableaux de bord financiers et suivi des SLA : délais d'intervention réduits de 4 jours.",
+              en: "Python automation (Playwright): 50+ monthly reports extracted in 3 min instead of 5 h. Centralised 1M+ records (ERP, CSV, emails) in PostgreSQL. Financial dashboards and SLA tracking: response times cut by 4 days." },
+      tags: ["Python", "Playwright", "PostgreSQL", "Power BI"]
+    },
+    {
+      when: { fr: "2024 — 2027", en: "2024 — 2027" },
+      title: { fr: "BUT Science des Données, parcours VCOD", en: "Data Science bachelor (BUT), VCOD track" },
+      org: "IUT de Lille · site de Roubaix",
+      text: { fr: "Collecte, intégration, entrepôts de données, statistiques et visualisation décisionnelle. 3ᵉ année en alternance.",
+              en: "Data collection, integration, warehousing, statistics and decision-support visualisation. Third year as an apprentice." },
+      tags: ["SQL", "R", "Python", "SSIS", "Power BI"]
+    },
+    {
+      when: { fr: "Juin 2024", en: "June 2024" },
+      title: { fr: "Baccalauréat, spécialité scientifique", en: "Baccalaureate, science major" },
+      org: "École Européenne Luxembourg 2",
+      text: { fr: "", en: "" },
+      tags: []
+    }
+  ],
+
+  filters: [
+    { id: "bi",  label: { fr: "Power BI", en: "Power BI" } },
+    { id: "sql", label: { fr: "SQL & ETL", en: "SQL & ETL" } },
+    { id: "py",  label: { fr: "Python", en: "Python" } },
+    { id: "ml",  label: { fr: "Machine Learning", en: "Machine Learning" } }
+  ],
+
+  projects: [
+    {
+      id: "dwh",
+      cat: ["bi", "sql"],
+      kicker: { fr: "Projet phare · SAE S4 · en binôme", en: "Flagship · university project · pair work" },
+      title: "Data Warehouse Chinook",
+      text: { fr: "Entrepôt de données complet à partir d'une base transactionnelle : pipeline ELT en 3 couches (DSA → ODS → DWH) avec SSIS, historisation SCD2, modèle en étoile et 5 tableaux de bord Power BI.",
+              en: "Full data warehouse built from a transactional database: 3-layer ELT pipeline (DSA → ODS → DWH) with SSIS, SCD2 history, star schema and 5 Power BI dashboards." },
+      metrics: [ { v: "11", l: { fr: "tables sources", en: "source tables" } }, { v: "15 000", l: { fr: "lignes", en: "rows" } }, { v: "5", l: { fr: "dashboards", en: "dashboards" } } ],
+      img: "assets/img/projets/dwh-synthese.jpg",
+      img2: "assets/img/projets/dwh-etoile.png",
+      skills: ["SQL Server", "SSIS", "ETL / ELT", "Modèle en étoile", "SCD2", "Power BI", "DAX"],
+      details: "projets/data-warehouse.html",
+      github: "https://github.com/KrisLKN/data-warehouse-chinook-s4"
+    },
+    {
+      id: "ufc",
+      cat: ["py", "ml", "sql"],
+      kicker: { fr: "Projet personnel · Data Engineering & ML", en: "Personal project · Data Engineering & ML" },
+      title: "UFC Fight Predictor",
+      text: { fr: "Pipeline dbt sur DuckDB alimentant un modèle de Machine Learning qui prédit l'issue des combats UFC, testé contre une baseline, avec une démo interactive.",
+              en: "dbt pipeline on DuckDB feeding a Machine Learning model that predicts UFC fight outcomes, evaluated against a baseline, with an interactive demo." },
+      metrics: [ { v: "29", l: { fr: "tests dbt", en: "dbt tests" } }, { v: "~60 %", l: { fr: "accuracy (test)", en: "accuracy (test)" } }, { v: "16", l: { fr: "features", en: "features" } } ],
+      img: "assets/img/projets/ufc.jpg",
+      img2: "assets/img/projets/ufc-dbt.jpg",
+      skills: ["Python", "DuckDB", "dbt", "scikit-learn", "Pandas", "Streamlit"],
+      details: "projets/ufc.html",
+      demo: "ufc/",
+      github: "https://github.com/KrisLKN/ufc-fight-predictor"
+    },
+    {
+      id: "monvoyage",
+      cat: ["py"],
+      kicker: { fr: "Projet Python · SAE S3", en: "Python project · university project" },
+      title: "MonVoyage",
+      text: { fr: "Application Python orientée objet de planification de voyages : scraping, API REST météo, comparaison d'hôtels et de restaurants, budget et carte interactive.",
+              en: "Object-oriented Python trip planner: scraping, weather REST API, hotel and restaurant comparison, budget and interactive map." },
+      metrics: [ { v: "6", l: { fr: "classes POO", en: "OOP classes" } }, { v: "4", l: { fr: "sources de données", en: "data sources" } }, { v: "1", l: { fr: "carte interactive", en: "interactive map" } } ],
+      img: "assets/img/projets/monvoyage.jpg",
+      img2: "assets/img/projets/monvoyage-classes.jpg",
+      skills: ["Python", "BeautifulSoup", "API REST", "Pandas", "Folium", "Matplotlib"],
+      details: "projets/monvoyage.html",
+      github: "https://github.com/KrisLKN/monvoyage-s3"
+    }
+  ],
+
+  skills: [
+    { title: { fr: "Business Intelligence", en: "Business Intelligence" }, icon: "bars",
+      items: ["Power BI", "DAX", "Power Apps", "Power Automate", "Qlik Sense", "Excel (VBA)", "QGIS"] },
+    { title: { fr: "Bases de données & ETL", en: "Databases & ETL" }, icon: "db",
+      items: ["SQL Server", "PostgreSQL", "Oracle", "SSIS", "ETL / ELT", "Modèle en étoile", "SCD2", "DuckDB", "dbt"] },
+    { title: { fr: "Programmation & automatisation", en: "Programming & automation" }, icon: "code",
+      items: ["Python", "Pandas", "Playwright", "BeautifulSoup", "API REST", "Streamlit", "PBIP / TMDL", "Git"] },
+    { title: { fr: "Statistiques & data science", en: "Statistics & data science" }, icon: "spark",
+      items: ["R", "SAS", "scikit-learn", "Séries temporelles", "Folium", "Matplotlib"] }
+  ],
+
+  reco: {
+    quote: { fr: "Kris est un étudiant motivé, déterminé et dynamique, prêt à relever des défis et à explorer de nouveaux outils. En stage au sein de notre direction, il est attentif aux besoins de nos équipes, soucieux de proposer des solutions adaptées et force de proposition.",
+             en: "Kris is a motivated, determined and dynamic student, ready to take on challenges and explore new tools. During his internship in our department, he was attentive to our teams' needs, keen to propose suitable solutions and full of initiative." },
+    name: "Léa Bourges",
+    role: { fr: "Chargée de mission Systèmes d'Information, Ville de Lille · tutrice de stage", en: "Information Systems Project Manager, City of Lille · internship supervisor" }
+  }
+};
