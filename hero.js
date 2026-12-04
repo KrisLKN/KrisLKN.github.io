@@ -65,7 +65,7 @@
     return [cx + p[0], cy + p[1], cz + p[2]];
   }
   function star() {
-    var dims = [[-3, 1.7, 0.6], [3, 1.7, -0.6], [-3, -1.7, -0.6], [3, -1.7, 0.6]];
+    var dims = [[-2.6, 1.6, 0.5], [2.6, 1.6, -0.5], [-2.6, -1.6, -0.5], [2.6, -1.6, 0.5]];
     return make(function (i) {
       var k = Math.random();
       if (k < 0.32) return cubeSurface(0, 0, 0, 1.0);
@@ -167,9 +167,10 @@
 
   function setTheme(theme) {
     var light = theme === "light";
-    uniforms.uA.value.set(light ? "#d99a00" : "#ffc629");
-    uniforms.uB.value.set(light ? "#2f5fe0" : "#5b8cff");
-    uniforms.uC.value.set(light ? "#0f172a" : "#e9edf7");
+    uniforms.uA.value.set(light ? "#e2572b" : "#f0703f");
+    uniforms.uB.value.set(light ? "#1e3a5f" : "#9dbbe3");
+    uniforms.uC.value.set(light ? "#8a8f99" : "#f3efe8");
+    uniforms.uSize.value = (small ? 2.3 : 2.0) * (light ? 1.15 : 1);
     uniforms.uLight.value = light ? 1 : 0;
     mat.blending = light ? THREE.NormalBlending : THREE.AdditiveBlending;
     mat.needsUpdate = true;
@@ -212,7 +213,12 @@
     wide = w > 960;
     var phone = w < 640;
     if (shape === 0) return { x: 0, y: wide ? 0.1 : (phone ? 1.4 : 1.2), s: wide ? 1.05 : Math.max(0.45, w / 900) };
-    return { x: wide ? 2.7 : 0, y: wide ? 0 : (phone ? 2.75 : 1.2), s: wide ? 0.85 : (phone ? 0.46 : Math.min(0.7, w / 1100)) };
+    if (wide) {
+      var halfW = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * camera.position.z * camera.aspect;
+      var frac = Math.min(0.5, Math.max(0.36, 0.36 + (1400 - w) / 1400 * 0.35));
+      return { x: halfW * frac, y: 0, s: Math.min(0.88, 0.85 * Math.max(0.62, w / 1450)) };
+    }
+    return { x: 0, y: phone ? 2.75 : 1.2, s: phone ? 0.46 : Math.min(0.7, w / 1100) };
   }
   function resize() {
     var w = canvas.clientWidth, h = canvas.clientHeight;

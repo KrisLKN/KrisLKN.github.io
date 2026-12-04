@@ -17,7 +17,7 @@
     spark: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l5-6 4 3 4-7 5 5"/></svg>'
   };
   var arrow = '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M7 17L17 7M9 7h8v8"/></svg>';
-  var GROUP_COLORS = ["#ffc629", "#5b8cff", "#34d399", "#f472b6"];
+  var GROUP_COLORS = ["var(--g0)", "var(--g1)", "var(--g2)", "var(--g3)"];
 
   /* ---------- chargement ---------- */
   var loader = $("#loader"), bar = $("#loaderBar"), loaded = false, prog = 0;
