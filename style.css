@@ -640,3 +640,70 @@ h2 { font-size: clamp(2.5rem, 4.8vw, 3.8rem); line-height: 1.02; }
   .project h3 { font-size: 1.9rem; }
   .reco blockquote { font-size: 1.3rem; }
 }
+
+/* =========================================================
+   EFFETS CINÉMA
+   ========================================================= */
+/* défilement fluide (Lenis) */
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-stopped { overflow: hidden; }
+
+/* titres révélés mot à mot */
+h2.split.reveal { opacity: 1; transform: none; }
+h2.split .w { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .08em; margin-bottom: -.08em; }
+h2.split .w > span { display: inline-block; transform: translateY(110%) rotate(4deg); transform-origin: left bottom; transition: transform 1s cubic-bezier(.16,1,.3,1) calc(var(--i) * 70ms); }
+h2.split.in .w > span { transform: none; }
+
+/* volet de transition */
+.wipe {
+  position: fixed; inset: 0; z-index: 85; pointer-events: none; background: var(--text);
+  transform: translateY(100%); display: grid; place-items: center;
+}
+.wipe.in { transform: translateY(0); transition: transform .55s cubic-bezier(.76,0,.24,1); }
+.wipe.in.out { transform: translateY(-100%); transition: transform .6s cubic-bezier(.76,0,.24,1); }
+.wipe-label { font-family: var(--serif); font-style: italic; font-size: clamp(2.6rem, 7vw, 5.5rem); color: var(--bg); opacity: 0; transform: translateY(20px); transition: opacity .3s .15s, transform .5s .1s cubic-bezier(.16,1,.3,1); }
+.wipe.in .wipe-label { opacity: 1; transform: none; }
+.wipe.in.out .wipe-label { opacity: 0; transform: translateY(-30px); transition-delay: 0s; }
+
+/* image qui zoome vers l'étude de cas */
+.zoom-clone {
+  position: fixed; z-index: 81; object-fit: cover; object-position: top center; border-radius: 10px; pointer-events: none;
+  box-shadow: 0 30px 80px -20px rgba(0,0,0,.5);
+  transition: left .7s cubic-bezier(.76,0,.24,1), top .7s cubic-bezier(.76,0,.24,1), width .7s cubic-bezier(.76,0,.24,1), height .7s cubic-bezier(.76,0,.24,1), border-radius .7s, opacity .35s;
+}
+
+/* déformation WebGL des captures */
+.fx-distort { position: absolute; left: 0; top: 20px; z-index: 1; display: block; pointer-events: none; }
+
+/* bandes cinéma de l'intro */
+.cine { position: fixed; inset: 0; z-index: 75; pointer-events: none; }
+.cine-top, .cine-bot {
+  position: absolute; left: 0; right: 0; height: 11vh; background: var(--text); color: var(--bg);
+  display: flex; align-items: center; justify-content: space-between; padding: 0 max(16px, calc((100% - var(--max)) / 2));
+  font: 500 .74rem/1 "JetBrains Mono", monospace; letter-spacing: .12em; text-transform: uppercase;
+  transition: transform 1.1s cubic-bezier(.76,0,.24,1);
+}
+.cine-top { top: 0; } .cine-bot { bottom: 0; }
+.cine-count { font-family: var(--serif); font-size: 2.2rem; letter-spacing: 0; text-transform: none; font-style: italic; }
+.cine.off .cine-top { transform: translateY(-101%); }
+.cine.off .cine-bot { transform: translateY(101%); }
+html.loading .cine { opacity: 0; }
+
+/* bouton son */
+.sound-btn .eq { display: flex; align-items: flex-end; gap: 2px; height: 14px; }
+.sound-btn .eq i { width: 2px; height: 3px; background: currentColor; border-radius: 1px; transition: height .3s; }
+.sound-btn.on { border-color: var(--accent); color: var(--accent); }
+.sound-btn.on .eq i { animation: eq 1s ease-in-out infinite; }
+.sound-btn.on .eq i:nth-child(2) { animation-delay: -.3s; } .sound-btn.on .eq i:nth-child(3) { animation-delay: -.6s; } .sound-btn.on .eq i:nth-child(4) { animation-delay: -.15s; }
+@keyframes eq { 0%, 100% { height: 3px; } 50% { height: 14px; } }
+
+@media (max-width: 640px) {
+  .cine-top, .cine-bot { height: 8vh; font-size: .62rem; }
+  .cine-count { font-size: 1.6rem; }
+  .cine-bot span:first-child { max-width: 60%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  h2.split .w > span { transform: none; transition: none; }
+  .wipe, .cine { display: none; }
+}

@@ -55,6 +55,13 @@ window.SITE = {
     "journey.kicker": { fr: "Parcours", en: "Journey" },
     "journey.title":  { fr: "Expérience & formation", en: "Experience & education" },
     "journey.now":    { fr: "En cours", en: "Current" },
+    "journey.more":   { fr: "Voir la fiche", en: "View details" },
+    "xp.company":     { fr: "L'entreprise", en: "The company" },
+    "xp.missions":    { fr: "Mes missions", en: "My missions" },
+    "xp.schema":      { fr: "Ce que j'ai construit", en: "What I built" },
+    "xp.results":     { fr: "Résultats", en: "Results" },
+    "xp.tools":       { fr: "Outils", en: "Tools" },
+    "case.schema":    { fr: "Architecture", en: "Architecture" },
 
     "projects.kicker":{ fr: "Projets", en: "Projects" },
     "projects.title": { fr: "Réalisations choisies", en: "Selected work" },
@@ -106,6 +113,7 @@ window.SITE = {
       current: true,
       when: { fr: "2026 — aujourd'hui", en: "2026 — present" },
       title: { fr: "Alternant Data Analyst", en: "Data Analyst apprentice" },
+      id: "laposte",
       org: "La Poste Groupe · BSCC DEX Hauts-de-France",
       text: { fr: "Automatisation et intégration Power BI : industrialisation de rapports, modèles sémantiques versionnés (PBIP / TMDL) et scripts Python.",
               en: "Power BI automation and integration: industrialised reporting, version-controlled semantic models (PBIP / TMDL) and Python scripts." },
@@ -114,6 +122,7 @@ window.SITE = {
     {
       when: { fr: "Avr. — juin 2026", en: "Apr — Jun 2026" },
       title: { fr: "Stagiaire Data Analyst, aide à la décision", en: "Data Analyst intern, decision support" },
+      id: "vdl",
       org: "Ville de Lille",
       img: "assets/img/stage/vdl.jpg",
       text: { fr: "Application Power Apps de collecte terrain et flux Power Automate alimentant un tableau de bord Power BI en temps réel. Cartographies décisionnelles (QGIS) des zones d'incivilités et automatisation du reporting.",
@@ -123,6 +132,7 @@ window.SITE = {
     {
       when: { fr: "Juil. — août 2025", en: "Jul — Aug 2025" },
       title: { fr: "Stagiaire Data Analyst, BI Developer", en: "Data Analyst intern, BI Developer" },
+      id: "aio",
       org: "All In One Technologies · Luxembourg",
       img: "assets/img/stage/aio.jpg",
       text: { fr: "Automatisation Python (Playwright) : 50+ rapports mensuels extraits en 3 min au lieu de 5 h. Centralisation de 1 M+ enregistrements (ERP, CSV, e-mails) dans PostgreSQL. Tableaux de bord financiers et suivi des SLA : délais d'intervention réduits de 4 jours.",
