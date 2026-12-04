@@ -1,5 +1,5 @@
 (function () {
-  var S = window.SITE, root = document.documentElement;
+  var S = window.SITE, C = window.CASES || {}, root = document.documentElement;
   var $ = function (s, el) { return (el || document).querySelector(s); };
   var $$ = function (s, el) { return Array.prototype.slice.call((el || document).querySelectorAll(s)); };
   var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -8,70 +8,100 @@
   function store(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } }
   var lang = store("kl-lang") || "fr";
   function tr(o) { return o == null ? "" : (typeof o === "string" ? o : (o[lang] || o.fr || "")); }
+  function t(k) { return tr(S.ui[k]); }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
   var ICONS = {
     bars: '<svg viewBox="0 0 24 24" width="20" height="20"><path d="M5 20V11M12 20V4M19 20v-7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>',
     db: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v12c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12c0 1.7 3.1 3 7 3s7-1.3 7-3"/></svg>',
     code: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 8l-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/></svg>',
-    spark: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l5-6 4 3 4-7 5 5"/><circle cx="21" cy="12" r="0.5"/></svg>'
+    spark: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l5-6 4 3 4-7 5 5"/></svg>'
   };
+  var arrow = '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M7 17L17 7M9 7h8v8"/></svg>';
+  var GROUP_COLORS = ["#ffc629", "#5b8cff", "#34d399", "#f472b6"];
+
+  /* ---------- chargement ---------- */
+  var loader = $("#loader"), bar = $("#loaderBar"), loaded = false, prog = 0;
+  (function tick() {
+    if (loaded) return;
+    prog += (92 - prog) * 0.06; bar.style.width = prog + "%";
+    requestAnimationFrame(tick);
+  })();
+  function finishLoading() {
+    if (loaded) return; loaded = true;
+    bar.style.width = "100%";
+    setTimeout(function () {
+      root.classList.remove("loading");
+      loader.classList.add("done");
+      setTimeout(function () { loader.remove(); }, 900);
+      if (window.Hero && window.Hero.ok) window.Hero.start(); else root.classList.remove("intro");
+      openFromHash();
+    }, 280);
+  }
+  if (document.readyState === "complete") setTimeout(finishLoading, 200);
+  else window.addEventListener("load", finishLoading);
+  setTimeout(finishLoading, 3500);
 
   /* ---------- rendu ---------- */
   var activeFilter = "all", activeSkill = null;
 
   function renderStatic() {
     root.lang = lang;
-    $$("[data-i18n]").forEach(function (el) { el.textContent = tr(S.ui[el.dataset.i18n]); });
+    $$("[data-i18n]").forEach(function (el) { el.textContent = t(el.dataset.i18n); });
     $("#langBtn").textContent = lang === "fr" ? "EN" : "FR";
+    $("#loaderTxt") && ($("#loaderTxt").textContent = lang === "fr" ? "Chargement des données…" : "Loading data…");
     $("#recoQuote").textContent = tr(S.reco.quote);
     $("#recoName").textContent = S.reco.name;
     $("#recoRole").textContent = tr(S.reco.role);
     $("#mailBtn").href = "mailto:" + S.person.email;
     $("#lnkLinkedin").href = S.person.linkedin;
     $("#lnkGithub").href = S.person.github;
+    var lg = $("#cstLegend");
+    if (lg) lg.innerHTML = '<span><i class="dot hub"></i>' + esc(t("skills.legend.hub")) + '</span>' +
+      S.skills.map(function (g, i) { return '<span><i class="dot" style="background:' + GROUP_COLORS[i % 4] + '"></i>' + esc(tr(g.title)) + '</span>'; }).join("");
   }
 
+  function fmt(n) { return Math.round(n).toLocaleString(lang === "fr" ? "fr-FR" : "en-US"); }
   function renderStats() {
     $("#statsGrid").innerHTML = S.stats.map(function (s, i) {
       return '<div class="stat reveal" style="transition-delay:' + (i * 80) + 'ms"><div class="stat-value"><span class="num" data-to="' + s.value + '">' +
         (reduced ? fmt(s.value) : "0") + '</span><span class="unit">' + esc(s.suffix) + '</span></div><p class="stat-label">' + esc(tr(s.label)) + '</p></div>';
     }).join("");
   }
-  function fmt(n) { return Math.round(n).toLocaleString(lang === "fr" ? "fr-FR" : "en-US"); }
 
   function renderTimeline() {
-    $("#timeline").innerHTML = '<span class="rail" aria-hidden="true"></span>' + S.timeline.map(function (t) {
-      return '<li class="tl-item reveal' + (t.current ? " current" : "") + '"><span class="tl-dot"></span><div class="tl-card"><div>' +
-        '<div class="tl-when">' + esc(tr(t.when)) + (t.current ? '<span class="tl-now">' + esc(tr(S.ui["journey.now"])) + '</span>' : "") + '</div>' +
-        '<h3>' + esc(tr(t.title)) + '</h3><p class="tl-org">' + esc(t.org) + '</p>' +
-        (tr(t.text) ? '<p class="tl-text">' + esc(tr(t.text)) + '</p>' : "") +
-        (t.tags.length ? '<div class="tags">' + t.tags.map(function (g) { return '<span class="tag">' + esc(g) + '</span>'; }).join("") + '</div>' : "") +
-        '</div>' + (t.img ? '<img class="tl-img" src="' + t.img + '" alt="" loading="lazy">' : "") + '</div></li>';
+    $("#timeline").innerHTML = '<span class="rail" aria-hidden="true"></span>' + S.timeline.map(function (it) {
+      return '<li class="tl-item reveal' + (it.current ? " current" : "") + '"><span class="tl-dot"></span><div class="tl-card"><div>' +
+        '<div class="tl-when">' + esc(tr(it.when)) + (it.current ? '<span class="tl-now">' + esc(t("journey.now")) + '</span>' : "") + '</div>' +
+        '<h3>' + esc(tr(it.title)) + '</h3><p class="tl-org">' + esc(it.org) + '</p>' +
+        (tr(it.text) ? '<p class="tl-text">' + esc(tr(it.text)) + '</p>' : "") +
+        (it.tags.length ? '<div class="tags">' + it.tags.map(function (g) { return '<span class="tag">' + esc(g) + '</span>'; }).join("") + '</div>' : "") +
+        '</div>' + (it.img ? '<img class="tl-img" src="' + it.img + '" alt="" loading="lazy">' : "") + '</div></li>';
     }).join("");
   }
 
   function renderFilters() {
-    var html = '<button class="chip' + (activeFilter === "all" && !activeSkill ? " is-active" : "") + '" data-f="all">' + esc(tr(S.ui["projects.all"])) + '</button>';
+    var html = '<button class="chip' + (activeFilter === "all" && !activeSkill ? " is-active" : "") + '" data-f="all">' + esc(t("projects.all")) + '</button>';
     html += S.filters.map(function (f) {
       return '<button class="chip' + (activeFilter === f.id && !activeSkill ? " is-active" : "") + '" data-f="' + f.id + '">' + esc(tr(f.label)) + '</button>';
     }).join("");
-    if (activeSkill) html += '<button class="chip skill-filter" data-f="all" title="×">' + esc(activeSkill) + '  ×</button>';
+    if (activeSkill) html += '<button class="chip skill-filter" data-f="all">' + esc(activeSkill) + ' <span aria-hidden="true">×</span></button>';
     $("#filters").innerHTML = html;
   }
 
-  var arrow = '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M7 17L17 7M9 7h8v8"/></svg>';
   function renderProjects() {
-    $("#projectList").innerHTML = S.projects.map(function (p) {
+    $("#projectList").innerHTML = S.projects.map(function (p, i) {
       return '<article class="project reveal" data-id="' + p.id + '">' +
-        '<div class="project-media"><img class="img1" src="' + p.img + '" alt="' + esc(p.title) + '" loading="lazy">' +
-        (p.img2 ? '<img class="img2" src="' + p.img2 + '" alt="" loading="lazy"><button class="media-toggle" type="button">⇄ ' + (lang === "fr" ? "Autre vue" : "Other view") + '</button>' : "") + '</div>' +
+        '<div class="stage"><div class="stage-inner">' +
+        (p.img2 ? '<div class="screen s2"><img src="' + p.img2 + '" alt="" loading="lazy"></div>' : "") +
+        '<div class="screen s1"><span class="screen-bar"><i></i><i></i><i></i></span><img src="' + p.img + '" alt="' + esc(p.title) + '" loading="lazy"></div>' +
+        '</div><span class="stage-num">0' + (i + 1) + '</span></div>' +
         '<div class="project-body"><p class="project-kicker">' + esc(tr(p.kicker)) + '</p><h3>' + esc(p.title) + '</h3>' +
         '<p class="project-text">' + esc(tr(p.text)) + '</p>' +
         '<div class="metrics">' + p.metrics.map(function (m) { return '<div class="metric"><b>' + esc(m.v) + '</b><span>' + esc(tr(m.l)) + '</span></div>'; }).join("") + '</div>' +
         '<div class="tags">' + p.skills.map(function (s) { return '<span class="tag" data-skill="' + esc(s) + '">' + esc(s) + '</span>'; }).join("") + '</div>' +
         '<div class="project-links">' +
-        '<a class="link-btn primary" href="' + p.details + '" target="_blank" rel="noopener">' + esc(tr(S.ui["projects.details"])) + ' ' + arrow + '</a>' +
-        (p.demo ? '<a class="link-btn" href="' + p.demo + '" target="_blank" rel="noopener">' + esc(tr(S.ui["projects.demo"])) + ' ' + arrow + '</a>' : "") +
+        '<button class="link-btn primary" type="button" data-case="' + p.id + '">' + esc(t("projects.case")) + ' <span aria-hidden="true">→</span></button>' +
+        (p.demo ? '<a class="link-btn" href="' + p.demo + '" target="_blank" rel="noopener">' + esc(t("projects.demo")) + ' ' + arrow + '</a>' : "") +
         '<a class="link-btn" href="' + p.github + '" target="_blank" rel="noopener">GitHub ' + arrow + '</a>' +
         '</div></div></article>';
     }).join("");
@@ -81,16 +111,15 @@
   function skillUses(name) {
     var n = 0;
     S.projects.forEach(function (p) { if (p.skills.indexOf(name) > -1) n++; });
-    S.timeline.forEach(function (t) { if (t.tags.indexOf(name) > -1) n++; });
+    S.timeline.forEach(function (it) { if (it.tags.indexOf(name) > -1) n++; });
     return n;
   }
   function renderSkills() {
     $("#skillGroups").innerHTML = S.skills.map(function (g, i) {
-      return '<div class="skill-group reveal" style="transition-delay:' + (i * 70) + 'ms"><h3><span class="sg-icon">' + (ICONS[g.icon] || "") + '</span>' + esc(tr(g.title)) + '</h3><div class="skill-list">' +
+      return '<div class="skill-group reveal" style="--gc:' + GROUP_COLORS[i % 4] + ';transition-delay:' + (i * 70) + 'ms"><h3><span class="sg-icon">' + (ICONS[g.icon] || "") + '</span>' + esc(tr(g.title)) + '</h3><div class="skill-list">' +
         g.items.map(function (s) {
-          var inProj = S.projects.some(function (p) { return p.skills.indexOf(s) > -1; });
-          var n = skillUses(s);
-          return '<button class="skill' + (inProj ? "" : " none") + '" type="button" data-skill="' + esc(s) + '"' + (inProj ? "" : " tabindex=\"-1\"") + '>' + esc(s) +
+          var inProj = S.projects.some(function (p) { return p.skills.indexOf(s) > -1; }), n = skillUses(s);
+          return '<button class="skill' + (inProj ? "" : " none") + '" type="button" data-skill="' + esc(s) + '"' + (inProj ? "" : ' tabindex="-1"') + '>' + esc(s) +
             (n ? '<span class="count">×' + n + '</span>' : "") + '</button>';
         }).join("") + '</div></div>';
     }).join("");
@@ -102,75 +131,141 @@
       var p = S.projects.filter(function (x) { return x.id === el.dataset.id; })[0];
       var ok = activeSkill ? p.skills.indexOf(activeSkill) > -1 : (activeFilter === "all" || p.cat.indexOf(activeFilter) > -1);
       el.classList.toggle("is-hidden", !ok);
-      $$(".tag", el).forEach(function (t) { t.classList.toggle("match", !!activeSkill && t.dataset.skill === activeSkill); });
+      $$(".tag", el).forEach(function (tg) { tg.classList.toggle("match", !!activeSkill && tg.dataset.skill === activeSkill); });
       if (ok) shown++;
     });
     $("#projectsEmpty").hidden = shown > 0;
+    stageScroll();
   }
 
   function renderAll() {
     renderStatic(); renderStats(); renderTimeline(); renderFilters(); renderProjects(); renderSkills();
-    observeReveals(); bindCards(); counters();
+    observeReveals(); bindCards(); counters(); bindCursorTargets();
+    if (openCase) renderCase(openCase);
   }
+
+  /* ---------- étude de cas ---------- */
+  var caseEl = $("#case"), openCase = null, lastFocus = null;
+  function renderCase(id) {
+    var p = S.projects.filter(function (x) { return x.id === id; })[0], c = C[id];
+    if (!p || !c) return;
+    var h = '<header class="case-head"><p class="project-kicker">' + esc(tr(p.kicker)) + '</p><h2 id="caseTitle">' + esc(p.title) + '</h2>' +
+      '<p class="case-lead">' + esc(tr(p.text)) + '</p>' +
+      '<div class="case-meta">' + tr(c.meta).map(function (m) { return '<span>' + esc(m) + '</span>'; }).join("") + '</div>' +
+      '<div class="metrics">' + p.metrics.map(function (m) { return '<div class="metric"><b>' + esc(m.v) + '</b><span>' + esc(tr(m.l)) + '</span></div>'; }).join("") + '</div></header>';
+    h += '<figure class="case-hero"><img src="' + p.img + '" alt="' + esc(p.title) + '"></figure>';
+    h += '<div class="case-grid"><section><h3>' + esc(t("case.context")) + '</h3><p>' + esc(tr(c.context)) + '</p></section>' +
+      '<section><h3>' + esc(t("case.goals")) + '</h3><ol class="case-goals">' + tr(c.goals).map(function (g) { return '<li>' + esc(g) + '</li>'; }).join("") + '</ol></section></div>';
+    h += '<section class="case-flow-wrap"><h3>' + esc(t("case.flow")) + '</h3><div class="case-flow">' +
+      c.flow.map(function (f, i) { return (i ? '<span class="flow-arrow" style="--i:' + i + '"></span>' : "") + '<span class="flow-node" style="--i:' + i + '">' + esc(f) + '</span>'; }).join("") + '</div></section>';
+    h += '<div class="case-grid"><section><h3>' + esc(t("case.approach")) + '</h3><p>' + esc(tr(c.approach)) + '</p></section>' +
+      '<section><h3>' + esc(t("case.results")) + '</h3><p>' + esc(tr(c.results)) + '</p></section></div>';
+    h += '<section><h3>' + esc(t("case.gallery")) + '</h3><div class="case-gallery">' + c.gallery.map(function (g) {
+      return '<button type="button" class="gal-item" data-src="' + g[0] + '" data-cap="' + esc(tr(g[1])) + '"><img src="' + g[0] + '" alt="' + esc(tr(g[1])) + '" loading="lazy"><span>' + esc(tr(g[1])) + '</span></button>';
+    }).join("") + '</div></section>';
+    h += '<div class="tags case-tags">' + p.skills.map(function (s) { return '<span class="tag">' + esc(s) + '</span>'; }).join("") + '</div>';
+    h += '<div class="project-links case-links">' + (p.demo ? '<a class="link-btn primary" href="' + p.demo + '" target="_blank" rel="noopener">' + esc(t("projects.demo")) + ' ' + arrow + '</a>' : "") +
+      '<a class="link-btn' + (p.demo ? "" : " primary") + '" href="' + p.github + '" target="_blank" rel="noopener">GitHub ' + arrow + '</a>' +
+      '<a class="link-btn" href="' + p.details + '" target="_blank" rel="noopener">' + esc(t("projects.page")) + ' ' + arrow + '</a></div>';
+    $("#caseBody").innerHTML = h;
+  }
+  function showCase(id, push) {
+    if (!C[id]) return;
+    openCase = id; lastFocus = document.activeElement;
+    renderCase(id);
+    caseEl.hidden = false; root.classList.add("no-scroll");
+    $(".case-panel").scrollTop = 0;
+    requestAnimationFrame(function () { caseEl.classList.add("open"); $(".case-panel").focus(); });
+    if (push !== false) try { history.replaceState(null, "", "#case-" + id); } catch (e) {}
+  }
+  function hideCase() {
+    if (!openCase) return;
+    openCase = null; caseEl.classList.remove("open"); root.classList.remove("no-scroll");
+    setTimeout(function () { if (!openCase) caseEl.hidden = true; }, 350);
+    try { history.replaceState(null, "", "#projects"); } catch (e) {}
+    if (lastFocus) lastFocus.focus({ preventScroll: true });
+  }
+  function openFromHash() { var m = location.hash.match(/^#case-(\w+)/); if (m) showCase(m[1], false); }
+  caseEl.addEventListener("click", function (e) {
+    if (e.target.closest("[data-close]")) return hideCase();
+    var g = e.target.closest(".gal-item"); if (g) showLightbox(g.dataset.src, g.dataset.cap);
+  });
+  var lb = $("#lightbox");
+  function showLightbox(src, cap) { $("img", lb).src = src; $("p", lb).textContent = cap; lb.hidden = false; requestAnimationFrame(function () { lb.classList.add("open"); }); }
+  function hideLightbox() { lb.classList.remove("open"); setTimeout(function () { lb.hidden = true; }, 250); }
+  lb.addEventListener("click", hideLightbox);
+  document.addEventListener("keydown", function (e) {
+    if (e.key !== "Escape") return;
+    if (!lb.hidden) hideLightbox(); else hideCase();
+  });
+  document.addEventListener("open-case", function (e) { showCase(e.detail); });
 
   /* ---------- interactions ---------- */
   $("#filters").addEventListener("click", function (e) {
     var b = e.target.closest(".chip"); if (!b) return;
-    activeFilter = b.dataset.f; activeSkill = null;
-    renderFilters(); applyFilter();
+    activeFilter = b.dataset.f; activeSkill = null; renderFilters(); applyFilter();
   });
-  $("#skillGroups").addEventListener("click", function (e) {
-    var b = e.target.closest(".skill"); if (!b || b.classList.contains("none")) return;
-    activeSkill = b.dataset.skill; activeFilter = "all";
-    renderFilters(); applyFilter();
+  function selectSkill(name) {
+    activeSkill = name; activeFilter = "all"; renderFilters(); applyFilter();
     $("#projects").scrollIntoView({ behavior: reduced ? "auto" : "smooth" });
+  }
+  $("#skillGroups").addEventListener("click", function (e) {
+    var b = e.target.closest(".skill"); if (!b || b.classList.contains("none")) return; selectSkill(b.dataset.skill);
   });
+  document.addEventListener("skill-select", function (e) { selectSkill(e.detail); });
   $("#projectList").addEventListener("click", function (e) {
-    var b = e.target.closest(".media-toggle"); if (b) b.parentNode.classList.toggle("swap");
+    var b = e.target.closest("[data-case]"); if (b) showCase(b.dataset.case);
   });
 
-  $("#langBtn").addEventListener("click", function () {
-    lang = lang === "fr" ? "en" : "fr"; store("kl-lang", lang); renderAll();
-  });
+  $("#langBtn").addEventListener("click", function () { lang = lang === "fr" ? "en" : "fr"; store("kl-lang", lang); renderAll(); });
   $("#themeBtn").addEventListener("click", function () {
-    var t = root.dataset.theme === "light" ? "dark" : "light";
-    root.dataset.theme = t; store("kl-theme", t);
-    if (window.Hero) window.Hero.setTheme(t);
+    var th = root.dataset.theme === "light" ? "dark" : "light";
+    root.dataset.theme = th; store("kl-theme", th);
+    if (window.Hero) window.Hero.setTheme(th);
   });
   var menuBtn = $("#menuBtn"), links = $(".nav-links");
-  menuBtn.addEventListener("click", function () {
-    var o = links.classList.toggle("open"); menuBtn.setAttribute("aria-expanded", o);
-  });
+  menuBtn.addEventListener("click", function () { var o = links.classList.toggle("open"); menuBtn.setAttribute("aria-expanded", o); });
   links.addEventListener("click", function (e) { if (e.target.tagName === "A") { links.classList.remove("open"); menuBtn.setAttribute("aria-expanded", "false"); } });
 
   function toast(msg) {
-    var t = $("#toast"); t.textContent = msg; t.classList.add("show");
-    clearTimeout(toast._t); toast._t = setTimeout(function () { t.classList.remove("show"); }, 2200);
+    var el = $("#toast"); el.textContent = msg; el.classList.add("show");
+    clearTimeout(toast._t); toast._t = setTimeout(function () { el.classList.remove("show"); }, 2200);
   }
   $("#copyBtn").addEventListener("click", function () {
-    var done = function () { toast(tr(S.ui["contact.copied"]) + " : " + S.person.email); };
+    var done = function () { toast(t("contact.copied") + " : " + S.person.email); };
     if (navigator.clipboard) navigator.clipboard.writeText(S.person.email).then(done, function () { toast(S.person.email); });
     else toast(S.person.email);
   });
 
-  // étapes du hero
+  // étapes du hero (boutons 0-3 ↔ formes 1-4 ; la forme 0 est le nom)
   var steps = $$(".step"), stepsBox = $(".steps");
-  steps.forEach(function (b) { b.addEventListener("click", function () { window.Hero.setStep(+b.dataset.step); }); });
+  steps.forEach(function (b) { b.addEventListener("click", function () { window.Hero.setStep(+b.dataset.step + 1); }); });
   window.Hero.onStep(function (s) {
     steps.forEach(function (b, i) {
-      b.classList.remove("is-active"); void b.offsetWidth; // relance l'animation de progression
-      b.classList.toggle("is-active", i === s); b.setAttribute("aria-selected", i === s);
+      b.classList.remove("is-active"); void b.offsetWidth;
+      b.classList.toggle("is-active", i === s - 1); b.setAttribute("aria-selected", i === s - 1);
     });
   });
   if (!window.Hero.ok || reduced) stepsBox.classList.add("paused");
-  if (!window.Hero.ok) $(".hero-hint").hidden = true;
+  if (!window.Hero.ok) { $(".hero-hint").hidden = true; steps[0].classList.add("is-active"); }
 
-  // scroll : nav, barre de progression, rail de la timeline, lien actif
-  var nav = $(".nav"), bar = $(".progress span"), sections = $$("main section[id]");
+  /* ---------- défilement ---------- */
+  var nav = $(".nav"), pbar = $(".progress span"), sections = $$("main section[id]");
+  function stageScroll() {
+    if (reduced) return;
+    $$(".project:not(.is-hidden) .stage-inner").forEach(function (st) {
+      var r = st.getBoundingClientRect(), c = (r.top + r.height / 2) / innerHeight; // 0 = haut, 1 = bas
+      if (c < -0.5 || c > 1.5) return;
+      var k = Math.max(-1, Math.min(1, (c - 0.5) * 2));
+      st.style.setProperty("--ry", (k * -16 - 8).toFixed(2) + "deg");
+      st.style.setProperty("--rx", (8 + k * 6).toFixed(2) + "deg");
+      st.style.setProperty("--ty", (k * 18).toFixed(1) + "px");
+    });
+  }
   function onScroll() {
     var y = window.scrollY, h = document.documentElement.scrollHeight - innerHeight;
     nav.classList.toggle("scrolled", y > 30);
-    bar.style.width = (h > 0 ? y / h * 100 : 0) + "%";
+    pbar.style.width = (h > 0 ? y / h * 100 : 0) + "%";
     var tl = $("#timeline"), rail = $(".rail", tl);
     if (rail) {
       var r = tl.getBoundingClientRect(), p = Math.min(1, Math.max(0, (innerHeight * 0.6 - r.top) / r.height));
@@ -179,24 +274,22 @@
     var cur = "";
     sections.forEach(function (s) { if (s.getBoundingClientRect().top < innerHeight * 0.4) cur = s.id; });
     $$(".nav-links a").forEach(function (a) { a.classList.toggle("is-active", a.getAttribute("href") === "#" + cur); });
+    stageScroll();
   }
   window.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("resize", onScroll);
 
-  // apparition au défilement
   var io = "IntersectionObserver" in window ? new IntersectionObserver(function (es) {
     es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
   }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" }) : null;
-  function observeReveals() {
-    $$(".reveal:not(.in)").forEach(function (el) { if (io && !reduced) io.observe(el); else el.classList.add("in"); });
-  }
+  function observeReveals() { $$(".reveal:not(.in)").forEach(function (el) { if (io && !reduced) io.observe(el); else el.classList.add("in"); }); }
 
-  // compteurs
   function counters() {
     if (reduced || !io) return;
     var cio = new IntersectionObserver(function (es) {
       es.forEach(function (e) {
         if (!e.isIntersecting) return; cio.unobserve(e.target);
-        var el = e.target, to = +el.dataset.to, t0 = performance.now(), d = 1400;
+        var el = e.target, to = +el.dataset.to, t0 = performance.now(), d = 1500;
         (function tick(now) {
           var k = Math.min(1, (now - t0) / d), ease = 1 - Math.pow(1 - k, 3);
           el.textContent = fmt(to * ease);
@@ -207,22 +300,44 @@
     $$(".num").forEach(function (n) { cio.observe(n); });
   }
 
-  // effets au survol (souris uniquement)
+  /* ---------- effets souris ---------- */
   function bindCards() {
     if (!finePointer || reduced) return;
     $$(".project").forEach(function (card) {
       card.addEventListener("pointermove", function (e) {
-        var r = card.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
-        card.style.setProperty("--mx", x * 100 + "%"); card.style.setProperty("--my", y * 100 + "%");
-        card.style.transform = "perspective(1200px) rotateY(" + ((x - 0.5) * 3) + "deg) rotateX(" + ((0.5 - y) * 3) + "deg)";
+        var r = card.getBoundingClientRect();
+        card.style.setProperty("--mx", (e.clientX - r.left) / r.width * 100 + "%");
+        card.style.setProperty("--my", (e.clientY - r.top) / r.height * 100 + "%");
       });
-      card.addEventListener("pointerleave", function () { card.style.transform = ""; });
+    });
+  }
+  var cursor = $(".cursor");
+  function bindCursorTargets() {
+    if (!finePointer || reduced) return;
+    $$("a, button, .gal-item, #heroCanvas, .cst-label").forEach(function (el) {
+      if (el._cur) return; el._cur = true;
+      el.addEventListener("pointerenter", function () { cursor.classList.add("big"); });
+      el.addEventListener("pointerleave", function () { cursor.classList.remove("big"); });
     });
   }
   if (finePointer && !reduced) {
-    var glow = $(".cursor-glow");
+    var glow = $(".cursor-glow"), dot = $(".cursor-dot"), ring = $(".cursor-ring");
+    var mx = innerWidth / 2, my = innerHeight / 2, rx = mx, ry = my;
     document.body.classList.add("has-pointer");
-    window.addEventListener("pointermove", function (e) { glow.style.left = e.clientX + "px"; glow.style.top = e.clientY + "px"; }, { passive: true });
+    window.addEventListener("pointermove", function (e) {
+      mx = e.clientX; my = e.clientY;
+      dot.style.transform = "translate(" + mx + "px," + my + "px)";
+      glow.style.left = mx + "px"; glow.style.top = my + "px";
+      if (e.target.closest && e.target.closest(".cst-label")) cursor.classList.add("big");
+    }, { passive: true });
+    (function follow() {
+      rx += (mx - rx) * 0.18; ry += (my - ry) * 0.18;
+      ring.style.transform = "translate(" + rx + "px," + ry + "px)";
+      requestAnimationFrame(follow);
+    })();
+    document.addEventListener("pointerdown", function () { cursor.classList.add("press"); });
+    document.addEventListener("pointerup", function () { cursor.classList.remove("press"); });
+
     var photo = $(".photo-frame");
     photo.addEventListener("pointermove", function (e) {
       var r = photo.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;

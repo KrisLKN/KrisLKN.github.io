@@ -1,13 +1,21 @@
 <!doctype html>
-<html lang="fr" data-theme="dark">
+<html lang="fr" data-theme="dark" class="intro loading">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Kris Lokoun · Data Analyst & Business Intelligence</title>
   <meta name="description" content="Portfolio de Kris Lokoun, Data Analyst & Business Intelligence : Power BI, SQL, ETL, Python et automatisation.">
+  <link rel="canonical" href="https://krislkn.github.io/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://krislkn.github.io/">
   <meta property="og:title" content="Kris Lokoun · Data Analyst & Business Intelligence">
-  <meta property="og:description" content="Power BI, SQL, ETL, Python et automatisation, de la donnée brute à la décision.">
-  <meta property="og:image" content="assets/img/og-image.jpg">
+  <meta property="og:description" content="Alternant Data Analyst chez La Poste Groupe. Power BI, SQL, ETL, Python et automatisation, de la donnée brute à la décision.">
+  <meta property="og:image" content="https://krislkn.github.io/assets/img/og-cover.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="fr_FR">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a0f1e">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -18,8 +26,16 @@
   </script>
 </head>
 <body>
+  <div class="loader" id="loader" aria-hidden="true">
+    <div class="loader-inner">
+      <span class="brand-mark loader-mark">KL</span>
+      <div class="loader-bar"><span id="loaderBar"></span></div>
+      <p class="loader-txt" id="loaderTxt">Chargement des données…</p>
+    </div>
+  </div>
   <div class="progress" aria-hidden="true"><span></span></div>
   <div class="cursor-glow" aria-hidden="true"></div>
+  <div class="cursor" aria-hidden="true"><span class="cursor-dot"></span><span class="cursor-ring"></span></div>
 
   <header class="nav" id="top">
     <a class="brand" href="#hero" aria-label="Accueil">
@@ -127,6 +143,10 @@
         <p class="kicker reveal" data-i18n="skills.kicker"></p>
         <h2 class="reveal" data-i18n="skills.title"></h2>
         <p class="muted reveal" data-i18n="skills.hint"></p>
+        <div class="constellation reveal" id="constellation">
+          <div class="cst-legend" id="cstLegend"></div>
+          <p class="cst-hint" data-i18n="skills.drag"></p>
+        </div>
         <div class="skills" id="skillGroups"></div>
       </div>
     </section>
@@ -176,9 +196,22 @@
   <footer class="footer"><div class="container"><p data-i18n="footer"></p></div></footer>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+  <div class="case" id="case" role="dialog" aria-modal="true" aria-labelledby="caseTitle" hidden>
+    <div class="case-backdrop" data-close></div>
+    <article class="case-panel" tabindex="-1">
+      <button class="case-close icon-btn" type="button" data-close aria-label="Fermer">
+        <svg viewBox="0 0 24 24" width="18" height="18"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+      </button>
+      <div id="caseBody"></div>
+    </article>
+  </div>
+  <div class="lightbox" id="lightbox" hidden><img alt=""><p></p></div>
+
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
   <script src="data.js"></script>
+  <script src="cases.js"></script>
   <script src="hero.js"></script>
+  <script src="skills3d.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

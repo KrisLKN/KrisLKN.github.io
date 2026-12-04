@@ -62,10 +62,21 @@ window.SITE = {
     "projects.details":{ fr: "Détails", en: "Details" },
     "projects.demo":  { fr: "Démo", en: "Demo" },
     "projects.empty": { fr: "Aucun projet pour ce filtre.", en: "No project for this filter." },
+    "projects.case":  { fr: "Étude de cas", en: "Case study" },
+    "projects.page":  { fr: "Page complète", en: "Full page" },
+
+    "case.context":   { fr: "Contexte", en: "Context" },
+    "case.goals":     { fr: "Objectifs", en: "Goals" },
+    "case.flow":      { fr: "Pipeline", en: "Pipeline" },
+    "case.approach":  { fr: "Démarche", en: "Approach" },
+    "case.results":   { fr: "Résultats", en: "Results" },
+    "case.gallery":   { fr: "Galerie", en: "Gallery" },
 
     "skills.kicker":  { fr: "Compétences", en: "Skills" },
     "skills.title":   { fr: "Stack technique", en: "Tech stack" },
-    "skills.hint":    { fr: "Cliquez une compétence pour voir les projets où je l'ai utilisée.", en: "Click a skill to see the projects where I used it." },
+    "skills.hint":    { fr: "Chaque compétence est reliée aux projets et expériences où je l'ai utilisée. Survolez pour voir les liens, cliquez pour filtrer les projets.", en: "Each skill is linked to the projects and roles where I used it. Hover to see the links, click to filter the projects." },
+    "skills.drag":    { fr: "Glissez pour faire tourner", en: "Drag to rotate" },
+    "skills.legend.hub": { fr: "Projets & expériences", en: "Projects & roles" },
 
     "video.kicker":   { fr: "Présentation", en: "Introduction" },
     "video.title":    { fr: "En vidéo", en: "On video" },
