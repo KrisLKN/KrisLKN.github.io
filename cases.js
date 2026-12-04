@@ -92,3 +92,43 @@ window.CASES = {
     ]
   }
 };
+
+/* SCHÉMAS : colonnes de gauche à droite (t = titre, s = sous-titre) */
+window.SCHEMAS = {
+  dwh: [[{ t: "Chinook", s: { fr: "base OLTP · 11 tables", en: "OLTP · 11 tables" } }], [{ t: "DSA", s: { fr: "copie brute", en: "raw copy" } }], [{ t: "ODS", s: { fr: "historisation", en: "history" } }], [{ t: "DWH", s: { fr: "étoile + SCD2", en: "star + SCD2" } }], [{ t: "Power BI", s: { fr: "5 tableaux de bord", en: "5 dashboards" } }]],
+  ufc: [[{ t: "CSV bruts", s: { fr: "combats & combattants", en: "fights & fighters" } }], [{ t: "DuckDB", s: { fr: "base analytique", en: "analytical DB" } }], [{ t: "dbt staging", s: { fr: "nettoyage", en: "cleaning" } }, { t: "dbt marts", s: { fr: "29 tests", en: "29 tests" } }], [{ t: "scikit-learn", s: { fr: "régression logistique", en: "logistic regression" } }], [{ t: "Streamlit", s: { fr: "démo interactive", en: "interactive demo" } }]],
+  monvoyage: [[{ t: "API météo" }, { t: "Scraping hôtels" }, { t: "Scraping restos" }], [{ t: "Pandas", s: { fr: "nettoyage", en: "cleaning" } }], [{ t: "6 classes POO", s: { fr: "Voyage, Ville, Hôtel…", en: "Trip, City, Hotel…" } }], [{ t: "Programme" }, { t: "Budget" }, { t: "Carte Folium" }]],
+  laposte: [[{ t: { fr: "Extractions", en: "Data extracts" }, s: { fr: "fichiers sources", en: "source files" } }, { t: { fr: "Référentiels", en: "Reference data" } }], [{ t: "Python", s: { fr: "génération & contrôles", en: "generation & checks" } }], [{ t: "PBIP / TMDL", s: { fr: "modèle versionné (Git)", en: "versioned model (Git)" } }], [{ t: "Power BI", s: { fr: "rapports industrialisés", en: "industrialised reports" } }]],
+  vdl: [[{ t: { fr: "Agents terrain", en: "Field staff" } }], [{ t: "Power Apps", s: { fr: "saisie mobile", en: "mobile input" } }], [{ t: "SharePoint", s: { fr: "stockage", en: "storage" } }], [{ t: "Power Automate", s: { fr: "flux temps réel", en: "real-time flows" } }], [{ t: "Power BI", s: { fr: "pilotage", en: "monitoring" } }, { t: "QGIS", s: { fr: "cartes d'incivilités", en: "incivility maps" } }]],
+  aio: [[{ t: "ERP" }, { t: "CSV" }, { t: { fr: "E-mails", en: "Emails" } }], [{ t: "Python", s: "Playwright" }], [{ t: "PostgreSQL", s: { fr: "1 M+ enregistrements", en: "1M+ records" } }], [{ t: "Power BI", s: { fr: "finance & SLA", en: "finance & SLA" } }]]
+};
+
+/* FICHES EXPÉRIENCE : ouvertes en cliquant une étape du parcours */
+window.XP = {
+  laposte: {
+    logo: null, mark: "LP",
+    company: { fr: "La Poste Groupe propose des services de courrier, de colis, de banque et de numérique partout en France. J'y travaille en alternance au sein du BSCC de la DEX Hauts-de-France.",
+               en: "La Poste Groupe provides mail, parcel, banking and digital services across France. I work there as an apprentice within the BSCC of the DEX Hauts-de-France." },
+    missions: { fr: ["Automatiser la production de rapports Power BI", "Générer et faire évoluer des modèles sémantiques au format PBIP / TMDL par scripts Python", "Versionner les projets avec Git et fiabiliser les livrables par des contrôles automatiques"],
+                en: ["Automate Power BI report production", "Generate and evolve PBIP / TMDL semantic models with Python scripts", "Version projects with Git and secure deliverables with automated checks"] },
+    results: { fr: "Des rapports produits de façon industrielle, plus rapides à livrer et plus fiables.", en: "Reports produced industrially, faster to deliver and more reliable." },
+    gallery: []
+  },
+  vdl: {
+    logo: "assets/img/logos/vdl.png",
+    company: { fr: "La Direction de la Propreté Publique de la Ville de Lille assure la propreté de l'espace public : nettoyage des rues, enlèvement des dépôts sauvages et lutte contre les incivilités.",
+               en: "The City of Lille's Public Cleanliness Department keeps public spaces clean: street cleaning, removal of illegal dumping and fighting incivilities." },
+    missions: { fr: ["Application mobile Power Apps de saisie terrain, connectée à SharePoint", "Flux Power Automate mettant à jour un tableau de bord Power BI en temps réel", "Cartographies décisionnelles des zones d'incivilités (QGIS, PyQGIS)", "Tableaux de bord Power BI (DAX) et automatisation VBA sous Excel"],
+                en: ["Power Apps mobile field-input app connected to SharePoint", "Power Automate flows refreshing a Power BI dashboard in real time", "Decision maps of incivility hotspots (QGIS, PyQGIS)", "Power BI dashboards (DAX) and Excel VBA automation"] },
+    results: { fr: "Des données terrain disponibles immédiatement pour décider où intervenir, et des coûts de suivi rationalisés.", en: "Field data available immediately to decide where to act, with streamlined tracking costs." },
+    gallery: [["assets/img/stage/fiche-vdl.jpg", { fr: "Fiche métier du stage", en: "Internship job sheet" }]]
+  },
+  aio: {
+    logo: "assets/img/logos/aio.png",
+    company: { fr: "All In One Technologies est une entreprise technologique basée au Luxembourg.", en: "All In One Technologies is a technology company based in Luxembourg." },
+    missions: { fr: ["Automatisation Python (Playwright) de l'extraction de 50+ rapports financiers mensuels", "Centralisation de plus d'un million d'enregistrements (ERP, CSV, e-mails) dans PostgreSQL", "Tableaux de bord Power BI de performance financière et de suivi des SLA"],
+                en: ["Python automation (Playwright) extracting 50+ monthly financial reports", "Centralised 1M+ records (ERP, CSV, emails) in PostgreSQL", "Power BI dashboards for financial performance and SLA tracking"] },
+    results: { fr: "Extraction passée de 5 h à 3 min, et délais d'intervention réduits de 4 jours.", en: "Extraction cut from 5 h to 3 min, and response times reduced by 4 days." },
+    gallery: [["assets/img/stage/fiche-aio.jpg", { fr: "Fiche métier du stage", en: "Internship job sheet" }]]
+  }
+};
