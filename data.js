@@ -62,6 +62,7 @@ window.SITE = {
     "xp.results":     { fr: "Résultats", en: "Results" },
     "xp.tools":       { fr: "Outils", en: "Tools" },
     "case.schema":    { fr: "Architecture", en: "Architecture" },
+    "case.team":      { fr: "Équipe", en: "Team" },
 
     "projects.kicker":{ fr: "Projets", en: "Projects" },
     "projects.title": { fr: "Réalisations choisies", en: "Selected work" },
@@ -120,6 +121,16 @@ window.SITE = {
       tags: ["Power BI", "DAX", "Python", "PBIP / TMDL"]
     },
     {
+      id: "hackathon",
+      case: "hackathon",
+      when: { fr: "Nov. 2026", en: "Nov 2026" },
+      title: { fr: "Hackathon HackaViz Mobilités 2026", en: "HackaViz Mobilités 2026 hackathon" },
+      org: "Défi 2 · Les mobilités et l'emploi · Équipe YSSAK",
+      text: { fr: "Pipeline open data de bout en bout : ingestion de 14 sources, modèles dbt testés sur DuckDB, tableau de bord Observable et déploiement automatique sur GitHub Pages.",
+              en: "End-to-end open data pipeline: 14 sources ingested, tested dbt models on DuckDB, Observable dashboard and automatic deployment to GitHub Pages." },
+      tags: ["Python", "dbt", "DuckDB", "Observable", "GitHub Actions"]
+    },
+    {
       when: { fr: "Avr. — juin 2026", en: "Apr — Jun 2026" },
       title: { fr: "Stagiaire Data Analyst, aide à la décision", en: "Data Analyst intern, decision support" },
       id: "vdl",
@@ -164,6 +175,19 @@ window.SITE = {
   ],
 
   projects: [
+    {
+      id: "hackathon",
+      cat: ["sql", "py", "bi"],
+      kicker: { fr: "Hackathon · HackaViz Mobilités 2026 · équipe de 5", en: "Hackathon · HackaViz Mobilités 2026 · team of 5" },
+      title: "Aller travailler en Île-de-France",
+      text: { fr: "Défi 2, « Les mobilités et l'emploi » : 14 jeux de données ouverts (INSEE, Île-de-France Mobilités, France Travail…) transformés par dbt sur DuckDB, puis publiés dans un site interactif de cartes et de graphiques, reconstruit chaque semaine par GitHub Actions.",
+              en: "Challenge 2, \"Mobility and employment\": 14 open datasets (INSEE, Île-de-France Mobilités, France Travail…) transformed with dbt on DuckDB, then published as an interactive site of maps and charts, rebuilt every week by GitHub Actions." },
+      metrics: [ { v: "14", l: { fr: "sources ouvertes", en: "open sources" } }, { v: "50", l: { fr: "tests dbt", en: "dbt tests" } }, { v: "235 000", l: { fr: "flux domicile-travail", en: "commute flows" } } ],
+      img: "assets/img/projets/hackathon/cover.jpg",
+      skills: ["Python", "dbt", "DuckDB", "SQL", "Modèle en étoile", "Observable", "GitHub Actions"],
+      demo: "https://tourbiriad26-hub.github.io/hakathon_mobilite/",
+      github: "https://github.com/tourbiriad26-hub/hakathon_mobilite"
+    },
     {
       id: "dwh",
       cat: ["bi", "sql"],
