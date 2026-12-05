@@ -28,8 +28,8 @@ window.SITE = {
 
     "hero.badge":     { fr: "Alternant Data Analyst · La Poste Groupe", en: "Data Analyst apprentice · La Poste Groupe" },
     "hero.role":      { fr: "Data Analyst & Business Intelligence", en: "Data Analyst & Business Intelligence" },
-    "hero.lead":      { fr: "Je transforme des données brutes en décisions : collecte, entrepôt de données, modèles Power BI et automatisation Python, de bout en bout.",
-                        en: "I turn raw data into decisions: collection, data warehousing, Power BI models and Python automation, end to end." },
+    "hero.lead":      { fr: "Je relie les données du terrain aux décisions : des flux automatisés jusqu'aux tableaux de bord que les équipes utilisent vraiment.",
+                        en: "I connect field data to decisions: from automated data flows to dashboards that teams actually use." },
     "hero.cta1":      { fr: "Voir mes projets", en: "See my projects" },
     "hero.cta2":      { fr: "Télécharger mon CV", en: "Download my resume" },
     "hero.hint":      { fr: "Bougez la souris sur les données", en: "Move your mouse over the data" },
