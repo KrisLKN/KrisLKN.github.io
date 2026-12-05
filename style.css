@@ -799,3 +799,6 @@ html.loading .cine { opacity: 0; }
 .ico-m { display: inline-grid; place-items: center; min-width: 18px; height: 15px; padding: 0 3px; border-radius: 4px; flex: none;
   font: 700 .58rem/1 Inter, sans-serif; font-style: normal; letter-spacing: .02em; color: var(--accent-ink); background: var(--accent); }
 .tag .ico-m { background: color-mix(in srgb, var(--accent) 80%, transparent); }
+.office-link { gap: 6px; }
+.office-link span:first-child { color: var(--accent); }
+@media (max-width: 960px) { .office-link { display: none; } }
