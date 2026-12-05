@@ -50,6 +50,8 @@ window.SITE = {
     "about.langs":    { fr: "Français (natif) · Anglais (C1)", en: "French (native) · English (C1)" },
     "about.soft":     { fr: "Savoir-être", en: "Soft skills" },
     "about.softs":    { fr: "Esprit d'équipe · Adaptabilité · Vulgarisation des analyses", en: "Team spirit · Adaptability · Explaining analyses clearly" },
+    "about.cert":     { fr: "Certification", en: "Certification" },
+    "about.certs":    { fr: "RGPD, cours en ligne de la CNIL : 4 modules validés (80 à 98 %), janvier 2026", en: "GDPR, CNIL online course: 4 modules passed (80–98%), January 2026" },
     "about.loc":      { fr: "Hauts-de-France", en: "Hauts-de-France, France" },
 
     "journey.kicker": { fr: "Parcours", en: "Journey" },
@@ -116,9 +118,8 @@ window.SITE = {
       title: { fr: "Alternant Data Analyst", en: "Data Analyst apprentice" },
       id: "laposte",
       org: "La Poste Groupe · BSCC DEX Hauts-de-France",
-      text: { fr: "Automatisation et intégration Power BI : industrialisation de rapports, modèles sémantiques versionnés (PBIP / TMDL) et scripts Python.",
-              en: "Power BI automation and integration: industrialised reporting, version-controlled semantic models (PBIP / TMDL) and Python scripts." },
-      tags: ["Power BI", "DAX", "Python", "PBIP / TMDL"]
+      text: { fr: "", en: "" },
+      tags: []
     },
     {
       id: "hackathon",
