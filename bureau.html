@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="fr" class="loading">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Le bureau de Kris Lokoun · Portfolio 3D</title>
+  <meta name="description" content="Portfolio 3D de Kris Lokoun : un bureau où chaque objet ouvre une section (projets, parcours, compétences, à propos, contact).">
+  <meta property="og:title" content="Le bureau de Kris Lokoun · Portfolio 3D">
+  <meta property="og:image" content="https://krislkn.github.io/assets/img/og-cover.jpg">
+  <meta name="theme-color" content="#0b0d10">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="bureau.css">
+</head>
+<body>
+  <canvas id="office" aria-label="Bureau en 3D : cliquez sur un objet pour ouvrir une section"></canvas>
+  <div id="labels" class="labels"></div>
+
+  <header class="top">
+    <a class="brand" href="index.html"><span class="mark">KL</span><span>Kris Lokoun</span></a>
+    <p class="hint">Cliquez sur un objet du bureau</p>
+    <a class="classic" href="index.html">← Site classique</a>
+  </header>
+
+  <nav class="dock" aria-label="Sections">
+    <button type="button" data-section="projects"><span>🖥️</span>Projets</button>
+    <button type="button" data-section="journey"><span>📋</span>Parcours</button>
+    <button type="button" data-section="skills"><span>📚</span>Compétences</button>
+    <button type="button" data-section="about"><span>🎓</span>À propos</button>
+    <button type="button" data-section="contact"><span>📱</span>Contact</button>
+  </nav>
+
+  <aside class="panel" id="panel" hidden data-lenis-prevent>
+    <button class="close" id="panelClose" type="button" aria-label="Fermer">✕</button>
+    <div id="panelBody"></div>
+  </aside>
+
+  <div class="loader" aria-hidden="true"><span class="mark">KL</span><p>Ouverture du bureau…</p></div>
+  <div class="nowebgl"><p>Votre navigateur ne peut pas afficher la 3D.</p><a href="index.html">Voir le site classique →</a></div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="data.js"></script>
+  <script src="cases.js"></script>
+  <script src="bureau.js"></script>
+</body>
+</html>

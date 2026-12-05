@@ -24,6 +24,7 @@ window.SITE = {
     "nav.projects":   { fr: "Projets", en: "Projects" },
     "nav.skills":     { fr: "Compétences", en: "Skills" },
     "nav.contact":    { fr: "Contact", en: "Contact" },
+    "nav.office":     { fr: "Bureau 3D", en: "3D office" },
     "nav.cv":         { fr: "CV", en: "Resume" },
 
     "hero.badge":     { fr: "Alternant Data Analyst · La Poste Groupe", en: "Data Analyst apprentice · La Poste Groupe" },
@@ -32,6 +33,7 @@ window.SITE = {
                         en: "I connect field data to decisions: from automated data flows to dashboards that teams actually use." },
     "hero.cta1":      { fr: "Voir mes projets", en: "See my projects" },
     "hero.cta2":      { fr: "Télécharger mon CV", en: "Download my resume" },
+    "hero.cta3":      { fr: "Entrer dans mon bureau 3D", en: "Enter my 3D office" },
     "hero.hint":      { fr: "Bougez la souris sur les données", en: "Move your mouse over the data" },
     "step.collect":   { fr: "Collecter", en: "Collect" },
     "step.model":     { fr: "Modéliser", en: "Model" },
