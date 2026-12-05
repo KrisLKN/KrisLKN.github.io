@@ -125,23 +125,12 @@ window.SCHEMAS = {
   dwh: [[{ t: "Chinook", s: { fr: "base OLTP · 11 tables", en: "OLTP · 11 tables" } }], [{ t: "DSA", s: { fr: "copie brute", en: "raw copy" } }], [{ t: "ODS", s: { fr: "historisation", en: "history" } }], [{ t: "DWH", s: { fr: "étoile + SCD2", en: "star + SCD2" } }], [{ t: "Power BI", s: { fr: "5 tableaux de bord", en: "5 dashboards" } }]],
   ufc: [[{ t: "CSV bruts", s: { fr: "combats & combattants", en: "fights & fighters" } }], [{ t: "DuckDB", s: { fr: "base analytique", en: "analytical DB" } }], [{ t: "dbt staging", s: { fr: "nettoyage", en: "cleaning" } }, { t: "dbt marts", s: { fr: "29 tests", en: "29 tests" } }], [{ t: "scikit-learn", s: { fr: "régression logistique", en: "logistic regression" } }], [{ t: "Streamlit", s: { fr: "démo interactive", en: "interactive demo" } }]],
   monvoyage: [[{ t: "API météo" }, { t: "Scraping hôtels" }, { t: "Scraping restos" }], [{ t: "Pandas", s: { fr: "nettoyage", en: "cleaning" } }], [{ t: "6 classes POO", s: { fr: "Voyage, Ville, Hôtel…", en: "Trip, City, Hotel…" } }], [{ t: "Programme" }, { t: "Budget" }, { t: "Carte Folium" }]],
-  laposte: [[{ t: { fr: "Extractions", en: "Data extracts" }, s: { fr: "fichiers sources", en: "source files" } }, { t: { fr: "Référentiels", en: "Reference data" } }], [{ t: "Python", s: { fr: "génération & contrôles", en: "generation & checks" } }], [{ t: "PBIP / TMDL", s: { fr: "modèle versionné (Git)", en: "versioned model (Git)" } }], [{ t: "Power BI", s: { fr: "rapports industrialisés", en: "industrialised reports" } }]],
   vdl: [[{ t: { fr: "Agents terrain", en: "Field staff" } }], [{ t: "Power Apps", s: { fr: "saisie mobile", en: "mobile input" } }], [{ t: "SharePoint", s: { fr: "stockage", en: "storage" } }], [{ t: "Power Automate", s: { fr: "flux temps réel", en: "real-time flows" } }], [{ t: "Power BI", s: { fr: "pilotage", en: "monitoring" } }, { t: "QGIS", s: { fr: "cartes d'incivilités", en: "incivility maps" } }]],
   aio: [[{ t: "ERP" }, { t: "CSV" }, { t: { fr: "E-mails", en: "Emails" } }], [{ t: "Python", s: "Playwright" }], [{ t: "PostgreSQL", s: { fr: "1 M+ enregistrements", en: "1M+ records" } }], [{ t: "Power BI", s: { fr: "finance & SLA", en: "finance & SLA" } }]]
 };
 
 /* FICHES EXPÉRIENCE : ouvertes en cliquant une étape du parcours */
 window.XP = {
-  laposte: {
-    photos: [{"src": "assets/img/lieux/laposte.jpg", "cap": {"fr": "L'Hôtel des Postes de Lille", "en": "Lille's main post office building"}, "credit": {"auteur": "Thomas Ducroquet", "licence": "CC BY-SA 3.0", "page": "https://commons.wikimedia.org/wiki/File:Hotel_des_Postes_de_Lille.JPG"}}, {"src": "assets/img/lieux/laposte-tri.jpg", "cap": {"fr": "Centre de tri postal d'Aire-sur-la-Lys (Pas-de-Calais)", "en": "Postal sorting centre, Aire-sur-la-Lys"}, "credit": {"auteur": "Benjism89", "licence": "CC BY-SA 3.0", "page": "https://commons.wikimedia.org/wiki/File:Aire-sur-la-Lys_-_Centre_de_tri_postal.JPG"}}],
-    logo: null, mark: "LP",
-    company: { fr: "La Poste Groupe propose des services de courrier, de colis, de banque et de numérique partout en France. J'y travaille en alternance au sein du BSCC de la DEX Hauts-de-France.",
-               en: "La Poste Groupe provides mail, parcel, banking and digital services across France. I work there as an apprentice within the BSCC of the DEX Hauts-de-France." },
-    missions: { fr: ["Automatiser la production de rapports Power BI", "Générer et faire évoluer des modèles sémantiques au format PBIP / TMDL par scripts Python", "Versionner les projets avec Git et fiabiliser les livrables par des contrôles automatiques"],
-                en: ["Automate Power BI report production", "Generate and evolve PBIP / TMDL semantic models with Python scripts", "Version projects with Git and secure deliverables with automated checks"] },
-    results: { fr: "Des rapports produits de façon industrielle, plus rapides à livrer et plus fiables.", en: "Reports produced industrially, faster to deliver and more reliable." },
-    gallery: []
-  },
   vdl: {
     photos: [{"src": "assets/img/lieux/vdl.jpg", "cap": {"fr": "L'Hôtel de Ville et le beffroi de Lille", "en": "Lille City Hall and belfry"}, "credit": {"auteur": "Rémih", "licence": "Public domain", "page": "https://commons.wikimedia.org/wiki/File:H%C3%B4tel_de_Ville_et_beffroi_Lille_2.JPG"}}, {"src": "assets/img/lieux/vdl-grandplace.jpg", "cap": {"fr": "La Grand-Place de Lille", "en": "Lille's Grand-Place"}, "credit": {"auteur": "Zairon", "licence": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Lille_Grand-Place_01.jpg"}}],
     logo: "assets/img/logos/vdl.png",
