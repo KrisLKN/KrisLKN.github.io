@@ -133,7 +133,7 @@ window.SCHEMAS = {
 /* FICHES EXPÉRIENCE : ouvertes en cliquant une étape du parcours */
 window.XP = {
   laposte: {
-    photos: [{"src": "assets/img/lieux/laposte.jpg", "cap": {"fr": "L'Hôtel des Postes de Lille", "en": "Lille's main post office building"}, "credit": {"auteur": "Thomas Ducroquet", "licence": "CC BY-SA 3.0", "page": "https://commons.wikimedia.org/wiki/File:Hotel_des_Postes_de_Lille.JPG"}}, {"src": "assets/img/lieux/laposte2.jpg", "cap": {"fr": "Boîte aux lettres de La Poste", "en": "La Poste letterbox"}, "credit": {"auteur": "JoF", "licence": "CC BY 2.0", "page": "https://commons.wikimedia.org/wiki/File:Bo%C3%AEte_murale_jaune_de_La_Poste.jpg"}}],
+    photos: [{"src": "assets/img/lieux/laposte.jpg", "cap": {"fr": "L'Hôtel des Postes de Lille", "en": "Lille's main post office building"}, "credit": {"auteur": "Thomas Ducroquet", "licence": "CC BY-SA 3.0", "page": "https://commons.wikimedia.org/wiki/File:Hotel_des_Postes_de_Lille.JPG"}}, {"src": "assets/img/lieux/laposte-tri.jpg", "cap": {"fr": "Centre de tri postal d'Aire-sur-la-Lys (Pas-de-Calais)", "en": "Postal sorting centre, Aire-sur-la-Lys"}, "credit": {"auteur": "Benjism89", "licence": "CC BY-SA 3.0", "page": "https://commons.wikimedia.org/wiki/File:Aire-sur-la-Lys_-_Centre_de_tri_postal.JPG"}}],
     logo: null, mark: "LP",
     company: { fr: "La Poste Groupe propose des services de courrier, de colis, de banque et de numérique partout en France. J'y travaille en alternance au sein du BSCC de la DEX Hauts-de-France.",
                en: "La Poste Groupe provides mail, parcel, banking and digital services across France. I work there as an apprentice within the BSCC of the DEX Hauts-de-France." },
@@ -143,7 +143,7 @@ window.XP = {
     gallery: []
   },
   vdl: {
-    photos: [{"src": "assets/img/lieux/vdl.jpg", "cap": {"fr": "L'Hôtel de Ville et le beffroi de Lille", "en": "Lille City Hall and belfry"}, "credit": {"auteur": "Rémih", "licence": "Public domain", "page": "https://commons.wikimedia.org/wiki/File:H%C3%B4tel_de_Ville_et_beffroi_Lille_2.JPG"}}],
+    photos: [{"src": "assets/img/lieux/vdl.jpg", "cap": {"fr": "L'Hôtel de Ville et le beffroi de Lille", "en": "Lille City Hall and belfry"}, "credit": {"auteur": "Rémih", "licence": "Public domain", "page": "https://commons.wikimedia.org/wiki/File:H%C3%B4tel_de_Ville_et_beffroi_Lille_2.JPG"}}, {"src": "assets/img/lieux/vdl-grandplace.jpg", "cap": {"fr": "La Grand-Place de Lille", "en": "Lille's Grand-Place"}, "credit": {"auteur": "Zairon", "licence": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Lille_Grand-Place_01.jpg"}}],
     logo: "assets/img/logos/vdl.png",
     company: { fr: "La Direction de la Propreté Publique de la Ville de Lille assure la propreté de l'espace public : nettoyage des rues, enlèvement des dépôts sauvages et lutte contre les incivilités.",
                en: "The City of Lille's Public Cleanliness Department keeps public spaces clean: street cleaning, removal of illegal dumping and fighting incivilities." },

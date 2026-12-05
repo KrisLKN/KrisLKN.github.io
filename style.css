@@ -789,3 +789,13 @@ html.loading .cine { opacity: 0; }
 .places .place { height: 320px; }
 .places .place img { height: 100%; max-height: none; }
 @media (max-width: 640px) { .places .place { height: 220px; } }
+
+/* logos des logiciels */
+.tag, .skill { display: inline-flex; align-items: center; gap: 6px; }
+.ico { display: inline-block; width: 14px; height: 14px; flex: none; background: currentColor;
+  -webkit-mask: var(--ico) center / contain no-repeat; mask: var(--ico) center / contain no-repeat; }
+.skill .ico { width: 15px; height: 15px; color: var(--accent); }
+.ico-c { width: 15px; height: 15px; flex: none; }
+.ico-m { display: inline-grid; place-items: center; min-width: 18px; height: 15px; padding: 0 3px; border-radius: 4px; flex: none;
+  font: 700 .58rem/1 Inter, sans-serif; font-style: normal; letter-spacing: .02em; color: var(--accent-ink); background: var(--accent); }
+.tag .ico-m { background: color-mix(in srgb, var(--accent) 80%, transparent); }
