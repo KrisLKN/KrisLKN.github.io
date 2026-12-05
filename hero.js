@@ -167,9 +167,9 @@
 
   function setTheme(theme) {
     var light = theme === "light";
-    uniforms.uA.value.set(light ? "#e2572b" : "#f0703f");
-    uniforms.uB.value.set(light ? "#1e3a5f" : "#9dbbe3");
-    uniforms.uC.value.set(light ? "#8a8f99" : "#f3efe8");
+    uniforms.uA.value.set(light ? "#059669" : "#10b981");
+    uniforms.uB.value.set(light ? "#0f766e" : "#5eead4");
+    uniforms.uC.value.set(light ? "#8a939b" : "#e7ecef");
     uniforms.uSize.value = (small ? 2.3 : 2.0) * (light ? 1.15 : 1);
     uniforms.uLight.value = light ? 1 : 0;
     mat.blending = light ? THREE.NormalBlending : THREE.AdditiveBlending;
@@ -215,8 +215,8 @@
     if (shape === 0) return { x: 0, y: wide ? 0.1 : (phone ? 1.4 : 1.2), s: wide ? 1.05 : Math.max(0.45, w / 900) };
     if (wide) {
       var halfW = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * camera.position.z * camera.aspect;
-      var frac = Math.min(0.5, Math.max(0.36, 0.36 + (1400 - w) / 1400 * 0.35));
-      return { x: halfW * frac, y: 0, s: Math.min(0.88, 0.85 * Math.max(0.62, w / 1450)) };
+      var frac = Math.min(0.56, Math.max(0.46, 0.46 + (1400 - w) / 1400 * 0.3));
+      return { x: halfW * frac, y: 0, s: Math.min(0.8, 0.78 * Math.max(0.6, w / 1500)) };
     }
     return { x: 0, y: phone ? 2.75 : 1.2, s: phone ? 0.46 : Math.min(0.7, w / 1100) };
   }

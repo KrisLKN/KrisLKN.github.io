@@ -186,11 +186,19 @@
 
   /* ---------- étude de cas ---------- */
   var caseEl = $("#case"), openCase = null, lastFocus = null;
+  function photoFig(ph, cls) {
+    var c = ph.credit || {};
+    return '<figure class="place ' + (cls || "") + '"><img src="' + ph.src + '" alt="' + esc(tr(ph.cap)) + '" loading="lazy">' +
+      '<figcaption><span>' + esc(tr(ph.cap)) + '</span><a href="' + esc(c.page || "#") + '" target="_blank" rel="noopener">' +
+      (lang === "fr" ? "Photo : " : "Photo: ") + esc(c.auteur || "") + ' · ' + esc(c.licence || "") + ' · Wikimedia Commons</a></figcaption></figure>';
+  }
+
   function renderXp(id) {
     var it = S.timeline.filter(function (x) { return x.id === id; })[0], x = X[id];
     if (!it || !x) return;
     var h = '<header class="case-head xp-head">' + logoHtml(it).replace("tl-logo", "tl-logo big") +
       '<div><p class="project-kicker">' + esc(tr(it.when)) + '</p><h2 id="caseTitle">' + esc(tr(it.title)) + '</h2><p class="case-lead">' + esc(it.org) + '</p></div></header>';
+    if (x.photos && x.photos.length) h += '<div class="places' + (x.photos.length > 1 ? ' two' : '') + '">' + x.photos.map(function (ph, i) { return photoFig(ph, i ? "" : "main"); }).join("") + '</div>';
     h += '<div class="case-grid"><section><h3>' + esc(t("xp.company")) + '</h3><p>' + esc(tr(x.company)) + '</p></section>' +
       '<section><h3>' + esc(t("xp.missions")) + '</h3><ol class="case-goals">' + tr(x.missions).map(function (g) { return '<li>' + esc(g) + '</li>'; }).join("") + '</ol></section></div>';
     if (SCH[id]) h += '<section><h3>' + esc(t("xp.schema")) + '</h3>' + schemaSvg(SCH[id]) + '</section>';
@@ -211,6 +219,7 @@
       '<div class="case-meta">' + tr(c.meta).map(function (m) { return '<span>' + esc(m) + '</span>'; }).join("") + '</div>' +
       '<div class="metrics">' + p.metrics.map(function (m) { return '<div class="metric"><b>' + esc(m.v) + '</b><span>' + esc(tr(m.l)) + '</span></div>'; }).join("") + '</div></header>';
     h += '<figure class="case-hero"><img src="' + p.img + '" alt="' + esc(p.title) + '"></figure>';
+    if (c.photo) h += photoFig(c.photo, "wide");
     h += '<div class="case-grid"><section><h3>' + esc(t("case.context")) + '</h3><p>' + esc(tr(c.context)) + '</p></section>' +
       '<section><h3>' + esc(t("case.goals")) + '</h3><ol class="case-goals">' + tr(c.goals).map(function (g) { return '<li>' + esc(g) + '</li>'; }).join("") + '</ol></section></div>';
     if (SCH[id]) h += '<section><h3>' + esc(t("case.schema")) + '</h3>' + schemaSvg(SCH[id]) + '</section>';

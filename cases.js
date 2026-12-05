@@ -23,6 +23,7 @@ window.CASES = {
       en: "A public, open-source, reproducible site: pick your town and see how its residents get to work, where its workers come from, and how this relates to income, unemployment and stations."
     },
     team: { fr: "Taha Yassine Tourbi, Kris Lokoun, Mohamed-Sami Mechaiakh, Arsène Tognifode, Soriba Touré.", en: "Taha Yassine Tourbi, Kris Lokoun, Mohamed-Sami Mechaiakh, Arsène Tognifode, Soriba Touré." },
+    photo: {"src": "assets/img/lieux/hackathon.jpg", "cap": {"fr": "Un RER aux couleurs d'Île-de-France Mobilités, gare de Lyon", "en": "An Île-de-France Mobilités RER train, Gare de Lyon"}, "credit": {"auteur": "Remontees", "licence": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Z_20500_en_livr%C3%A9e_%C3%8Ele-de-France-Mobilit%C3%A9s_en_gare_souterraine_de_Paris-Gare-de-Lyon_%C3%A0_la_voie_1_(1).jpg"}},
     gallery: [["assets/img/projets/hackathon/cover.jpg", { fr: "Présentation de la démarche", en: "Approach presentation" }]]
   },
   dwh: {
@@ -132,6 +133,7 @@ window.SCHEMAS = {
 /* FICHES EXPÉRIENCE : ouvertes en cliquant une étape du parcours */
 window.XP = {
   laposte: {
+    photos: [{"src": "assets/img/lieux/laposte.jpg", "cap": {"fr": "L'Hôtel des Postes de Lille", "en": "Lille's main post office building"}, "credit": {"auteur": "Thomas Ducroquet", "licence": "CC BY-SA 3.0", "page": "https://commons.wikimedia.org/wiki/File:Hotel_des_Postes_de_Lille.JPG"}}, {"src": "assets/img/lieux/laposte2.jpg", "cap": {"fr": "Boîte aux lettres de La Poste", "en": "La Poste letterbox"}, "credit": {"auteur": "JoF", "licence": "CC BY 2.0", "page": "https://commons.wikimedia.org/wiki/File:Bo%C3%AEte_murale_jaune_de_La_Poste.jpg"}}],
     logo: null, mark: "LP",
     company: { fr: "La Poste Groupe propose des services de courrier, de colis, de banque et de numérique partout en France. J'y travaille en alternance au sein du BSCC de la DEX Hauts-de-France.",
                en: "La Poste Groupe provides mail, parcel, banking and digital services across France. I work there as an apprentice within the BSCC of the DEX Hauts-de-France." },
@@ -141,6 +143,7 @@ window.XP = {
     gallery: []
   },
   vdl: {
+    photos: [{"src": "assets/img/lieux/vdl.jpg", "cap": {"fr": "L'Hôtel de Ville et le beffroi de Lille", "en": "Lille City Hall and belfry"}, "credit": {"auteur": "Rémih", "licence": "Public domain", "page": "https://commons.wikimedia.org/wiki/File:H%C3%B4tel_de_Ville_et_beffroi_Lille_2.JPG"}}],
     logo: "assets/img/logos/vdl.png",
     company: { fr: "La Direction de la Propreté Publique de la Ville de Lille assure la propreté de l'espace public : nettoyage des rues, enlèvement des dépôts sauvages et lutte contre les incivilités.",
                en: "The City of Lille's Public Cleanliness Department keeps public spaces clean: street cleaning, removal of illegal dumping and fighting incivilities." },
@@ -150,6 +153,7 @@ window.XP = {
     gallery: [["assets/img/stage/fiche-vdl.jpg", { fr: "Fiche métier du stage", en: "Internship job sheet" }]]
   },
   aio: {
+    photos: [{"src": "assets/img/lieux/aio.jpg", "cap": {"fr": "Le quartier d'affaires du Kirchberg, Luxembourg", "en": "Kirchberg business district, Luxembourg"}, "credit": {"auteur": "Plumbago Capensis", "licence": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Kirchberg_Luxembourg_1.jpg"}}],
     logo: "assets/img/logos/aio.png",
     company: { fr: "All In One Technologies est une entreprise technologique basée au Luxembourg.", en: "All In One Technologies is a technology company based in Luxembourg." },
     missions: { fr: ["Automatisation Python (Playwright) de l'extraction de 50+ rapports financiers mensuels", "Centralisation de plus d'un million d'enregistrements (ERP, CSV, e-mails) dans PostgreSQL", "Tableaux de bord Power BI de performance financière et de suivi des SLA"],
