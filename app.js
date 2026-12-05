@@ -68,6 +68,45 @@
     }).join("");
   }
 
+  var X = window.XP || {}, SCH = window.SCHEMAS || {};
+  function logoHtml(it) {
+    var x = X[it.id];
+    if (x && x.logo) return '<span class="tl-logo"><img src="' + x.logo + '" alt="' + esc(it.org) + '" loading="lazy"></span>';
+    if (x && x.mark) return '<span class="tl-logo mark">' + esc(x.mark) + '</span>';
+    if (it.logo) return '<span class="tl-logo"><img src="' + it.logo + '" alt="" loading="lazy"></span>';
+    return "";
+  }
+
+  /* schéma d'architecture animé (SVG) */
+  function schemaSvg(cols) {
+    var W = 980, bw = 156, bh = 56, gap = 22, n = cols.length, colW = W / n;
+    var maxRows = Math.max.apply(null, cols.map(function (c) { return c.length; }));
+    var H = maxRows * bh + (maxRows - 1) * gap + 40;
+    var pos = cols.map(function (c, i) {
+      var tot = c.length * bh + (c.length - 1) * gap, y0 = (H - tot) / 2;
+      return c.map(function (nd, j) { return { x: colW * (i + 0.5), y: y0 + j * (bh + gap) + bh / 2, nd: nd }; });
+    });
+    var edges = "", nodes = "", k = 0;
+    for (var i = 0; i < n - 1; i++) pos[i].forEach(function (a) {
+      pos[i + 1].forEach(function (b) {
+        var x1 = a.x + bw / 2, x2 = b.x - bw / 2, mx = (x1 + x2) / 2;
+        edges += '<path class="sch-edge" style="--k:' + (k++) + '" d="M' + x1 + ',' + a.y + ' C' + mx + ',' + a.y + ' ' + mx + ',' + b.y + ' ' + x2 + ',' + b.y + '"/>';
+      });
+    });
+    pos.forEach(function (c, i) {
+      c.forEach(function (p) {
+        var title = tr(p.nd.t), sub = p.nd.s ? tr(p.nd.s) : "";
+        nodes += '<g class="sch-node" style="--c:' + i + '" transform="translate(' + (p.x - bw / 2) + ',' + (p.y - bh / 2) + ')">' +
+          '<rect width="' + bw + '" height="' + bh + '" rx="12"/>' +
+          '<text x="' + bw / 2 + '" y="' + (sub ? 24 : 33) + '" class="t" style="font-size:' + Math.min(15, (bw - 16) / (title.length * 0.56)).toFixed(1) + 'px">' + esc(title) + '</text>' +
+          (sub ? '<text x="' + bw / 2 + '" y="42" class="s" style="font-size:' + Math.min(11.5, (bw - 14) / (sub.length * 0.62)).toFixed(1) + 'px">' + esc(sub) + '</text>' : "") + '</g>';
+      });
+    });
+    return '<div class="schema"><svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Schéma">' +
+      '<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="sch-arrow"/></marker></defs>' +
+      edges + nodes + '</svg></div>';
+  }
+
   function renderTimeline() {
     $("#timeline").innerHTML = '<span class="rail" aria-hidden="true"></span>' + S.timeline.map(function (it) {
       return '<li class="tl-item reveal' + (it.current ? " current" : "") + '"><span class="tl-dot"></span><div class="tl-card"><div>' +
@@ -75,7 +114,8 @@
         '<h3>' + esc(tr(it.title)) + '</h3><p class="tl-org">' + esc(it.org) + '</p>' +
         (tr(it.text) ? '<p class="tl-text">' + esc(tr(it.text)) + '</p>' : "") +
         (it.tags.length ? '<div class="tags">' + it.tags.map(function (g) { return '<span class="tag">' + esc(g) + '</span>'; }).join("") + '</div>' : "") +
-        '</div>' + (it.img ? '<img class="tl-img" src="' + it.img + '" alt="" loading="lazy">' : "") + '</div></li>';
+        (X[it.id] || it.case ? '<button class="tl-more" type="button" ' + (it.case ? 'data-case="' + it.case + '"' : 'data-xp="' + it.id + '"') + '>' + esc(t("journey.more")) + ' <span aria-hidden="true">→</span></button>' : "") +
+        '</div>' + logoHtml(it) + '</div></li>';
     }).join("");
   }
 
@@ -146,7 +186,24 @@
 
   /* ---------- étude de cas ---------- */
   var caseEl = $("#case"), openCase = null, lastFocus = null;
+  function renderXp(id) {
+    var it = S.timeline.filter(function (x) { return x.id === id; })[0], x = X[id];
+    if (!it || !x) return;
+    var h = '<header class="case-head xp-head">' + logoHtml(it).replace("tl-logo", "tl-logo big") +
+      '<div><p class="project-kicker">' + esc(tr(it.when)) + '</p><h2 id="caseTitle">' + esc(tr(it.title)) + '</h2><p class="case-lead">' + esc(it.org) + '</p></div></header>';
+    h += '<div class="case-grid"><section><h3>' + esc(t("xp.company")) + '</h3><p>' + esc(tr(x.company)) + '</p></section>' +
+      '<section><h3>' + esc(t("xp.missions")) + '</h3><ol class="case-goals">' + tr(x.missions).map(function (g) { return '<li>' + esc(g) + '</li>'; }).join("") + '</ol></section></div>';
+    if (SCH[id]) h += '<section><h3>' + esc(t("xp.schema")) + '</h3>' + schemaSvg(SCH[id]) + '</section>';
+    h += '<section><h3>' + esc(t("xp.results")) + '</h3><p class="xp-result">' + esc(tr(x.results)) + '</p></section>';
+    h += '<section><h3>' + esc(t("xp.tools")) + '</h3><div class="tags">' + it.tags.map(function (s) { return '<span class="tag">' + esc(s) + '</span>'; }).join("") + '</div></section>';
+    if (x.gallery && x.gallery.length) h += '<section><h3>' + esc(t("case.gallery")) + '</h3><div class="case-gallery">' + x.gallery.map(function (g) {
+      return '<button type="button" class="gal-item" data-src="' + g[0] + '" data-cap="' + esc(tr(g[1])) + '"><img src="' + g[0] + '" alt="' + esc(tr(g[1])) + '" loading="lazy"><span>' + esc(tr(g[1])) + '</span></button>';
+    }).join("") + '</div></section>';
+    $("#caseBody").innerHTML = h;
+  }
+
   function renderCase(id) {
+    if (id.indexOf("xp-") === 0) return renderXp(id.slice(3));
     var p = S.projects.filter(function (x) { return x.id === id; })[0], c = C[id];
     if (!p || !c) return;
     var h = '<header class="case-head"><p class="project-kicker">' + esc(tr(p.kicker)) + '</p><h2 id="caseTitle">' + esc(p.title) + '</h2>' +
@@ -156,21 +213,23 @@
     h += '<figure class="case-hero"><img src="' + p.img + '" alt="' + esc(p.title) + '"></figure>';
     h += '<div class="case-grid"><section><h3>' + esc(t("case.context")) + '</h3><p>' + esc(tr(c.context)) + '</p></section>' +
       '<section><h3>' + esc(t("case.goals")) + '</h3><ol class="case-goals">' + tr(c.goals).map(function (g) { return '<li>' + esc(g) + '</li>'; }).join("") + '</ol></section></div>';
-    h += '<section class="case-flow-wrap"><h3>' + esc(t("case.flow")) + '</h3><div class="case-flow">' +
+    if (SCH[id]) h += '<section><h3>' + esc(t("case.schema")) + '</h3>' + schemaSvg(SCH[id]) + '</section>';
+    else h += '<section class="case-flow-wrap"><h3>' + esc(t("case.flow")) + '</h3><div class="case-flow">' +
       c.flow.map(function (f, i) { return (i ? '<span class="flow-arrow" style="--i:' + i + '"></span>' : "") + '<span class="flow-node" style="--i:' + i + '">' + esc(f) + '</span>'; }).join("") + '</div></section>';
     h += '<div class="case-grid"><section><h3>' + esc(t("case.approach")) + '</h3><p>' + esc(tr(c.approach)) + '</p></section>' +
       '<section><h3>' + esc(t("case.results")) + '</h3><p>' + esc(tr(c.results)) + '</p></section></div>';
-    h += '<section><h3>' + esc(t("case.gallery")) + '</h3><div class="case-gallery">' + c.gallery.map(function (g) {
+    if (c.gallery && c.gallery.length > 1) h += '<section><h3>' + esc(t("case.gallery")) + '</h3><div class="case-gallery">' + c.gallery.map(function (g) {
       return '<button type="button" class="gal-item" data-src="' + g[0] + '" data-cap="' + esc(tr(g[1])) + '"><img src="' + g[0] + '" alt="' + esc(tr(g[1])) + '" loading="lazy"><span>' + esc(tr(g[1])) + '</span></button>';
     }).join("") + '</div></section>';
+    if (c.team) h += '<section><h3>' + esc(t("case.team")) + '</h3><p>' + esc(tr(c.team)) + '</p></section>';
     h += '<div class="tags case-tags">' + p.skills.map(function (s) { return '<span class="tag">' + esc(s) + '</span>'; }).join("") + '</div>';
     h += '<div class="project-links case-links">' + (p.demo ? '<a class="link-btn primary" href="' + p.demo + '" target="_blank" rel="noopener">' + esc(t("projects.demo")) + ' ' + arrow + '</a>' : "") +
       '<a class="link-btn' + (p.demo ? "" : " primary") + '" href="' + p.github + '" target="_blank" rel="noopener">GitHub ' + arrow + '</a>' +
-      '<a class="link-btn" href="' + p.details + '" target="_blank" rel="noopener">' + esc(t("projects.page")) + ' ' + arrow + '</a></div>';
+      (p.details ? '<a class="link-btn" href="' + p.details + '" target="_blank" rel="noopener">' + esc(t("projects.page")) + ' ' + arrow + '</a>' : "") + '</div>';
     $("#caseBody").innerHTML = h;
   }
   function showCase(id, push) {
-    if (!C[id]) return;
+    if (!C[id] && !(id.indexOf("xp-") === 0 && X[id.slice(3)])) return;
     openCase = id; lastFocus = document.activeElement;
     renderCase(id);
     caseEl.hidden = false; root.classList.add("no-scroll");
@@ -185,7 +244,7 @@
     try { history.replaceState(null, "", "#projects"); } catch (e) {}
     if (lastFocus) lastFocus.focus({ preventScroll: true });
   }
-  function openFromHash() { var m = location.hash.match(/^#case-(\w+)/); if (m) showCase(m[1], false); }
+  function openFromHash() { var m = location.hash.match(/^#case-([\w-]+)/); if (m) showCase(m[1], false); }
   caseEl.addEventListener("click", function (e) {
     if (e.target.closest("[data-close]")) return hideCase();
     var g = e.target.closest(".gal-item"); if (g) showLightbox(g.dataset.src, g.dataset.cap);
@@ -213,6 +272,9 @@
     var b = e.target.closest(".skill"); if (!b || b.classList.contains("none")) return; selectSkill(b.dataset.skill);
   });
   document.addEventListener("skill-select", function (e) { selectSkill(e.detail); });
+  $("#timeline").addEventListener("click", function (e) {
+    var b = e.target.closest("[data-xp]"); if (b) showCase("xp-" + b.dataset.xp);
+  });
   $("#projectList").addEventListener("click", function (e) {
     var b = e.target.closest("[data-case]"); if (b) showCase(b.dataset.case);
   });

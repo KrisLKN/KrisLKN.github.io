@@ -1,5 +1,30 @@
 /* ÉTUDES DE CAS : contenu affiché quand on ouvre un projet (FR / EN). */
 window.CASES = {
+  hackathon: {
+    meta: {
+      fr: ["Hackathon en équipe de 5 (équipe YSSAK)", "Novembre 2026", "Défi 2 · Les mobilités et l'emploi"],
+      en: ["Team hackathon of 5 (team YSSAK)", "November 2026", "Challenge 2 · Mobility and employment"]
+    },
+    context: {
+      fr: "Comment les Franciliens vont-ils travailler, d'où viennent les actifs d'un territoire, et quel lien avec les revenus, le chômage et l'offre ferrée ? Le défi demandait de répondre à partir des données publiques, de façon claire pour le grand public.",
+      en: "How do people in Île-de-France get to work, where do a territory's workers come from, and how does it relate to income, unemployment and rail service? The challenge was to answer from public data, clearly for a general audience."
+    },
+    goals: {
+      fr: ["Télécharger et normaliser automatiquement 14 sources ouvertes", "Modéliser un schéma en étoile avec dbt (staging, intermediate, marts)", "Garantir la qualité avec 50 tests (unicité, parts entre 0 et 100…)", "Publier un site interactif sans serveur à maintenir", "Tout rendre reproductible et reconstruit chaque semaine"],
+      en: ["Automatically download and normalise 14 open sources", "Model a star schema with dbt (staging, intermediate, marts)", "Guarantee quality with 50 tests (uniqueness, shares between 0 and 100…)", "Publish an interactive site with no server to maintain", "Make everything reproducible and rebuilt weekly"]
+    },
+    flow: ["INSEE · IDFM · Etalab", "Python", "dbt + DuckDB", "Observable", "GitHub Pages"],
+    approach: {
+      fr: "Un script Python télécharge chaque source et la normalise en Parquet. dbt construit ensuite un modèle en étoile : 1 342 territoires sur 5 mailles, 19 indicateurs, 999 gares et 235 000 flux domicile-travail par mode. Le site Observable lit directement les Parquet avec DuckDB dans le navigateur. J'ai monté le pipeline complet, fiabilisé l'intégration continue face aux pannes des sources et rendu les graphiques lisibles.",
+      en: "A Python script downloads each source and normalises it to Parquet. dbt then builds a star schema: 1,342 territories across 5 levels, 19 indicators, 999 stations and 235,000 commute flows by mode. The Observable site reads the Parquet files directly with DuckDB in the browser. I built the full pipeline, made CI resilient to source outages and made the charts readable."
+    },
+    results: {
+      fr: "Un site public, open source et reproductible : on choisit sa commune et on voit comment ses habitants vont travailler, d'où viennent ses actifs, et le lien avec les revenus, le chômage et les gares.",
+      en: "A public, open-source, reproducible site: pick your town and see how its residents get to work, where its workers come from, and how this relates to income, unemployment and stations."
+    },
+    team: { fr: "Taha Yassine Tourbi, Kris Lokoun, Mohamed-Sami Mechaiakh, Arsène Tognifode, Soriba Touré.", en: "Taha Yassine Tourbi, Kris Lokoun, Mohamed-Sami Mechaiakh, Arsène Tognifode, Soriba Touré." },
+    gallery: [["assets/img/projets/hackathon/cover.jpg", { fr: "Présentation de la démarche", en: "Approach presentation" }]]
+  },
   dwh: {
     meta: {
       fr: ["Conception & développement, en binôme avec Abel Thys", "Sept. 2025 — janv. 2026", "SAE S4 · BUT Science des Données"],
@@ -95,6 +120,7 @@ window.CASES = {
 
 /* SCHÉMAS : colonnes de gauche à droite (t = titre, s = sous-titre) */
 window.SCHEMAS = {
+  hackathon: [[{ t: "INSEE" }, { t: "IDF Mobilités" }, { t: "France Travail" }], [{ t: "Python", s: { fr: "ingestion → Parquet", en: "ingestion → Parquet" } }], [{ t: "dbt staging" }, { t: "dbt marts", s: { fr: "étoile · 50 tests", en: "star · 50 tests" } }], [{ t: "Observable", s: { fr: "DuckDB-wasm", en: "DuckDB-wasm" } }], [{ t: "GitHub Pages", s: { fr: "rebuild hebdo (Actions)", en: "weekly rebuild (Actions)" } }]],
   dwh: [[{ t: "Chinook", s: { fr: "base OLTP · 11 tables", en: "OLTP · 11 tables" } }], [{ t: "DSA", s: { fr: "copie brute", en: "raw copy" } }], [{ t: "ODS", s: { fr: "historisation", en: "history" } }], [{ t: "DWH", s: { fr: "étoile + SCD2", en: "star + SCD2" } }], [{ t: "Power BI", s: { fr: "5 tableaux de bord", en: "5 dashboards" } }]],
   ufc: [[{ t: "CSV bruts", s: { fr: "combats & combattants", en: "fights & fighters" } }], [{ t: "DuckDB", s: { fr: "base analytique", en: "analytical DB" } }], [{ t: "dbt staging", s: { fr: "nettoyage", en: "cleaning" } }, { t: "dbt marts", s: { fr: "29 tests", en: "29 tests" } }], [{ t: "scikit-learn", s: { fr: "régression logistique", en: "logistic regression" } }], [{ t: "Streamlit", s: { fr: "démo interactive", en: "interactive demo" } }]],
   monvoyage: [[{ t: "API météo" }, { t: "Scraping hôtels" }, { t: "Scraping restos" }], [{ t: "Pandas", s: { fr: "nettoyage", en: "cleaning" } }], [{ t: "6 classes POO", s: { fr: "Voyage, Ville, Hôtel…", en: "Trip, City, Hotel…" } }], [{ t: "Programme" }, { t: "Budget" }, { t: "Carte Folium" }]],
