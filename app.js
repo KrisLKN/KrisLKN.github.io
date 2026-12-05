@@ -68,6 +68,21 @@
     }).join("");
   }
 
+  /* logos des logiciels (Simple Icons CC0, Devicon MIT) ; monogramme si pas de logo libre */
+  var TOOL_SVG = { "Python": "python", "PostgreSQL": "postgresql", "Oracle": "oracle", "DuckDB": "duckdb", "dbt": "dbt", "Pandas": "pandas",
+    "Jupyter": "jupyter", "R": "r", "scikit-learn": "scikitlearn", "Streamlit": "streamlit", "Git": "git", "GitHub Actions": "githubactions",
+    "Qlik Sense": "qlik", "QGIS": "qgis", "Observable": "observable" };
+  var TOOL_COLOR = { "SQL Server": "microsoftsqlserver", "Playwright": "playwright" };
+  var TOOL_MONO = { "Power BI": "BI", "Power Apps": "PA", "Power Automate": "PA", "Excel (VBA)": "XL", "SAS": "SAS", "SSIS": "IS",
+    "Matplotlib": "MP", "Folium": "FO", "BeautifulSoup": "BS" };
+  function toolIcon(name) {
+    if (TOOL_SVG[name]) return '<i class="ico" style="--ico:url(assets/img/tools/' + TOOL_SVG[name] + '.svg)" aria-hidden="true"></i>';
+    if (TOOL_COLOR[name]) return '<img class="ico-c" src="assets/img/tools/' + TOOL_COLOR[name] + '.svg" alt="" aria-hidden="true">';
+    if (TOOL_MONO[name]) return '<i class="ico-m" aria-hidden="true">' + TOOL_MONO[name] + '</i>';
+    return "";
+  }
+  function tagHtml(name, attrs) { return '<span class="tag"' + (attrs || "") + '>' + toolIcon(name) + esc(name) + '</span>'; }
+
   var X = window.XP || {}, SCH = window.SCHEMAS || {};
   function logoHtml(it) {
     var x = X[it.id];
@@ -113,7 +128,7 @@
         '<div class="tl-when">' + esc(tr(it.when)) + (it.current ? '<span class="tl-now">' + esc(t("journey.now")) + '</span>' : "") + '</div>' +
         '<h3>' + esc(tr(it.title)) + '</h3><p class="tl-org">' + esc(it.org) + '</p>' +
         (tr(it.text) ? '<p class="tl-text">' + esc(tr(it.text)) + '</p>' : "") +
-        (it.tags.length ? '<div class="tags">' + it.tags.map(function (g) { return '<span class="tag">' + esc(g) + '</span>'; }).join("") + '</div>' : "") +
+        (it.tags.length ? '<div class="tags">' + it.tags.map(function (g) { return tagHtml(g); }).join("") + '</div>' : "") +
         (X[it.id] || it.case ? '<button class="tl-more" type="button" ' + (it.case ? 'data-case="' + it.case + '"' : 'data-xp="' + it.id + '"') + '>' + esc(t("journey.more")) + ' <span aria-hidden="true">→</span></button>' : "") +
         '</div>' + logoHtml(it) + '</div></li>';
     }).join("");
@@ -138,7 +153,7 @@
         '<div class="project-body"><p class="project-kicker">' + esc(tr(p.kicker)) + '</p><h3>' + esc(p.title) + '</h3>' +
         '<p class="project-text">' + esc(tr(p.text)) + '</p>' +
         '<div class="metrics">' + p.metrics.map(function (m) { return '<div class="metric"><b>' + esc(m.v) + '</b><span>' + esc(tr(m.l)) + '</span></div>'; }).join("") + '</div>' +
-        '<div class="tags">' + p.skills.map(function (s) { return '<span class="tag" data-skill="' + esc(s) + '">' + esc(s) + '</span>'; }).join("") + '</div>' +
+        '<div class="tags">' + p.skills.map(function (s) { return tagHtml(s, ' data-skill="' + esc(s) + '"'); }).join("") + '</div>' +
         '<div class="project-links">' +
         '<button class="link-btn primary" type="button" data-case="' + p.id + '">' + esc(t("projects.case")) + ' <span aria-hidden="true">→</span></button>' +
         (p.demo ? '<a class="link-btn" href="' + p.demo + '" target="_blank" rel="noopener">' + esc(t("projects.demo")) + ' ' + arrow + '</a>' : "") +
@@ -159,7 +174,7 @@
       return '<div class="skill-group reveal" style="--gc:' + GROUP_COLORS[i % 4] + ';transition-delay:' + (i * 70) + 'ms"><h3><span class="sg-icon">' + (ICONS[g.icon] || "") + '</span>' + esc(tr(g.title)) + '</h3><div class="skill-list">' +
         g.items.map(function (s) {
           var inProj = S.projects.some(function (p) { return p.skills.indexOf(s) > -1; }), n = skillUses(s);
-          return '<button class="skill' + (inProj ? "" : " none") + '" type="button" data-skill="' + esc(s) + '"' + (inProj ? "" : ' tabindex="-1"') + '>' + esc(s) +
+          return '<button class="skill' + (inProj ? "" : " none") + '" type="button" data-skill="' + esc(s) + '"' + (inProj ? "" : ' tabindex="-1"') + '>' + toolIcon(s) + esc(s) +
             (n ? '<span class="count">×' + n + '</span>' : "") + '</button>';
         }).join("") + '</div></div>';
     }).join("");
@@ -203,7 +218,7 @@
       '<section><h3>' + esc(t("xp.missions")) + '</h3><ol class="case-goals">' + tr(x.missions).map(function (g) { return '<li>' + esc(g) + '</li>'; }).join("") + '</ol></section></div>';
     if (SCH[id]) h += '<section><h3>' + esc(t("xp.schema")) + '</h3>' + schemaSvg(SCH[id]) + '</section>';
     h += '<section><h3>' + esc(t("xp.results")) + '</h3><p class="xp-result">' + esc(tr(x.results)) + '</p></section>';
-    h += '<section><h3>' + esc(t("xp.tools")) + '</h3><div class="tags">' + it.tags.map(function (s) { return '<span class="tag">' + esc(s) + '</span>'; }).join("") + '</div></section>';
+    h += '<section><h3>' + esc(t("xp.tools")) + '</h3><div class="tags">' + it.tags.map(function (s) { return tagHtml(s); }).join("") + '</div></section>';
     if (x.gallery && x.gallery.length) h += '<section><h3>' + esc(t("case.gallery")) + '</h3><div class="case-gallery">' + x.gallery.map(function (g) {
       return '<button type="button" class="gal-item" data-src="' + g[0] + '" data-cap="' + esc(tr(g[1])) + '"><img src="' + g[0] + '" alt="' + esc(tr(g[1])) + '" loading="lazy"><span>' + esc(tr(g[1])) + '</span></button>';
     }).join("") + '</div></section>';
@@ -231,7 +246,7 @@
       return '<button type="button" class="gal-item" data-src="' + g[0] + '" data-cap="' + esc(tr(g[1])) + '"><img src="' + g[0] + '" alt="' + esc(tr(g[1])) + '" loading="lazy"><span>' + esc(tr(g[1])) + '</span></button>';
     }).join("") + '</div></section>';
     if (c.team) h += '<section><h3>' + esc(t("case.team")) + '</h3><p>' + esc(tr(c.team)) + '</p></section>';
-    h += '<div class="tags case-tags">' + p.skills.map(function (s) { return '<span class="tag">' + esc(s) + '</span>'; }).join("") + '</div>';
+    h += '<div class="tags case-tags">' + p.skills.map(function (s) { return tagHtml(s); }).join("") + '</div>';
     h += '<div class="project-links case-links">' + (p.demo ? '<a class="link-btn primary" href="' + p.demo + '" target="_blank" rel="noopener">' + esc(t("projects.demo")) + ' ' + arrow + '</a>' : "") +
       '<a class="link-btn' + (p.demo ? "" : " primary") + '" href="' + p.github + '" target="_blank" rel="noopener">GitHub ' + arrow + '</a>' +
       (p.details ? '<a class="link-btn" href="' + p.details + '" target="_blank" rel="noopener">' + esc(t("projects.page")) + ' ' + arrow + '</a>' : "") + '</div>';
