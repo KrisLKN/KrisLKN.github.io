@@ -26,6 +26,30 @@ window.CASES = {
     photo: {"src": "assets/img/lieux/hackathon.jpg", "cap": {"fr": "Un RER aux couleurs d'Île-de-France Mobilités, gare de Lyon", "en": "An Île-de-France Mobilités RER train, Gare de Lyon"}, "credit": {"auteur": "Remontees", "licence": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Z_20500_en_livr%C3%A9e_%C3%8Ele-de-France-Mobilit%C3%A9s_en_gare_souterraine_de_Paris-Gare-de-Lyon_%C3%A0_la_voie_1_(1).jpg"}},
     gallery: [["assets/img/projets/hackathon/cover.jpg", { fr: "Présentation de la démarche", en: "Approach presentation" }]]
   },
+  streaming: {
+    meta: {
+      fr: ["Projet personnel", "Décembre 2026", "Site statique sur GitHub Pages"],
+      en: ["Personal project", "December 2026", "Static site on GitHub Pages"]
+    },
+    context: {
+      fr: "Les chiffres du streaming musical sont dispersés : rapports de l'industrie, résultats trimestriels des plateformes, compteurs publics d'écoutes, catalogues. Aucune plateforme ne publie tout, et certaines ne publient presque rien. Le projet réunit ces sources dans un seul site, en disant clairement d'où vient chaque chiffre et ce qu'il ne mesure pas.",
+      en: "Music streaming figures are scattered: industry reports, platforms' quarterly results, public stream counters, catalogues. No platform publishes everything, and some publish almost nothing. This project brings those sources together in one site, stating clearly where each figure comes from and what it does not measure."
+    },
+    goals: {
+      fr: ["Croiser plusieurs sources publiques plutôt qu'une seule plateforme", "Mettre les données à jour chaque jour sans intervention", "Donner une fiche complète par artiste, plateforme par plateforme", "Montrer où chaque artiste est écouté, pays par pays", "Rester gratuit : ni serveur, ni clé d'API, ni dépendance"],
+      en: ["Cross several public sources instead of a single platform", "Refresh the data every day with no manual step", "Give a full profile per artist, platform by platform", "Show where each artist is streamed, country by country", "Stay free: no server, no API key, no dependency"]
+    },
+    flow: ["Kworb · Deezer · IFPI · SNEP", "Node.js", "GitHub Actions", "Fichiers de données", "GitHub Pages"],
+    approach: {
+      fr: "Un script Node.js sans dépendance relit chaque jour les écoutes Spotify de 3 000 artistes, les vues YouTube, les classements Spotify, Apple Music et Deezer, et le classement quotidien de 72 pays. GitHub Actions le lance, enregistre le résultat dans le dépôt et le site se republie. Le navigateur complète en direct avec l'API Deezer, le catalogue Apple, Wikipédia et Wikidata. Les graphiques et les cartes sont dessinés à la main en SVG et en HTML. Les chiffres de marché, qui ne changent que quelques fois par an, restent dans des fichiers CSV modifiables.",
+      en: "A dependency-free Node.js script re-reads every day the Spotify streams of 3,000 artists, YouTube views, the Spotify, Apple Music and Deezer charts, and the daily chart of 72 countries. GitHub Actions runs it, commits the result to the repository and the site republishes. The browser adds live data from the Deezer API, the Apple catalogue, Wikipedia and Wikidata. Charts and maps are hand-drawn in SVG and HTML. Market figures, which only change a few times a year, stay in editable CSV files."
+    },
+    results: {
+      fr: "Un site en ligne de sept pages, bilingue, qui se tient à jour seul. Chaque limite est écrite à côté du chiffre : compteurs non officiels, écoutes par pays limitées au top 200 de chaque pays, plateformes qui ne publient pas leurs écoutes.",
+      en: "A live seven-page bilingual site that keeps itself up to date. Each limit is written next to the figure: unofficial counters, streams by country limited to each country's top 200, platforms that do not publish stream counts."
+    },
+    gallery: [["assets/img/projets/streaming/cover.jpg", { fr: "Carte du monde des écoutes d'un artiste", en: "World map of an artist's streams" }]]
+  },
   dwh: {
     meta: {
       fr: ["Conception & développement, en binôme avec Abel Thys", "Sept. 2025 — janv. 2026", "SAE S4 · BUT Science des Données"],
