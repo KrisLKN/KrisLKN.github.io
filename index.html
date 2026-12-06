@@ -19,7 +19,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="galerie.css?v=1">
+  <link rel="stylesheet" href="galerie.css?v=2">
 </head>
 <body>
   <div class="stage" id="stage">
@@ -68,7 +68,18 @@
     </article>
   </div>
 
-  <div class="loader" aria-hidden="true"><b>KRIS LOKOUN</b><span id="loadPct">0</span></div>
+  <!-- intro de chargement : qui je suis, en quatre temps -->
+  <div class="intro" id="intro" aria-hidden="true">
+    <div class="intro-top"><span>Portfolio · 2026</span><span id="introLoc"></span></div>
+    <div class="intro-mid">
+      <img src="assets/img/portrait.jpg" alt="" width="72" height="72">
+      <h1 id="introLine"></h1>
+      <p id="introSub"></p>
+    </div>
+    <div class="intro-steps" id="introSteps"><i></i><i></i><i></i><i></i></div>
+    <button class="intro-skip" id="introSkip" type="button"></button>
+    <div class="intro-bar"><i id="introBar"></i><b id="introPct">0%</b></div>
+  </div>
 
   <noscript>
     <div class="nojs"><h1>Kris LOKOUN · Data Analyst &amp; Business Intelligence</h1>
@@ -78,6 +89,6 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
   <script src="data.js?v=g1"></script>
   <script src="cases.js?v=g1"></script>
-  <script src="galerie.js?v=1"></script>
+  <script src="galerie.js?v=2"></script>
 </body>
 </html>
