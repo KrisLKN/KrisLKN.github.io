@@ -97,13 +97,13 @@
   // 1) écran → Projets
   var screenTex = canvasTex(1024, 600, function (g, w, h) {
     var gr = g.createLinearGradient(0, 0, w, h); gr.addColorStop(0, "#0f1a17"); gr.addColorStop(1, "#0b0d10"); g.fillStyle = gr; g.fillRect(0, 0, w, h);
-    g.fillStyle = "#10b981"; g.fillRect(0, 0, w, 46); g.fillStyle = "#04140d"; g.font = "700 26px Inter, Arial"; g.fillText("projets.exe", 24, 32);
-    g.fillStyle = "#e7ecef"; g.font = "700 52px Georgia, serif"; g.fillText(lang === "fr" ? "Mes projets" : "My projects", 48, 130);
+    g.fillStyle = "#10b981"; g.fillRect(0, 0, w, 46); g.fillStyle = "#04140d"; g.font = "700 26px Geist, Inter, Arial"; g.fillText("projets.exe", 24, 32);
+    g.fillStyle = "#e7ecef"; g.font = "600 50px Geist, Inter, Arial"; g.fillText(lang === "fr" ? "Mes projets" : "My projects", 48, 130);
     S.projects.slice(0, 4).forEach(function (p, i) {
       var y = 190 + i * 96; g.fillStyle = "#15191f"; g.fillRect(48, y, w - 96, 78);
       g.fillStyle = "#10b981"; g.fillRect(48, y, 8, 78);
-      g.fillStyle = "#e7ecef"; g.font = "600 30px Inter, Arial"; g.fillText(p.title, 76, y + 34);
-      g.fillStyle = "#98a2ab"; g.font = "22px Inter, Arial"; g.fillText(p.skills.slice(0, 4).join(" · "), 76, y + 64);
+      g.fillStyle = "#e7ecef"; g.font = "600 30px Geist, Inter, Arial"; g.fillText(p.title, 76, y + 34);
+      g.fillStyle = "#98a2ab"; g.font = "22px Geist, Inter, Arial"; g.fillText(p.skills.slice(0, 4).join(" · "), 76, y + 64);
     });
   });
   var monitor = new THREE.Group(); monitor.position.set(0, 0.79, -2.05);
@@ -117,17 +117,17 @@
   var boardTex = canvasTex(1200, 720, function (g, w, h) {
     g.fillStyle = "#f4f6f5"; g.fillRect(0, 0, w, h);
     g.strokeStyle = "#0f766e"; g.lineWidth = 6; g.beginPath(); g.moveTo(70, 380); g.lineTo(w - 70, 380); g.stroke();
-    g.fillStyle = "#0b0d10"; g.font = "italic 64px Georgia, serif"; g.fillText(lang === "fr" ? "Mon parcours" : "My journey", 70, 110);
+    g.fillStyle = "#0b0d10"; g.font = "600 58px Geist, Inter, Arial"; g.fillText(lang === "fr" ? "Mon parcours" : "My journey", 70, 110);
     var items = S.timeline.slice().reverse(), n = items.length;
     items.forEach(function (it, i) {
       var x = 110 + i * ((w - 220) / Math.max(1, n - 1)), up = i % 2 === 0;
       g.fillStyle = it.current ? "#10b981" : "#0f766e"; g.beginPath(); g.arc(x, 380, it.current ? 20 : 14, 0, 7); g.fill();
-      g.fillStyle = "#334155"; g.font = "600 24px Inter, Arial"; g.textAlign = "center";
+      g.fillStyle = "#334155"; g.font = "600 24px Geist, Inter, Arial"; g.textAlign = "center";
       g.fillText(tr(it.when), x, up ? 330 : 440);
-      g.fillStyle = "#0b0d10"; g.font = "700 26px Inter, Arial";
+      g.fillStyle = "#0b0d10"; g.font = "700 26px Geist, Inter, Arial";
       var title = tr(it.title); if (title.length > 26) title = title.slice(0, 24) + "…";
       g.fillText(title, x, up ? 290 : 480);
-      g.fillStyle = "#475569"; g.font = "22px Inter, Arial"; var org = it.org.split("·")[0].trim(); g.fillText(org, x, up ? 255 : 515);
+      g.fillStyle = "#475569"; g.font = "22px Geist, Inter, Arial"; var org = it.org.split("·")[0].trim(); g.fillText(org, x, up ? 255 : 515);
       g.textAlign = "left";
     });
     g.strokeStyle = "#10b981"; g.lineWidth = 4; g.beginPath(); g.moveTo(70, 135); g.quadraticCurveTo(300, 150, 520, 132); g.stroke();
@@ -156,8 +156,8 @@
     }
   });
   var skillTex = canvasTex(512, 256, function (g, w, h) {
-    g.fillStyle = "#10b981"; g.fillRect(0, 0, w, h); g.fillStyle = "#04140d"; g.font = "700 54px Inter, Arial"; g.textAlign = "center";
-    g.fillText(lang === "fr" ? "Compétences" : "Skills", w / 2, 110); g.font = "30px Inter, Arial"; g.fillText("Power BI · SQL · Python · dbt", w / 2, 175);
+    g.fillStyle = "#10b981"; g.fillRect(0, 0, w, h); g.fillStyle = "#04140d"; g.font = "700 54px Geist, Inter, Arial"; g.textAlign = "center";
+    g.fillText(lang === "fr" ? "Compétences" : "Skills", w / 2, 110); g.font = "30px Geist, Inter, Arial"; g.fillText("Power BI · SQL · Python · dbt", w / 2, 175);
   });
   var sign = new THREE.Mesh(new THREE.PlaneGeometry(0.62, 0.31), new THREE.MeshStandardMaterial({ map: skillTex })); sign.position.set(0.1, 1.93, 0.2); shelf.add(sign);
   box(0.25, 0.25, 0.25, M.accent, 0.5, 1.84, 0, shelf); box(0.2, 0.18, 0.2, M.white, -0.55, 1.81, 0, shelf);
@@ -166,11 +166,11 @@
   // 4) diplôme → À propos
   var dipTex = canvasTex(700, 520, function (g, w, h) {
     g.fillStyle = "#f7f5ef"; g.fillRect(0, 0, w, h); g.strokeStyle = "#c8b98d"; g.lineWidth = 10; g.strokeRect(24, 24, w - 48, h - 48);
-    g.textAlign = "center"; g.fillStyle = "#0b0d10"; g.font = "italic 44px Georgia, serif"; g.fillText(S.person.first + " " + S.person.last, w / 2, 140);
-    g.font = "600 28px Inter, Arial"; g.fillStyle = "#0f766e"; g.fillText(lang === "fr" ? "BUT Science des Données" : "Data Science bachelor (BUT)", w / 2, 220);
-    g.font = "24px Inter, Arial"; g.fillStyle = "#475569"; g.fillText("IUT de Lille · VCOD", w / 2, 265);
+    g.textAlign = "center"; g.fillStyle = "#0b0d10"; g.font = "600 40px Geist, Inter, Arial"; g.fillText(S.person.first + " " + S.person.last, w / 2, 140);
+    g.font = "600 28px Geist, Inter, Arial"; g.fillStyle = "#0f766e"; g.fillText(lang === "fr" ? "BUT Science des Données" : "Data Science bachelor (BUT)", w / 2, 220);
+    g.font = "24px Geist, Inter, Arial"; g.fillStyle = "#475569"; g.fillText("IUT de Lille · VCOD", w / 2, 265);
     g.fillText(lang === "fr" ? "RGPD · CNIL · 4 modules validés" : "GDPR · CNIL · 4 modules", w / 2, 330);
-    g.fillStyle = "#10b981"; g.beginPath(); g.arc(w / 2, 415, 42, 0, 7); g.fill(); g.fillStyle = "#04140d"; g.font = "700 30px Inter, Arial"; g.fillText("KL", w / 2, 426);
+    g.fillStyle = "#10b981"; g.beginPath(); g.arc(w / 2, 415, 42, 0, 7); g.fill(); g.fillStyle = "#04140d"; g.font = "700 30px Geist, Inter, Arial"; g.fillText("KL", w / 2, 426);
   });
   var dip = new THREE.Group(); dip.position.set(1.55, 2.05, -2.97);
   box(0.92, 0.7, 0.04, M.woodDark, 0, 0, 0, dip);
@@ -180,9 +180,9 @@
   // 5) téléphone → Contact
   var phoneTex = canvasTex(256, 480, function (g, w, h) {
     g.fillStyle = "#0b0d10"; g.fillRect(0, 0, w, h); g.fillStyle = "#10b981"; g.beginPath(); g.arc(w / 2, 170, 60, 0, 7); g.fill();
-    g.fillStyle = "#04140d"; g.font = "700 44px Inter, Arial"; g.textAlign = "center"; g.fillText("@", w / 2, 186);
-    g.fillStyle = "#e7ecef"; g.font = "600 34px Inter, Arial"; g.fillText(lang === "fr" ? "Contact" : "Contact", w / 2, 300);
-    g.fillStyle = "#98a2ab"; g.font = "22px Inter, Arial"; g.fillText(lang === "fr" ? "Écrivez-moi" : "Get in touch", w / 2, 340);
+    g.fillStyle = "#04140d"; g.font = "700 44px Geist, Inter, Arial"; g.textAlign = "center"; g.fillText("@", w / 2, 186);
+    g.fillStyle = "#e7ecef"; g.font = "600 34px Geist, Inter, Arial"; g.fillText(lang === "fr" ? "Contact" : "Contact", w / 2, 300);
+    g.fillStyle = "#98a2ab"; g.font = "22px Geist, Inter, Arial"; g.fillText(lang === "fr" ? "Écrivez-moi" : "Get in touch", w / 2, 340);
   });
   var phone = new THREE.Group(); phone.position.set(-0.98, 0.86, -1.55); phone.rotation.set(-0.35, 0.35, 0);
   box(0.16, 0.3, 0.015, M.black, 0, 0, 0, phone);
