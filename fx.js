@@ -227,3 +227,29 @@
   });
   if (window.Hero) window.Hero.onStep(function () { sound.whoosh(); });
 })();
+
+/* Verre fluide : reflet qui suit le pointeur sur les cartes, et carte projet cliquable en entier */
+(function () {
+  var CARDS = ".stat, .tl-card, .project, .skill-group, .video-card, .reco, .facts div, .constellation, .case-flow";
+  var last = null, raf = 0, ev = null;
+  function paint() {
+    raf = 0;
+    var c = ev.target.closest ? ev.target.closest(CARDS) : null;
+    if (last && last !== c) { last.style.removeProperty("--gx"); last.style.removeProperty("--gy"); }
+    if (c) {
+      var r = c.getBoundingClientRect();
+      c.style.setProperty("--gx", (ev.clientX - r.left) + "px");
+      c.style.setProperty("--gy", (ev.clientY - r.top) + "px");
+    }
+    last = c;
+  }
+  if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+    document.addEventListener("pointermove", function (e) { ev = e; if (!raf) raf = requestAnimationFrame(paint); }, { passive: true });
+  }
+  document.addEventListener("click", function (e) {
+    var card = e.target.closest(".project");
+    if (!card || e.target.closest("a, button, [data-case]")) return;
+    var b = card.querySelector("[data-case]");
+    if (b) b.click();
+  });
+})();
