@@ -174,7 +174,8 @@ window.SITE = {
     { id: "bi",  label: { fr: "Power BI", en: "Power BI" } },
     { id: "sql", label: { fr: "SQL & ETL", en: "SQL & ETL" } },
     { id: "py",  label: { fr: "Python", en: "Python" } },
-    { id: "ml",  label: { fr: "Machine Learning", en: "Machine Learning" } }
+    { id: "ml",  label: { fr: "Machine Learning", en: "Machine Learning" } },
+    { id: "web", label: { fr: "Web & dataviz", en: "Web & dataviz" } }
   ],
 
   projects: [
@@ -190,6 +191,19 @@ window.SITE = {
       skills: ["Python", "dbt", "DuckDB", "SQL", "Modèle en étoile", "Observable", "GitHub Actions"],
       demo: "https://tourbiriad26-hub.github.io/hakathon_mobilite/",
       github: "https://github.com/tourbiriad26-hub/hakathon_mobilite"
+    },
+    {
+      id: "streaming",
+      cat: ["web"],
+      kicker: { fr: "Projet personnel · Tableau de bord web", en: "Personal project · Web dashboard" },
+      title: "Le streaming musical en chiffres",
+      text: { fr: "Tableau de bord public du streaming musical, en français et en anglais : marché mondial, fiche complète de 3 000 artistes plateforme par plateforme, classements du jour et cartes du monde des écoutes par pays. Les données sont relues chaque jour par GitHub Actions, sans serveur ni clé d'API.",
+              en: "Public music streaming dashboard, in French and English: global market, full profile of 3,000 artists platform by platform, daily charts and world maps of streams by country. Data is refreshed every day by GitHub Actions, with no server and no API key." },
+      metrics: [ { v: "3 000", l: { fr: "artistes suivis", en: "artists tracked" } }, { v: "72", l: { fr: "pays cartographiés", en: "countries mapped" } }, { v: "1 / jour", l: { fr: "mise à jour automatique", en: "automatic refresh" } } ],
+      img: "assets/img/projets/streaming/cover.jpg",
+      skills: ["JavaScript", "API REST", "GitHub Actions", "Git"],
+      demo: "https://krislkn.github.io/streaming-musical/",
+      github: "https://github.com/KrisLKN/streaming-musical"
     },
     {
       id: "dwh",
