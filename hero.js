@@ -38,7 +38,7 @@
     c.width = W; c.height = Hh;
     var g = c.getContext("2d");
     g.fillStyle = "#fff"; g.textAlign = "center"; g.textBaseline = "middle";
-    g.font = "800 230px Inter, 'Segoe UI', Arial, sans-serif";
+    g.font = "700 230px Geist, Inter, 'Segoe UI', Arial, sans-serif";
     g.fillText("KRIS", W / 2, Hh * 0.27);
     g.fillText("LOKOUN", W / 2, Hh * 0.75);
     var data = g.getImageData(0, 0, W, Hh).data, pts = [];
