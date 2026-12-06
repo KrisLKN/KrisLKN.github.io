@@ -133,10 +133,30 @@ a.go:hover { transform: rotate(-45deg); }
 .sheet .next b { font-size: clamp(1.6rem, 3vw, 2.6rem); font-weight: 500; letter-spacing: -.045em; transition: transform .6s var(--ease); display: inline-block; }
 .sheet .next:hover b { transform: translateX(-12px); }
 
-/* chargement */
-.loader { position: fixed; inset: 0; z-index: 60; background: #000; display: flex; align-items: flex-end; justify-content: space-between; padding: clamp(18px, 5vh, 46px) var(--pad); font: 600 .72rem/1 Geist, sans-serif; letter-spacing: .06em; transition: opacity .9s var(--ease), visibility .9s; }
-.loader span { font: 500 clamp(3rem, 12vw, 9rem)/.8 Geist, sans-serif; letter-spacing: -.06em; font-variant-numeric: tabular-nums; }
-html:not(.loading) .loader { opacity: 0; visibility: hidden; }
+/* intro de chargement */
+.intro { position: fixed; inset: 0; z-index: 60; background: #f1efe9; color: #0b0d10; display: flex; flex-direction: column; justify-content: center; align-items: center; padding: clamp(18px, 5vh, 46px) var(--pad) 90px; text-align: center; transition: transform 1.25s cubic-bezier(.77,0,.18,1), border-radius 1.25s; will-change: transform; }
+html:not(.loading) .intro { transform: translateY(-101%); border-radius: 0 0 44px 44px; }
+.intro-top { position: absolute; left: var(--pad); right: var(--pad); top: clamp(18px, 5vh, 46px); display: flex; justify-content: space-between; font: 600 .72rem/1 Geist, sans-serif; letter-spacing: .06em; text-transform: uppercase; }
+.intro-mid { max-width: 1100px; transition: transform 1s var(--ease), opacity .6s; }
+html:not(.loading) .intro-mid { transform: translateY(-60px); opacity: 0; }
+.intro-mid img { width: 72px; height: 72px; border-radius: 50%; object-fit: cover; display: block; margin: 0 auto clamp(18px, 4vh, 34px); }
+.intro h1 { margin: 0; font-size: clamp(2.3rem, 7.4vw, 6.6rem); font-weight: 700; letter-spacing: -.055em; line-height: .96; text-transform: uppercase; min-height: 1.92em; display: flex; flex-wrap: wrap; justify-content: center; align-content: center; gap: 0 .24em; }
+.intro h1 span { display: inline-block; overflow: hidden; padding: .04em 0 .1em; margin-bottom: -.1em; }
+.intro h1 b { display: inline-block; font-weight: inherit; transform: translateY(108%); transition: transform .8s var(--ease); }
+.intro h1.in b { transform: none; }
+.intro h1.out b { transform: translateY(-108%); transition: transform .3s cubic-bezier(.6,0,.8,.2); transition-delay: 0s !important; }
+.intro p { margin: clamp(16px, 3.4vh, 30px) 0 0; font: 500 clamp(.68rem, 1.1vw, .82rem)/1.5 var(--mono); letter-spacing: .1em; text-transform: uppercase; opacity: 0; transform: translateY(8px); transition: opacity .5s .25s, transform .7s .25s var(--ease); }
+.intro p.in { opacity: .62; transform: none; }
+.intro-steps { position: absolute; left: var(--pad); bottom: 44px; display: flex; gap: 6px; }
+.intro-steps i { width: 26px; height: 3px; border-radius: 2px; background: rgba(11,13,16,.16); transition: background .4s; }
+.intro-steps i.on { background: #0b0d10; }
+.intro-skip { position: absolute; right: var(--pad); bottom: 36px; font: 600 .72rem/1 Geist, sans-serif; letter-spacing: .06em; text-transform: uppercase; color: #0b0d10; opacity: .5; padding: 8px 0; transition: opacity .3s; }
+.intro-skip:hover { opacity: 1; }
+.intro-bar { position: absolute; left: 0; right: 0; bottom: 0; height: 8px; }
+.intro-bar i { position: absolute; inset: 0; background: var(--accent); transform: scaleX(0); transform-origin: 0 50%; }
+.intro-bar b { position: absolute; bottom: 14px; left: 0; transform: translateX(-100%); padding: 0 6px 0 var(--pad); font: 600 .78rem/1 Geist, sans-serif; color: #047857; font-variant-numeric: tabular-nums; white-space: nowrap; }
+@media (max-width: 820px) { .intro-steps { bottom: 60px; } .intro-skip { bottom: 52px; } .intro h1 { min-height: 2.9em; } }
+@media (prefers-reduced-motion: reduce) { .intro, .intro h1 b, .intro p { transition-duration: .01s; } }
 .nojs { position: fixed; inset: 0; display: grid; place-content: center; text-align: center; padding: 24px; z-index: 70; background: #000; }
 .nojs a { text-decoration: underline; }
 

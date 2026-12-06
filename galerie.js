@@ -248,7 +248,7 @@
       "float sh = smoothstep(0.55, 0.0, vUv.y) * 0.38; c *= (1.0 - sh); gl_FragColor = vec4(c * dim, a * op); }";
 
     var loaded = 0, loader = new THREE.TextureLoader(), texes = [];
-    var done = function () { loaded++; $("#loadPct").textContent = Math.round(loaded / ITEMS.length * 100); if (loaded >= ITEMS.length) setTimeout(ready, 250); };
+    var done = function () { loaded++; real = loaded / ITEMS.length; };
     ITEMS.forEach(function (it, i) {
       texes[i] = loader.load(it.cover, function (t) { t.minFilter = THREE.LinearMipmapLinearFilter; t.anisotropy = renderer.capabilities.getMaxAnisotropy(); t.needsUpdate = true; done(); }, undefined, done);
     });
@@ -322,7 +322,7 @@
     requestAnimationFrame(frame);
     var dt = Math.min(0.05, (now - last) / 1000); last = now;
     if (document.hidden) return;
-    intro = Math.min(1, intro + dt * 0.9);
+    if (isReady) intro = Math.min(1, intro + dt * 0.9);
     var prev = angle; angle += (target - angle) * (1 - Math.exp(-dt * (dragging ? 14 : 5.2)));
     var speed = Math.abs(angle - prev) / Math.max(dt, 0.001), ie = 1 - Math.pow(1 - intro, 3);
     ring.rotation.y = -angle;
@@ -347,13 +347,57 @@
     renderer.render(scene, camera);
   }
 
-  var isReady = false;
-  function ready() { if (isReady) return; isReady = true; root.classList.remove("loading"); }
+  /* ---------- intro de chargement : présentation en quatre temps, barre et pourcentage ---------- */
+  var isReady = false, real = 0, introP = 0, introStep = -1, introT0 = performance.now(), introSwap = 0;
+  var seen = false; try { seen = sessionStorage.getItem("kl-intro") === "1"; } catch (e) {}
+  var deep = /^#(case-|profil|profile|index)/.test(location.hash);
+  var INTRO_MS = deep ? 500 : seen ? 1500 : 5600;
+  var LINES = [
+    { h: { fr: "Kris LOKOUN", en: "Kris LOKOUN" }, s: { fr: "Bonjour, bienvenue dans mon portfolio", en: "Hello, welcome to my portfolio" } },
+    { h: { fr: "Data Analyst & Business Intelligence", en: "Data Analyst & Business Intelligence" }, s: { fr: "Power BI · SQL · Python · ETL · automatisation", en: "Power BI · SQL · Python · ETL · automation" } },
+    { h: { fr: "Alternant chez La Poste Groupe", en: "Apprentice at La Poste Groupe" }, s: { fr: "BUT Science des Données · IUT de Lille · 3ᵉ année", en: "Data Science bachelor · IUT de Lille · year 3" } },
+    { h: { fr: "Des données du terrain aux décisions.", en: "From field data to decisions." }, s: { fr: "5 h → 3 min d'extraction · 1 M+ enregistrements · 29 tests dbt", en: "5 h → 3 min extraction · 1M+ records · 29 dbt tests" } }
+  ];
+  function introLine(i) {
+    var h = $("#introLine"), sub = $("#introSub"), L1 = LINES[i];
+    var put = function () {
+      h.innerHTML = tr(L1.h).split(" ").map(function (w, k) { return '<span><b style="transition-delay:' + (k * 55) + 'ms">' + esc(w) + '</b></span>'; }).join(" ");
+      sub.textContent = tr(L1.s);
+      requestAnimationFrame(function () { requestAnimationFrame(function () { h.classList.remove("out"); h.classList.add("in"); sub.classList.add("in"); }); });
+    };
+    clearTimeout(introSwap);
+    [].forEach.call($("#introSteps").children, function (d, k) { d.classList.toggle("on", k <= i); });
+    if (introStep < 0 || INTRO_MS < 2000) { h.classList.remove("in"); put(); }
+    else { h.classList.add("out"); h.classList.remove("in"); sub.classList.remove("in"); introSwap = setTimeout(put, 330); }
+    introStep = i;
+  }
+  function ready() {
+    if (isReady) return; isReady = true;
+    try { sessionStorage.setItem("kl-intro", "1"); } catch (e) {}
+    root.classList.remove("loading");
+    setTimeout(function () { $("#intro").hidden = true; }, 1400);
+  }
+  function introTick() {
+    if (isReady) return;
+    var el = performance.now() - introT0, timed = Math.min(1, el / INTRO_MS), cap2 = el > 9000 || !hasGL ? 1 : real;
+    var goal = Math.min(timed, cap2); introP += (goal - introP) * 0.14; if (goal - introP < 0.002) introP = goal;
+    var pct = Math.round(introP * 100);
+    $("#introBar").style.transform = "scaleX(" + introP.toFixed(4) + ")";
+    $("#introPct").style.left = (introP * 100).toFixed(2) + "%"; $("#introPct").textContent = pct + "%";
+    var st = INTRO_MS < 2000 ? 0 : Math.min(LINES.length - 1, Math.floor(introP * LINES.length));
+    if (st !== introStep) introLine(st);
+    if (introP >= 1) return setTimeout(ready, INTRO_MS < 2000 ? 150 : 700);
+    requestAnimationFrame(introTick);
+  }
+  $("#introSkip").addEventListener("click", ready);
+  $("#introSkip").textContent = lang === "fr" ? "Passer l'intro" : "Skip intro";
+  $("#introLoc").textContent = tr(S.ui["about.loc"]);
+  requestAnimationFrame(introTick);
 
   /* ---------- démarrage ---------- */
   renderTexts();
-  if (hasGL) { requestAnimationFrame(frame); setTimeout(ready, 7000); }
-  else { root.classList.add("no-gl"); $("#viewFeat").hidden = true; document.querySelector(".corner.bl i").hidden = true; setView("index"); ready(); }
+  if (hasGL) { requestAnimationFrame(frame); }
+  else { root.classList.add("no-gl"); $("#viewFeat").hidden = true; document.querySelector(".corner.bl i").hidden = true; setView("index"); }
   function fromHash() {
     var m = /^#case-(.+)$/.exec(location.hash);
     if (m && byId(m[1]) >= 0) openSheet(m[1], true);
