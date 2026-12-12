@@ -212,7 +212,9 @@
 
   /* ---------- carrousel 3D ---------- */
   var REPEAT = ITEMS.length >= 10 ? 1 : 2, N = ITEMS.length * REPEAT, STEP = Math.PI * 2 / N;
-  var R = 5.2, PW = 2.55, PH = PW * 10 / 16, FOV = 35;
+  var PW = 2.55, PH = PW * 10 / 16, FOV = 35;
+  /* rayon adapté au nombre de panneaux : ils ne se chevauchent jamais, quel que soit le nombre de projets */
+  var R = Math.max(5.2, PW / (STEP - 0.075));
   var angle = -1.1, target = 0, dragging = false, moved = 0, snapT = 0, intro = 0, mx = 0, my = 0;
   function goTo(i) {
     var cur = Math.round(target / STEP), k = ((cur % ITEMS.length) + ITEMS.length) % ITEMS.length, d = i - k;
