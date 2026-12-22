@@ -1,0 +1,38 @@
+name: Pronostic tennis
+on:
+  push: {branches: [main], paths: ["tennis-predict/**", ".github/workflows/tennis.yml"]}
+  schedule: [{cron: "17 1,7,13,19 * * *"}]   # toutes les 6 heures (UTC)
+  workflow_dispatch:
+permissions: {contents: write}
+concurrency: pronostic-tennis
+jobs:
+  maj:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults: {run: {working-directory: tennis-predict}}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.13"}
+      - run: pip install -r requirements.txt
+      - name: Reprendre l'état précédent (résultats, journal des pronostics, rapports)
+        run: |
+          if git ls-remote --exit-code --heads origin tennis-data; then
+            git fetch --depth 1 origin tennis-data
+            git -C "$GITHUB_WORKSPACE" archive FETCH_HEAD:etat | tar -x
+          fi
+      - uses: actions/cache@v4            # historique brut : téléchargé une seule fois
+        with: {path: "tennis-predict/data/atp\ntennis-predict/data/wta", key: tennis-historique-2026-06}
+      - uses: actions/cache/restore@v4
+        with: {path: "tennis-predict/models/*.pkl", key: "tennis-modele-${{ github.run_id }}", restore-keys: tennis-modele-}
+      - run: python3 pipeline.py          # réentraîne si le modèle a plus de 7 jours
+      - uses: actions/cache/save@v4
+        with: {path: "tennis-predict/models/*.pkl", key: "tennis-modele-${{ github.run_id }}"}
+      - name: Publier sur la branche tennis-data (jamais sur main)
+        run: |
+          D=$(mktemp -d); mkdir -p $D/etat/data $D/etat/models
+          cp data.json $D/; cp -r data/espn data/journal.csv $D/etat/data/; cp models/*.json $D/etat/models/
+          URL=$(git remote get-url origin); AUTH=$(git config --get http.https://github.com/.extraheader || true)
+          cd $D && git init -q -b tennis-data && git add -A
+          git -c user.name=robot-tennis -c user.email=robot@users.noreply.github.com commit -q -m "Données du $(date -u +%FT%H:%MZ)"
+          git -c http.https://github.com/.extraheader="$AUTH" push --force "$URL" tennis-data
