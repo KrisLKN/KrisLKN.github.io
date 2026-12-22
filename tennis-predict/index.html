@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><title>Pronostic tennis</title>
+<meta name="claude:search" content="Outil de pronostic de matchs de tennis ATP et WTA. On écrit un match, on choisit la surface et le format, et la page donne la probabilité de victoire et les scores en sets. Elle s’ouvre sur les prochains matchs avec leur gagnant prévu. Un court vu de dessus, dont le filet se déplace selon les chances. Calculateur, prédicteur, tennis win probability.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#111513);--ink:light-dark(#15201b,#eef2ec);--soft:light-dark(#5a655f,#a5b0a9);--line:light-dark(#d5dbd6,#333c37);--court:#1d5c9e;--deep:#123f70;--ball:#dcf24a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root[data-s="1"]{--court:#b04a26;--deep:#7c3118}:root[data-s="2"]{--court:#2f6d3c;--deep:#1d4a28}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,Arial,sans-serif;overflow-x:clip}
+.band{padding:clamp(20px,4vw,48px) max(16px,calc((100vw - 1100px)/2))}
+h1,h2{font:700 34px/1.05 "Barlow Condensed","Arial Narrow",sans-serif;margin:0 0 16px}h2{font-size:28px}
+.cmpr,header{background:var(--deep);color:#fff}
+.pick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px}
+label{display:block;font-size:14px}
+input,select,button{font:600 16px Barlow,Arial,sans-serif;min-height:44px;width:100%;padding:8px 10px;border-radius:4px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.cmpr input,.cmpr select,header select{border-color:transparent}
+button{cursor:pointer}:focus-visible{outline:3px solid var(--ball);outline-offset:2px}
+#court{position:relative;height:clamp(230px,38vw,360px);margin-top:20px;background:var(--court);border:3px solid #fff;overflow:hidden}
+#court i{position:absolute;background:#fff;opacity:.35}
+#net{position:absolute;top:-4px;bottom:-4px;width:6px;margin-left:-3px;background:var(--ball);transition:left .4s}
+#a,#b{position:absolute;top:0;bottom:0;width:50%;display:flex;flex-direction:column;justify-content:center;padding:0 7%;text-shadow:0 1px 6px var(--deep)}
+#a{left:0}#b{right:0;text-align:right}
+#court strong{font:700 clamp(54px,12vw,120px)/.95 "Barlow Condensed","Arial Narrow",sans-serif}
+#court span{font-weight:600;font-size:clamp(16px,2.6vw,24px);line-height:1.15}
+#msg{min-height:34px;margin:18px 0 0;font:700 clamp(24px,4.5vw,34px)/1.1 "Barlow Condensed","Arial Narrow",sans-serif;max-width:none}#court{margin-top:14px}
+.top{background:var(--ball);color:#15201b}#ask{margin-bottom:16px}#ask div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}#ask button{background:var(--ball);color:#15201b;border:0;width:auto;padding:8px 16px}.top h1{font-size:clamp(34px,7vw,52px)}#cal2{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:0 24px;margin-top:28px}#cal2 h2{grid-column:1/-1}.mt .ko{color:#a3301a}
+#next{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:10px 24px}.none{grid-column:1/-1;margin:0 0 6px}.top small{color:#3d4a33}
+.mt{text-align:left;background:#fff;color:#15201b;border:0;padding:12px}.mt:disabled{cursor:default}.vs{display:flex;justify-content:space-between;gap:10px;font-weight:400}.fav{font-weight:600}.mt small{display:block;margin-bottom:4px}
+.split{display:block;height:8px;background:#c9d2cb;margin:4px 0}.split i{display:block;height:100%;background:var(--deep)}
+.ev{display:grid;grid-template-columns:88px minmax(0,1fr);gap:12px;padding:8px 0;border-top:1px solid color-mix(in srgb,currentColor 25%,transparent)}.ev small{display:block}.ko{color:light-dark(#a3301a,#ff9d85)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,5vw,64px)}
+.row{display:grid;grid-template-columns:112px minmax(0,1fr) 52px;gap:10px;align-items:center;margin:9px 0}
+.row b{text-align:right;font-variant-numeric:tabular-nums}.bar{height:22px;position:relative}.bar i{position:absolute;top:0;bottom:0;background:var(--court)}
+.why .row{grid-template-columns:36px minmax(0,1fr) 36px;margin:16px 0 0}.why .bar{height:34px;padding-top:22px}.why .bar i{top:22px}.why .bar em{position:absolute;top:-4px;left:0;right:0;text-align:center;font-style:normal;font-size:14px}.why .bar i+i{opacity:.55}
+.ends{display:flex;justify-content:space-between;gap:12px;font-size:14px;color:var(--soft)}
+#live{background:light-dark(#eef3d2,#23291a)}
+.sc{display:grid;grid-template-columns:minmax(0,1.6fr) repeat(3,minmax(0,1fr));gap:8px;align-items:center;margin-bottom:8px}.sc>span{font-size:14px}
+.sc b{overflow-wrap:anywhere;line-height:1.2}.sc select{padding:8px 4px}
+.btn{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:12px}.btn button{line-height:1.15}.pt{background:var(--court);color:#fff;border-color:var(--court)}
+small,.note{font-size:14px;color:var(--soft)}p{max-width:68ch;margin:0 0 12px}.big{font:700 52px/1 "Barlow Condensed","Arial Narrow",sans-serif;display:block}
+.cal .bar{background:var(--line)}.cal u{position:absolute;top:-4px;bottom:-4px;width:3px;background:var(--ink)}
+@media(max-width:640px){#ask div{grid-template-columns:minmax(0,1fr)}#ask button{width:100%}.two{grid-template-columns:minmax(0,1fr)}.btn{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){#net{transition:none}}
+</style></head><body>
+<header class="band top"><h1>Les matchs à venir</h1><p id="sub"></p><div id="next"></div><div id="cal2"></div></header>
+<section class="band cmpr" id="cmpr"><h2>Tester votre match</h2>
+<form id="ask"><label for="mt">Écrivez le match</label><div><input id="mt" placeholder="Sinner contre Alcaraz" autocomplete="off" enterkeyhint="go"><button>Trouver le gagnant</button></div></form>
+<div class="pick"><label>Joueur A<input id="pa" list="names" autocomplete="off"></label><label>Joueur B<input id="pb" list="names" autocomplete="off"></label></div><datalist id="names"></datalist>
+<div class="opts"><label>Circuit<select id="tour"><option value="atp">ATP</option><option value="wta">WTA</option></select></label><label>Surface<select id="surf"><option value="0">Dur</option><option value="1">Terre</option><option value="2">Gazon</option></select></label>
+<label>Format<select id="fmt"><option value="3">3 sets</option><option value="s">3 sets, Grand Chelem</option><option value="5">5 sets</option></select></label></div>
+<p id="msg" role="status"></p><div id="court"><i style="left:0;right:0;top:12%;height:2px"></i><i style="left:0;right:0;bottom:12%;height:2px"></i><i style="left:23%;top:12%;bottom:12%;width:2px"></i><i style="right:23%;top:12%;bottom:12%;width:2px"></i><i style="left:23%;right:23%;top:50%;height:2px"></i>
+<div id="net"></div><div id="a"><strong></strong><span></span></div><div id="b"><strong></strong><span></span></div></div>
+</section>
+
+<section class="band" id="live"><h2>Suivre le match</h2>
+<div class="sc"><span>Score actuel</span><span>Sets</span><span>Jeux</span><span>Points</span><b id="na"></b><select id="sa" aria-label="Sets A"></select><select id="ga" aria-label="Jeux A"></select><select id="xa" aria-label="Points A"></select><b id="nb"></b><select id="sb" aria-label="Sets B"></select><select id="gb" aria-label="Jeux B"></select><select id="xb" aria-label="Points B"></select></div>
+<label>Au service<select id="srv"><option value="">Inconnu</option><option value="1">Joueur A</option><option value="0">Joueur B</option></select></label>
+<div class="btn"><button class="pt" id="wa">Point A</button><button class="pt" id="wb">Point B</button><button id="undo">Annuler</button><button id="reset">Remettre à zéro</button></div></section>
+<section class="band two"><div><h2>Score en sets avant le match</h2><div id="sets"></div><p class="note" id="serve"></p></div>
+<div class="why"><h2>Forces en présence</h2><div class="ends"><span id="wA"></span><span id="wB"></span></div><div id="why"></div><p class="note" style="margin-top:14px">100 = le meilleur des 250 premiers du circuit. <span id="h2h"></span></p></div></section>
+<section class="band two" style="border-top:1px solid var(--line)"><div><h2>Fiabilité mesurée</h2><p><span class="big" id="acc"></span><span id="acct"></span></p><p id="cmp"></p>
+<p class="note">Le modèle ignore les blessures annoncées, la météo et les cotes. Aucune comparaison avec les bookmakers n'a été faite : ce n'est pas un outil pour gagner de l'argent.</p><div class="cal"><h2 style="margin-top:32px">Qui décide dans le modèle</h2><p class="note">Quatre modèles donnent leur avis. Un arbitre apprend, sur les résultats passés, combien se fier à chacun.</p><div id="team"></div></div></div>
+<div class="cal"><h2>Quand il annonce 75&nbsp;%, a-t-il raison&nbsp;?</h2><p class="note">Barre : victoires réelles du favori. Trait : probabilité annoncée.</p><div id="cal"></div></div></section>
+<footer class="band note" style="padding-top:0"><span id="asof"></span> Historique : Jeff Sackmann / Tennis Abstract, licence CC BY-NC-SA 4.0 (usage non commercial). Résultats récents : ESPN.</footer>
+<script src="data.js"></script>
+<script>
+(async()=>{
+// Données fraîches écrites par le robot (branche tennis-data) ; à défaut, celles livrées avec la page.
+let D=globalThis.DATA;
+try{const r=await fetch("https://raw.githubusercontent.com/KrisLKN/KrisLKN.github.io/tennis-data/data.json",{signal:AbortSignal.timeout(8000)});if(r.ok){const j=await r.json();if(!D||j.atp.maj>D.atp.maj)D=j}}catch{}
+// ---- Mécanique du tennis (identique à markov.py) ----
+let memo=new Map;const M=(k,f)=>{let v=memo.get(k);if(v===undefined)memo.set(k,v=f());return v};
+function game(p,a=0,b=0){if(a>=4&&a-b>=2)return 1;if(b>=4&&b-a>=2)return 0;if(a>=3&&b>=3){const d=p*p/(p*p+(1-p)*(1-p));return a===b?d:a>b?p+(1-p)*d:p*d}return M(`g${p},${a},${b}`,()=>p*game(p,a+1,b)+(1-p)*game(p,a,b+1))}
+const aServes=(n,first)=>((((n+1)>>1)%2)===0)===!!first;
+function tieb(x,y,a,b,f,to){if(a>=to&&a-b>=2)return 1;if(b>=to&&b-a>=2)return 0;if(a===b&&a>=to-1){const u=x*(1-y),v=(1-x)*y;return u/(u+v)}return M(`t${x},${y},${a},${b},${f},${to}`,()=>{const w=aServes(a+b,f)?x:1-y;return w*tieb(x,y,a+1,b,f,to)+(1-w)*tieb(x,y,a,b+1,f,to)})}
+function setD(x,y,g,h,s,to){if((g>=6&&g-h>=2)||g===7)return s?[1,0,0,0]:[0,1,0,0];if((h>=6&&h-g>=2)||h===7)return s?[0,0,1,0]:[0,0,0,1];
+ return M(`s${x},${y},${g},${h},${s},${to}`,()=>{if(g===6&&h===6){const t=tieb(x,y,0,0,s,to);return s?[0,t,0,1-t]:[t,0,1-t,0]}const q=s?game(x):1-game(y),u=setD(x,y,g+1,h,1-s,to),v=setD(x,y,g,h+1,1-s,to);return u.map((e,i)=>q*e+(1-q)*v[i])})}
+function match(x,y,n,A,B,g,h,s,tb){if(A===n)return 1;if(B===n)return 0;return M(`m${x},${y},${n},${A},${B},${g},${h},${s},${tb}`,()=>{const d=setD(x,y,g,h,s,A===n-1&&B===n-1?tb:7);return d[0]*match(x,y,n,A+1,B,0,0,1,tb)+d[1]*match(x,y,n,A+1,B,0,0,0,tb)+d[2]*match(x,y,n,A,B+1,0,0,1,tb)+d[3]*match(x,y,n,A,B+1,0,0,0,tb)})}
+const pre=(x,y,n,tb)=>(match(x,y,n,0,0,0,0,1,tb)+match(x,y,n,0,0,0,0,0,tb))/2;
+function live(x,y,n,L,tb){const{sa,sb,ga,gb,a,b,srv:s}=L;if(sa===n||sb===n)return+(sa===n);if(s===null)return(live(x,y,n,{...L,srv:1},tb)+live(x,y,n,{...L,srv:0},tb))/2;
+ if(ga===6&&gb===6){const f=aServes(a+b,1)?s:1-s,t=tieb(x,y,a,b,f,sa===n-1&&sb===n-1?tb:7);return t*match(x,y,n,sa+1,sb,0,0,1-f,tb)+(1-t)*match(x,y,n,sa,sb+1,0,0,1-f,tb)}
+ const h=s?game(x,a,b):1-game(y,b,a);return h*match(x,y,n,sa,sb,ga+1,gb,1-s,tb)+(1-h)*match(x,y,n,sa,sb,ga,gb+1,1-s,tb)}
+function solve(t,m,n,tb){let lo=Math.max(-.45,2*Math.max(m-.97,.03-m)),hi=Math.min(.45,2*Math.min(.97-m,m-.03)),d=0;for(let i=0;i<30;i++){d=(lo+hi)/2;memo.clear();pre(m+d/2,m-d/2,n,tb)<t?lo=d:hi=d}memo.clear();return[m+d/2,m-d/2]}
+function setScores(x,y,n,tb){const o={};const rec=(A,B,s,w)=>{if(!w)return;if(A===n||B===n){o[A+"-"+B]=(o[A+"-"+B]||0)+w;return}const d=setD(x,y,0,0,s,A===n-1&&B===n-1?tb:7);rec(A+1,B,1,w*d[0]);rec(A+1,B,0,w*d[1]);rec(A,B+1,1,w*d[2]);rec(A,B+1,0,w*d[3])};rec(0,0,1,.5);rec(0,0,0,.5);return o}
+// ---- Probabilités calculées par le modèle entraîné (forecast.py) ----
+const cache={},table=(t,k)=>cache[t+k]??=new Uint16Array(Uint8Array.from(atob(D[t].proba[k]),c=>c.charCodeAt(0)).buffer);
+function predict(t,i,j,s,bo){const T=D[t],n=T.joueurs.length,q=table(t,`${bo}${s}`),A=T.joueurs[i],B=T.joueurs[j],at=(x,y)=>q[x*(2*n-x-1)/2+y-x-1]/65535;
+ return{p:Math.min(.995,Math.max(.005,i<j?at(i,j):1-at(j,i))),mean:Math.min(.75,Math.max(.48,T.mu[s]+(A[9]-B[10]+B[9]-A[10])/2))}}
+if(typeof document==="undefined"){globalThis.T={D,predict,solve,live}}else{
+// ---- Interface ----
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`),pc=x=>Math.round(x*100)+"\u00a0%",norm=s=>s.normalize("NFKD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/-/g," ").trim();
+const zero=()=>({sa:0,sb:0,ga:0,gb:0,a:0,b:0,srv:null});let S={t:"atp",a:0,b:1,s:0,f:"3",L:zero(),H:[]};
+const opt=(id,v)=>$(id).innerHTML=v.map((x,i)=>`<option value="${i}">${x}</option>`).join("");
+const save=()=>{try{localStorage.setItem("pronostic-tennis-2",JSON.stringify(S))}catch{}};
+const fill=()=>{$("names").innerHTML=D[S.t].joueurs.map(p=>`<option value="${esc(p[0])}">${p[1]?"n° "+p[1]:""}</option>`).join("")};
+const cfg=()=>{const bo=S.f==="5"?5:3;return{bo,n:bo===5?3:2,tb:S.f==="3"?7:10}};
+function draw(msg=""){const T=D[S.t],{bo,n,tb}=cfg(),A=T.joueurs[S.a],B=T.joueurs[S.b],L=S.L,r=predict(S.t,S.a,S.b,S.s,bo),[x,y]=solve(r.p,r.mean,n,tb),began=L.sa+L.sb+L.ga+L.gb+L.a+L.b>0||L.srv!==null,q=began?live(x,y,n,L,tb):r.p,tie=L.ga===6&&L.gb===6,done=L.sa===n||L.sb===n;
+ document.documentElement.dataset.s=S.s;$("tour").value=S.t;$("surf").value=S.s;$("fmt").value=S.f;$("fmt").options[2].disabled=S.t==="wta";$("pa").value=A[0];$("pb").value=B[0];
+ $("net").style.left=Math.min(97,Math.max(3,q*100))+"%";for(const[id,p,v]of[["a",A,q],["b",B,1-q]]){$(id).firstChild.textContent=pc(v);$(id).lastChild.textContent=p[0]+(p[1]?`, n° ${p[1]}`:"")}
+ const fv=q>=.5?A[0]:B[0],pf=pc(Math.max(q,1-q));$("msg").textContent=msg||(done?`Match terminé : ${fv} a gagné.`:`Gagnant prévu : ${fv}, ${pf}${Math.abs(q-.5)<.05?" (très serré)":""}`);
+ $("na").textContent=$("wA").textContent=A[0];$("nb").textContent=$("wB").textContent=B[0];$("wa").textContent="Point "+A[0].split(" ").pop();$("wb").textContent="Point "+B[0].split(" ").pop();$("srv").options[1].text=A[0];$("srv").options[2].text=B[0];
+ const G=[..."01234567"],P=tie?[...Array(31).keys()]:["0","15","30","40","Av."],N=[...Array(n+1).keys()];opt("sa",N);opt("sb",N);opt("ga",G);opt("gb",G);opt("xa",P);opt("xb",P);
+ for(const[i,k]of[["sa","sa"],["sb","sb"],["ga","ga"],["gb","gb"],["xa","a"],["xb","b"]])$(i).value=L[k];$("srv").value=L.srv??"";$("wa").disabled=$("wb").disabled=done;$("undo").disabled=!S.H.length;
+ const so=Object.entries(setScores(x,y,n,tb)).sort((a,b)=>b[1]-a[1]),mx=so[0][1];$("sets").innerHTML=so.map(([k,v])=>{const[u,w]=k.split("-"),a=+u>+w;return`<div class="row"><span>${esc((a?A:B)[0].split(" ").pop())} ${a?k:w+"-"+u}</span><div class="bar"><i style="left:0;width:${v/mx*100}%"></i></div><b>${pc(v)}</b></div>`}).join("");
+ $("serve").textContent=`Points gagnés au service, estimés : ${A[0]} ${pc(x)}, ${B[0]} ${pc(y)}.`;
+ const e=T.face.find(x=>x[0]===Math.min(S.a,S.b)&&x[1]===Math.max(S.a,S.b)),hh=e?(S.a<S.b?[e[2],e[3]]:[e[3],e[2]]):null;
+ $("why").innerHTML=[["Niveau général",2],["Sur cette surface",3+S.s],["Service",6],["Retour",7],["Forme",8]].map(([k,c])=>`<div class="row"><b>${A[c]}</b><div class="bar"><i style="width:${A[c]/2}%;right:50%"></i><i style="width:${B[c]/2}%;left:50%"></i><em>${k}</em></div><b>${B[c]}</b></div>`).join("");
+ $("h2h").textContent=hh?`Face-à-face depuis 2000 : ${hh[0]} à ${hh[1]}.`:"Jamais affrontés dans un tableau principal depuis 2000.";
+ const t=T.rapport.tests.total,u=T.rapport.tests["juin - déc. 2026"],f=v=>(v*100).toFixed(1).replace(".",",")+" %",num=v=>v.toLocaleString("fr-FR"),cs="classement seul";$("acc").textContent=f(t["modèle"].bon);$("acct").textContent=`de vainqueurs trouvés sur ${num(t["modèle"].n)} matchs ${S.t.toUpperCase()} depuis 2024. Chaque année est jugée par un modèle qui n'a appris que les années d'avant.`;
+ $("cmp").textContent=`Suivre simplement le classement donne ${f(t[cs].bon)}. Depuis juin 2026, où les données sont moins riches : ${f(u["modèle"].bon)} contre ${f(u[cs].bon)}.`;
+ $("cal").innerHTML=T.rapport.calibration.map(([p,v])=>`<div class="row"><span>Annoncé ${pc(p)}</span><div class="bar"><i style="left:0;width:${v*100}%"></i><u style="left:${p*100}%"></u></div><b>${pc(v)}</b></div>`).join("");
+ const w=T.rapport.confiance,sw=Object.values(w).reduce((a,b)=>a+b,0),lab={formule:"Formule statistique",knn:"KNN, matchs semblables",neurones:"Réseau de neurones",arbres:"Arbres de décision"};
+ $("team").innerHTML=Object.entries(w).map(([k,v])=>`<div class="row"><span>${lab[k]}</span><div class="bar"><i style="left:0;width:${v/sw*100}%"></i></div><b>${pc(v/sw)}</b></div>`).join("");
+ $("asof").textContent=`Dernier match connu ${S.t.toUpperCase()} : ${day(T.dernier)}. Page calculée le ${day(T.maj.slice(0,10))}, modèle ${T.rapport.version}, ${num(T.rapport.matchs)} matchs d'apprentissage.`;save()}
+const day=s=>new Date(s+"T12:00").toLocaleDateString("fr-FR",{day:"numeric",month:"long",year:"numeric"}),SN=["dur","terre","gazon"];
+const card=x=>{const f=x.p>=.5?x.a:x.b,o=x.p>=.5?x.b:x.a,q=Math.max(x.p,1-x.p);return`<button class="mt" data-t="${x.t0}" data-k="${x.k}"${x.i<0||x.j<0?" disabled":""}><small>${x.t0.toUpperCase()}, ${esc(x.when)}</small><span class="vs"><span class="fav">${esc(f)}</span><b>${pc(q)}</b></span><span class="split"><i style="width:${q*100}%"></i></span><span class="vs"><span>contre ${esc(o)}</span></span></button>`};
+function agenda(){const now=new Date().toISOString().slice(0,16),F=["atp","wta"].flatMap(t=>D[t].avenir.map((x,k)=>({...x,t0:t,k,when:`${new Date(x.d).toLocaleString("fr-FR",{weekday:"short",day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"})}, ${x.t}, ${SN[x.s]}`}))).filter(x=>x.d.slice(0,16)>now).sort((a,b)=>a.d<b.d?-1:1);
+ const C=[...new Map(["atp","wta"].flatMap(t=>D[t].calendrier).map(c=>[c[0],c])).values()].sort((a,b)=>a[1]<b[1]?-1:1);
+ if(F.length){$("sub").textContent="Le gagnant prévu est en gras, avec ses chances. Touchez un match pour le détail.";$("next").innerHTML=F.slice(0,120).map(x=>card(x)).join("")}
+ else{$("sub").textContent=`Aucune affiche connue pour l'instant.${C.length?` La saison reprend le ${day(C[0][1])}.`:""} Les matchs et leur gagnant prévu s'afficheront ici dès que les tableaux seront tirés.`;$("next").innerHTML=""}
+ $("cal2").innerHTML=C.length?`<h2>Prochains tournois</h2>`+C.map(c=>`<div class="ev"><b>${esc(day(c[1]).replace(/ \d{4}$/,""))}</b><span>${esc(c[0])}<small>${esc(c[2])}, ${{Hard:"dur",Clay:"terre",Grass:"gazon"}[c[3]]}</small></span></div>`).join(""):"";
+ for(const b of $("next").querySelectorAll("button"))b.onclick=()=>{const x=D[b.dataset.t].avenir[b.dataset.k];S={...S,t:b.dataset.t,a:x.i,b:x.j,s:x.s,f:x.bo===5?"5":x.g?"s":"3",L:zero(),H:[]};fill();agenda();draw();$("cmpr").scrollIntoView()};
+}
+function won(k){const L=S.L,{n,tb}=cfg(),o=k==="a"?"b":"a",tie=L.ga===6&&L.gb===6,to=tie?(L.sa===n-1&&L.sb===n-1?tb:7):4;S.H.push({...L});if(S.H.length>400)S.H.shift();
+ const played=L.a+L.b,first=L.srv===null?null:tie&&!aServes(played,1)?1-L.srv:L.srv;L[k]++;
+ if(!tie&&L[k]===4&&L[o]===4)L.a=L.b=3;
+ else if(L[k]>=to&&L[k]-L[o]>=2){L["g"+k]++;L.a=L.b=0;if(first!==null)L.srv=1-first;if((L["g"+k]>=6&&L["g"+k]-L["g"+o]>=2)||L["g"+k]===7){L["s"+k]++;L.ga=L.gb=0}}
+ else if(tie&&first!==null)L.srv=aServes(played+1,first)?1:0;draw()}
+function choose(k,e){const p=D[S.t].joueurs,q=norm(e.target.value);let i=p.findIndex(x=>norm(x[0])===q);if(i<0&&q)i=p.findIndex(x=>norm(x[0]).includes(q));if(i<0)return draw(`« ${e.target.value} » introuvable parmi les 250 premiers du circuit.`);if(i===S[k==="a"?"b":"a"])return draw("Choisissez deux joueurs différents.");S[k]=i;S.L=zero();S.H=[];draw()}
+const seek=(t,q)=>{const p=D[t].joueurs,w=norm(q).split(/\s+/).filter(Boolean),e=p.findIndex(x=>norm(x[0])===w.join(" "));return!w.length?-1:e>=0?e:p.findIndex(x=>{const n=norm(x[0]).split(/\s+/);return w.every(k=>n.some(m=>m.startsWith(k)))})};
+$("ask").onsubmit=e=>{e.preventDefault();const v=$("mt").value.trim()||$("mt").placeholder,z=v.split(/\s+(?:contre|vs?\.?|[-–—])\s+|\s*[,\/]\s*/i).filter(Boolean);if(z.length!==2)return draw("Écrivez deux noms séparés par « contre », par exemple : Sinner contre Alcaraz.");
+ const o=[S.t,S.t==="atp"?"wta":"atp"],r=o.map(t=>[t,seek(t,z[0]),seek(t,z[1])]),k=r.find(x=>x[1]>=0&&x[2]>=0);if(!k){const miss=z.filter((n,m)=>r.every(x=>x[m+1]<0));return draw(miss.length?`Joueur introuvable parmi les 250 premiers : ${miss.join(", ")}.`:"Ces deux joueurs ne sont pas sur le même circuit.")}
+ if(k[1]===k[2])return draw("Choisissez deux joueurs différents.");const same=k[0]===S.t;S={...S,t:k[0],a:k[1],b:k[2],f:k[0]==="wta"&&S.f==="5"?"3":S.f,L:zero(),H:[]};if(!same){fill();agenda()}draw();$("mt").blur()};
+$("pa").onchange=e=>choose("a",e);$("pb").onchange=e=>choose("b",e);for(const i of["pa","pb"])$(i).onfocus=e=>e.target.select();
+$("tour").onchange=e=>{S={...S,t:e.target.value,a:0,b:1,f:"3",L:zero(),H:[]};fill();agenda();draw()};$("surf").onchange=e=>{S.s=+e.target.value;draw()};$("fmt").onchange=e=>{S.f=e.target.value;S.L=zero();S.H=[];draw()};
+for(const[i,k]of[["sa","sa"],["sb","sb"],["ga","ga"],["gb","gb"],["xa","a"],["xb","b"],["srv","srv"]])$(i).onchange=e=>{const N={...S.L,[k]:e.target.value===""?null:+e.target.value},{n}=cfg(),g=Math.max(N.ga,N.gb),h=Math.min(N.ga,N.gb),tie=g===6&&h===6;
+ if(k==="ga"||k==="gb")N.a=N.b=0;if(N.sa===n&&N.sb===n)return draw("Score impossible : les deux joueurs ne peuvent pas avoir gagné.");if(g===7||(g===6&&h<5))return draw("Ce set est terminé : ajoutez-le aux sets et remettez les jeux à 0.");
+ if(!tie&&Math.max(N.a,N.b)===4&&Math.min(N.a,N.b)!==3)return draw("L'avantage n'existe qu'à 40 partout.");if(tie&&Math.max(N.a,N.b)>=(N.sa===n-1&&N.sb===n-1?cfg().tb:7)&&Math.abs(N.a-N.b)>=2)return draw("Ce jeu décisif est terminé : ajoutez le set au vainqueur.");S.H.push({...S.L});S.L=N;draw()};
+$("wa").onclick=()=>won("a");$("wb").onclick=()=>won("b");$("undo").onclick=()=>{if(S.H.length)S.L=S.H.pop();draw()};$("reset").onclick=()=>{S.L=zero();S.H=[];draw()};
+const start=d=>{let o=d?.L?d:null;if(!o)try{o=JSON.parse(localStorage.getItem("pronostic-tennis-2"))}catch{}if(o?.L&&D[o.t]?.joueurs[o.a]&&D[o.t].joueurs[o.b])S=o;fill();agenda();draw()};
+window.claude?.hot?.snapshot(()=>S);window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data);
+}})();
+</script></body></html>

@@ -1,0 +1,9 @@
+data/atp/
+data/wta/
+data/tml/
+data/tennis.db
+models/*.pkl
+__pycache__/
+*.log
+*.zip
+data.json
