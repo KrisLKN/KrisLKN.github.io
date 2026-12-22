@@ -7,3 +7,6 @@ __pycache__/
 *.log
 *.zip
 data.json
+markov_*.npy
+annees/
+models/avis_*.json

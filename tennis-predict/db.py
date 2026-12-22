@@ -8,17 +8,17 @@ SCHEMA = """
 CREATE TABLE IF NOT EXISTS joueurs(tour TEXT, cle TEXT, nom TEXT, id_source TEXT, pays TEXT, main TEXT, taille REAL, ne REAL, PRIMARY KEY(tour,cle)) WITHOUT ROWID;
 CREATE TABLE IF NOT EXISTS matchs(id TEXT PRIMARY KEY, tour TEXT, jour TEXT, tournoi TEXT, niveau TEXT, principal INT, surface TEXT, tour_match TEXT, sets_max INT,
   vainqueur TEXT, perdant TEXT, score TEXT, jeux_v INT, jeux_p INT, abandon INT, rang_v REAL, rang_p REAL, pts_v REAL, pts_p REAL,
-  sv_v REAL, sv_p REAL, minutes REAL, source TEXT) WITHOUT ROWID;
+  sv_v REAL, sv_p REAL, minutes REAL, source TEXT, stats TEXT) WITHOUT ROWID;
 CREATE INDEX IF NOT EXISTS i_jour ON matchs(tour,jour);
 CREATE TABLE IF NOT EXISTS classement(tour TEXT, cle TEXT, date TEXT, rang INT, points REAL, PRIMARY KEY(tour,cle)) WITHOUT ROWID;
 CREATE TABLE IF NOT EXISTS a_venir(id TEXT PRIMARY KEY, tour TEXT, debut TEXT, tournoi TEXT, surface TEXT, tour_match TEXT, sets_max INT, grand_chelem INT, a TEXT, b TEXT, nom_a TEXT, nom_b TEXT, vu TEXT) WITHOUT ROWID;
 CREATE TABLE IF NOT EXISTS calendrier(tour TEXT, id TEXT, nom TEXT, debut TEXT, fin TEXT, ville TEXT, surface TEXT, PRIMARY KEY(tour,id)) WITHOUT ROWID;
 CREATE TABLE IF NOT EXISTS modeles(version TEXT, tour TEXT, cree TEXT, rapport TEXT, actif INT, PRIMARY KEY(version,tour)) WITHOUT ROWID;
 -- Un pronostic est écrit AVANT le match et jamais modifié ; seul le résultat est ajouté ensuite.
-CREATE TABLE IF NOT EXISTS pronostics(match_id TEXT, version TEXT, tour TEXT, fait_le TEXT, debut TEXT, a TEXT, b TEXT, p_a REAL, gagnant TEXT, PRIMARY KEY(match_id,version)) WITHOUT ROWID;
+CREATE TABLE IF NOT EXISTS pronostics(match_id TEXT, version TEXT, tour TEXT, fait_le TEXT, debut TEXT, a TEXT, b TEXT, p_a REAL, gagnant TEXT, avis TEXT, PRIMARY KEY(match_id,version)) WITHOUT ROWID;
 CREATE TABLE IF NOT EXISTS executions(quand TEXT, etape TEXT, duree REAL, detail TEXT);
 """
-MATCH = "INSERT OR IGNORE INTO matchs VALUES(" + ",".join("?" * 23) + ")"
+MATCH = "INSERT OR IGNORE INTO matchs VALUES(" + ",".join("?" * 24) + ")"
 
 def connect():
     c = sqlite3.connect(DB); c.executescript(SCHEMA); return c
@@ -29,6 +29,11 @@ def games(sc):
         x, y = int(x), int(y)
         if max(x, y) <= 80: v += x; p += y      # > 80 : saisie aberrante
     return v, p
+
+STATS = ("ace", "df", "svpt", "1stIn", "1stWon", "2ndWon", "SvGms", "bpSaved", "bpFaced")
+def raw_stats(r):
+    v = [fl(r.get(f"{s}_{k}")) for s in "wl" for k in STATS]
+    return None if None in v else ",".join(str(int(x)) for x in v)
 
 def history(c, tour, rep):
     second = {"atp": "qual_chall", "wta": "qual_itf"}[tour]; raw = []; info = {}; cnt = collections.Counter(); names = {}
@@ -68,7 +73,7 @@ def history(c, tour, rep):
         rep["avec stats de service"] += sv[0] is not None
         rows.append((":".join(map(str, (tour, *u))), tour, str(d), r["tourney_name"], r["tourney_level"], int(main and r["tourney_level"] != "D"),
                      {"Carpet": "Hard", "": "Hard"}.get(r["surface"].capitalize(), r["surface"].capitalize()), r["round"], 5 if r["best_of"] == "5" else 3, w, l, sc, *games(sc),
-                     int("RET" in sc), fl(r["winner_rank"]), fl(r["loser_rank"]), fl(r["winner_rank_points"]), fl(r["loser_rank_points"]), *sv, fl(r["minutes"]), "archive"))
+                     int("RET" in sc), fl(r["winner_rank"]), fl(r["loser_rank"]), fl(r["winner_rank_points"]), fl(r["loser_rank_points"]), *sv, fl(r["minutes"]), "archive", raw_stats(r) if sv[0] else None))
     c.executemany(MATCH, rows)
 
 ALIAS = {"catherine mcnally": "caty mcnally", "abdullah shelbayh": "abedallah shelbayh"}
@@ -106,7 +111,7 @@ def recent(c, tour, rep):
         if r["date"] < "2026-06-09" and (w, l) in have: rep["récent déjà dans l'archive"] += 1; continue
         q = "Qualifying" in r["round"]; g = r["major"] == "1"
         rows.append((f"espn:{r['id']}", tour, r["date"], r["event"], "G" if g else "T", int(not q), espn_surface(r), "Q" if q else ROUND.get(r["round"], r["round"]),
-                     5 if tour == "atp" and g and not q else 3, w, l, r["score"], *games(r["score"]), int("RETIRED" in r["status"]), *(None,) * 7, "espn"))
+                     5 if tour == "atp" and g and not q else 3, w, l, r["score"], *games(r["score"]), int("RETIRED" in r["status"]), *(None,) * 7, "espn", None))
     n = c.execute("SELECT count(*) FROM matchs").fetchone()[0]; c.executemany(MATCH, rows)
     rep["matchs récents ajoutés"] = c.execute("SELECT count(*) FROM matchs").fetchone()[0] - n
     j = json.load(open(DATA / "espn" / f"{tour}_rankings.json")); c.execute("DELETE FROM classement WHERE tour=?", (tour,))

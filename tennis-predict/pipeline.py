@@ -10,5 +10,5 @@ def step(name, *a):
 if not (R / "data/atp/atp_matches_2026.csv").exists(): subprocess.run(["sh", "get_data.sh"], cwd=R, check=True)
 step("collecte", "fetch_espn.py"); step("base et contrôles", "db.py")
 pk = [R / "models" / f"{t}.pkl" for t in ("atp", "wta")]
-if "--entrainer" in sys.argv or any(not p.exists() or time.time() - p.stat().st_mtime > 7 * 86400 for p in pk): step("entraînement", "learn.py")
+if "--entrainer" in sys.argv or not list((R / "annees").glob("*.json")) or any(not p.exists() or not (R / "models" / f"avis_{p.stem}.json").exists() or time.time() - p.stat().st_mtime > 7 * 86400 for p in pk): step("entraînement", "learn.py")
 step("pronostics et page", "forecast.py")
