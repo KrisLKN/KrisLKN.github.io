@@ -20,18 +20,19 @@ jobs:
           if git ls-remote --exit-code --heads origin tennis-data; then
             git fetch --depth 1 origin tennis-data
             git -C "$GITHUB_WORKSPACE" archive FETCH_HEAD:etat | tar -x
+            git -C "$GITHUB_WORKSPACE" archive FETCH_HEAD annees 2>/dev/null | tar -x || true   # saisons passées, recalculées à chaque entraînement
           fi
       - uses: actions/cache@v4            # historique brut : téléchargé une seule fois
         with: {path: "tennis-predict/data/atp\ntennis-predict/data/wta", key: tennis-historique-2026-06}
       - uses: actions/cache/restore@v4
-        with: {path: "tennis-predict/models/*.pkl", key: "tennis-modele-${{ github.run_id }}", restore-keys: tennis-modele-}
+        with: {path: "tennis-predict/models/*.pkl", key: "tennis-modele2-${{ github.run_id }}", restore-keys: tennis-modele2-}
       - run: python3 pipeline.py          # réentraîne si le modèle a plus de 7 jours
       - uses: actions/cache/save@v4
-        with: {path: "tennis-predict/models/*.pkl", key: "tennis-modele-${{ github.run_id }}"}
+        with: {path: "tennis-predict/models/*.pkl", key: "tennis-modele2-${{ github.run_id }}"}
       - name: Publier sur la branche tennis-data (jamais sur main)
         run: |
           D=$(mktemp -d); mkdir -p $D/etat/data $D/etat/models
-          cp data.json $D/; cp -r data/espn data/journal.csv $D/etat/data/; cp models/*.json $D/etat/models/
+          cp data.json $D/; cp -r annees $D/; cp -r data/espn data/journal.csv $D/etat/data/; cp models/*.json $D/etat/models/
           URL=$(git remote get-url origin); AUTH=$(git config --get http.https://github.com/.extraheader || true)
           cd $D && git init -q -b tennis-data && git add -A
           git -c user.name=robot-tennis -c user.email=robot@users.noreply.github.com commit -q -m "Données du $(date -u +%FT%H:%MZ)"
