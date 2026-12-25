@@ -10,9 +10,13 @@ export const COLORS = [
   { name: 'orange', hex: '#ff7a00' },
   { name: 'bleu', hex: '#0a4fd0' },
 ];
+// Autres casse-têtes (puzzles.js) : repérés par leur nom, ou par leur nombre de cases.
+export const extra = new Map();
+const other = (state) => { for (const p of extra.values()) if (p.count === state.length) return p; };
+export const paletteOf = (state) => other(state)?.colors ?? COLORS;
 const AXIS = [1, 0, 2, 1, 0, 2];
 const SIGN = [1, 1, 1, -1, -1, -1];
-export const sizeOf = (state) => Math.round(Math.sqrt(state.length / 6));
+export const sizeOf = (state) => other(state)?.id ?? Math.round(Math.sqrt(state.length / 6));
 
 const PLACE = [
   (r, c, m) => [c, m, r], (r, c, m) => [m, -r, -c], (r, c, m) => [c, -r, m],
@@ -41,15 +45,16 @@ function quarter(v, a) {
   return out;
 }
 
-export const solved = (n = 3) => Array.from({ length: 6 * n * n }, (_, i) => Math.floor(i / (n * n)));
+export const solved = (n = 3) => extra.get(n)?.solved() ?? Array.from({ length: 6 * n * n }, (_, i) => Math.floor(i / (n * n)));
 export function blank(n = 3) {
+  if (extra.has(n)) return extra.get(n).blank();
   const s = Array(6 * n * n).fill(-1);
   if (n % 2) for (let f = 0; f < 6; f++) s[f * n * n + (n * n - 1) / 2] = f;
   return s;
 }
-export const isCentre = (n, i) => n % 2 === 1 && i % (n * n) === (n * n - 1) / 2;
+export const isCentre = (n, i) => !extra.has(n) && n % 2 === 1 && i % (n * n) === (n * n - 1) / 2;
 export function isSolved(s) {
-  const k = s.length / 6;
+  const k = s.length / (other(s)?.faces ?? 6);
   return s.every((c, i) => c >= 0 && c === s[Math.floor(i / k) * k]);
 }
 
@@ -65,6 +70,7 @@ export function moveMap(n, { axis, layers, q }) {
   return g.maps.get(key);
 }
 export function turn(state, move) {
+  if (move.p) return extra.get(move.p).turn(state, move);
   const map = moveMap(sizeOf(state), move), out = Array(state.length);
   for (let i = 0; i < map.length; i++) out[map[i]] = state[i];
   return out;
@@ -84,7 +90,7 @@ export function makeMove(base, times, n = 3) {
 }
 export const parseMove = (t, n = 3) => makeMove(t.replace(/(?<=\D)['2]+$/, ''), /\D2/.test(t) ? 2 : t.endsWith("'") ? -1 : 1, n);
 export const parse = (text, n = 3) => text.trim().split(/\s+/).filter(Boolean).map((t) => parseMove(t, n));
-export const inverse = (m, n = 3) => (m.base ? makeMove(m.base, m.times === 2 ? 2 : -m.times, n) : { ...m, q: -m.q });
+export const inverse = (m, n = 3) => (m.p ? extra.get(m.p).inverse(m) : m.base ? makeMove(m.base, m.times === 2 ? 2 : -m.times, n) : { ...m, q: -m.q });
 export const inverseAll = (list, n = 3) => [...list].reverse().map((m) => inverse(m, n));
 
 // Fusionne « U U » en « U2 », supprime « U U' ».
@@ -102,6 +108,7 @@ export function simplify(list, n = 3) {
 }
 
 export function randomScramble(n = 3, length = [0, 0, 11, 22, 40, 50, 60, 70][n]) {
+  if (extra.has(n)) return extra.get(n).scramble();
   const list = [], bases = [];
   for (const f of FACES) for (let d = 1; d <= Math.floor(n / 2); d++) bases.push(d > 1 ? d + f : f);
   while (list.length < length) {
@@ -122,7 +129,8 @@ const SLICE = {
   f: "les deux tranches de l'avant", b: "les deux tranches de l'arrière", x: 'tout le cube', y: 'tout le cube', z: 'tout le cube',
 };
 const FROM = { U: 'le haut', D: 'le bas', R: 'la droite', L: 'la gauche', F: "l'avant", B: "l'arrière" };
-export function describe({ base, times }) {
+export function describe({ base, times, p }) {
+  if (p) return extra.get(p).describe(base, times);
   const letter = base.at(-1), way = WAY[(LIKE[letter] || letter).toUpperCase()];
   const what = base.length > 1 ? `la tranche ${base[0]} depuis ${FROM[letter]}` : SLICE[letter] || way[0];
   return `Tourne ${what} ${times === 2 ? "d'un demi-tour" : way[times < 0 ? 2 : 1]}`;
@@ -192,6 +200,7 @@ export const toLetters = (state) => { const map = scheme(state); return state.ma
 
 // { ok, code, bad } — bad = cases des pièces impossibles ou en double
 export function check(state, cornersOnly = false) {
+  if (other(state)) return other(state).check(state);
   const n = sizeOf(state), set = pieces(n);
   if (!cornersOnly) {
     if (state.includes(-1)) return { ok: false, code: 'vide', bad: [] };

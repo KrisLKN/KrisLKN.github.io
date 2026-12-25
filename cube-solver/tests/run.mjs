@@ -64,7 +64,7 @@ for (const [set, want] of [['two', 16], ['f2l', 41], ['oll', 57], ['pll', 21]]) 
   test('affichage des temps', [format(9876), format(65432), format(Infinity), format(value({ t: 9999, p: 2 }))].join(' ') === '9,87 1:05,43 DNF 11,99');
 }
 warmUp();
-for (const [n, method, count] of [[2, '', COUNT], [3, 'quick', COUNT], [3, 'beginner', COUNT], [3, 'pro', COUNT], [4, '', COUNT / 5], [5, '', COUNT / 5], [6, '', COUNT / 10], [7, '', COUNT / 10]]) {
+for (const [n, method, count] of [[2, '', COUNT], [3, 'quick', COUNT], [3, 'beginner', COUNT], [3, 'pro', COUNT], ['pyraminx', '', COUNT], ['skewb', '', COUNT], ['megaminx', '', COUNT / 5], ...['beginner', 'pro', 'quick'].flatMap((m) => [[4, m, COUNT / 5], [5, m, COUNT / 5], [6, m, COUNT / 20], [7, m, COUNT / 20]])]) {
   let bad = 0, total = 0, most = 0, slow = 0, err = '';
   for (let k = 0; k < count; k++) {
     const s = S.run(S.solved(n), S.randomScramble(n)), t = performance.now();
@@ -72,7 +72,7 @@ for (const [n, method, count] of [[2, '', COUNT], [3, 'quick', COUNT], [3, 'begi
     try { const len = solveCube(s, method).reduce((a, x) => a + x.moves.length, 0); total += len; most = Math.max(most, len); } catch (e) { bad++; err = e.message; }
     slow = Math.max(slow, performance.now() - t);
   }
-  test(`${n}×${n} ${method}`, !bad, `${count} cubes, moyenne ${Math.round(total / count)}, max ${most} mouvements, ${Math.round(slow)} ms au plus ${err}`);
+  test(`${typeof n === 'string' ? n : `${n}×${n}`} ${method}`, !bad, `${count} cubes, moyenne ${Math.round(total / count)}, max ${most} mouvements, ${Math.round(slow)} ms au plus ${err}`);
 }
 const rnd = (a, b) => a + Math.random() * (b - a), lin = (v) => (v / 255) ** 2.2, un = (v) => 255 * Math.min(1, Math.max(0, v)) ** (1 / 2.2);
 for (const n of [2, 3, 4, 5]) for (const [light, warm, face, noise] of [['doux', 0.1, 0.1, 5], ['chaud', 0.35, 0.25, 8]]) {

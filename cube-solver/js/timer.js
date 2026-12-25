@@ -5,7 +5,7 @@ import { value, format, average, best } from './times.js';
 const $ = (id) => document.getElementById(id);
 const HOLD = 350; // durée d'appui choisie, en millisecondes
 
-export function createTimer({ store, showState, segmented, onSize }) {
+export function createTimer({ store, showState, sizes, onSize }) {
   const pad = $('timer-pad'), running = $('running'), face = running.firstElementChild;
   let n = 3, scramble = '', list = [], phase = 'idle', t0 = 0, wait = 0, lastStop = 0;
 
@@ -21,7 +21,6 @@ export function createTimer({ store, showState, segmented, onSize }) {
   }
   function draw() {
     const last = list.at(-1), show = (v) => (v === null ? '–' : format(v));
-    segmented('timer-sizes', [2, 3, 4, 5, 6, 7].map((k) => [k, `${k}×${k}`]), n, (k) => { onSize(k); open(k); });
     $('timer-scramble').textContent = scramble;
     $('timer-time').textContent = last ? format(value(last)) : '0,00';
     $('timer-help').textContent = { idle: 'Mélange ton cube, maintiens ici, puis relâche', held: 'Continue de maintenir…', ready: 'Relâche pour démarrer' }[phase] || '';
@@ -41,11 +40,14 @@ export function createTimer({ store, showState, segmented, onSize }) {
   }
   function open(size) {
     n = size;
+    $('timer-sizes').value = size;
     phase = 'idle';
     load(); mix(); draw();
     pad.focus({ preventScroll: true });
   }
 
+  $('timer-sizes').replaceChildren(...sizes.map(([k, name]) => new Option(name, k)));
+  $('timer-sizes').onchange = (e) => { const k = sizes[e.target.selectedIndex][0]; onSize(k); open(k); };
   function press() {
     if (phase !== 'idle' || performance.now() - lastStop < 400) return;
     phase = 'held';

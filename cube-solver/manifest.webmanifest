@@ -1,0 +1,16 @@
+{
+  "name": "Solveur de cube 3D",
+  "short_name": "Cube 3D",
+  "description": "Scanne, résous et apprends : cubes du 2×2 au 7×7, Pyraminx, Skewb et Megaminx.",
+  "lang": "fr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#ffffff",
+  "icons": [
+    { "src": "icons/192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

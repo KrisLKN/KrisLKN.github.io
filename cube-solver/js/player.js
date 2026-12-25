@@ -1,5 +1,5 @@
 // Lecteur : joue une suite d'étapes comme une vidéo (lecture, chapitres, barre, vitesse, export).
-import { COLORS, run, sizeOf, inverse, describe, from3, isSolved } from './cube-state.js';
+import { COLORS, run, turn, sizeOf, inverse, describe, from3, isSolved } from './cube-state.js';
 
 const $ = (id) => document.getElementById(id);
 const SPEEDS = [['Lent', 1000, 650], ['Normal', 520, 330], ['Rapide', 240, 60]];
@@ -40,7 +40,8 @@ export function createPlayer(cube, { onState, onClose, onNext }) {
     $('play-after').hidden = !(done && onNext && options.next);
     const s = cube.state;
     $('play-hold').textContent = options.hold && !at
-      ? n % 2 ? `Tiens ton cube centre ${COLORS[s[from3(n, 22)]].name} devant et centre ${COLORS[s[from3(n, 4)]].name} dessus.` : 'Tiens ton cube dans le même sens que celui affiché.'
+      ? typeof n === 'string' ? 'Tiens le tien dans le même sens que celui affiché.'
+      : n % 2 ? `Tiens ton cube centre ${COLORS[s[from3(n, 22)]].name} devant et centre ${COLORS[s[from3(n, 4)]].name} dessus.` : 'Tiens ton cube dans le même sens que celui affiché.'
       : '';
     const list = $('play-list'), i = at - step.from;
     [...list.children].forEach((b, j) => { b.className = j < i ? 'done' : ''; b.toggleAttribute('aria-current', j === i); });
@@ -48,6 +49,22 @@ export function createPlayer(cube, { onState, onClose, onNext }) {
     if (now) list.scrollTo({ left: now.offsetLeft - list.clientWidth / 2 + now.offsetWidth / 2, behavior: 'smooth' });
     if (!cube.busy) cube.hint(done ? null : moves[at]);
   }
+  /* Voix du téléphone ou de l'ordinateur */
+  const canSpeak = 'speechSynthesis' in window;
+  let voice = false;
+  function speak(text) {
+    if (!voice || recording) return Promise.resolve();
+    speechSynthesis.cancel();
+    return new Promise((done) => {
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = 'fr-FR';
+      u.rate = [0.95, 1.15, 1.5][speed];
+      u.onend = u.onerror = done;
+      setTimeout(done, 9000);
+      speechSynthesis.speak(u);
+    });
+  }
+  const sayNow = () => { if (at < moves.length) speak(describe(moves[at])); };
   async function advance(dir) {
     if (cube.busy || (dir > 0 ? at >= moves.length : at <= 0)) return;
     const mine = token;
@@ -68,20 +85,25 @@ export function createPlayer(cube, { onState, onClose, onNext }) {
     refresh();
   }
   async function play() {
-    if (playing) { playing = false; return refresh(); }
+    if (playing) { playing = false; if (canSpeak) speechSynthesis.cancel(); return refresh(); }
     if (cube.busy) return;
     if (at === moves.length) jump(0);
     playing = true;
     refresh();
     const mine = token;
+    let told = -1;
     while (playing && mine === token && at < moves.length) {
-      await new Promise((r) => setTimeout(r, SPEEDS[speed][2]));
+      const k = chapter();
+      if (told !== k) { told = k; if (steps.length > 1) await speak(steps[k].title); if (!playing || mine !== token) break; }
+      await speak(describe(moves[at]));
+      await new Promise((r) => setTimeout(r, voice ? 60 : SPEEDS[speed][2]));
       if (playing && mine === token) await advance(1);
     }
   }
   function close() {
     token++;
     playing = false;
+    if (canSpeak) speechSynthesis.cancel();
     recording?.cancel();
     cube.hint(null);
     onClose();
@@ -89,7 +111,7 @@ export function createPlayer(cube, { onState, onClose, onNext }) {
 
   /* Export vidéo : le cube et le texte sont redessinés sur une image, enregistrée en direct. */
   const type = typeof MediaRecorder === 'undefined' ? null : ['video/mp4;codecs=avc1.42E01E', 'video/mp4', 'video/webm;codecs=vp9', 'video/webm'].find((t) => MediaRecorder.isTypeSupported(t));
-  const canRecord = !!type && 'captureStream' in HTMLCanvasElement.prototype && !window.claude;
+  const canRecord = (!!type && 'captureStream' in HTMLCanvasElement.prototype || 'VideoEncoder' in window) && !window.claude;
   function wrap(g, text, x, y, width, line) {
     let row = '';
     for (const w of text.split(' ')) {
@@ -117,6 +139,56 @@ export function createPlayer(cube, { onState, onClose, onNext }) {
       g.fillStyle = '#d9dbe0'; g.fillRect(44, 1020, W - 88, 8);
       g.fillStyle = '#101114'; g.fillRect(44, 1020, ((W - 88) * at) / moves.length, 8);
     };
+    const deliver = (blob, ext) => {
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `${typeof n === 'string' ? n : `cube-${n}x${n}`}.${ext}`;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 60000);
+    };
+    // Voie rapide : chaque image est calculée puis encodée, sans attendre le temps réel.
+    const config = { codec: 'avc1.42E01F', width: W, height: H, bitrate: 4e6, framerate: 30 };
+    const quick = 'VideoEncoder' in window && (await VideoEncoder.isConfigSupported(config).catch(() => null))?.supported;
+    if (quick) {
+      const mine = token;
+      let cancelled = false, failed = null, frames = 0;
+      recording = { cancel() { cancelled = true; } };
+      const { Muxer, ArrayBufferTarget } = await import('../vendor/mp4-muxer.js');
+      const target = new ArrayBufferTarget(), muxer = new Muxer({ target, video: { codec: 'avc', width: W, height: H }, fastStart: 'in-memory' });
+      const encoder = new VideoEncoder({ output: (chunk, meta) => muxer.addVideoChunk(chunk, meta), error: (e) => { failed = e; } });
+      encoder.configure(config);
+      const shot = async (count = 1) => {
+        for (let i = 0; i < count && !cancelled && !failed; i++) {
+          const f = new VideoFrame(c, { timestamp: Math.round((frames * 1e6) / 30), duration: 33333 });
+          encoder.encode(f, { keyFrame: frames % 90 === 0 });
+          f.close();
+          frames++;
+          while (encoder.encodeQueueSize > 6 && !failed) await new Promise((r) => setTimeout(r, 4));
+          if (frames % 8 === 0) await new Promise((r) => setTimeout(r));
+        }
+      };
+      const total = moves.length, [, ms, pause] = SPEEDS[speed];
+      cube.busy = true;
+      for (; at < total && !cancelled && !failed && mine === token; at++) {
+        const m = moves[at], long = Math.abs(cube.angleOf(m)) > 2.2 ? 1.4 : 1, count = Math.max(3, Math.round((ms * long * 30) / 1000));
+        cube.hint(m); cube.render(); paint();
+        await shot(Math.max(1, Math.round((pause * 30) / 1000)));
+        for (let i = 1; i <= count && !cancelled; i++) { cube.pose(m, i / count); paint(); await shot(); }
+        cube.posed = null;
+        cube.setState(turn(cube.state, m));
+        $('play-export').textContent = `Arrêter (${Math.round((100 * (at + 1)) / total)} %)`;
+      }
+      if (!cancelled && !failed) { cube.hint(null); cube.render(); paint(); await shot(45); }
+      cube.busy = false;
+      cube.posed = null;
+      recording = null;
+      $('play-export').textContent = 'Enregistrer la vidéo';
+      if (!cancelled && !failed && mine === token) { await encoder.flush(); muxer.finalize(); deliver(new Blob([target.buffer], { type: 'video/mp4' }), 'mp4'); }
+      if (encoder.state !== 'closed') encoder.close();
+      if (mine === token) { cube.setState(stateAt(at)); onState?.(cube.state); refresh(); if (failed) $('play-note').textContent = "L'enregistrement a échoué. Réessaie."; }
+      return;
+    }
+    if (!type) return;
     const loop = () => { if (active) { cube.draw(); requestAnimationFrame(loop); } };
     cube.onFrame = paint;
     paint();
@@ -142,15 +214,13 @@ export function createPlayer(cube, { onState, onClose, onNext }) {
     $('play-export').textContent = 'Enregistrer la vidéo';
     if (cancelled || mine !== token) return;
     refresh();
-    const a = document.createElement('a');
-    a.href = URL.createObjectURL(new Blob(parts, { type }));
-    a.download = `cube-${n}x${n}.${type.includes('mp4') ? 'mp4' : 'webm'}`;
-    a.click();
-    setTimeout(() => URL.revokeObjectURL(a.href), 60000);
+    deliver(new Blob(parts, { type }), type.includes('mp4') ? 'mp4' : 'webm');
   }
 
-  $('play-next').onclick = () => { if (!recording) { playing = false; advance(1).then(() => {}); } };
-  $('play-prev').onclick = () => { if (!recording) { playing = false; advance(-1); } };
+  $('play-next').onclick = () => { if (!recording) { playing = false; advance(1).then(sayNow); } };
+  $('play-prev').onclick = () => { if (!recording) { playing = false; advance(-1).then(sayNow); } };
+  $('play-voice').hidden = !canSpeak;
+  $('play-voice').onclick = () => { voice = !voice; $('play-voice').textContent = `Voix : ${voice ? 'oui' : 'non'}`; voice ? sayNow() : speechSynthesis.cancel(); };
   $('play-toggle').onclick = () => !recording && play();
   $('play-bar').oninput = (e) => { const v = +e.target.value; cube.busy || recording ? (e.target.value = at) : jump(v); };
   $('play-chapter').onchange = (e) => { const k = +e.target.value; cube.busy || recording ? (e.target.value = chapter()) : jump(steps[k].from); };

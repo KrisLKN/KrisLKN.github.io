@@ -28,7 +28,7 @@ export function solve2(letters) {
 
 const tables = new Map();
 // Pour chaque orbite : tous les cycles de trois cases (a→b→c→a) et la suite de mouvements qui les produit.
-function cycles(n) {
+export function cycles(n) {
   if (tables.has(n)) return tables.get(n);
   const all = [];
   for (const f of FACES) for (let d = 1; d <= Math.floor(n / 2) + (n % 2 && 'RUF'.includes(f) ? 1 : 0); d++) all.push(d > 1 ? d + f : f);

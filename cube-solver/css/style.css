@@ -43,6 +43,10 @@ button { border: 0; background: none; padding: 0; cursor: pointer; touch-action:
 .seg button { flex: 1; min-height: 44px; border-radius: 10px; font-weight: 550; font-size: 15px; }
 .seg [aria-pressed=true] { background: var(--ink); color: #fff; }
 
+select { font: inherit; }
+#timer-sizes { min-height: 48px; padding: 0 12px; border: 0; border-radius: 12px; background: var(--wash); color: var(--ink); font-weight: 600; }
+.wrap { flex-wrap: wrap; gap: 0 16px; }
+
 /* Lecteur */
 #play-chapter { flex: 1; min-height: 44px; border: 0; background: none; font: 600 17px Onest, system-ui, sans-serif; color: var(--ink); padding: 0; opacity: 1; text-overflow: ellipsis; }
 #play-chapter:disabled { appearance: none; }
@@ -138,10 +142,13 @@ h3 { margin: 0; }
 #scan h2 { font-size: 34px; }
 #scan-frame { position: relative; aspect-ratio: 1; background: #16171b; color: #fff; border-radius: 6px; overflow: hidden; touch-action: none; border-top: 12px solid var(--up); box-shadow: 0 0 0 2px var(--ink); }
 #scan-frame video, #scan-frame canvas { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-#scan-frame.mirror video, #scan-frame.mirror #scan-dots { transform: scaleX(-1); }
+#scan-frame.mirror video { transform: scaleX(-1); }
 #scan-off { position: absolute; inset: 0; display: grid; place-content: center; padding: 28px; text-align: center; }
 #scan-dots { position: absolute; inset: 12%; display: grid; grid-template: repeat(var(--n), 1fr) / repeat(var(--n), 1fr); pointer-events: none; }
 #scan-dots i { border: 2px solid #fff; outline: 1px solid rgb(0 0 0 / .55); margin: 3%; border-radius: 10px; background-clip: content-box !important; padding: 30%; }
+#scan-auto { justify-self: start; min-height: 36px; }
+#scan-dots.found i { border-color: #00e06c; }
+#scan.taken #scan-frame { box-shadow: 0 0 0 6px #fff; }
 #scan-strip { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; }
 #scan-strip button { aspect-ratio: 1; display: grid; grid-template: repeat(var(--n), 1fr) / repeat(var(--n), 1fr); gap: 1px; padding: 4px; background: var(--ink); border-radius: 8px; }
 #scan-strip i { background: #3a3d45; border-radius: 2px; }
