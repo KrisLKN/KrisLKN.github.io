@@ -1,9 +1,9 @@
 // Les muscles suivis, et la zone que chacun occupe sur le corps au repos (peinte sur le maillage).
 export const MUSCLES = {
   pectoraux: { nom: 'Pectoraux', vue: 'face', role: 'Ramènent les bras vers l’avant et vers l’intérieur : pousser, serrer.' },
-  epaulesAv: { nom: 'Épaules, avant', vue: 'face', role: 'Lèvent les bras devant et aident à pousser.' },
-  epaulesLat: { nom: 'Épaules, côté', vue: 'face', role: 'Écartent les bras sur les côtés. Elles donnent la largeur des épaules.' },
-  epaulesArr: { nom: 'Épaules, arrière', vue: 'dos', role: 'Ramènent les bras vers l’arrière et stabilisent l’épaule.' },
+  epaulesAv: { nom: 'Avant des épaules', vue: 'face', role: 'Lèvent les bras devant et aident à pousser.' },
+  epaulesLat: { nom: 'Côté des épaules', vue: 'face', role: 'Écartent les bras sur les côtés. Elles donnent la largeur des épaules.' },
+  epaulesArr: { nom: 'Arrière des épaules', vue: 'dos', role: 'Ramènent les bras vers l’arrière et stabilisent l’épaule.' },
   biceps: { nom: 'Biceps', vue: 'face', role: 'Plient le coude et tournent la paume vers le haut.' },
   triceps: { nom: 'Triceps', vue: 'dos', role: 'Tendent le coude. Ils forment la plus grande partie du bras.' },
   avantbras: { nom: 'Avant-bras', vue: 'face', role: 'Serrent la main et contrôlent le poignet.' },

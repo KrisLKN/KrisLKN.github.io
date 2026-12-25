@@ -3,6 +3,7 @@ import * as T from '../vendor/three.js';
 import { charger, Corps } from './corps.js';
 import { MOUVEMENTS, poseA } from './mouvements.js';
 import { fabriquer } from './decor.js';
+import { versPose, imageA } from './film.js';
 
 const V = (x, y, z) => new T.Vector3(x, y, z), RAD = Math.PI / 180;
 const calme = matchMedia('(prefers-reduced-motion: reduce)');
@@ -123,6 +124,7 @@ export class Scene {
   seul() {
     this.ruban(null);
     this.decor?.groupe.removeFromParent(); this.decor = null; this.mvt = null;
+    this.decor2?.groupe.removeFromParent(); this.decor2 = null; this.mvt2 = null; this.film = null;
     if (this.autre) { this.autre.objet.visible = false; this.ombre2.visible = false; }
     this.corps.objet.position.x = 0;
   }
@@ -144,6 +146,13 @@ export class Scene {
   exercice(e, { viser = true } = {}) {
     this.seul();
     this.metre.visible = false;
+    if (e.mvt === 'film') {
+      // Exercice filmé : on rejoue les points enregistrés.
+      this.film = e; this.cycle = (e.temps || 3) * (e.aller ? 2 : 1); this.large = 1; this.t = 0; this.mvt = { film: true }; this.decor = fabriquer([]);
+      this.ombre.visible = true; this.poserMvt();
+      if (viser) this.viser({ az: 35, el: 8, d: 4.1, cible: [0, 0.82, 0] });
+      return this.jouer();
+    }
     const m = (this.mvt = MOUVEMENTS[e.mvt](this.corps.D, e.opt || {}));
     this.decor = fabriquer(m.decor);
     this.monde.add(this.decor.groupe);
@@ -156,11 +165,27 @@ export class Scene {
     if (viser) this.viser({ az: m.vue[0], el: m.vue[1], d: d * 1.12, cible: m.cible || [0, cy, 0] });
     if (calme.matches) { this.t = 0.5; this.poserMvt(); this.dessiner(); } else this.jouer();
   }
+  // Duel : le même exercice, avec le corps d'une autre date à côté.
+  duel(e, mesures, sexe) {
+    this.exercice(e, { viser: false });
+    if (this.film) return;
+    const b = this.second(), large = (this.mvt.decor || []).some(([n]) => ['barre', 'barreHanches', 'poulies'].includes(n)) ? 1.3 : (this.mvt.decor || []).some(([n]) => ['barreFixe', 'banc', 'tapis'].includes(n)) ? 0.95 : 0.7;
+    b.ajuster(sexe, mesures); b.colorer({});
+    this.mvt2 = MOUVEMENTS[e.mvt](b.D, e.opt || {});
+    this.decor2 = fabriquer(this.mvt2.decor);
+    this.monde.add(this.decor2.groupe);
+    this.corps.objet.position.x = this.decor.groupe.position.x = large; b.objet.position.x = this.decor2.groupe.position.x = -large;
+    this.ombre2.visible = this.ombre.visible;
+    this.large = large > 1 ? 2.9 : 0.55 + large * 1.35;
+    this.poserMvt();
+    this.viser({ az: 10, el: 10, d: this.mvt.cadre[1] * 1.15, cible: [large > 1 ? 0.2 : 0, this.mvt.cadre[0], 0] });
+  }
   poserMvt() {
-    const e = this.corps.poser(poseA(this.mvt, this.t));
+    const e = this.corps.poser(this.film ? versPose(imageA(this.film.images, this.t, this.film.aller), this.corps, this.film.debout !== false) : poseA(this.mvt, this.t));
     this.decor.suivre(e);
+    if (this.mvt2) { const f = this.autre.poser(poseA(this.mvt2, this.t)); this.decor2.suivre(f); const c = f.W.bassin.clone().add(f.W['pied.L']).add(f.W['pied.R']).multiplyScalar(1 / 3); this.ombre2.position.set(c.x + this.autre.objet.position.x, 0.002, c.z); }
     const b = e.W.bassin.clone().add(e.W['pied.L']).add(e.W['pied.R']).multiplyScalar(1 / 3);
-    this.ombre.position.set(b.x, 0.002, b.z);
+    this.ombre.position.set(b.x + this.corps.objet.position.x, 0.002, b.z);
   }
   jouer(images) {
     this.lecture = true;

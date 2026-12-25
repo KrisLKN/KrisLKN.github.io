@@ -13,4 +13,4 @@ test('fiche complète', EXERCICES.every((e) => e.pose.length && e.fait.length &&
 test('variantes existantes', EXERCICES.every((e) => (e.var || []).every((v) => PAR_ID[v] && v !== e.id)), EXERCICES.flatMap((e) => (e.var || []).filter((v) => !PAR_ID[v])).join());
 test('au moins un exercice par muscle ciblé', NOMS.every((m) => EXERCICES.some((e) => e.p.includes(m))), NOMS.filter((m) => !EXERCICES.some((e) => e.p.includes(m))).join());
 export { test, ko };
-if (process.argv[1].endsWith('verifier.mjs')) { for (const f of ['./calculs.mjs', './compteur.mjs']) (await import(f)).default(test); process.exit(ko ? 1 : 0); }
+if (process.argv[1].endsWith('verifier.mjs')) { for (const f of ['./calculs.mjs', './compteur.mjs', './moteur.mjs']) (await import(f)).default(test); process.exit(ko ? 1 : 0); }

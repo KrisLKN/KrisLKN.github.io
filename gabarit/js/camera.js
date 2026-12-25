@@ -1,15 +1,23 @@
 // Caméra : compte les répétitions, mesure, corrige à la voix et rejoue le geste en 3D.
-import * as T from '../vendor/three.js';
 import { h, nombre, dire, bip, dateTexte } from './dom.js';
+import { versPose as pose3d, imageA, boucler } from './film.js';
+import { MUSCLES, NOMS } from './muscles.js';
 import { D, sauver } from './donnees.js';
-import { PAR_ID } from './exercices.js';
+import { PAR_ID, MATERIEL, ZONES, inscrire } from './exercices.js';
 import { MOUV, Compteur, texteConseil, reechantillonner } from './compteur.js';
 
+const versPose = (p, c) => pose3d(p, c, !['pompes', 'traction', 'fente'].includes(cle));
+const POUR = { squat: 'squat', goblet: 'squat', 'squat-barre': 'squat', 'squat-sumo': 'squat', pompes: 'pompes', 'pompes-serrees': 'pompes', fente: 'fente', bulgare: 'fente', 'curl-marteau': 'curl', 'curl-barre': 'curl', 'developpe-epaules': 'developpe', militaire: 'developpe', laterales: 'laterale', 'souleve-roumain': 'roumain', tractions: 'traction', 'tractions-supination': 'traction' };
+// Exercice de la base -> réglage de la caméra, s'il existe.
+export const cleCamera = (id) => POUR[id];
+let suite = null, exo = null;
 let ctx, flux = null, modele = null, actif = false, C = null, cle = 'squat', video, trace, session = 0;
 const LIENS = [[11, 12], [11, 13], [13, 15], [12, 14], [14, 16], [11, 23], [12, 24], [23, 24], [23, 25], [25, 27], [24, 26], [26, 28], [27, 31], [28, 32]];
 
-export function vueCamera(c) {
+export function vueCamera(c, arg) {
   ctx = c;
+  suite = arg?.fini || null; exo = arg?.ex || null;
+  if (exo && POUR[exo]) cle = POUR[exo];
   ctx.corpsActuel();
   accueil();
 }
@@ -22,12 +30,12 @@ function charger() {
     document.head.append(s);
   }).catch((e) => { modele = null; throw e; }));
 }
-function montrerExo() { const e = PAR_ID[MOUV[cle].ex]; ctx.couleursExercice(e); ctx.scene.vitesse = 1; ctx.scene.exercice(e); }
+function montrerExo() { const e = PAR_ID[exo && POUR[exo] === cle ? exo : MOUV[cle].ex]; ctx.couleursExercice(e); ctx.scene.vitesse = 1; ctx.scene.exercice(e); }
 function accueil() {
   montrerExo();
   const m = MOUV[cle], ref = D.refs[cle];
-  ctx.afficher(h('h1', 'Caméra'), h('p.note', 'Pose ton téléphone, recule, et fais ton exercice. Le site compte, mesure et te parle. L’image reste sur ton appareil : rien n’est envoyé ni enregistré.'),
-    h('label', 'Exercice', h('select', { onchange: (e) => { cle = e.target.value; accueil(); } }, Object.entries(MOUV).map(([k, x]) => { const o = h('option', { value: k }, x.nom); o.selected = k === cle; return o; }))),
+  ctx.afficher(h('div.entre', [h('h1', 'Me filmer'), h('button.lien', { onclick: () => quitter() }, 'Retour')]), h('p.note', 'Pose ton téléphone, recule, et fais ton exercice. Le site compte, mesure et te parle. L’image reste sur ton appareil : rien n’est envoyé ni enregistré.'),
+    suite ? null : h('label', 'Exercice', h('select', { onchange: (e) => { cle = e.target.value; accueil(); } }, Object.entries(MOUV).map(([k, x]) => { const o = h('option', { value: k }, x.nom); o.selected = k === cle; return o; }))),
     h('p', h('b', 'Placement : '), m.cadre), h('button.btn.fort', { onclick: lancer }, 'Ouvrir la caméra'),
     ref ? h('div.entre', h('p.note', `Référence enregistrée le ${dateTexte(ref.d)}.`), h('button.lien', { onclick: () => { delete D.refs[cle]; sauver('refs'); accueil(); } }, 'Effacer')) : h('p.note', 'Après une série, tu peux garder ta meilleure répétition comme référence : les suivantes lui seront comparées.'),
     h('p.note.petit', 'Les angles sont estimés à partir de l’image. Ils aident à repérer un changement, ils ne remplacent pas l’œil d’un coach.'));
@@ -77,6 +85,8 @@ function dessiner(l) {
   g.fillStyle = '#14151a';
   for (const i of new Set(LIENS.flat())) if (ok(i)) { g.beginPath(); g.arc(l[i].x * w, l[i].y * hh, w / 110, 0, 7); g.fill(); }
 }
+// Retour à l'endroit d'où l'on venait : la séance en cours, la fiche, ou le catalogue.
+function quitter(n) { const f = suite; suite = null; ctx.legende(); ctx.outils(); ctx.scene.seul(); if (f) f(n); else ctx.aller('exercices'); }
 function finir() {
   const reps = C?.reps || [];
   fermerCamera();
@@ -85,15 +95,6 @@ function finir() {
 }
 
 /* Résultat et relecture 3D */
-const V = (p) => new T.Vector3(p[0], -p[1], -p[2]);
-// Points filmés -> pose du corps 3D
-export function versPose(pts, corps, debout = !['pompes', 'traction', 'fente'].includes(cle)) {
-  const P = (i) => V(pts[i]), base = (g, d, haut) => { const x = P(g).sub(P(d)).normalize(), y = haut.clone().addScaledVector(x, -haut.dot(x)).normalize(); return new T.Quaternion().setFromRotationMatrix(new T.Matrix4().makeBasis(x, y, x.clone().cross(y))); };
-  const hanches = P(23).add(P(24)).multiplyScalar(0.5), epaules = P(11).add(P(12)).multiplyScalar(0.5), haut = epaules.clone().sub(hanches).normalize(), dir = (a, b) => P(b).sub(P(a)).normalize();
-  const jambe = (h1, g, c, t, o, m) => { const d = dir(t, o), r = { u: dir(h1, g), f: dir(g, c) }; if (pts[o][3] > 0.5 && pts[t][3] > 0.5) r.pied = [debout ? 0 : (-Math.asin(Math.max(-1, Math.min(1, d.y))) * 180) / Math.PI, (Math.atan2(d.x, d.z) * 180 * m) / Math.PI]; return r; };
-  const sol = Math.min(...[27, 28, 31, 32, 15, 16].map((i) => P(i).y)), lj = P(23).distanceTo(P(25)) + P(25).distanceTo(P(27)), k = corps.D.jambe / (lj || 0.8);
-  return { ancre: 'bassin', lieu: [0, Math.max(0.1, (hanches.y - sol) * k + 0.05), 0], qBassin: base(23, 24, haut), qThorax: base(11, 12, haut), tete: [0, 0, 0], bras: { u: dir(11, 13), f: dir(13, 15), prono: 90, R: { u: dir(12, 14), f: dir(14, 16), prono: 90 } }, jambes: { ...jambe(23, 25, 27, 29, 31, 1), R: jambe(24, 26, 28, 30, 32, -1) } };
-}
 function rejouer(mienne, ref) {
   const s = ctx.scene, corps = s.corps;
   s.repos({ metre: false, viser: false });
@@ -129,6 +130,61 @@ function resultat(reps, i) {
     h('p', `Angle le plus fermé : ${Math.round(r.min)}°. Amplitude : ${Math.round(r.ampli)}°. ${nombre(r.aller)} s, puis ${nombre(r.retour)} s.`), courbes(mienne, ref?.images),
     ref ? h('p.note', `En jaune, ta référence. Écart d’amplitude : ${Math.round(r.ampli - ref.ampli)}°. Écart de durée : ${nombre(r.aller + r.retour - ref.duree)} s.`) : null,
     h('button.btn', { onclick: () => { D.refs[cle] = { d: Date.now(), ampli: r.ampli, duree: r.aller + r.retour, images: mienne }; sauver('refs'); resultat(reps, i); } }, 'Garder comme référence'),
-    h('button.btn.fort', { onclick: () => { const e = m.ex; D.journal.push({ d: Date.now(), nom: `Caméra : ${m.nom}`, duree: Math.round(reps.reduce((a, x) => a + x.aller + x.retour, 0)), items: [{ ex: e, sets: [{ reps: reps.length }] }] }); sauver('journal'); ctx.aller('corps'); } }, 'Noter cette série'),
+    suite && exo ? h('button.btn.fort', { onclick: () => quitter(reps.length) }, `Reprendre avec ${reps.length} répétitions`) : null,
+    h(suite ? 'button.btn' : 'button.btn.fort', { hidden: !!D.encours, onclick: () => { const e = exo && POUR[exo] === cle ? exo : m.ex; D.journal.push({ d: Date.now(), nom: `Caméra : ${m.nom}`, duree: Math.round(reps.reduce((a, x) => a + x.aller + x.retour, 0)), items: [{ ex: e, sets: [{ reps: reps.length }] }] }); sauver('journal'); ctx.aller('corps'); } }, 'Noter cette série'),
     h('button.btn', { onclick: () => { ctx.legende(); ctx.outils(); ctx.scene.seul(); accueil(); } }, 'Nouvelle série'));
+}
+
+/* ---- Mon exercice filmé, transformé en animation 3D ---- */
+export function filmerPerso(c) {
+  ctx = c; suite = null; exo = null;
+  ctx.legende(); ctx.outils(); ctx.scene.surMuscle = null; ctx.scene.corps.colorer({}); ctx.scene.repos({ az: 22 });
+  ctx.afficher(h('div.entre', [h('h1', 'Filmer mon exercice'), h('button.lien', { onclick: () => ctx.aller('exercices') }, 'Retour')]), h('p', 'Fais ton mouvement devant la caméra. Gabarit en tire une animation 3D, que tu retrouves ensuite dans tes exercices et tes séances.'),
+    h('ol.etapesTexte', ['Pose le téléphone à 2 ou 3 mètres, corps entier visible.', 'Lance la prise : tu as 5 secondes pour te placer.', 'Fais 2 ou 3 répétitions lentes. La prise dure 10 secondes.'].map((t) => h('li', t))),
+    h('p.note', 'Seule la position de tes articulations est gardée, pas la vidéo.'), h('button.btn.fort', { onclick: prise }, 'Lancer la prise'));
+}
+async function prise() {
+  const moi = ++session, message = h('p', { role: 'status' }, 'Ouverture de la caméra…'), compte = h('b', { hidden: true }, ''), info = h('h2', { role: 'status' }, '');
+  document.querySelector('.app').classList.add('filme');
+  video = h('video', { playsinline: true, muted: true }); video.muted = true; trace = h('canvas');
+  const film = h('div.film', video, trace, message, compte);
+  ctx.afficher(film, h('div.entre', info, h('button.lien', { onclick: () => { fermerCamera(); filmerPerso(ctx); } }, 'Annuler')));
+  try { const f = await navigator.mediaDevices.getUserMedia({ audio: false, video: { facingMode: 'user', width: { ideal: 640 }, height: { ideal: 480 } } }); if (moi !== session) return f.getTracks().forEach((t) => t.stop()); flux = f; video.srcObject = f; film.classList.add('miroir'); await video.play().catch(() => {}); } catch (e) { if (moi === session) message.textContent = e?.name === 'NotAllowedError' ? 'La caméra n’est pas autorisée. Autorise-la dans les réglages du navigateur, puis réessaie.' : 'Aucune caméra disponible sur cet appareil.'; return; }
+  message.textContent = 'Chargement de la détection de posture…';
+  let m; try { m = await charger(); } catch { if (moi === session) message.textContent = 'La détection n’a pas pu se charger. Vérifie ta connexion.'; return; }
+  if (moi !== session) return;
+  message.hidden = true; compte.hidden = false; actif = true;
+  const DUREE = 10, images = []; let vu = 0, t0 = 0, der = 0, dit = null;
+  m.onResults((r) => {
+    if (moi !== session || !actif) return;
+    dessiner(r.poseLandmarks);
+    const now = performance.now() / 1000, w = r.poseWorldLandmarks;
+    if (!t0) { if (!w) { info.textContent = 'Place-toi devant la caméra.'; return; } if (!vu) { vu = now; dire('Je te vois. Place-toi.'); } const n = Math.ceil(5 - (now - vu)); if (n !== dit && n > 0) { dit = n; compte.textContent = n; if (n <= 3) bip(660, 90); } info.textContent = 'Place-toi…'; if (n <= 0) { t0 = now; bip(1040, 260); dire('C’est parti'); } return; }
+    const t = now - t0;
+    compte.textContent = Math.max(0, Math.ceil(DUREE - t)); info.textContent = 'Fais ton mouvement';
+    if (w) images.push({ t, s: 0, pts: w.map((p) => [p.x, p.y, p.z, p.visibility ?? 1]) });
+    if (t >= DUREE) { bip(520, 320); fermerCamera(); fiche(images); }
+  });
+  const boucle = async () => { if (moi !== session || !actif) return; if (video.readyState >= 2 && !document.hidden && video.currentTime !== der) { der = video.currentTime; try { await m.send({ image: video }); } catch (e) { console.error(e); } } requestAnimationFrame(boucle); };
+  boucle();
+}
+function fiche(images) {
+  const rate = (t) => ctx.afficher(h('h1', 'Prise à refaire'), h('p', t), h('button.btn.fort', { onclick: prise }, 'Recommencer'), h('button.btn', { onclick: () => ctx.aller('exercices') }, 'Annuler'));
+  if (images.length < 15) return rate('Je ne t’ai pas assez vu. Recule et vérifie que ton corps entier est dans l’image.');
+  const b = boucler(images);
+  if (b.ampli < 0.05) return rate('Je n’ai presque pas vu de mouvement. Refais la prise avec des gestes plus amples.');
+  const im = reechantillonner(b.images, 40), x = { id: 'perso-' + Date.now().toString(36), nom: '', zone: 'corps', mat: ['aucun'], p: [], images: im.map((i) => i.pts), temps: Math.max(1, im.at(-1).t), aller: b.aller, debout: Math.min(...im.map((i) => -(i.pts[11][1] + i.pts[12][1]) / 2)) > 0.25 };
+  const montrer = () => { ctx.scene.corps.colorer(Object.fromEntries(x.p.map((m) => [m, '#cf2e3a']))); };
+  ctx.scene.exercice({ ...x, mvt: 'film' });
+  const err = h('p.alerte', { hidden: true }), puces = (l, a, f) => h('div.puces.plis', l.map(([k, t]) => h('button', { 'aria-pressed': String(a.includes(k)), onclick: (e) => { f(k); e.target.setAttribute('aria-pressed', String(a.includes(k))); } }, t))), bascule = (l, k) => { const i = l.indexOf(k); if (i < 0) l.push(k); else l.splice(i, 1); };
+  ctx.afficher(h('h1', 'Ton exercice en 3D'), h('p.note', 'Fais tourner le corps pour vérifier. Si le geste ne te convient pas, refais la prise.'), h('label', 'Nom', h('input', { type: 'text', maxlength: 50, placeholder: 'Rowing landmine', oninput: (e) => { x.nom = e.target.value; } })),
+    h('h3', 'Muscles ciblés'), puces(NOMS.map((m) => [m, MUSCLES[m].nom]), x.p, (k) => { bascule(x.p, k); montrer(); }), h('h3', 'Matériel'), puces(Object.entries(MATERIEL), x.mat, (k) => { bascule(x.mat, k); }),
+    h('label', 'Zone', h('select', { onchange: (e) => { x.zone = e.target.value; } }, Object.entries(ZONES).filter(([k]) => k !== 'mobilite').reverse().map(([k, t]) => { const o = h('option', { value: k }, t); o.selected = k === 'corps'; return o; }))), err,
+    h('button.btn.fort', { onclick: () => { x.nom = x.nom.trim(); if (!x.nom || !x.p.length) { err.hidden = false; err.textContent = !x.nom ? 'Donne un nom à ton exercice.' : 'Choisis au moins un muscle.'; return; } if (x.mat.length > 1) x.mat = x.mat.filter((m) => m !== 'aucun'); if (!x.mat.length) x.mat = ['aucun']; x.vignette = vignette(); D.perso.push(x); if (!sauver('perso')) { D.perso.pop(); err.hidden = false; err.textContent = 'Le stockage du navigateur est plein : supprime un ancien exercice filmé.'; return; } inscrire(x); ctx.ficheExercice(x.id, 'exercices'); } }, 'Enregistrer l’exercice'), h('button.btn', { onclick: prise }, 'Refaire la prise'));
+}
+function vignette() {
+  const s = ctx.scene; s.t = 0.3; s.poserMvt(); s.image();
+  const c = document.createElement('canvas'), g = c.getContext('2d'), k = s.canvas, n = Math.min(k.width, k.height);
+  c.width = c.height = 160; g.fillStyle = '#efeff0'; g.fillRect(0, 0, 160, 160); g.imageSmoothingQuality = 'high'; g.drawImage(k, (k.width - n) / 2, (k.height - n) / 2, n, n, 0, 0, 160, 160);
+  return c.toDataURL('image/webp', 0.8);
 }
