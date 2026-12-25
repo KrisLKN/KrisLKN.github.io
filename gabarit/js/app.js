@@ -8,6 +8,10 @@ import { etatMuscle, charge as chargeable } from './moteur.js';
 import { vueJour, vuePlan, demarrage, fatigueNow } from './aujourdhui.js';
 import { arreterSuivi } from './cardio.js';
 import { vueRepas, fermerScan } from './repas.js';
+import { vueCompte } from './compte.js';
+import { vueCourriel } from './courriel.js';
+import { actif, deconnecter, reste } from './coffre.js';
+import { pastille } from './identite.js';
 import { vueSeances } from './seances.js';
 import { vueSuivi } from './suivi.js';
 import { vueCamera, fermerCamera, cleCamera, filmerPerso } from './camera.js';
@@ -80,6 +84,9 @@ const piege = () => { if (!garderPile) { garderPile = true; history.pushState({ 
 addEventListener('popstate', () => { if (!garderPile) return; garderPile = false; if (reculer()) piege(); else history.back(); });
 addEventListener('pointerup', piege);
 
+// Pastille du profil, en haut à gauche de l'écran du jour.
+function avatar() { const c = actif(), b = $('avatar'); b.hidden = route !== 'jour' || !c; if (c) { b.replaceChildren(pastille(c)); b.setAttribute('aria-label', `Mon compte, ${c.nom}`); b.onclick = () => aller('compte'); } }
+
 /* Navigation */
 const ONGLETS = [['jour', 'Aujourd’hui', 'M4 6h16v14H4zM4 10h16M8 3v4M16 3v4M8.5 15l2.3 2.3 4.7-4.8'], ['plan', 'Programme', 'M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01'], ['exercices', 'Exercices', 'M3 9v6M6 6.5v11M6 12h12M18 6.5v11M21 9v6'], ['corps', 'Corps', 'M12 3.2a2.3 2.3 0 100 4.6 2.3 2.3 0 000-4.6zM5 11c4-1.6 10-1.6 14 0M9 10.6V15l-1.4 6M15 10.6V15l1.4 6M9 15h6'], ['suivi', 'Suivi', 'M4 19V5M4 19h16M7.5 15l3.5-4.5 3 2.5 5-7']];
 $('onglets').replaceChildren(...ONGLETS.map(([k, t, icone]) => { const b = h('button', { 'data-k': k, onclick: () => aller(k) }, h('span', t)); b.insertAdjacentHTML('afterbegin', `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${icone}"/></svg>`); return b; }));
@@ -88,13 +95,13 @@ function aller(k, arg) {
   if (route === 'exercices' && !arg && k !== 'exercices') retour = null;
   route = k;
   mode({ corps: 'grand', jour: 'jour', plan: 'jour' }[k]);
-  for (const b of $('onglets').children) b.toggleAttribute('aria-current', b.dataset.k === ({ camera: 'exercices', repas: 'jour' }[k] || k));
-  outils(); legende(); fermer();
+  for (const b of $('onglets').children) b.toggleAttribute('aria-current', b.dataset.k === ({ camera: 'exercices', repas: 'jour', compte: 'jour', courriel: 'suivi' }[k] || k));
+  outils(); legende(); fermer(); avatar();
   scene.surMuscle = null;
   scene.corps.objet.visible = true;
   scene.corps.objet.position.x = 0;
   try { history.replaceState(history.state, '', '#' + k); } catch {}
-  ({ jour: vueJour, plan: arg === 'seances' ? vueSeances : vuePlan, corps: vueCorps, exercices: vueExercices, suivi: vueSuivi, camera: vueCamera, repas: vueRepas })[k](ctx, arg);
+  ({ jour: vueJour, plan: arg === 'seances' ? vueSeances : vuePlan, corps: vueCorps, exercices: vueExercices, suivi: vueSuivi, camera: vueCamera, repas: vueRepas, compte: vueCompte, courriel: vueCourriel })[k](ctx, arg);
 }
 
 /* Corps : ce qui a été travaillé cette semaine */
@@ -218,7 +225,9 @@ scene.demarrer().then(() => {
   if (D.encours) aller('jour'); else if (k === 'repas' || k === 'scan') aller('repas', k === 'scan' ? 'scan' : undefined); else if (neuf) demarrage(ctx); else aller(ONGLETS.some(([o]) => o === k) ? k : 'jour');
 }).catch((e) => { console.error(e); $('charge').textContent = 'Le corps en 3D ne s’est pas chargé. Vérifie ta connexion, puis recharge la page.'; });
 addEventListener('hashchange', () => { const k = location.hash.slice(1); if (scene.corps && k !== route && ONGLETS.some(([o]) => o === k)) aller(k); else if (scene.corps && k === 'scan') aller('repas', 'scan'); });
-if ('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js').catch(() => {});
+// Profil avec code : se verrouille après 30 minutes en arrière-plan, sauf séance en cours (choix).
+let cache = 0;
+document.addEventListener('visibilitychange', () => { if (document.hidden) cache = Date.now(); else if (cache && Date.now() - cache > 18e5 && actif()?.code && !reste() && !D.encours) deconnecter(); });
 // Demande au navigateur de ne pas effacer les données quand la place manque.
 navigator.storage?.persist?.().catch(() => {});
 window.gabarit = { ctx, D, garde };

@@ -221,3 +221,24 @@ button, #onglets { user-select: none; -webkit-user-select: none; -webkit-touch-c
 .repasJour { display: flex; align-items: center; gap: 12px; } .repasJour .rang { flex: 1; border: 0; } .repasJour .btn { flex: none; min-height: 44px; }
 .bilanRepas .geant, #feuille .geant { font-size: 64px; }
 label .ligne > .btn { flex: none; min-height: 48px; }
+
+/* Profils et connexion */
+#entree { height: 100%; overflow-y: auto; display: grid; grid-template-rows: auto 1fr; }
+.marque { background: var(--jaune); padding: calc(26px + env(safe-area-inset-top, 0px)) var(--d) 18px var(--g); position: relative; overflow: hidden; min-height: 24dvh; display: flex; align-items: flex-end; }
+.marque::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 58px; background: repeating-linear-gradient(90deg, var(--encre) 0 2px, transparent 2px 70px) 18px 0 / 100% 58px no-repeat, repeating-linear-gradient(90deg, var(--encre) 0 2px, transparent 2px 14px) 18px 0 / 100% 26px no-repeat; }
+.marque span { font-size: clamp(52px, 17vw, 84px); font-weight: 800; font-stretch: 121%; letter-spacing: -.045em; line-height: .9; }
+.boite { padding: 24px var(--d) calc(28px + var(--bas)) var(--g); display: grid; gap: 16px; align-content: start; width: 100%; max-width: 560px; }
+#entree form, .panneau form, .pile { display: grid; gap: 16px; } .liens { display: flex; flex-wrap: wrap; gap: 4px 22px; }
+input[type=password] { min-height: 48px; width: 100%; padding: 0 12px; border: 1.5px solid var(--encre); border-radius: 8px; background: var(--fond); font-size: 16px; }
+.pastille { width: 44px; height: 44px; border-radius: 50%; display: grid; place-content: center; font-weight: 750; font-size: 19px; color: #14151a; flex: none; border: 1.5px solid var(--encre); } .pastille.grande { width: 64px; height: 64px; font-size: 27px; }
+.qui { display: flex; align-items: center; gap: 14px; } #avatar { position: absolute; left: var(--g); top: calc(10px + env(safe-area-inset-top, 0px)); } .rang .pastille { display: grid; }
+.secours { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; background: var(--gris); border-radius: 10px; padding: 16px; } .secours span { text-align: center; font: 700 24px/1.3 ui-monospace, Menlo, Consolas, monospace; letter-spacing: .08em; }
+.points { display: grid; gap: 7px; } .points li { padding-left: 20px; position: relative; } .points li::before { content: ''; position: absolute; left: 2px; top: .6em; width: 7px; height: 7px; background: var(--encre); }
+@media (min-width: 860px) { #entree { grid-template: 1fr / 42% 1fr; } .marque { min-height: 100%; } .marque span { font-size: 7.4vw; } .boite { align-content: center; padding-left: 7vw; max-width: 640px; } }
+@media (orientation: landscape) and (max-height: 500px) and (max-width: 859px) { #entree { grid-template: 1fr / 38% 1fr; } .marque span { font-size: 8vw; } }
+@media (max-height: 640px) and (orientation: portrait) { .marque { min-height: 118px; } .marque span { font-size: 46px; } }
+.ligne > input + .btn { flex: none; min-height: 48px; }
+textarea { font: inherit; font-size: 15px; line-height: 1.45; color: inherit; width: 100%; padding: 10px 12px; border: 1.5px solid var(--encre); border-radius: 8px; background: var(--fond); resize: vertical; min-height: 200px; font-weight: 400; }
+.apercuMail { border: 1px solid var(--trait); border-radius: 8px; overflow: hidden; }
+@media (max-height: 640px) and (orientation: portrait) { .marque::before { height: 34px; } }
+@media (min-width: 860px), (orientation: landscape) and (max-height: 500px) { .marque { position: sticky; top: 0; height: 100dvh; min-height: 0; } }

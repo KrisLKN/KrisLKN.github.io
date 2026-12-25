@@ -8,6 +8,7 @@ import * as M from './moteur.js';
 import { lancerSeance, reprendre, oublierEnCours, supprimer, pas } from './seances.js';
 import { saisirSortie } from './cardio.js';
 import { duJour } from './repas.js';
+import { actif } from './coffre.js';
 import { totaux } from './aliments.js';
 
 const JOURS = ['Lun', 'Mar', 'Mer', 'Jeu', 'Ven', 'Sam', 'Dim'], LONGS = ['lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi', 'dimanche'];
@@ -54,7 +55,7 @@ export function vueJour(c) {
   ctx.corpsActuel();
   ctx.scene.repos({ az: 22 });
   ctx.outils(h('button', { onclick: ctx.retourner }, 'Face / dos'));
-  const salut = heure < 5 || heure >= 18 ? 'Bonsoir' : 'Bonjour', tete = h('div', h('p.note', Maj(dateTexte(cleJour(), true))), h('h1', faite.length ? 'Séance faite' : repos ? 'Repos aujourd’hui' : P ? 'Ta séance du jour' : salut));
+  const qui = actif()?.nom, salut = (heure < 5 || heure >= 18 ? 'Bonsoir' : 'Bonjour') + (qui && qui !== 'Mon profil' ? ` ${qui}` : ''), tete = h('div', h('p.note', Maj(dateTexte(cleJour(), true))), h('h1', faite.length ? 'Séance faite' : repos ? 'Repos aujourd’hui' : P ? 'Ta séance du jour' : salut));
   if (D.encours) { const S = D.encours, n = (S.etapes || []).filter((x) => x.genre === 'series'), ok = n.filter((x) => x.sets.every((y) => y.ok)).length; ctx.peindreSeance(n); return ctx.afficher(h('div', h('p.note', Maj(dateTexte(cleJour(), true))), h('h1', 'Séance en pause')), h('section.hero', h('div', h('small', `Commencée le ${dateTexte(S.debut)}`), h('h2', S.nom), n.length ? h('p.petit', `${ok} exercice${ok > 1 ? 's' : ''} sur ${n.length}`) : null), h('button.btn.noir', { onclick: () => reprendre(ctx) }, 'Reprendre')), h('p.note', 'Tes séries déjà faites sont gardées.'), supprimer(() => { oublierEnCours(); ctx.aller('jour'); }, 'Abandonner cette séance')); }
   if (!P) { ctx.peindreFatigue(f); return ctx.afficher(tete, h('p', D.journal.length ? 'Crée un programme : Gabarit choisira ta séance, tes charges et tes jours de repos.' : 'Réponds à 4 questions. Gabarit construit ton programme, choisit ta séance chaque jour et ajuste tes charges.'), h('button.btn.fort', { onclick: () => demarrage(ctx) }, 'Créer mon programme'), h('button.btn', { onclick: () => ctx.aller('plan', 'seances') }, 'Faire une séance libre'), sorties(), ctx.installer(true)); }
   if (!reste.length) { ctx.peindreFatigue(f); return ctx.afficher(tete, h('h2', 'Tes 8 semaines sont terminées'), h('p', 'Reprends tes mesures, regarde le chemin parcouru, puis lance un nouveau programme.'), h('button.btn.fort', { onclick: () => demarrage(ctx) }, 'Nouveau programme'), h('button.btn', { onclick: () => ctx.aller('suivi', 'comparer') }, 'Comparer mon corps')); }
@@ -112,7 +113,7 @@ export function vuePlan(c) {
     h('h2', 'Tes séances'), P.seances.map((s, k) => { const q = M.seancePrevue(P, S, k, PAR_ID), proch = cal.find((x) => x.k === k); return h('details', { open: k === ouverte, ontoggle: (e) => { if (e.target.open) ouverte = k; } }, h('summary', h('span', h('b', s.nom), h('small', `${proch ? `${Maj(quand(proch.d))}. ` : ''}Environ ${dureeTexte(dureeDe(q))}`))), h('ul.liste', q.items.map((i, n2) => h('li', h('button.rang', { onclick: () => plus(i.ex, k, n2) }, h('span', h('b', PAR_ID[i.ex].nom), h('small', PAR_ID[i.ex].p.map((m) => MUSCLES[m].nom).join(', '))), h('span.bout', `${i.series} × ${i.min} à ${i.max}${PAR_ID[i.ex].unite === 'temps' ? ' s' : ''}`))))), h('button.lien', { onclick: () => ctx.choisirExercice((id) => { if (!P.seances[k].ex.includes(id)) P.seances[k].ex.push(id); sauver('programme'); vuePlan(ctx); }) }, 'Ajouter un exercice')); }),
     h('h2', 'Rappels'), h('p.note', 'Ajoute les séances restantes à l’agenda de ton téléphone : il te préviendra 30 minutes avant, même sans ouvrir Gabarit. Si le programme se décale, refais l’ajout.'),
     h('div.deux', h('label', 'Heure', h('input', { type: 'time', value: D.profil.heure, onchange: (e) => { if (e.target.value) { D.profil.heure = e.target.value; sauver('profil'); } } })), h('button.btn.fort.bas', { onclick: () => rappels(cal) }, 'Ajouter à l’agenda')),
-    h('div.ligne', h('button.btn', { onclick: () => demarrage(ctx) }, 'Refaire le programme'), supprimer(() => { D.programme = null; sauver('programme'); vuePlan(ctx); })));
+    h('button.btn', { onclick: () => ctx.aller('courriel', { type: 'programme' }) }, 'Envoyer la semaine par e-mail'), h('div.ligne', h('button.btn', { onclick: () => demarrage(ctx) }, 'Refaire le programme'), supprimer(() => { D.programme = null; sauver('programme'); vuePlan(ctx); })));
 }
 async function rappels(cal) {
   const t = M.agenda(D.programme, cal, D.profil.heure, PAR_ID), f = new File([t], 'gabarit-seances.ics', { type: 'text/calendar' });

@@ -149,3 +149,5 @@ zxing/ : zxing-wasm 3.1.9 (MIT) et ZXing-C++ (Apache 2.0). Lecture des codes-bar
 data/aliments.json : valeurs USDA FoodData Central, SR Legacy (domaine public), lues dans tempo-food-db 1.0.0,
 "Food nutrition data from TempoLife (tempolife.app), CC-BY-4.0". Noms français et portions ajoutés pour Gabarit.
 Produits scannés : Open Food Facts, licence ODbL, https://world.openfoodfacts.org
+
+chiffre.js : @noble/ciphers 2.1.1 (MIT), Paul Miller. XChaCha20-Poly1305.
