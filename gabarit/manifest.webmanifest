@@ -46,6 +46,17 @@
    ]
   },
   {
+   "name": "Scanner un aliment",
+   "short_name": "Scanner",
+   "url": "./#scan",
+   "icons": [
+    {
+     "src": "icons/192.png",
+     "sizes": "192x192"
+    }
+   ]
+  },
+  {
    "name": "Mon programme",
    "short_name": "Programme",
    "url": "./#plan",
