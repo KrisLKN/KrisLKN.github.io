@@ -1,0 +1,2 @@
+{ "name": "Gabarit", "short_name": "Gabarit", "description": "Ton corps en 3D, tes exercices, tes séances et ton suivi.", "lang": "fr", "start_url": "./", "scope": "./", "display": "standalone", "background_color": "#ffffff", "theme_color": "#ffffff",
+  "icons": [{ "src": "icons/192.png", "sizes": "192x192", "type": "image/png" }, { "src": "icons/512.png", "sizes": "512x512", "type": "image/png" }, { "src": "icons/512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }] }
