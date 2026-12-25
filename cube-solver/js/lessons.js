@@ -12,6 +12,7 @@ const KEEP = {
   first: (p) => kind(p) === 1 || p[1] < 0,
   two: (p) => p[1] <= 0,
   yellowCross: (p, c) => p[1] <= 0 || (c === 3 && kind(p) < 3),
+  topCorners: (p, c) => p[1] <= 0 || c === 3 || kind(p) !== 2,
   yellow: (p, c) => p[1] <= 0 || c === 3,
 
 };
@@ -22,6 +23,18 @@ export function caseState(alg, keep = 'all') {
 }
 
 const demo = (label, alg, keep) => ({ label, alg, keep });
+const named = (name, alg, keep, key = name) => ({ label: name, alg, keep, key, named: true });
+const SHAPES = [['Point : aucune arête jaune', 'dot'], ['Ligne : deux arêtes face à face', 'line'], ['L : deux arêtes voisines', 'angle'], ['Croix : il ne reste que les coins', 'cross']];
+export function shapeOf(alg) {
+  const s = caseState(alg), on = [1, 5, 7, 3].map((i) => s[i] === 3), k = on.filter(Boolean).length;
+  return k === 4 ? 'cross' : k === 0 ? 'dot' : on[0] === on[2] ? 'line' : 'angle';
+}
+const ollGroups = () => SHAPES.map(([title, shape]) => ({ title, demos: OLL.filter((c) => shapeOf(c.alg) === shape).map((c) => named(c.name, c.alg, 'yellow')) }));
+const PLL_KINDS = [['Arêtes seules', 'Ua Ub H Z'], ['Coins seuls', 'Aa Ab E'], ['Deux coins voisins échangés', 'T F Ja Jb Ra Rb Ga Gb Gc Gd'], ['Deux coins en diagonale échangés', 'V Y Na Nb']];
+const pll = (n) => PLL.find((c) => c.name === `PLL ${n}`);
+const pllGroups = () => PLL_KINDS.map(([title, list]) => ({ title, demos: list.split(' ').map((n) => named(`PLL ${n}`, pll(n).alg, 'all')) }));
+const CORNER_NAMES = ['H', 'Pi', 'U', 'T', 'L', 'Antisune', 'Sune'];
+
 export const TRACKS = {
   beginner: [
     {
@@ -62,6 +75,24 @@ export const TRACKS = {
       groups: [{ title: 'Deux formules pour finir', demos: [demo('Échanger trois coins', BEGINNER.corners), demo('Échanger trois arêtes', BEGINNER.edges)] }],
     },
   ],
+  middle: [
+    {
+      title: 'Dessus jaune en deux temps', thumbs: 'top', set: 'two',
+      text: "Entre le débutant et le pro : 10 formules au lieu de 57. D'abord la croix jaune, puis les coins. Deux formules au plus à chaque résolution.",
+      groups: [
+        { title: 'Temps 1 : la croix jaune', demos: [named('Ligne', "F R U R' U' F'", 'yellowCross', '2T ligne'), named('Angle', "f R U R' U' f'", 'yellowCross', '2T angle'), named('Point', "F R U R' U' F' f R U R' U' f'", 'yellowCross', '2T point')] },
+        { title: 'Temps 2 : les coins jaunes', demos: CORNER_NAMES.map((n, i) => named(n, OLL[20 + i].alg, 'yellow', OLL[20 + i].name)) },
+      ],
+    },
+    {
+      title: 'Dernière couronne en deux temps', thumbs: 'pll', set: 'two',
+      text: "6 formules au lieu de 21. D'abord les coins, puis les arêtes. Sur les cas de coins, les arêtes sont grises : elles se règlent après.",
+      groups: [
+        { title: 'Temps 1 : les coins', demos: [named('Coins voisins (T)', pll('T').alg, 'topCorners', '2T coins T'), named('Coins en diagonale (Y)', pll('Y').alg, 'topCorners', '2T coins Y')] },
+        { title: 'Temps 2 : les arêtes', demos: ['Ua', 'Ub', 'H', 'Z'].map((n) => named(`PLL ${n}`, pll(n).alg, 'all')) },
+      ],
+    },
+  ],
   pro: [
     {
       title: 'Croix en une fois', thumbs: 'iso',
@@ -69,16 +100,27 @@ export const TRACKS = {
       groups: [{ title: 'Exemples', demos: [demo('4 mouvements', "F' R' D' R", 'cross'), demo('5 mouvements', "R2 F D' L F'", 'cross'), demo('6 mouvements', "D' R F2 L' B' D2", 'cross')] }],
     },
     {
-      title: 'F2L', thumbs: 'iso', keep: 'two',
+      title: 'F2L', thumbs: 'iso', set: 'f2l',
       text: "Les deux premières couronnes en même temps : un coin blanc et son arête s'assemblent en haut, puis entrent ensemble dans leur emplacement. Il y a 41 cas.",
-      cases: f2lCases,
+      make: () => [{ title: '', demos: f2lCases().map((c) => named(c.name, c.alg, 'two')) }],
     },
-    { title: 'OLL', thumbs: 'top', keep: 'yellow', text: "Une seule formule rend tout le dessus jaune. Il y a 57 cas : reconnais le dessin jaune, joue la formule.", cases: () => OLL },
-    { title: 'PLL', thumbs: 'pll', keep: 'all', text: 'Une seule formule remet toutes les pièces du dessus à leur place. Il y a 21 cas, reconnaissables aux couleurs des côtés.', cases: () => PLL },
+    { title: 'OLL', thumbs: 'top', set: 'oll', text: "Une seule formule rend tout le dessus jaune. Il y a 57 cas : reconnais le dessin jaune, joue la formule.", make: ollGroups },
+    { title: 'PLL', thumbs: 'pll', set: 'pll', text: 'Une seule formule remet toutes les pièces du dessus à leur place. Il y a 21 cas, reconnaissables aux couleurs des côtés.', make: pllGroups },
   ],
 };
-export function groupsOf(lesson) {
-  return lesson.groups || [{ title: '', demos: lesson.cases().map((c) => ({ label: c.name, alg: c.alg, keep: lesson.keep, named: true })) }];
+export const groupsOf = (lesson) => (lesson.groups ??= lesson.make());
+
+// Séries d'entraînement : chaque carte connaît sa leçon et son groupe.
+export const SETS = [['two', 'En 2 temps'], ['f2l', 'F2L'], ['oll', 'OLL'], ['pll', 'PLL']];
+export function cardsOf(set) {
+  return [...TRACKS.middle, ...TRACKS.pro].filter((l) => l.set === set).flatMap((l) => groupsOf(l).flatMap((group) => group.demos.map((demo) => ({ demo, group, lesson: l }))));
+}
+// Mauvaises réponses prises d'abord dans le même groupe, puis dans la même leçon.
+export function choicesFor(card, random = Math.random) {
+  const mix = (l) => l.map((x) => [random(), x]).sort((a, b) => a[0] - b[0]).map((x) => x[1]);
+  const near = mix(card.group.demos.filter((d) => d !== card.demo));
+  const far = mix(groupsOf(card.lesson).filter((g) => g !== card.group).flatMap((g) => g.demos));
+  return mix([card.demo, ...[...near, ...far].slice(0, 3)]);
 }
 export function startOf(d) {
   return d.plain ? base : caseState(d.alg, d.keep);
