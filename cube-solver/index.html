@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Solveur de cube</title>
+<meta name="description" content="Du 2×2 au 7×7 : scanne ton cube, suis la solution en 3D et apprends les méthodes débutant et pro.">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23101114'/%3E%3Crect x='4' y='4' width='11' height='11' rx='2' fill='%2300a34e'/%3E%3Crect x='17' y='4' width='11' height='11' rx='2' fill='%23ffd500'/%3E%3Crect x='4' y='17' width='11' height='11' rx='2' fill='%23c8102e'/%3E%3Crect x='17' y='17' width='11' height='11' rx='2' fill='%230a4fd0'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<main class="app">
+  <div class="stage">
+    <canvas id="cube" role="img" aria-label="Cube en 3D"></canvas>
+    <button type="button" id="recenter">Recentrer la vue</button>
+  </div>
+  <div class="panel">
+    <section id="home">
+      <h1>Ton cube, résolu pas à pas</h1>
+      <div class="seg" id="sizes" role="group" aria-label="Taille du cube"></div>
+      <div class="seg" id="methods" role="group" aria-label="Méthode"></div>
+      <p class="note" id="home-note" aria-live="polite"></p>
+      <button type="button" class="btn main" id="home-solve">Résoudre ce cube</button>
+      <button type="button" class="btn" id="home-scan">Scanner mon cube</button>
+      <div class="row">
+        <button type="button" class="btn" id="home-edit">Saisir</button>
+        <button type="button" class="btn" id="home-mix">Mélanger</button>
+        <button type="button" class="btn" id="home-learn">Apprendre</button>
+      </div>
+    </section>
+
+    <section id="edit" hidden>
+      <div class="top"><h2 id="edit-title"></h2><button type="button" class="link" id="edit-close">Fermer</button></div>
+      <p class="note" id="edit-note" aria-live="polite"></p>
+      <div id="palette" role="group" aria-label="Couleur à poser"></div>
+      <div id="net" role="group" aria-label="Patron du cube"></div>
+      <div class="row">
+        <button type="button" class="btn" id="edit-clear">Tout effacer</button>
+        <button type="button" class="btn main" id="edit-solve">Résoudre</button>
+      </div>
+    </section>
+
+    <section id="play" hidden>
+      <div class="top"><select id="play-chapter" aria-label="Étape"></select><button type="button" class="link" id="play-close">Fermer</button></div>
+      <div class="now"><div id="play-code"></div><h2 id="play-text" aria-live="polite"></h2></div>
+      <div id="play-list" role="group" aria-label="Mouvements de l'étape"></div>
+      <div class="bar"><input type="range" id="play-bar" min="0" value="0" aria-label="Avancement"><span id="play-count"></span></div>
+      <div class="row">
+        <button type="button" class="btn" id="play-prev">Précédent</button>
+        <button type="button" class="btn main" id="play-toggle">Lecture</button>
+        <button type="button" class="btn" id="play-next">Suivant</button>
+      </div>
+      <button type="button" class="btn" id="play-after" hidden></button>
+      <p class="note" id="play-hold"></p>
+      <p class="note" id="play-note"></p>
+      <div class="top"><button type="button" class="link" id="play-speed">Vitesse : normal</button><button type="button" class="link" id="play-export">Enregistrer la vidéo</button></div>
+    </section>
+
+    <section id="learn" hidden>
+      <div class="top"><h2>Apprendre</h2><button type="button" class="link" id="learn-close">Fermer</button></div>
+      <div class="seg" id="tracks" role="group" aria-label="Niveau"></div>
+      <ol id="learn-list"></ol>
+    </section>
+
+    <section id="lesson" hidden>
+      <div class="top"><h2 id="lesson-title"></h2><button type="button" class="link" id="lesson-close">Retour</button></div>
+      <p class="note" id="lesson-text"></p>
+      <div id="lesson-cases"></div>
+    </section>
+  </div>
+</main>
+
+<div id="scan" role="dialog" aria-modal="true" aria-labelledby="scan-title" hidden>
+  <div class="sheet">
+    <div class="top"><span id="scan-count"></span><button type="button" class="link" id="scan-close">Fermer</button></div>
+    <h2 id="scan-title" tabindex="-1"></h2>
+    <p id="scan-help"></p>
+    <div id="scan-frame">
+      <video id="scan-video" playsinline muted hidden></video>
+      <canvas id="scan-canvas" hidden></canvas>
+      <div id="scan-dots" hidden></div>
+      <p id="scan-off"></p>
+    </div>
+    <label id="scan-zoom-row" hidden>Zoom <input type="range" id="scan-zoom" min="0.6" max="5" step="0.01" value="1"></label>
+    <p id="scan-note" role="status"></p>
+    <div class="row">
+      <button type="button" class="btn" id="scan-back" hidden>Caméra</button>
+      <button type="button" class="btn" id="scan-import">Importer une photo</button>
+      <button type="button" class="btn main" id="scan-shoot">Prendre la photo</button>
+    </div>
+    <div id="scan-strip"></div>
+    <input type="file" id="scan-file" accept="image/*" hidden>
+  </div>
+</div>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
