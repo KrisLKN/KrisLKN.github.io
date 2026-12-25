@@ -1,12 +1,23 @@
 // Les données de la personne, gardées dans le navigateur.
 import { garde } from './dom.js';
 import { etatA, cleJour } from './calculs.js';
+import { inscrire, fantome, PAR_ID } from './exercices.js';
 
 const liste = (k) => { const v = garde.lire(k, []); return Array.isArray(v) ? v : []; };
 export const D = {
-  profil: { sexe: 'homme', dispo: ['halteres', 'banc', 'barre', 'poulie', 'machine', 'traction', 'kettlebell', 'paralleles', 'marche'], salle: false, voix: true, ...garde.lire('profil', {}) },
+  profil: { sexe: 'homme', niveau: 1, barre: 20, disques: [25, 20, 15, 10, 5, 2.5, 1.25], heure: '18:00', dispo: ['halteres', 'banc', 'barre', 'poulie', 'machine', 'traction', 'kettlebell', 'paralleles', 'marche'], salle: false, voix: true, ...garde.lire('profil', {}) },
   mesures: liste('mesures'), objectifs: garde.lire('objectifs', {}), seances: liste('seances'), journal: liste('journal'), refs: garde.lire('refs', {}), encours: garde.lire('encours', null),
+  programme: garde.lire('programme', null), formes: garde.lire('formes', {}), sorties: liste('sorties'), perso: liste('perso'),
 };
+D.perso.forEach((x) => { try { if (x.retire) fantome(x.id, x.nom); else inscrire(x); } catch {} });
+D.journal = D.journal.filter((j) => j && Array.isArray(j.items));
+D.journal.forEach((j) => j.items.forEach((i) => fantome(i.ex)));
+export function menage() {
+  const la = (id) => PAR_ID[id] && !PAR_ID[id].retire;
+  D.seances.forEach((s) => { s.items = (s.items || []).filter((i) => la(i.ex)); });
+  D.programme?.seances?.forEach((s) => { s.ex = s.ex.filter(la); });
+}
+menage();
 export function sauver(k) { return D[k] === null ? garde.retirer(k) : garde.ecrire(k, D[k]); }
 
 // [clé, nom, unité, min, max, pas de la règle, valeur de départ homme, femme, où mesurer]

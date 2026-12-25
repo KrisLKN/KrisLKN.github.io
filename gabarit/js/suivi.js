@@ -7,23 +7,61 @@ import { etatA, serie, avancement, cleJour, seriesParMuscle, total, desequilibre
 import { supprimer } from './seances.js';
 import { photos, ajouterPhoto, retirerPhoto } from './photos.js';
 import { imageBilan, videoBilan, offrir } from './bilan.js';
+import { vueCardio } from './cardio.js';
+import { comparerForme, DISQUES } from './moteur.js';
+import { MATERIEL, NIVEAUX } from './exercices.js';
 
-let ctx, ecran = 'mesures';
-const ECRANS = [['mesures', 'Mesures'], ['objectifs', 'Objectifs'], ['comparer', 'Comparer'], ['equilibre', 'Équilibre'], ['photos', 'Photos'], ['bilan', 'Bilan du mois'], ['donnees', 'Mes données']];
-export function vueSuivi(c, quoi) { ctx = c; if (quoi) ecran = quoi; montrer(); }
+let ctx, ecran = 'accueil';
+export function vueSuivi(c, quoi) { ctx = c; ecran = quoi || 'accueil'; montrer(); }
 function montrer() {
+  ctx.app(['mesures', 'objectifs', 'comparer', 'equilibre', 'photos'].includes(ecran) ? '' : 'jour');
   ctx.legende(); ctx.outils(); ctx.fermer(); ctx.scene.surMuscle = null;
   ctx.scene.corps.colorer({});
-  ({ mesures, objectifs, comparer, equilibre, photos: vuePhotos, bilan, donnees })[ecran]();
+  ({ accueil, mesures, objectifs, comparer, equilibre, photos: vuePhotos, bilan, donnees, forme, reglages, cardio: () => { ctx.corpsActuel(); ctx.scene.repos({ az: 18 }); vueCardio(ctx, entete); } })[ecran]();
 }
-const page = (...c) => ctx.afficher(h('div.puces', { role: 'group', 'aria-label': 'Suivi' }, ECRANS.map(([k, t]) => h('button', { 'aria-pressed': String(k === ecran), onclick: () => { ecran = k; montrer(); } }, t))), ...c);
+const vers = (k) => { ecran = k; montrer(); };
+const page = (...c) => ctx.afficher(ecran === 'accueil' ? null : h('button.lien.retour', { onclick: () => vers('accueil') }, 'Suivi'), ...c);
+const entete = (t) => h('div', h('button.lien.retour', { onclick: () => vers('accueil') }, 'Suivi'), h('h1', t));
+
+/* Sommaire : chaque ligne montre déjà l'essentiel */
+function accueil() {
+  ctx.corpsActuel();
+  ctx.scene.repos({ az: 18 });
+  const e = actuel(), der = D.mesures.at(-1), obj = Object.keys(D.objectifs), sem = D.journal.filter((j) => j.d >= Date.now() - 28 * JOUR).length, sort = D.sorties.filter((s) => s.d >= Date.now() - 28 * JOUR), nuits = Object.values(D.formes).filter((f) => f.sommeil).length;
+  const rang = (k, t, n) => h('li', h('button.rang', { onclick: () => vers(k) }, h('span.large', h('b', t), h('small', n))));
+  page(h('h1', 'Suivi'), h('button.btn.fort', { onclick: () => { ecran = 'mesures'; saisir(CHAMPS[0][0]); } }, 'Nouveau relevé de mesures'),
+    h('section.section', h('h2', 'Mon corps'), h('ul.liste', rang('mesures', 'Mesures', der ? `${[e.poids && `${nombre(e.poids)} kg`, e.taille && `taille ${nombre(e.taille)} cm`, e.bras && `bras ${nombre(e.bras)} cm`].filter(Boolean).join(', ') || 'Relevé'}, le ${dateTexte(der.d)}` : 'Pas encore de relevé'), rang('objectifs', 'Objectifs', obj.length ? `${obj.length} en cours` : 'Fixe une mesure ou une charge à atteindre'), rang('comparer', 'Comparer deux dates', D.mesures.length > 1 ? 'Ton corps avant et après, côte à côte' : 'Disponible après deux relevés'), rang('photos', 'Photos', 'Gardées sur cet appareil'))),
+    h('section.section', h('h2', 'Mon entraînement'), h('ul.liste', rang('bilan', 'Bilan du mois', 'En image ou en vidéo 3D'), rang('equilibre', 'Équilibre', `${sem} séance${sem > 1 ? 's' : ''} sur 28 jours`), rang('cardio', 'Course et cardio', sort.length ? `${nombre(sort.reduce((a, s) => a + s.km, 0))} km sur 28 jours` : 'Course, vélo, marche, rameur, natation'), rang('forme', 'Sommeil et performance', nuits ? `${nuits} nuit${nuits > 1 ? 's' : ''} notée${nuits > 1 ? 's' : ''}` : 'Note ton sommeil dans Aujourd’hui'))),
+    h('section.section', h('h2', 'Réglages'), h('ul.liste', rang('reglages', 'Matériel et préférences', `${NIVEAUX[D.profil.niveau]}, barre de ${D.profil.barre} kg`), rang('donnees', 'Mes données', 'Sauvegarder, restaurer, effacer'))));
+}
+
+/* Sommeil, énergie et performance */
+function forme() {
+  ctx.corpsActuel(); ctx.scene.repos({ az: 18 });
+  const c = comparerForme(D.journal, D.formes), MIN = 4, pc = (v) => `${nombre(v * 100)} %`, bloc = (t, a, na, b, nb, ta, tb) => h('section.section', h('h2', t), na >= MIN && nb >= MIN ? h('dl.chiffres', h('div', h('dt', ta), h('dd', pc(a)), h('small.note', `${na} séances`)), h('div', h('dt', tb), h('dd', pc(b)), h('small.note', `${nb} séances`))) : h('p.note', `Il faut au moins ${MIN} séances de chaque côté. Pour l’instant : ${na} et ${nb}.`));
+  const nuits = Object.entries(D.formes).filter(([, f]) => f.sommeil).sort().slice(-30).map(([d, f]) => ({ d, v: f.sommeil }));
+  page(h('h1', 'Sommeil et performance'), h('p.note', '100 % veut dire : aussi fort que ton meilleur niveau des 60 jours précédents, sur les mêmes exercices.'),
+    bloc('Selon ta nuit', c.sommeil.bas, c.sommeil.nb, c.sommeil.haut, c.sommeil.nh, 'Moins de 7 h', '7 h ou plus'), bloc('Selon ton énergie', c.energie.bas, c.energie.nb, c.energie.haut, c.energie.nh, 'Vidé ou bas', 'Correct ou mieux'),
+    nuits.length > 1 ? [h('h2', 'Tes nuits (heures)'), courbe(nuits, { unite: 'h' })] : null, h('p.note.petit', 'Le seuil de 7 h et le minimum de 4 séances sont des choix du site. Un écart entre deux moyennes ne prouve pas que le sommeil en est la cause.'));
+}
+
+/* Réglages */
+function reglages() {
+  ctx.corpsActuel(); ctx.scene.repos({ az: 18 });
+  const P = D.profil, garder = () => { sauver('profil'); reglages(); }, bascule = (l, k) => (l.includes(k) ? l.filter((x) => x !== k) : [...l, k]), coche = (t, k) => h('label.ligne', h('input', { type: 'checkbox', checked: P[k], onchange: (e) => { P[k] = e.target.checked; sauver('profil'); } }), t);
+  page(h('h1', 'Matériel et préférences'), h('h2', 'Niveau'), segments(NIVEAUX.slice(1).map((t, i) => [i + 1, t]), P.niveau, (v) => { P.niveau = v; garder(); }, 'Niveau'),
+    h('h2', 'Matériel disponible'), h('div.puces.plis', Object.entries(MATERIEL).filter(([k]) => k !== 'aucun').map(([k, t]) => h('button', { 'aria-pressed': String(P.dispo.includes(k)), onclick: () => { P.dispo = bascule(P.dispo, k); garder(); } }, t))), h('p.note.petit', 'Sert au générateur, au programme et aux remplacements.'),
+    h('h2', 'Poids de la barre'), segments([[20, '20 kg'], [15, '15 kg'], [10, '10 kg'], [7, '7 kg']], P.barre, (v) => { P.barre = v; garder(); }, 'Barre'),
+    h('h2', 'Disques disponibles (kg)'), h('div.puces.plis', DISQUES.map((d) => h('button', { 'aria-pressed': String(P.disques.includes(d)), onclick: () => { P.disques = bascule(P.disques, d); garder(); } }, nombre(d, 2)))),
+    h('h2', 'Pendant la séance'), coche('Consignes à la voix', 'voix'), coche('Mode salle : fond noir et gros boutons', 'salle'), ctx.installer());
+}
 
 /* Mesures */
 function mesures() {
   ctx.corpsActuel();
   ctx.scene.repos({ az: 18 });
   const e = actuel(), cles = CHAMPS.map((c) => c[0]), rien = !Object.keys(e).length;
-  page(h('h1', 'Tes mesures'), rien ? h('p.note', 'Le corps affiché a des proportions moyennes. Entre tes mesures : il prendra ta silhouette.') : h('p.note', 'Le corps en 3D suit tes mesures. Le poids n’est pas utilisé pour le dessiner.'),
+  page(h('h1', 'Mesures'), rien ? h('p.note', 'Le corps affiché a des proportions moyennes. Entre tes mesures : il prendra ta silhouette.') : h('p.note', 'Le corps en 3D suit tes mesures. Le poids n’est pas utilisé pour le dessiner.'),
     segments([['homme', 'Base homme'], ['femme', 'Base femme']], D.profil.sexe, (v) => { D.profil.sexe = v; sauver('profil'); mesures(); }, 'Corps de base'),
     h('button.btn.fort', { onclick: () => saisir(cles[0]) }, rien ? 'Entrer mes mesures' : 'Nouveau relevé'),
     h('ul.liste', cles.map((k) => { const c = champ(k), s = serie(D.mesures, k), d = s.length > 1 ? s.at(-1).v - s.at(-2).v : 0; return h('li', h('button.rang', { onclick: () => (s.length ? detail(k) : saisir(k)) }, h('span', h('b', c.nom), h('small', s.length ? `Relevé le ${dateTexte(s.at(-1).d)}${d ? `, ${signe(d)} ${c.unite}` : ''}` : 'Pas encore mesuré')), h('span.bout', h('b', s.length ? `${nombre(s.at(-1).v)} ${c.unite}` : 'Entrer')))); })));
@@ -106,7 +144,7 @@ function fixer(k) {
 const cmp = {};
 function comparer() {
   const dates = D.mesures.map((m) => m.d);
-  if (dates.length < 2) { ctx.corpsActuel(); ctx.scene.repos({ az: 18 }); return page(h('h1', 'Comparer deux dates'), h('p.note', 'Il faut au moins deux relevés de mesures, à deux dates différentes.'), h('button.btn.fort', { onclick: () => { ecran = 'mesures'; montrer(); } }, 'Entrer mes mesures')); }
+  if (dates.length < 2) { ctx.corpsActuel(); ctx.scene.repos({ az: 18 }); return page(h('h1', 'Comparer deux dates'), h('p.note', 'Il faut au moins deux relevés de mesures, à deux dates différentes.'), h('button.btn.fort', { onclick: () => vers('mesures') }, 'Entrer mes mesures')); }
   if (!dates.includes(cmp.a)) cmp.a = dates[0];
   if (!dates.includes(cmp.b)) cmp.b = dates.at(-1);
   const A = etatA(D.mesures, cmp.a), B = etatA(D.mesures, cmp.b);
@@ -183,7 +221,7 @@ function bilan() {
 /* Données */
 function donnees() {
   ctx.corpsActuel(); ctx.scene.repos({ az: 18 });
-  const f = h('input', { type: 'file', accept: '.json,application/json', hidden: true, onchange: async () => { const x = f.files[0]; f.value = ''; if (!x) return; let ok = false; try { const o = JSON.parse(await x.text()); if (o.site === 'gabarit' && o.donnees && typeof o.donnees === 'object') { for (const k of ['profil', 'mesures', 'objectifs', 'seances', 'journal', 'refs']) if (o.donnees[k]) garde.ecrire(k, o.donnees[k]); ok = true; } } catch {} note.textContent = ok ? 'Données restaurées. La page se recharge.' : 'Ce fichier n’est pas une sauvegarde de Gabarit.'; if (ok) setTimeout(() => location.reload(), 900); } }), note = h('p.note', { role: 'status' });
+  const f = h('input', { type: 'file', accept: '.json,application/json', hidden: true, onchange: async () => { const x = f.files[0]; f.value = ''; if (!x) return; let ok = false; try { const o = JSON.parse(await x.text()); if (o.site === 'gabarit' && o.donnees && typeof o.donnees === 'object') { for (const k of ['profil', 'mesures', 'objectifs', 'seances', 'journal', 'refs', 'programme', 'formes', 'sorties', 'perso']) if (o.donnees[k]) garde.ecrire(k, o.donnees[k]); ok = true; } } catch {} note.textContent = ok ? 'Données restaurées. La page se recharge.' : 'Ce fichier n’est pas une sauvegarde de Gabarit.'; if (ok) setTimeout(() => location.reload(), 900); } }), note = h('p.note', { role: 'status' });
   const protege = h('p.note', { role: 'status' });
   navigator.storage?.persisted?.().then((o) => { protege.textContent = o ? 'Protection active : le navigateur ne les effacera pas pour gagner de la place.' : 'Le navigateur peut les effacer s’il manque de place. Installe Gabarit sur l’écran d’accueil pour mieux les protéger.'; }).catch(() => {});
   page(h('h1', 'Mes données'), h('p', 'Tes mesures, séances et photos sont gardées sur cet appareil. Le site n’a ni compte ni serveur, et il bloque toute connexion vers un autre site.'), protege,

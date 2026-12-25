@@ -1,7 +1,7 @@
 // Hors ligne : réseau d'abord, copie gardée sinon. La détection de posture (12 Mo) n'est gardée qu'après une première utilisation.
 const CACHE = 'gabarit';
 const FICHIERS = ['./', 'css/style.css', 'manifest.webmanifest', 'icons/192.png', 'vendor/three.js', 'vendor/archivo.woff2', 'vendor/mp4-muxer.js', 'data/corps.json', 'data/corps.bin',
-  ...['app', 'bilan', 'calculs', 'camera', 'compteur', 'corps', 'decor', 'dom', 'donnees', 'exercices', 'mouvements', 'muscles', 'photos', 'programmes', 'scene', 'seances', 'suivi'].map((f) => `js/${f}.js`)];
+  ...['app', 'aujourdhui', 'bilan', 'calculs', 'camera', 'cardio', 'compteur', 'corps', 'decor', 'dom', 'donnees', 'exercices', 'film', 'moteur', 'mouvements', 'muscles', 'photos', 'programmes', 'scene', 'seances', 'suivi'].map((f) => `js/${f}.js`)];
 self.addEventListener('install', (e) => e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FICHIERS)).then(() => self.skipWaiting())));
 self.addEventListener('activate', (e) => e.waitUntil(self.clients.claim()));
 self.addEventListener('fetch', (e) => {

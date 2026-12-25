@@ -4,7 +4,7 @@ export const $ = (id) => document.getElementById(id);
 export function h(nom, props, ...enfants) {
   const [balise, ...classes] = nom.split('.'), e = document.createElement(balise || 'div');
   if (classes.length) e.className = classes.join(' ');
-  if (props && (typeof props !== 'object' || props instanceof Node || Array.isArray(props))) { enfants.unshift(props); props = null; }
+  if (props !== null && props !== undefined && (typeof props !== 'object' || props instanceof Node || Array.isArray(props))) { enfants.unshift(props); props = null; }
   for (const [k, v] of Object.entries(props || {})) { if (v === undefined || v === null || v === false) continue; if (k.startsWith('on') || k === 'value' || k === 'checked' || k === 'disabled' || k === 'hidden') e[k] = v; else if (k === 'style') e.style.cssText = v; else e.setAttribute(k, v === true ? '' : v); }
   e.append(...enfants.flat(3).filter((x) => x !== null && x !== undefined && x !== false));
   if (balise === 'button' && !e.type) e.type = 'button';

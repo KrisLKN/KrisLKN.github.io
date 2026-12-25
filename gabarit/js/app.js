@@ -1,17 +1,20 @@
 import { $, h, garde, nombre, segments } from './dom.js';
-import { D, sauver, actuel, pourCorps } from './donnees.js';
+import { menage, D, sauver, actuel, pourCorps } from './donnees.js';
 import { MUSCLES, NOMS } from './muscles.js';
-import { EXERCICES, PAR_ID, MATERIEL, NIVEAUX, ZONES } from './exercices.js';
+import { EXERCICES, PAR_ID, MATERIEL, NIVEAUX, ZONES, desinscrire, fantome } from './exercices.js';
 import { seriesParMuscle, debutSemaine, record, derniere, JOUR } from './calculs.js';
 import { Scene } from './scene.js';
-import { vueSeances, reprendre } from './seances.js';
+import { etatMuscle, charge as chargeable } from './moteur.js';
+import { vueJour, vuePlan, demarrage, fatigueNow } from './aujourdhui.js';
+import { arreterSuivi } from './cardio.js';
+import { vueSeances } from './seances.js';
 import { vueSuivi } from './suivi.js';
-import { vueCamera, fermerCamera } from './camera.js';
+import { vueCamera, fermerCamera, cleCamera, filmerPerso } from './camera.js';
 
 const ROUGE = '#cf2e3a', ROSE = '#f0a39a';
 const scene = new Scene($('scene'));
-export const ctx = { scene, afficher, feuille, fermer, aller, legende, outils, corpsActuel, choisirExercice, ficheExercice, couleursExercice };
-let route = 'corps', retour = null;
+export const ctx = { scene, afficher, feuille, fermer, aller, legende, outils, corpsActuel, choisirExercice, ficheExercice, couleursExercice, carte: (e, f) => carte(e, f), app: mode, installer, retourner, peindreFatigue, peindreSeance };
+let route = 'jour', retour = null;
 
 function afficher(...contenu) { $('panneau').replaceChildren(...contenu.flat(4).filter(Boolean)); $('panneau').scrollTop = 0; }
 function legende(l = []) { $('legende').replaceChildren(...l.map(([c, t]) => h('span', { style: `--c:${c}` }, t))); }
@@ -32,25 +35,69 @@ addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('feuille').hid
 // Remet le corps aux dernières mesures connues.
 function corpsActuel() { scene.corps.ajuster(D.profil.sexe, pourCorps(actuel())); }
 
+/* Présentation de l'écran : 'jour' et 'plan' laissent plus de place au contenu, 'guide' cache les onglets. */
+function mode(m) { const a = document.querySelector('.app'), avant = a.className; a.classList.remove('jour', 'guide', 'grand', 'seul'); if (m) a.classList.add(...m.split(' ')); if (a.className !== avant) scene.taille(); }
+function retourner() { scene.viser({ az: Math.cos((scene.vue.az * Math.PI) / 180) > 0 ? 180 : 0, el: 4 }); }
+const melange = (k, B = [0xcf, 0x2e, 0x3a]) => '#' + [0xc9, 0xc5, 0xbe].map((x, i) => Math.round(x + (B[i] - x) * k).toString(16).padStart(2, '0')).join('');
+function peindreFatigue(f) {
+  scene.corps.colorer(Object.fromEntries(Object.entries(f).filter(([, v]) => etatMuscle(v) !== 'pret').map(([m, v]) => [m, etatMuscle(v) === 'fatigue' ? '#e06a1b' : melange(etatMuscle(v) === 'recup' ? 0.6 : 0.25, [0xf0, 0xa8, 0x3a])])));
+  scene.dessiner();
+  legende(Object.values(f).some((v) => etatMuscle(v) !== 'pret') ? [['#e06a1b', 'Fatigué'], [melange(0.6, [0xf0, 0xa8, 0x3a]), 'Récupère']] : []);
+}
+function peindreSeance(items) {
+  const m = {};
+  items.forEach((i) => { const e = PAR_ID[i.ex]; e?.s.forEach((x) => { m[x] ??= ROSE; }); e?.p.forEach((x) => { m[x] = ROUGE; }); });
+  scene.corps.colorer(m); scene.dessiner(); legende([[ROUGE, 'Au programme'], [ROSE, 'Aident']]);
+}
+
+/* Web app : installation et bouton retour du téléphone */
+let invite = null;
+const installee = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); invite = e; if (route === 'jour' && !D.encours && !document.querySelector('.guide, .seul')) aller('jour'); });
+addEventListener('appinstalled', () => { invite = null; document.querySelectorAll('.installer').forEach((x) => x.remove()); });
+function installer(discret) {
+  const ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  if (installee() || (!invite && !ios) || (discret && D.profil.sansApp)) return null;
+  const lance = async () => {
+    if (invite) { const i = invite; invite = null; i.prompt(); await i.userChoice.catch(() => {}); return; }
+    feuille(h('div.entre', [h('h2', 'Installer sur iPhone ou iPad'), h('button.lien', { onclick: fermer }, 'Fermer')]), h('ol.etapesTexte', ['Ouvre cette page dans Safari.', 'Touche le bouton Partager, puis « Sur l’écran d’accueil ».', 'Lance ensuite Gabarit depuis son icône.'].map((t) => h('li', t))),
+      h('p.note', D.journal.length || D.mesures.length || D.programme ? 'L’icône peut démarrer avec un espace vide. Avant, enregistre tes données dans Suivi, Mes données, puis restaure le fichier dans l’application installée.' : 'Fais-le avant de commencer : l’icône peut avoir son propre espace, séparé de Safari.'));
+  };
+  return h('div.installer', h('span.large', h('b', 'Installer l’application'), h('small', 'Plein écran, et sans connexion.')), h('button.btn.noir', { onclick: lance }, 'Installer'), discret ? h('button.fermer', { 'aria-label': 'Ne plus proposer', onclick: (e) => { D.profil.sansApp = true; sauver('profil'); e.target.closest('.installer').remove(); } }, '×') : null);
+}
+// Retour : ferme ce qui est ouvert, puis remonte d'un écran, puis quitte.
+function reculer() {
+  if (!$('feuille').hidden) { fermer(); return true; }
+  const b = [...$('panneau').querySelectorAll('button.lien, button.retour')], cherche = (t) => b.find((x) => x.textContent === t), x = b.find((y) => y.classList.contains('retour') && !cherche('Retour')) || cherche('Retour') || cherche('Précédent') || cherche('Annuler') || cherche('Quitter');
+  if (x) { x.click(); return true; }
+  if (document.querySelector('.seul, .guide')) return true;
+  if (route !== 'jour') { aller('jour'); return true; }
+  return false;
+}
+let garderPile = false;
+const piege = () => { if (!garderPile) { garderPile = true; history.pushState({ gabarit: 1 }, '', '#' + route); } };
+addEventListener('popstate', () => { if (!garderPile) return; garderPile = false; if (reculer()) piege(); else history.back(); });
+addEventListener('pointerup', piege);
+
 /* Navigation */
-const ONGLETS = [['corps', 'Corps'], ['exercices', 'Exercices'], ['seances', 'Séances'], ['suivi', 'Suivi'], ['camera', 'Caméra']];
-$('onglets').replaceChildren(...ONGLETS.map(([k, t]) => h('button', { 'data-k': k, onclick: () => aller(k) }, t)));
+const ONGLETS = [['jour', 'Aujourd’hui', 'M4 6h16v14H4zM4 10h16M8 3v4M16 3v4M8.5 15l2.3 2.3 4.7-4.8'], ['plan', 'Programme', 'M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01'], ['exercices', 'Exercices', 'M3 9v6M6 6.5v11M6 12h12M18 6.5v11M21 9v6'], ['corps', 'Corps', 'M12 3.2a2.3 2.3 0 100 4.6 2.3 2.3 0 000-4.6zM5 11c4-1.6 10-1.6 14 0M9 10.6V15l-1.4 6M15 10.6V15l1.4 6M9 15h6'], ['suivi', 'Suivi', 'M4 19V5M4 19h16M7.5 15l3.5-4.5 3 2.5 5-7']];
+$('onglets').replaceChildren(...ONGLETS.map(([k, t, icone]) => { const b = h('button', { 'data-k': k, onclick: () => aller(k) }, h('span', t)); b.insertAdjacentHTML('afterbegin', `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${icone}"/></svg>`); return b; }));
 function aller(k, arg) {
-  fermerCamera();
+  fermerCamera(); arreterSuivi();
   if (route === 'exercices' && !arg && k !== 'exercices') retour = null;
   route = k;
-  document.querySelector('.app').classList.toggle('grand', k === 'corps');
-  for (const b of $('onglets').children) b.toggleAttribute('aria-current', b.dataset.k === k);
+  mode({ corps: 'grand', jour: 'jour', plan: 'jour' }[k]);
+  for (const b of $('onglets').children) b.toggleAttribute('aria-current', b.dataset.k === (k === 'camera' ? 'exercices' : k));
   outils(); legende(); fermer();
   scene.surMuscle = null;
   scene.corps.objet.visible = true;
   scene.corps.objet.position.x = 0;
-  try { history.replaceState(null, '', '#' + k); } catch {}
-  ({ corps: vueCorps, exercices: vueExercices, seances: vueSeances, suivi: vueSuivi, camera: vueCamera })[k](ctx, arg);
+  try { history.replaceState(history.state, '', '#' + k); } catch {}
+  ({ jour: vueJour, plan: arg === 'seances' ? vueSeances : vuePlan, corps: vueCorps, exercices: vueExercices, suivi: vueSuivi, camera: vueCamera })[k](ctx, arg);
 }
 
 /* Corps : ce qui a été travaillé cette semaine */
-let choisi = null, semaine = 0;
+let choisi = null, semaine = 0, regard = 'travail';
 function vueCorps() {
   corpsActuel();
   scene.repos({ az: scene.vue.az > 90 || scene.vue.az < -90 ? 180 : 22 });
@@ -72,17 +119,25 @@ function dessinerCorps() {
       h('p', `${semaine ? 'Semaine passée' : 'Cette semaine'} : ${nombre(s[choisi] || 0)} série${(s[choisi] || 0) >= 2 ? 's' : ''}.`),
       h('h2', 'Exercices qui le ciblent'), grille(l, 'corps'), et.length ? [h('h2', 'Pour l’échauffer ou l’étirer'), grille(et, 'corps')] : null);
   }
-  afficher(h('h1', 'Ton corps cette semaine'),
+  const bascule = segments([['travail', 'Travail'], ['fatigue', 'Récupération']], regard, (v) => { regard = v; dessinerCorps(); }, 'Affichage');
+  if (regard === 'fatigue') {
+    const f = fatigueNow(), T = { fatigue: 'Fatigué', recup: 'Récupère', pret: 'Prêt' };
+    peindreFatigue(f);
+    return afficher(h('h1', 'Ta récupération'), bascule, h('p.note', 'Une estimation d’après tes dernières séances et sorties.'),
+      h('ul.liste', [...NOMS].sort((a, b) => (f[b] || 0) - (f[a] || 0)).map((m) => { const v = f[m] || 0, e = etatMuscle(v), t = v > 2 ? Math.ceil(24 * Math.log2(v / 2)) : 0; return h('li', h('button.rang', { onclick: () => montrerMuscle(m) }, h('span', h('b', MUSCLES[m].nom)), h(`span.bout.${e}`, h('b', T[e]), t ? h('small', `prêt dans environ ${t < 24 ? `${t} h` : `${Math.round(t / 24)} j`}`) : null))); })),
+      h('p.note.petit', 'Règle choisie : chaque série compte 1 pour un muscle ciblé et 0,5 pour un muscle qui aide, puis diminue de moitié toutes les 24 h. Au-dessus de 4, le muscle est affiché fatigué ; sous 2, prêt. Tes sensations passent avant ce calcul.'));
+  }
+  afficher(h('h1', 'Ton corps cette semaine'), bascule,
     segments([[0, 'Cette semaine'], [1, 'Semaine passée']], semaine, (v) => { semaine = v; dessinerCorps(); }, 'Semaine'),
     rien ? h('p.note', 'Aucune série notée sur cette période. Touche un muscle pour voir les exercices qui le travaillent, ou lance une séance.') : h('p.note', 'Touche un muscle sur le corps ou dans la liste.'),
-    rien ? h('button.btn.fort', { onclick: () => aller('seances') }, 'Choisir une séance') : null,
+    rien ? h('button.btn.fort', { onclick: () => aller('jour') }, 'Voir ma séance') : null,
     h('div.barres', [...NOMS].sort((a, b) => (s[b] || 0) - (s[a] || 0)).map((m) => h('button', { onclick: () => montrerMuscle(m), 'aria-label': `${MUSCLES[m].nom}, ${nombre(s[m] || 0)} séries` }, h('span', MUSCLES[m].nom), s[m] ? h('i', { style: `width:${(100 * s[m]) / mx}%;background:${teinte(s[m])}` }) : h('span.vide'), h('span', nombre(s[m] || 0))))),
     h('p.note.petit', 'Une série compte 1 pour un muscle ciblé et 0,5 pour un muscle qui aide. C’est une règle choisie pour ce site.'));
 }
 
 /* Exercices */
 const filtre = { q: '', zone: 'tout', muscle: '', mat: '', niv: 0 };
-const carte = (e, action) => h('button.carte', { onclick: () => action(e) }, h('img', { src: `vignettes/${e.id}.webp`, alt: '', loading: 'lazy', width: 200, height: 200 }), h('b', e.nom), h('small', e.p.map((m) => MUSCLES[m].nom).join(', ')));
+const carte = (e, action) => h('button.carte', { onclick: () => action(e) }, h('img', { src: e.vignette || `vignettes/${e.id}.webp`, alt: '', loading: 'lazy', width: 200, height: 200 }), h('b', e.nom), h('small', e.p.map((m) => MUSCLES[m].nom).join(', ')));
 const grille = (l, depuis) => h('div.cartes', l.map((e) => carte(e, (x) => ficheExercice(x.id, depuis))));
 const sansAccent = (t) => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 function filtrer(f) {
@@ -103,7 +158,8 @@ function vueExercices(_, id) {
   corpsActuel();
   scene.corps.colorer({});
   scene.repos({ az: 22 });
-  afficher(h('h1', 'Exercices'), catalogue(filtre, (e) => ficheExercice(e.id, 'exercices')));
+  mode('jour');
+  afficher(h('div.entre', [h('h1', 'Exercices'), h('button.lien', { onclick: () => filmerPerso(ctx) }, 'Filmer le mien')]), catalogue(filtre, (e) => ficheExercice(e.id, 'exercices')));
 }
 // Sélecteur pour composer une séance
 function choisirExercice(fait) {
@@ -123,7 +179,8 @@ function commandes(e) {
 function ficheExercice(id, depuis = 'exercices', fin) {
   const e = PAR_ID[id];
   if (!e) return aller('exercices');
-  if (route !== 'exercices') { route = 'exercices'; document.querySelector('.app').classList.remove('grand'); for (const b of $('onglets').children) b.toggleAttribute('aria-current', b.dataset.k === 'exercices'); }
+  mode();
+  if (route !== 'exercices') { route = 'exercices'; for (const b of $('onglets').children) b.toggleAttribute('aria-current', b.dataset.k === 'exercices'); }
   retour = depuis;
   scene.surMuscle = null;
   scene.vitesse = 1;
@@ -136,17 +193,18 @@ function ficheExercice(id, depuis = 'exercices', fin) {
   afficher(h('article.fiche.pile', h('div.entre', [h('h1', e.nom), h('button.lien', { onclick: () => (fin ? fin() : aller(retour || 'exercices')) }, 'Retour')]),
     h('p.note', `${NIVEAUX[e.niv]}. ${e.mat.map((m) => MATERIEL[m]).join(', ')}.${e.cote ? ' Un côté après l’autre.' : ''}`),
     h('p', h('b', e.genre === 'etire' ? 'Étire : ' : 'Cible : '), noms(e.p), e.s.length ? [h('br'), h('b', 'Aident : '), noms(e.s)] : null),
-    e.genre ? null : h('button.btn.fort', { onclick: () => ajouterA(e) }, 'Ajouter à une séance'),
+    e.genre ? null : h('div.ligne', h('button.btn.fort', { onclick: () => ajouterA(e) }, 'Ajouter à une séance'), cleCamera(e.id) ? h('button.btn', { onclick: () => aller('camera', { ex: e.id, fini: () => ficheExercice(e.id, depuis) }) }, 'Me filmer') : null),
     h('section', h('h2', 'Installation'), h('ol', e.pose.map((t) => h('li', t)))),
     h('section', h('h2', 'Exécution'), h('ol', e.fait.map((t) => h('li', t)))),
     h('section', h('h2', 'Respiration'), h('p', e.air)),
     h('section', h('h2', 'À éviter'), h('ul', e.non.map((t) => h('li', t)))),
     r ? h('section', h('h2', 'Tes séries'), h('p', `Meilleure : ${valeur(r)}. Dernière fois : ${d.sets.map(valeur).join(', ')}.`)) : null,
     e.var ? h('section', h('h2', 'À la place'), h('div.cartes', e.var.map((v) => carte(PAR_ID[v], (x) => ficheExercice(x.id, depuis, fin))))) : null,
+    e.perso ? h('button.btn', { onclick: () => { D.perso = D.perso.map((x) => (x.id === e.id ? { id: x.id, nom: x.nom, retire: true } : x)); desinscrire(e.id); fantome(e.id, e.nom); menage(); ['perso', 'seances', 'programme'].forEach(sauver); aller('exercices'); } }, 'Supprimer mon exercice') : null,
     h('p.note.petit', 'Arrête si une douleur apparaît. En cas de blessure ou de problème de santé, demande l’avis d’un professionnel avant de commencer.')));
 }
 function ajouterA(e) {
-  const item = () => ({ ex: e.id, series: 3, reps: e.unite === 'temps' ? 40 : e.iso ? 12 : 10, repos: e.iso ? 60 : 90 }), fait = (nom) => { sauver('seances'); feuille(h('h2', `Ajouté à « ${nom} »`), h('div.ligne', h('button.btn', { onclick: fermer }, 'Continuer'), h('button.btn.fort', { onclick: () => aller('seances') }, 'Voir mes séances'))); };
+  const item = () => ({ ex: e.id, series: 3, reps: e.unite === 'temps' ? 40 : e.iso ? 12 : 10, repos: e.iso ? 60 : 90 }), fait = (nom) => { sauver('seances'); feuille(h('h2', `Ajouté à « ${nom} »`), h('div.ligne', h('button.btn', { onclick: fermer }, 'Continuer'), h('button.btn.fort', { onclick: () => aller('plan', 'seances') }, 'Voir mes séances'))); };
   const series = D.seances.filter((s) => s.type === 'series' || s.type === 'circuit');
   feuille(h('div.entre', [h('h2', 'Ajouter à une séance'), h('button.lien', { onclick: fermer }, 'Fermer')]), h('ul.liste', series.map((s) => h('li', h('button.rang', { onclick: () => { s.items.push(s.type === 'circuit' ? { ex: e.id } : item()); fait(s.nom); } }, h('span', h('b', s.nom), h('small', `${s.items.length} exercice${s.items.length > 1 ? 's' : ''}`)))))),
     h('button.btn.fort', { onclick: () => { const s = { id: 's' + Date.now(), nom: `Séance ${D.seances.length + 1}`, type: 'series', items: [item()] }; D.seances.push(s); fait(s.nom); } }, 'Nouvelle séance avec cet exercice'));
@@ -155,8 +213,8 @@ function ajouterA(e) {
 /* Démarrage */
 scene.demarrer().then(() => {
   $('charge').hidden = true;
-  const k = location.hash.slice(1);
-  if (D.encours) { aller('seances'); reprendre(ctx); } else aller(ONGLETS.some(([o]) => o === k) ? k : 'corps');
+  const k = location.hash.slice(1), neuf = !D.profil.accueilli && !D.programme && !D.journal.length && !D.mesures.length;
+  if (D.encours) aller('jour'); else if (neuf) demarrage(ctx); else aller(ONGLETS.some(([o]) => o === k) ? k : 'jour');
 }).catch((e) => { console.error(e); $('charge').textContent = 'Le corps en 3D ne s’est pas chargé. Vérifie ta connexion, puis recharge la page.'; });
 addEventListener('hashchange', () => { const k = location.hash.slice(1); if (scene.corps && k !== route && ONGLETS.some(([o]) => o === k)) aller(k); });
 if ('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js').catch(() => {});

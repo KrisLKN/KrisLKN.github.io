@@ -297,3 +297,14 @@ export const EXERCICES = [
   M('papillon', 'Papillon', 'papillon', 'etire', ['adducteurs', 'abdos', 'obliques'], ['Assis, plantes de pied l’une contre l’autre, dos long.'], ['Laisse descendre les genoux sans appuyer dessus.', 'Penche le buste depuis les hanches.'], 'Respire lentement.', ['Arrondir le dos.', 'Faire rebondir les genoux.']),
 ];
 export const PAR_ID = Object.fromEntries(EXERCICES.map((e) => [e.id, e]));
+// Exercices filmés par la personne : ils rejoignent la base et servent partout.
+export function inscrire(x) {
+  const e = { niv: 1, s: [], pose: ['Exercice que tu as filmé.'], fait: ['Suis l’animation : c’est ton propre mouvement.'], air: 'Souffle pendant l’effort.', non: ['Continuer si une douleur apparaît.'], unite: 'reps', ...x, perso: true, mvt: 'film' };
+  const i = EXERCICES.findIndex((y) => y.id === e.id);
+  if (i >= 0) EXERCICES[i] = e; else EXERCICES.unshift(e);
+  PAR_ID[e.id] = e;
+  return e;
+}
+// Un exercice supprimé garde son nom dans l'historique, sans revenir dans le catalogue.
+export function fantome(id, nom = 'Exercice supprimé') { if (!PAR_ID[id]) PAR_ID[id] = { id, nom, zone: 'corps', mat: ['aucun'], niv: 1, p: [], s: [], pose: [], fait: [], non: [], unite: 'reps', perso: true, retire: true }; }
+export function desinscrire(id) { const i = EXERCICES.findIndex((e) => e.id === id && e.perso); if (i >= 0) { EXERCICES.splice(i, 1); delete PAR_ID[id]; } }
