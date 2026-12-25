@@ -50,6 +50,34 @@ window.CASES = {
     },
     gallery: [["assets/img/projets/streaming/cover.jpg", { fr: "Carte du monde des écoutes d'un artiste", en: "World map of an artist's streams" }]]
   },
+  cube: {
+    meta: {
+      fr: ["Projet personnel", "Décembre 2026", "Site statique sur GitHub Pages"],
+      en: ["Personal project", "December 2026", "Static site on GitHub Pages"]
+    },
+    context: {
+      fr: "Résoudre un cube mélangé demande de lire ses 54 cases sans erreur, de calculer une solution, puis de la suivre sans se perdre. Le projet réunit ces trois étapes sur un téléphone, et explique la méthode au lieu de donner seulement une suite de lettres.",
+      en: "Solving a scrambled cube means reading its 54 stickers without error, computing a solution, then following it without getting lost. The project brings these three steps together on a phone, and explains the method instead of only giving a string of letters."
+    },
+    goals: {
+      fr: ["Lire les six faces avec la caméra ou des photos", "Résoudre les cubes du 2×2 au 7×7, le Pyraminx, le Skewb et le Megaminx", "Suivre les étapes des méthodes débutant et pro", "Animer chaque mouvement en 3D, avec export en vidéo", "Rester gratuit et utilisable hors ligne"],
+      en: ["Read the six faces with the camera or photos", "Solve cubes from 2×2 to 7×7, the Pyraminx, the Skewb and the Megaminx", "Follow the steps of the beginner and advanced methods", "Animate every move in 3D, with video export", "Stay free and usable offline"]
+    },
+    flow: ["Caméra ou photo", "Lecture des couleurs", "Contrôle du cube", "Solveur", "Animation 3D"],
+    approach: {
+      fr: "La face est repérée dans l'image par ses cases unies et ses lignes, puis les couleurs sont classées toutes ensemble, chaque couleur étant attribuée le même nombre de fois. Le site vérifie que le cube est possible et redresse les photos tournées. Les solveurs tournent dans un calcul séparé pour garder la 3D fluide, et chaque solution est rejouée avant d'être affichée.",
+      en: "The face is located in the image from its flat stickers and lines, then colours are classified all together, each colour being assigned the same number of times. The site checks that the cube is possible and straightens rotated photos. Solvers run in a separate worker to keep the 3D smooth, and each solution is replayed before being shown."
+    },
+    results: {
+      fr: "Un site en ligne, installable sur téléphone, avec cours, entraînement aux formules et chronomètre. Des tests automatiques contrôlent les formules, les solveurs et la lecture des couleurs sur des images simulées.",
+      en: "A live site, installable on a phone, with lessons, algorithm training and a timer. Automated tests check the algorithms, the solvers and colour reading on simulated images."
+    },
+    gallery: [
+      ["assets/img/projets/cube/cover.jpg", { fr: "Solution suivie pas à pas", en: "Step-by-step solution" }],
+      ["assets/img/projets/cube/megaminx.jpg", { fr: "Megaminx en 3D", en: "Megaminx in 3D" }],
+      ["assets/img/projets/cube/formules.jpg", { fr: "Cours sur les formules OLL", en: "OLL algorithm lesson" }]
+    ]
+  },
   dwh: {
     meta: {
       fr: ["Conception & développement, en binôme avec Abel Thys", "Sept. 2025 — janv. 2026", "SAE S4 · BUT Science des Données"],

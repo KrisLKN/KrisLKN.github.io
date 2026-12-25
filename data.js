@@ -206,6 +206,19 @@ window.SITE = {
       github: "https://github.com/KrisLKN/streaming-musical"
     },
     {
+      id: "cube",
+      cat: ["web"],
+      kicker: { fr: "Projet personnel · Vision & 3D", en: "Personal project · Vision & 3D" },
+      title: "Solveur de cube 3D",
+      text: { fr: "Site qui lit un Rubik's Cube avec la caméra, calcule la solution et la joue en 3D, mouvement par mouvement. Il apprend aussi les méthodes débutant et pro. Tout se passe dans le navigateur, sans serveur.",
+              en: "Site that reads a Rubik's Cube with the camera, computes the solution and plays it in 3D, move by move. It also teaches the beginner and advanced methods. Everything runs in the browser, with no server." },
+      metrics: [ { v: "9", l: { fr: "casse-têtes résolus", en: "puzzles solved" } }, { v: "119", l: { fr: "cas F2L, OLL et PLL animés", en: "animated F2L, OLL and PLL cases" } }, { v: "0", l: { fr: "serveur", en: "servers" } } ],
+      img: "assets/img/projets/cube/cover.jpg",
+      skills: ["JavaScript", "Three.js", "Vision par ordinateur", "Git"],
+      demo: "cube-solver/",
+      github: "https://github.com/KrisLKN/KrisLKN.github.io/tree/main/cube-solver"
+    },
+    {
       id: "dwh",
       cat: ["bi", "sql"],
       kicker: { fr: "Projet phare · SAE S4 · en binôme", en: "Flagship · university project · pair work" },

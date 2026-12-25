@@ -1,8 +1,10 @@
 // Écran de scan : caméra ou photo importée, une face à la fois.
 import { COLORS } from './cube-state.js';
+import { detect } from './detect.js';
 import { sample, guess, classify, distance, toLab } from './colors.js';
 
-const SIZE = 560, GRID = 0.76;
+const SIZE = 560, GRID = 0.76, SMALL = 120;
+const STEADY = 3; // images identiques de suite avant la prise automatique (choix)
 // face visée, couleur à garder en haut
 const STEPS = [[2, 0], [1, 0], [5, 0], [4, 0], [0, 5], [3, 2]];
 // Cubes sans centre fixe : les faces se suivent toujours dans le même ordre.
@@ -22,6 +24,9 @@ export function createScanner({ onDone }) {
   const root = $('scan'), video = $('scan-video'), view = $('scan-canvas'), ctx = view.getContext('2d', { willReadFrequently: true });
   const dots = $('scan-dots'), strip = $('scan-strip'), file = $('scan-file');
   view.width = view.height = SIZE;
+  const square = (s) => { const c = document.createElement('canvas'); c.width = c.height = s; return c.getContext('2d', { willReadFrequently: true }); };
+  const flat = square(SIZE), small = square(SMALL);
+  let auto = true, pose = null, steady = 0, lastRead = '', rest = 0;
   let n = 3;
   const named = () => n % 2 === 1;
   const label = (i) => (named() ? `Face ${FEMININE[STEPS[i][0]]}` : TOUR[i][0]);
@@ -55,12 +60,34 @@ export function createScanner({ onDone }) {
     video.hidden = !live || !!photo;
     view.hidden = !photo;
     dots.hidden = !ready;
+    $('scan-auto').hidden = !live || !!photo;
+    $('scan-auto').textContent = `Prise automatique : ${auto ? 'oui' : 'non'}`;
+    place();
     $('scan-zoom-row').hidden = !photo;
     $('scan-shoot').hidden = !ready;
     $('scan-shoot').textContent = photo ? 'Valider cette face' : 'Prendre la photo';
     $('scan-import').textContent = photo ? 'Autre photo' : 'Importer une photo';
     $('scan-back').hidden = !(photo && live);
     $('scan-frame').classList.toggle('mirror', mirror && !photo);
+  }
+  // Pose la grille sur le cube trouvé, ou la remet au centre.
+  function place() {
+    const p = !photo && pose, k = 100 / GRID;
+    dots.style.transform = (mirror && !photo ? 'scaleX(-1) ' : '') + (p ? `translate(${(p.cx - 0.5) * k}%, ${(p.cy - 0.5) * k}%) rotate(${p.angle}rad) scale(${p.size / GRID})` : '');
+    dots.classList.toggle('found', !!p);
+  }
+  const look = (opts) => { small.drawImage(view, 0, 0, SMALL, SMALL); return detect(small.getImageData(0, 0, SMALL, SMALL).data, SMALL, n, { enough: n === 2 ? 0.82 : 0.74, ...opts }); };
+  // Les couleurs lues, dans la grille posée sur le cube.
+  function read() {
+    if (photo || !pose) return sample(ctx, SIZE, GRID, n);
+    flat.save();
+    flat.translate(SIZE / 2, SIZE / 2);
+    flat.scale(GRID / pose.size, GRID / pose.size);
+    flat.rotate(-pose.angle);
+    flat.translate(-pose.cx * SIZE, -pose.cy * SIZE);
+    flat.drawImage(view, 0, 0);
+    flat.restore();
+    return sample(flat, SIZE, GRID, n);
   }
 
   function grabFrame() {
@@ -71,7 +98,11 @@ export function createScanner({ onDone }) {
       photo.y = Math.max(-my, Math.min(my, photo.y));
       ctx.fillStyle = '#222';
       ctx.fillRect(0, 0, SIZE, SIZE);
-      ctx.drawImage(photo.img, (SIZE - w) / 2 + photo.x, (SIZE - h) / 2 + photo.y, w, h);
+      ctx.save();
+      ctx.translate(SIZE / 2, SIZE / 2);
+      ctx.rotate(-photo.angle);
+      ctx.drawImage(photo.img, -w / 2 + photo.x, -h / 2 + photo.y, w, h);
+      ctx.restore();
       return true;
     }
     const w = video.videoWidth, h = video.videoHeight, s = Math.min(w, h);
@@ -81,7 +112,47 @@ export function createScanner({ onDone }) {
   }
   function preview() {
     if (!grabFrame()) return;
-    sample(ctx, SIZE, GRID, n).forEach((rgb, i) => { dots.children[i].style.background = COLORS[guess(rgb)].hex; });
+    read().forEach((rgb, i) => { dots.children[i].style.background = COLORS[guess(rgb)].hex; });
+  }
+  // Une image de caméra : cherche le cube, puis prend la face quand elle ne bouge plus.
+  function watch() {
+    if (!grabFrame()) return;
+    const t0 = performance.now();
+    pose = auto ? look() : null;
+    place();
+    const colors = read(), text = colors.map(guess).join('');
+    colors.forEach((rgb, i) => { dots.children[i].style.background = COLORS[guess(rgb)].hex; });
+    if (pose && text === lastRead) steady++; else steady = 0;
+    lastRead = text;
+    if (pose && steady >= STEADY && performance.now() > rest && isNew(colors)) {
+      // Centre reconnu : la photo va à la bonne face, quel que soit l'ordre.
+      if (named()) { const k = STEPS.findIndex(([f], i) => f === guess(colors[(n * n - 1) / 2]) && !shots[i]); if (k >= 0) step = k; }
+      steady = 0;
+      rest = performance.now() + 1600;
+      navigator.vibrate?.(60);
+      const name = label(step);
+      root.classList.add('taken');
+      setTimeout(() => root.classList.remove('taken'), 350);
+      shoot(colors);
+      if (isOpen()) say(`${name} : prise. Montre la suivante.`);
+    }
+    return performance.now() - t0;
+  }
+  // Ne reprend pas la même face : autre centre, ou autre dessin si le cube n'a pas de centre fixe.
+  function isNew(colors) {
+    if (shots[step] && shots.filter(Boolean).length === 6) return false;
+    const labs = colors.map(toLab), mid = (n * n - 1) / 2;
+    if (named()) return shots.every((s) => !s || distance(toLab(s[mid]), labs[mid]) > 14);
+    const before = shots[(step + 5) % 6];
+    return !before || before.filter((c, i) => distance(toLab(c), labs[i]) > 16).length >= Math.max(1, Math.round(n * n * 0.25));
+  }
+  const isOpen = () => !root.hidden;
+  function loop() {
+    clearTimeout(timer);
+    if (!isOpen()) return;
+    let spent = 0;
+    if (stream && !photo) spent = watch() || 0;
+    timer = setTimeout(loop, Math.max(150, spent * 1.5));
   }
 
   async function startCamera() {
@@ -103,9 +174,9 @@ export function createScanner({ onDone }) {
     paint();
   }
 
-  function shoot() {
-    if (!grabFrame()) return say("L'image n'est pas encore prête. Réessaie dans un instant.");
-    const colors = sample(ctx, SIZE, GRID, n), mid = (n * n - 1) / 2;
+  function shoot(ready) {
+    if (!ready && !grabFrame()) return say("L'image n'est pas encore prête. Réessaie dans un instant.");
+    const colors = ready || read(), mid = (n * n - 1) / 2;
     const twin = named() ? shots.findIndex((s, i) => s && i !== step && distance(toLab(s[mid]), toLab(colors[mid])) < 9) : -1;
     shots[step] = colors;
     photo = null;
@@ -125,7 +196,8 @@ export function createScanner({ onDone }) {
   }
   function close() {
     session++;
-    clearInterval(timer);
+    clearTimeout(timer);
+    pose = null;
     stream?.getTracks().forEach((t) => t.stop());
     stream = null;
     photo = null;
@@ -133,7 +205,8 @@ export function createScanner({ onDone }) {
     root.hidden = true;
   }
 
-  $('scan-shoot').onclick = shoot;
+  $('scan-shoot').onclick = () => shoot();
+  $('scan-auto').onclick = () => { auto = !auto; pose = null; steady = 0; paint(); };
   $('scan-close').onclick = close;
   $('scan-import').onclick = () => file.click();
   $('scan-back').onclick = () => { photo = null; paint(); };
@@ -146,6 +219,7 @@ export function createScanner({ onDone }) {
     const f = file.files[0];
     file.value = '';
     if (!f) return;
+    auto = false; // qui importe ses photos ne veut pas que la caméra en prenne aussi
     const img = new Image(), url = URL.createObjectURL(f);
     img.onload = () => {
       // Réduit les grandes photos pour garder un cadrage fluide.
@@ -153,9 +227,18 @@ export function createScanner({ onDone }) {
       c.width = Math.round(img.naturalWidth * k); c.height = Math.round(img.naturalHeight * k);
       c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
       URL.revokeObjectURL(url);
-      photo = { img: c, w: c.width, h: c.height, zoom: 1, x: 0, y: 0 };
-      $('scan-zoom').value = 1;
-      say('Glisse et zoome pour placer les cases dans la grille.');
+      photo = { img: c, w: c.width, h: c.height, zoom: 1, x: 0, y: 0, angle: 0 };
+      grabFrame();
+      const found = look({ min: 0.28, max: 0.98 });
+      if (found) {
+        const k = GRID / found.size;
+        photo.x = -(found.cx - 0.5) * SIZE * k;
+        photo.y = -(found.cy - 0.5) * SIZE * k;
+        photo.zoom = Math.max(0.6, Math.min(5, k));
+        photo.angle = found.angle;
+      }
+      $('scan-zoom').value = photo.zoom;
+      say(found ? 'Cube trouvé. Vérifie que chaque case tombe dans la grille, puis valide.' : 'Glisse et zoome pour placer les cases dans la grille.');
       paint(); preview();
     };
     img.onerror = () => { URL.revokeObjectURL(url); say("Cette image ne s'ouvre pas. Essaie en JPG ou PNG."); };
@@ -201,7 +284,8 @@ export function createScanner({ onDone }) {
       root.hidden = false;
       paint();
       $('scan-title').focus();
-      timer = setInterval(() => stream && !photo && preview(), 160);
+      steady = 0; auto = true; rest = performance.now() + 1200;
+      loop();
       startCamera();
     },
     close,

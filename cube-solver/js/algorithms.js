@@ -71,6 +71,7 @@ export const PLL = Object.entries({
 
 export const BEGINNER = {
   corner: "R U R' U'",
+  inserts: ["R U R'", "F' U' F", "R U2 R' U' R U R'"], // blanc à droite, devant, dessus
   right: "U R U' R' U' F' U F", left: "U' L' U L U F U' F'",
   cross: "F R U R' U' F'", face: "R U R' U R U2 R'",
   corners: "R' F R' B2 R F' R' B2 R2", edges: "F2 U L R' F2 L' R U F2",

@@ -84,47 +84,40 @@ class Solver {
     }
   }
 
+  // Essaie chaque orientation du cube, chaque tour du dessus et chaque formule ; garde la plus courte qui range une pièce de plus.
+  shortest(algs, count) {
+    const now = count(this.s);
+    let best = null;
+    for (const y of YAW) for (const u of AUF) for (const alg of algs) {
+      const list = simplify(parse(`${y} ${u} ${alg}`));
+      if (best && list.length >= best.length) continue;
+      if (count(run(this.s, list)) > now) best = list;
+    }
+    return best;
+  }
   firstLayer() {
-    this.step('Première couronne', "Amène un coin blanc au-dessus de sa place, devant à droite, puis répète R U R' U' jusqu'à ce qu'il soit bien rangé.");
+    this.step('Première couronne', "Amène un coin blanc au-dessus de sa place, devant à droite, puis descends-le selon la direction du blanc : à droite, devant ou dessus.");
+    const count = (s) => CORNERS.slice(4).filter((c) => c.every((i) => s[i] === s[face(i) * 9 + 4])).length;
     for (let guard = 0; guard < 12; guard++) {
-      const todo = Object.keys(SLOTS).filter((k) => !this.ok(SLOTS[k].corner));
-      if (!todo.length) return;
-      const where = todo.map((k) => {
-        const [, a, b] = SLOTS[k].corner.map((i) => this.centre(face(i)));
-        return { colors: [a, b], at: this.find(CORNERS, WHITE, a, b) };
-      });
-      const inTop = (i) => CORNERS.slice(0, 4).some((c) => c.includes(i));
-      const pick = where.find((w) => inTop(w.at));
-      if (!pick) {
-        const slot = CORNERS.find((c) => c.includes(where[0].at)).map((i) => this.s[i]).join();
-        this.bestYaw((s) => CORNERS[4].map((i) => s[i]).join() === slot);
-        this.do(BEGINNER.corner);
-        continue;
-      }
-      this.bestYaw((s) => pick.colors.includes(s[R * 9 + 4]) && pick.colors.includes(s[F * 9 + 4]));
-      const auf = AUF.find((u) => CORNERS[0].every((i) => [WHITE, ...pick.colors].includes(run(this.s, parse(u))[i])));
-      if (auf) this.do(auf);
-      while (!this.ok(CORNERS[4])) this.do(BEGINNER.corner);
+      if (count(this.s) === 4) return;
+      const best = this.shortest(BEGINNER.inserts, count);
+      if (best) { this.do(best.map((m) => m.text).join(' ')); continue; }
+      // Les coins restants sont coincés en bas : on en remonte un.
+      this.bestYaw((s) => CORNERS[4].some((i) => s[i] === WHITE) && !CORNERS[4].every((i) => s[i] === s[face(i) * 9 + 4]));
+      this.do(BEGINNER.inserts[0]);
     }
     throw new Error('première couronne');
   }
 
   secondLayer() {
     this.step('Deuxième couronne', "Trouve en haut une arête sans jaune, aligne-la avec son centre devant toi, puis envoie-la à droite ou à gauche.");
+    const count = (s) => EDGES.slice(8).filter((e) => e.every((i) => s[i] === s[face(i) * 9 + 4])).length;
     for (let guard = 0; guard < 14; guard++) {
-      if (Object.values(SLOTS).every((k) => this.ok(k.edge))) return;
-      const free = EDGES.slice(0, 4).find((e) => e.every((i) => this.s[i] !== YELLOW));
-      if (!free) {
-        const bad = Object.values(SLOTS).find((k) => !this.ok(k.edge) && k.edge.every((i) => this.s[i] !== YELLOW)).edge.map((i) => this.s[i]);
-        this.bestYaw((s) => bad.every((c) => EDGES[8].some((i) => s[i] === c)));
-        this.do(BEGINNER.right);
-        continue;
-      }
-      const top = this.s[free[0]], side = this.s[free[1]];
-      this.bestYaw((s) => s[F * 9 + 4] === side);
-      const auf = AUF.find((u) => { const s = run(this.s, parse(u)); return s[7] === top && s[19] === side; });
-      if (auf) this.do(auf);
-      this.do(top === this.centre(R) ? BEGINNER.right : BEGINNER.left);
+      if (count(this.s) === 4) return;
+      const best = this.shortest([BEGINNER.right, BEGINNER.left], count);
+      if (best) { this.do(best.map((m) => m.text).join(' ')); continue; }
+      this.bestYaw((s) => !EDGES[8].every((i) => s[i] === s[face(i) * 9 + 4]) && EDGES[8].every((i) => s[i] !== YELLOW));
+      this.do(BEGINNER.right);
     }
     throw new Error('deuxième couronne');
   }

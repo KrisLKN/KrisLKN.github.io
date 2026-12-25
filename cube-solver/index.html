@@ -7,6 +7,8 @@
 <meta name="description" content="Du 2×2 au 7×7 : scanne ton cube, suis la solution en 3D et apprends les méthodes débutant et pro.">
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23101114'/%3E%3Crect x='4' y='4' width='11' height='11' rx='2' fill='%2300a34e'/%3E%3Crect x='17' y='4' width='11' height='11' rx='2' fill='%23ffd500'/%3E%3Crect x='4' y='17' width='11' height='11' rx='2' fill='%23c8102e'/%3E%3Crect x='17' y='17' width='11' height='11' rx='2' fill='%230a4fd0'/%3E%3C/svg%3E">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/180.png">
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -17,7 +19,8 @@
   </div>
   <div class="panel">
     <section id="home">
-      <h1>Ton cube, résolu pas à pas</h1>
+      <h1 id="home-title">Ton cube, résolu pas à pas</h1>
+      <div class="seg" id="kinds" role="group" aria-label="Casse-tête"></div>
       <div class="seg" id="sizes" role="group" aria-label="Taille du cube"></div>
       <div class="seg" id="methods" role="group" aria-label="Méthode"></div>
       <p class="note" id="home-note" aria-live="polite"></p>
@@ -57,7 +60,7 @@
       <button type="button" class="btn" id="play-after" hidden></button>
       <p class="note" id="play-hold"></p>
       <p class="note" id="play-note"></p>
-      <div class="top"><button type="button" class="link" id="play-speed">Vitesse : normal</button><button type="button" class="link" id="play-export">Enregistrer la vidéo</button></div>
+      <div class="top wrap"><button type="button" class="link" id="play-speed">Vitesse : normal</button><button type="button" class="link" id="play-voice">Voix : non</button><button type="button" class="link" id="play-export">Enregistrer la vidéo</button></div>
     </section>
 
     <section id="learn" hidden>
@@ -90,7 +93,7 @@
 
     <section id="timer" hidden>
       <div class="top"><h2>Chronomètre</h2><button type="button" class="link" id="timer-close">Fermer</button></div>
-      <div class="seg" id="timer-sizes" role="group" aria-label="Taille du cube"></div>
+      <select id="timer-sizes" aria-label="Casse-tête"></select>
       <p id="timer-scramble"></p>
       <button type="button" id="timer-pad"><span id="timer-time"></span><small id="timer-help"></small></button>
       <div class="row" id="timer-last" hidden>
@@ -102,6 +105,13 @@
       <dl id="timer-stats"></dl>
       <ol id="timer-list" reversed></ol>
       <p class="note small">Moyenne de 5 et de 12 : les derniers temps, sans le meilleur ni le moins bon. +2 s : dernière tranche mal alignée. DNF : cube non résolu. Tes temps restent dans ce navigateur.</p>
+      <p class="note small">Pour changer d'appareil, enregistre tes données (temps, formules apprises, cubes en cours), puis restaure-les là-bas.</p>
+      <div class="row">
+        <button type="button" class="btn" id="data-save">Enregistrer</button>
+        <button type="button" class="btn" id="data-load">Restaurer</button>
+      </div>
+      <p class="note small" id="data-note" role="status"></p>
+      <input type="file" id="data-file" accept=".json,application/json" hidden>
     </section>
   </div>
 </main>
@@ -126,6 +136,7 @@
       <button type="button" class="btn" id="scan-import">Importer une photo</button>
       <button type="button" class="btn main" id="scan-shoot">Prendre la photo</button>
     </div>
+    <button type="button" class="link" id="scan-auto" hidden></button>
     <div id="scan-strip"></div>
     <input type="file" id="scan-file" accept="image/*" hidden>
   </div>
