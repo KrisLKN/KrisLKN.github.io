@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- Aucune donnée ne peut partir vers un autre site : le navigateur bloque toute connexion extérieure. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' 'unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' blob: data:; worker-src 'self' blob:; form-action 'none'; base-uri 'self'">
+<title>Gabarit</title>
+<meta name="description" content="Ton corps en 3D à tes mesures, des exercices animés, des circuits et le suivi de tes objectifs.">
+<meta name="theme-color" content="#ffffff">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/192.png">
+<link rel="apple-touch-icon" href="icons/180.png">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<main class="app">
+  <div class="scene" id="zone3d">
+    <canvas id="scene" role="img" aria-label="Corps en 3D"></canvas>
+    <p id="charge" role="status">Chargement du corps en 3D…</p>
+    <div id="legende"></div>
+    <div id="outils3d"></div>
+  </div>
+  <div class="panneau" id="panneau"></div>
+  <nav id="onglets" aria-label="Rubriques"></nav>
+</main>
+<div id="feuille" hidden></div>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
