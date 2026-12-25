@@ -210,3 +210,14 @@ button, #onglets { user-select: none; -webkit-user-select: none; -webkit-touch-c
 .serie.note { padding-bottom: 0; min-height: 0; margin-bottom: -4px; }
 @media (max-width: 374px) { #onglets { padding-inline: 0; } #onglets button { font-size: 12px; font-stretch: 84%; } .seg button { font-stretch: 88%; font-size: 13px; } .repos .btn { flex: none; padding: 0 10px; font-size: 15px; } .salle .repos b { font-size: 36px; } .hero h2 { font-size: 21px; } .hero .btn { padding: 0 12px; } h1 { font-size: 26px; } }
 @media (max-height: 640px) and (max-width: 859px) and (orientation: portrait) { .app.jour { grid-template-rows: 25dvh minmax(0, 1fr) auto; } .app.guide { grid-template-rows: 24dvh minmax(0, 1fr); } #onglets button { min-height: 52px; } }
+
+/* Repas */
+@media (max-width: 859px) { .app.app.plein { grid-template: minmax(0, 1fr) auto / minmax(0, 1fr); } .plein .scene { display: none; } .plein .panneau { border-top: 0; padding-top: calc(12px + env(safe-area-inset-top, 0px)); grid-area: 1 / 1; } .plein #onglets { grid-area: 2 / 1; } }
+.bilanRepas { display: grid; gap: 8px; background: var(--jaune); margin: 0 calc(-1 * var(--d)) 0 calc(-1 * var(--g)); padding: 14px var(--d) 18px var(--g); --doux: var(--encre); } .bilanRepas .jauge { background: rgb(20 21 26 / .16); } .bilanRepas .jauge i { background: var(--encre); border: 0; } .bilanRepas .chiffres { text-align: center; grid-template-columns: repeat(3, 1fr); }
+.fleche { width: 46px; height: 46px; display: grid; place-items: center; flex: none; } .fleche::before { content: ''; width: 12px; height: 12px; border: solid var(--encre); border-width: 0 0 2.5px 2.5px; transform: rotate(45deg); } .fleche.suiv::before { transform: rotate(-135deg); } .fleche:disabled { opacity: .25; }
+.trois { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; align-items: end; }
+.scan { position: relative; background: var(--encre); color: #fff; margin: calc(-12px - env(safe-area-inset-top, 0px)) calc(-1 * var(--d)) 0 calc(-1 * var(--g)); height: 46dvh; overflow: hidden; } .scan video { width: 100%; height: 100%; object-fit: cover; } .scan p { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; padding: 24px; background: var(--encre); }
+.viseur { position: absolute; left: 12%; right: 12%; top: 28%; bottom: 28%; border: 3px solid var(--jaune); border-radius: 12px; box-shadow: 0 0 0 100vmax rgb(20 21 26 / .45); }
+.repasJour { display: flex; align-items: center; gap: 12px; } .repasJour .rang { flex: 1; border: 0; } .repasJour .btn { flex: none; min-height: 44px; }
+.bilanRepas .geant, #feuille .geant { font-size: 64px; }
+label .ligne > .btn { flex: none; min-height: 48px; }

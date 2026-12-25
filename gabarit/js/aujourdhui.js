@@ -7,6 +7,8 @@ import { cleJour, duree, dureeTexte, JOUR } from './calculs.js';
 import * as M from './moteur.js';
 import { lancerSeance, reprendre, oublierEnCours, supprimer, pas } from './seances.js';
 import { saisirSortie } from './cardio.js';
+import { duJour } from './repas.js';
+import { totaux } from './aliments.js';
 
 const JOURS = ['Lun', 'Mar', 'Mer', 'Jeu', 'Ven', 'Sam', 'Dim'], LONGS = ['lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi', 'dimanche'];
 let ctx;
@@ -66,7 +68,7 @@ export function vueJour(c) {
   autre = null;
   seanceDuJour(f, forme, false, tete, cal);
 }
-function sorties() { return h('button.btn', { onclick: () => saisirSortie(ctx, () => ctx.aller('jour')) }, 'Noter ou suivre une sortie'); }
+function sorties() { const l = duJour(), t = totaux(l); return h('section.section', h('h2', 'Aussi aujourd’hui'), h('ul.liste', h('li.item.repasJour', h('button.rang', { onclick: () => ctx.aller('repas') }, h('span', h('b', 'Mes repas'), h('small', l.length ? `${Math.round(t.k).toLocaleString('fr-FR')} kcal, ${nombre(t.p, 0)} g de protéines` : 'Calories et protéines du jour'))), h('button.btn.fort', { onclick: () => ctx.aller('repas', 'scan') }, 'Scanner')), h('li', h('button.rang', { onclick: () => saisirSortie(ctx, () => ctx.aller('jour')) }, h('span', h('b', 'Course et cardio'), h('small', 'Noter une sortie ou la suivre au GPS')))))); }
 // La semaine en un coup d'œil : fait, prévu, repos.
 function bande(cal) {
   const d = new Date(), lundi = new Date(d.getFullYear(), d.getMonth(), d.getDate() - ((d.getDay() + 6) % 7), 12);

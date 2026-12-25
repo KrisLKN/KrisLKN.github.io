@@ -22,7 +22,7 @@ export const nombre = (v, d = 1) => (v === null || v === undefined || !Number.is
 export const signe = (v, d = 1) => `${v > 0 ? '+' : v < 0 ? '−' : ''}${nombre(Math.abs(v), d)}`;
 export const dateTexte = (d, long) => { const x = typeof d === 'string' ? new Date(`${d}T12:00`) : new Date(d); return x.toLocaleDateString('fr-FR', long ? { weekday: 'long', day: 'numeric', month: 'long' } : { day: 'numeric', month: 'short', year: x.getFullYear() === new Date().getFullYear() ? undefined : 'numeric' }); };
 export function segments(items, actif, choisir, nom) {
-  return h('div.seg', { role: 'group', 'aria-label': nom }, items.map(([v, t]) => h('button', { 'aria-pressed': String(v === actif), onclick: () => choisir(v) }, t)));
+  return h('div.seg', { role: 'group', 'aria-label': nom }, items.map(([v, t]) => h('button', { 'aria-pressed': String(v === actif), onclick: (e) => { for (const b of e.currentTarget.parentNode.children) b.setAttribute('aria-pressed', String(b === e.currentTarget)); choisir(v); } }, t)));
 }
 const NS = 'http://www.w3.org/2000/svg', svg = (n, a, t) => { const e = document.createElementNS(NS, n); for (const k in a) e.setAttribute(k, a[k]); if (t !== undefined) e.textContent = t; return e; };
 // Courbe : points [{ d, v }], cible facultative.

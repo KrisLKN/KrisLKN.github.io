@@ -7,6 +7,7 @@ import { Scene } from './scene.js';
 import { etatMuscle, charge as chargeable } from './moteur.js';
 import { vueJour, vuePlan, demarrage, fatigueNow } from './aujourdhui.js';
 import { arreterSuivi } from './cardio.js';
+import { vueRepas, fermerScan } from './repas.js';
 import { vueSeances } from './seances.js';
 import { vueSuivi } from './suivi.js';
 import { vueCamera, fermerCamera, cleCamera, filmerPerso } from './camera.js';
@@ -36,7 +37,7 @@ addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('feuille').hid
 function corpsActuel() { scene.corps.ajuster(D.profil.sexe, pourCorps(actuel())); }
 
 /* Présentation de l'écran : 'jour' et 'plan' laissent plus de place au contenu, 'guide' cache les onglets. */
-function mode(m) { const a = document.querySelector('.app'), avant = a.className; a.classList.remove('jour', 'guide', 'grand', 'seul'); if (m) a.classList.add(...m.split(' ')); if (a.className !== avant) scene.taille(); }
+function mode(m) { const a = document.querySelector('.app'), avant = a.className; a.classList.remove('jour', 'guide', 'grand', 'seul', 'plein'); if (m) a.classList.add(...m.split(' ')); if (a.className !== avant) scene.taille(); }
 function retourner() { scene.viser({ az: Math.cos((scene.vue.az * Math.PI) / 180) > 0 ? 180 : 0, el: 4 }); }
 const melange = (k, B = [0xcf, 0x2e, 0x3a]) => '#' + [0xc9, 0xc5, 0xbe].map((x, i) => Math.round(x + (B[i] - x) * k).toString(16).padStart(2, '0')).join('');
 function peindreFatigue(f) {
@@ -83,17 +84,17 @@ addEventListener('pointerup', piege);
 const ONGLETS = [['jour', 'Aujourd’hui', 'M4 6h16v14H4zM4 10h16M8 3v4M16 3v4M8.5 15l2.3 2.3 4.7-4.8'], ['plan', 'Programme', 'M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01'], ['exercices', 'Exercices', 'M3 9v6M6 6.5v11M6 12h12M18 6.5v11M21 9v6'], ['corps', 'Corps', 'M12 3.2a2.3 2.3 0 100 4.6 2.3 2.3 0 000-4.6zM5 11c4-1.6 10-1.6 14 0M9 10.6V15l-1.4 6M15 10.6V15l1.4 6M9 15h6'], ['suivi', 'Suivi', 'M4 19V5M4 19h16M7.5 15l3.5-4.5 3 2.5 5-7']];
 $('onglets').replaceChildren(...ONGLETS.map(([k, t, icone]) => { const b = h('button', { 'data-k': k, onclick: () => aller(k) }, h('span', t)); b.insertAdjacentHTML('afterbegin', `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${icone}"/></svg>`); return b; }));
 function aller(k, arg) {
-  fermerCamera(); arreterSuivi();
+  fermerCamera(); arreterSuivi(); fermerScan();
   if (route === 'exercices' && !arg && k !== 'exercices') retour = null;
   route = k;
   mode({ corps: 'grand', jour: 'jour', plan: 'jour' }[k]);
-  for (const b of $('onglets').children) b.toggleAttribute('aria-current', b.dataset.k === (k === 'camera' ? 'exercices' : k));
+  for (const b of $('onglets').children) b.toggleAttribute('aria-current', b.dataset.k === ({ camera: 'exercices', repas: 'jour' }[k] || k));
   outils(); legende(); fermer();
   scene.surMuscle = null;
   scene.corps.objet.visible = true;
   scene.corps.objet.position.x = 0;
   try { history.replaceState(history.state, '', '#' + k); } catch {}
-  ({ jour: vueJour, plan: arg === 'seances' ? vueSeances : vuePlan, corps: vueCorps, exercices: vueExercices, suivi: vueSuivi, camera: vueCamera })[k](ctx, arg);
+  ({ jour: vueJour, plan: arg === 'seances' ? vueSeances : vuePlan, corps: vueCorps, exercices: vueExercices, suivi: vueSuivi, camera: vueCamera, repas: vueRepas })[k](ctx, arg);
 }
 
 /* Corps : ce qui a été travaillé cette semaine */
@@ -214,9 +215,9 @@ function ajouterA(e) {
 scene.demarrer().then(() => {
   $('charge').hidden = true;
   const k = location.hash.slice(1), neuf = !D.profil.accueilli && !D.programme && !D.journal.length && !D.mesures.length;
-  if (D.encours) aller('jour'); else if (neuf) demarrage(ctx); else aller(ONGLETS.some(([o]) => o === k) ? k : 'jour');
+  if (D.encours) aller('jour'); else if (k === 'repas' || k === 'scan') aller('repas', k === 'scan' ? 'scan' : undefined); else if (neuf) demarrage(ctx); else aller(ONGLETS.some(([o]) => o === k) ? k : 'jour');
 }).catch((e) => { console.error(e); $('charge').textContent = 'Le corps en 3D ne s’est pas chargé. Vérifie ta connexion, puis recharge la page.'; });
-addEventListener('hashchange', () => { const k = location.hash.slice(1); if (scene.corps && k !== route && ONGLETS.some(([o]) => o === k)) aller(k); });
+addEventListener('hashchange', () => { const k = location.hash.slice(1); if (scene.corps && k !== route && ONGLETS.some(([o]) => o === k)) aller(k); else if (scene.corps && k === 'scan') aller('repas', 'scan'); });
 if ('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js').catch(() => {});
 // Demande au navigateur de ne pas effacer les données quand la place manque.
 navigator.storage?.persist?.().catch(() => {});

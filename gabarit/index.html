@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<!-- Aucune donnée ne peut partir vers un autre site : le navigateur bloque toute connexion extérieure. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' 'unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' blob: data:; worker-src 'self' blob:; form-action 'none'; base-uri 'self'">
+<!-- Le navigateur bloque toute connexion extérieure, sauf Open Food Facts : seul le numéro d'un code-barres scanné y est envoyé. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' 'unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' blob: data: https://world.openfoodfacts.org; worker-src 'self' blob:; form-action 'none'; base-uri 'self'">
 <title>Gabarit</title>
 <meta name="description" content="Ton corps en 3D à tes mesures, des exercices animés, des circuits et le suivi de tes objectifs.">
 <meta name="theme-color" content="#ffffff">

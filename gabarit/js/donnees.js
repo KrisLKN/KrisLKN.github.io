@@ -7,7 +7,7 @@ const liste = (k) => { const v = garde.lire(k, []); return Array.isArray(v) ? v 
 export const D = {
   profil: { sexe: 'homme', niveau: 1, barre: 20, disques: [25, 20, 15, 10, 5, 2.5, 1.25], heure: '18:00', dispo: ['halteres', 'banc', 'barre', 'poulie', 'machine', 'traction', 'kettlebell', 'paralleles', 'marche'], salle: false, voix: true, ...garde.lire('profil', {}) },
   mesures: liste('mesures'), objectifs: garde.lire('objectifs', {}), seances: liste('seances'), journal: liste('journal'), refs: garde.lire('refs', {}), encours: garde.lire('encours', null),
-  programme: garde.lire('programme', null), formes: garde.lire('formes', {}), sorties: liste('sorties'), perso: liste('perso'),
+  programme: garde.lire('programme', null), formes: garde.lire('formes', {}), sorties: liste('sorties'), perso: liste('perso'), repas: liste('repas'), aliments: liste('aliments'),
 };
 D.perso.forEach((x) => { try { if (x.retire) fantome(x.id, x.nom); else inscrire(x); } catch {} });
 D.journal = D.journal.filter((j) => j && Array.isArray(j.items));
