@@ -11,13 +11,7 @@ export function h(nom, props, ...enfants) {
   if (balise === 'button') e.type = props?.type || 'button';
   return e;
 }
-const PREFIXE = 'gabarit-';
-export const garde = {
-  lire(k, defaut) { try { const v = JSON.parse(localStorage.getItem(PREFIXE + k)); return v ?? defaut; } catch { return defaut; } },
-  ecrire(k, v) { try { localStorage.setItem(PREFIXE + k, JSON.stringify(v)); return true; } catch { return false; } },
-  retirer(k) { try { localStorage.removeItem(PREFIXE + k); } catch {} },
-  tout() { const o = {}; try { for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (k.startsWith(PREFIXE)) o[k.slice(PREFIXE.length)] = JSON.parse(localStorage.getItem(k)); } } catch {} return o; },
-};
+export { garde } from './coffre.js';
 export const nombre = (v, d = 1) => (v === null || v === undefined || !Number.isFinite(v) ? '–' : v.toLocaleString('fr-FR', { maximumFractionDigits: d }));
 export const signe = (v, d = 1) => `${v > 0 ? '+' : v < 0 ? '−' : ''}${nombre(Math.abs(v), d)}`;
 export const dateTexte = (d, long) => { const x = typeof d === 'string' ? new Date(`${d}T12:00`) : new Date(d); return x.toLocaleDateString('fr-FR', long ? { weekday: 'long', day: 'numeric', month: 'long' } : { day: 'numeric', month: 'short', year: x.getFullYear() === new Date().getFullYear() ? undefined : 'numeric' }); };
@@ -48,5 +42,5 @@ export function courbe(points, { unite = '', cible, haut = 150 } = {}) {
 }
 let audio = null;
 export function bip(f = 880, ms = 120) { try { audio ??= new (window.AudioContext || window.webkitAudioContext)(); audio.resume(); const o = audio.createOscillator(), g = audio.createGain(); o.frequency.value = f; g.gain.setValueAtTime(0.18, audio.currentTime); g.gain.exponentialRampToValueAtTime(0.001, audio.currentTime + ms / 1000); o.connect(g).connect(audio.destination); o.start(); o.stop(audio.currentTime + ms / 1000); } catch {} }
-export function dire(texte) { try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(texte); u.lang = 'fr-FR'; speechSynthesis.speak(u); } catch {} }
+export function dire(texte) { try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(texte); u.lang = 'fr-FR'; const v = speechSynthesis.getVoices().filter((x) => x.lang.startsWith('fr')); u.voice = v.find((x) => x.localService && x.default) || v.find((x) => x.localService) || null; speechSynthesis.speak(u); } catch {} }
 export function telecharger(nom, texte, type = 'application/json') { const a = h('a', { href: URL.createObjectURL(new Blob([texte], { type })), download: nom }); a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 60000); }
