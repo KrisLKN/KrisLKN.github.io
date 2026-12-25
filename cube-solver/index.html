@@ -22,11 +22,14 @@
       <div class="seg" id="methods" role="group" aria-label="Méthode"></div>
       <p class="note" id="home-note" aria-live="polite"></p>
       <button type="button" class="btn main" id="home-solve">Résoudre ce cube</button>
-      <button type="button" class="btn" id="home-scan">Scanner mon cube</button>
       <div class="row">
-        <button type="button" class="btn" id="home-edit">Saisir</button>
+        <button type="button" class="btn" id="home-scan">Scanner mon cube</button>
+        <button type="button" class="btn" id="home-edit">Saisir à la main</button>
+      </div>
+      <div class="row">
         <button type="button" class="btn" id="home-mix">Mélanger</button>
         <button type="button" class="btn" id="home-learn">Apprendre</button>
+        <button type="button" class="btn" id="home-timer">Chrono</button>
       </div>
     </section>
 
@@ -61,6 +64,7 @@
       <div class="top"><h2>Apprendre</h2><button type="button" class="link" id="learn-close">Fermer</button></div>
       <div class="seg" id="tracks" role="group" aria-label="Niveau"></div>
       <ol id="learn-list"></ol>
+      <button type="button" class="btn main" id="learn-train">S'entraîner sur les formules</button>
     </section>
 
     <section id="lesson" hidden>
@@ -68,8 +72,41 @@
       <p class="note" id="lesson-text"></p>
       <div id="lesson-cases"></div>
     </section>
+
+    <section id="train" hidden>
+      <div class="top"><h2>S'entraîner</h2><button type="button" class="link" id="train-close">Retour</button></div>
+      <div class="seg" id="train-sets" role="group" aria-label="Série"></div>
+      <div class="ask"><div id="train-thumb"></div><h3 id="train-title" aria-live="polite"></h3></div>
+      <div id="train-choices" role="group" aria-label="Réponses"></div>
+      <button type="button" class="btn" id="train-skip">Je ne sais pas</button>
+      <div class="row" id="train-after" hidden>
+        <button type="button" class="btn" id="train-show">Voir la formule</button>
+        <button type="button" class="btn main" id="train-next">Suivante</button>
+      </div>
+      <p class="note" id="train-sum"></p>
+      <p class="note small" id="train-rule"></p>
+      <button type="button" class="link" id="train-reset"></button>
+    </section>
+
+    <section id="timer" hidden>
+      <div class="top"><h2>Chronomètre</h2><button type="button" class="link" id="timer-close">Fermer</button></div>
+      <div class="seg" id="timer-sizes" role="group" aria-label="Taille du cube"></div>
+      <p id="timer-scramble"></p>
+      <button type="button" id="timer-pad"><span id="timer-time"></span><small id="timer-help"></small></button>
+      <div class="row" id="timer-last" hidden>
+        <button type="button" class="btn" id="timer-plus" aria-pressed="false">+2 s</button>
+        <button type="button" class="btn" id="timer-dnf" aria-pressed="false">DNF</button>
+        <button type="button" class="btn" id="timer-drop">Supprimer</button>
+      </div>
+      <button type="button" class="link" id="timer-new">Autre mélange</button>
+      <dl id="timer-stats"></dl>
+      <ol id="timer-list" reversed></ol>
+      <p class="note small">Moyenne de 5 et de 12 : les derniers temps, sans le meilleur ni le moins bon. +2 s : dernière tranche mal alignée. DNF : cube non résolu. Tes temps restent dans ce navigateur.</p>
+    </section>
   </div>
 </main>
+
+<div id="running" hidden><span></span><p>Touche l'écran ou une touche du clavier pour arrêter</p></div>
 
 <div id="scan" role="dialog" aria-modal="true" aria-labelledby="scan-title" hidden>
   <div class="sheet">

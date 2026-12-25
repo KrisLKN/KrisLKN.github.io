@@ -3,7 +3,9 @@ import { Cube3D } from './cube-3d.js';
 import { startSolver, solve } from './solver.js';
 import { createScanner } from './scan.js';
 import { createPlayer } from './player.js';
-import { TRACKS, groupsOf, startOf } from './lessons.js';
+import { TRACKS, SETS, groupsOf, startOf, cardsOf, choicesFor } from './lessons.js';
+import { createProgress, LEARNED } from './progress.js';
+import { createTimer } from './timer.js';
 import { topView, isoView } from './thumbs.js';
 
 const $ = (id) => document.getElementById(id);
@@ -20,7 +22,9 @@ const save = () => store.set('etat-' + n, state);
 
 let n = [2, 3, 4, 5, 6, 7].includes(store.get('taille')) ? store.get('taille') : 3;
 let method = ['quick', 'beginner', 'pro'].includes(store.get('methode')) ? store.get('methode') : 'beginner';
-let state = load(n), screen = 'home', brush = 0, busy = false, lesson = null, track = 'beginner';
+let state = load(n), screen = 'home', brush = 0, busy = false, lesson = null, track = 'beginner', leave = null;
+save();
+const progress = createProgress(store);
 
 const cube = new Cube3D($('cube'), state, {
   onTurn(m) { state = turn(state, m); save(); home(); },
@@ -29,15 +33,15 @@ const cube = new Cube3D($('cube'), state, {
 startSolver();
 const scanner = createScanner({ onDone: afterScan });
 const player = createPlayer(cube, {
-  onState(s) { if (!lesson) { state = [...s]; save(); } },
-  onClose() { lesson ? openLesson(lesson) : home(); },
-  onNext() { lesson ? openLesson(lesson) : (home(), scanner.open(n)); },
+  onState(s) { if (!leave) { state = [...s]; save(); } },
+  onClose() { leave ? leave() : home(); },
+  onNext() { leave ? leave() : (home(), scanner.open(n)); },
 });
 const free = () => !cube.busy && !busy;
 
 function show(name) {
   screen = name;
-  for (const s of ['home', 'edit', 'play', 'learn', 'lesson']) $(s).hidden = s !== name;
+  for (const s of ['home', 'edit', 'play', 'learn', 'lesson', 'train', 'timer']) $(s).hidden = s !== name;
   document.body.dataset.screen = name;
   cube.mode = { home: 'play', edit: 'paint' }[name] || 'view';
   document.querySelector('.panel').scrollTop = 0;
@@ -60,7 +64,7 @@ const HOW = {
   pro: 'Pro : croix, F2L, OLL, PLL.',
 };
 function home() {
-  lesson = null;
+  lesson = leave = null;
   show('home');
   if (cube.state.join() !== state.join()) cube.setState(state);
   cube.hint(null);
@@ -88,6 +92,7 @@ $('home-mix').onclick = async () => {
 };
 $('home-solve').onclick = () => free() && runSolve($('home-solve'), $('home-note'));
 $('home-learn').onclick = () => free() && openLearn();
+$('home-timer').onclick = () => free() && openTimer();
 
 async function runSolve(button, note) {
   const label = button.textContent, from = [...state];
@@ -199,14 +204,17 @@ function afterScan(read) {
 /* Apprendre */
 function openLearn() {
   lesson = null;
+  leave = null;
   show('learn');
-  segmented('tracks', [['beginner', 'Débutant'], ['pro', 'Pro']], track, (t) => { track = t; openLearn(); });
+  segmented('tracks', [['beginner', 'Débutant'], ['middle', 'Intermédiaire'], ['pro', 'Pro']], track, (t) => { track = t; openLearn(); });
   $('learn-list').replaceChildren(...TRACKS[track].map((l, i) => {
     const li = document.createElement('li'), b = document.createElement('button');
     b.type = 'button';
-    const first = groupsOf(l)[0].demos[l.title === 'OLL' ? 44 : 0];
-    b.innerHTML = thumb(l, first) + '<span></span>';
-    b.lastChild.textContent = `${i + 1}. ${l.title}`;
+    const first = groupsOf(l)[l.title === 'OLL' ? 1 : 0].demos[0], keys = keysOf(l);
+    b.innerHTML = thumb(l, first) + '<span></span><small></small>';
+    b.children[1].textContent = `${i + 1}. ${l.title}`;
+    b.lastChild.textContent = keys.length ? `${progress.summary(keys).learned}/${keys.length}` : '';
+    if (keys.length) b.lastChild.setAttribute('aria-label', `${progress.summary(keys).learned} formules apprises sur ${keys.length}`);
     b.onclick = () => openLesson(l);
     li.append(b);
     return li;
@@ -214,6 +222,8 @@ function openLearn() {
   cube.setState(startOf({ plain: true }));
   cube.hint(null);
 }
+const keysOf = (l) => groupsOf(l).flatMap((g) => g.demos).filter((d) => d.key).map((d) => d.key);
+const STATUS = { new: 'Nouvelle', review: 'À revoir', learned: 'Apprise' };
 const thumb = (l, d) => (l.thumbs === 'iso' ? isoView(startOf(d.plain ? { ...d, plain: false, keep: 'all' } : d)) : topView(startOf(d), l.thumbs === 'pll'));
 function openLesson(l) {
   const back = lesson === l ? l.scroll : 0;
@@ -230,12 +240,15 @@ function openLesson(l) {
       b.innerHTML = thumb(l, d) + '<span><b></b><small></small></span>';
       b.querySelector('b').textContent = d.label;
       b.querySelector('small').textContent = d.sub || d.alg;
+      if (d.key) {
+        const tag = document.createElement('em');
+        tag.className = progress.status(d.key);
+        tag.textContent = STATUS[progress.status(d.key)];
+        b.append(tag);
+      }
       b.onclick = () => {
         l.scroll = document.querySelector('.panel').scrollTop;
-        show('play');
-        cube.recenter();
-        player.open(startOf(d), [{ title: d.named ? d.label : l.title, note: d.plain ? `${d.label} : ${d.sub}` : d.named ? l.text : d.label, moves: parse(d.alg) }], { done: d.plain ? 'Mouvement terminé' : 'Cas réglé', next: 'Autre exemple' });
-        $('play-toggle').click();
+        playDemo(l, d, () => openLesson(l), 'Autre exemple');
       };
       return b;
     }));
@@ -248,6 +261,76 @@ function openLesson(l) {
   cube.setState(startOf(groupsOf(l)[0].demos[0]));
   document.querySelector('.panel').scrollTop = back || 0;
 }
+function playDemo(l, d, back, next) {
+  leave = back;
+  show('play');
+  cube.recenter();
+  player.open(startOf(d), [{ title: d.named ? d.label : l.title, note: d.plain ? `${d.label} : ${d.sub}` : d.named ? l.text : d.label, moves: parse(d.alg) }], { done: d.plain ? 'Mouvement terminé' : 'Cas réglé', next });
+  $('play-toggle').click();
+}
+
+/* Entraînement */
+let set = SETS.some(([k]) => k === store.get('serie')) ? store.get('serie') : 'two', card = null, choices = [], picked = null;
+function openTrain() {
+  lesson = null;
+  show('train');
+  segmented('train-sets', SETS, set, (k) => { set = k; store.set('serie', k); newCard(); });
+  if (!card || card.lesson.set !== set) return newCard();
+  drawCard();
+}
+function newCard() {
+  const cards = cardsOf(set), key = progress.next(cards.map((c) => c.demo.key));
+  card = cards.find((c) => c.demo.key === key);
+  choices = choicesFor(card);
+  picked = null;
+  openTrain();
+}
+function drawCard() {
+  const d = card.demo, sum = progress.summary(cardsOf(set).map((c) => c.demo.key)), right = picked === d;
+  cube.hint(null);
+  cube.setState(startOf(d));
+  $('train-sum').textContent = `Apprises : ${sum.learned}. À revoir : ${sum.review}. Nouvelles : ${sum.new}.`;
+  $('train-thumb').innerHTML = thumb(card.lesson, d);
+  $('train-title').textContent = !picked ? 'Quelle formule règle ce cas\u00a0?' : right ? `Juste : ${d.label}` : `Faux : c'est ${d.label}`;
+  $('train-choices').replaceChildren(...choices.map((c) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.textContent = c.alg;
+    if (picked) {
+      b.disabled = true;
+      b.className = c === d ? 'right' : c === picked ? 'wrong' : '';
+      if (b.className) b.setAttribute('aria-label', `${c.alg}, ${c === d ? 'bonne réponse' : 'ta réponse, fausse'}`);
+    }
+    b.onclick = () => { picked = c; progress.answer(d.key, c === d); drawCard(); $('train-next').focus({ preventScroll: true }); };
+    return b;
+  }));
+  $('train-after').hidden = !picked;
+  $('train-skip').hidden = !!picked;
+  $('train-reset').textContent = 'Remettre cette série à zéro';
+  $('train-reset').dataset.sure = '';
+}
+$('learn-train').onclick = openTrain;
+$('train-next').onclick = newCard;
+$('train-skip').onclick = () => { picked = {}; progress.answer(card.demo.key, false); drawCard(); $('train-title').textContent = `C'est ${card.demo.label}`; };
+$('train-show').onclick = () => playDemo(card.lesson, card.demo, openTrain, "Revenir à l'entraînement");
+$('train-close').onclick = openLearn;
+$('train-rule').textContent = `Une formule est comptée apprise après ${LEARNED} bonnes réponses de suite. Une erreur revient 3 questions plus tard. Ces règles sont un choix du site.`;
+$('train-reset').onclick = (e) => {
+  if (!e.target.dataset.sure) { e.target.dataset.sure = '1'; e.target.textContent = 'Toucher encore pour tout effacer'; return; }
+  progress.reset(cardsOf(set).map((c) => c.demo.key));
+  newCard();
+};
+
+/* Chronomètre */
+const timer = createTimer({ store, showState(s) { cube.hint(null); cube.setState(s); }, segmented, onSize(k) { save(); n = k; store.set('taille', k); state = load(k); save(); } });
+function openTimer() {
+  lesson = null;
+  leave = home;
+  show('timer');
+  timer.open(n);
+}
+$('timer-close').onclick = home;
+
 $('learn-close').onclick = home;
 $('lesson-close').onclick = openLearn;
 
@@ -255,7 +338,9 @@ $('recenter').onclick = () => { if (!cube.busy) cube.recenter(); };
 addEventListener('keydown', (e) => {
   if (scanner.isOpen) { if (e.key === 'Escape') scanner.close(); return; }
   if (screen === 'play') player.key(e);
+  if (screen === 'timer') timer.down(e);
 });
+addEventListener('keyup', (e) => screen === 'timer' && timer.up(e));
 home();
 // Pour les essais et la génération de la vidéo de démonstration.
 window.cubeApp = { set(s) { n = sizeOf(s); state = [...s]; home(); } };
