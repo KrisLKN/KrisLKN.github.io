@@ -1,5 +1,5 @@
 // Hors ligne : réseau d'abord, copie gardée sinon. Les gros fichiers qui ne changent pas viennent de la copie.
-const CACHE = 'monvoyage-1';
+const CACHE = 'monvoyage-2';
 const FICHIERS = ['./', 'css/style.css', 'manifest.webmanifest', 'icons/192.png', 'vendor/three.js', 'vendor/chiffre.js', 'vendor/exifr.js', 'vendor/sofia-sans-latin.woff2', 'vendor/sofia-sans-latin-ext.woff2', 'vendor/sofia-sans-extra-condensed-latin.woff2', 'vendor/sofia-sans-extra-condensed-latin-ext.woff2',
   'data/teinte-2k.jpg', 'data/monde-50.json', 'data/pays.json', 'data/reperes.json', 'data/drapeaux.webp', 'data/miniatures.webp', 'data/styles.webp', 'data/nuit.jpg',
   ...['affichages', 'ajouter', 'app', 'budget', 'calque', 'carte', 'carte-atelier', 'coffre', 'compte', 'cote', 'decor', 'dom', 'donnees', 'entree', 'explorer', 'film', 'geo', 'globe', 'identite', 'lieu', 'modele', 'modeles', 'musique', 'passeport', 'photos', 'preparer', 'quartier', 'satellite', 'sauvegarde', 'services', 'souvenirs', 'survol', 'terrain', 'traces', 'tuiles', 'valise', 'villes', 'villes-atelier', 'voyage'].map((f) => `js/${f}.js`)];

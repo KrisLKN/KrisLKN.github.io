@@ -11,14 +11,14 @@ import { cle } from './dom.js';
 
 // Renvoie le lieu choisi, ou null si la boîte est fermée.
 const DEPARTS = ['Paris', 'Lisbonne', 'Marrakech', 'Zanzibar', 'New York', 'Kyoto', 'Cotonou', 'Bali'];
-export function choisirLieu(titre, { aide = 'Ville, village, île…', pays = false, idees } = {}) {
+export function choisirLieu(titre, { aide = 'Ville, village, île…', pays = false, idees, texte = '' } = {}) {
   return new Promise((ok) => {
-    let rendu = null, n = 0; const liste = h('div.choixLieu'), champ = h('input.c', { type: 'search', placeholder: aide, 'aria-label': titre, autocomplete: 'off', autocapitalize: 'off', spellcheck: 'false', enterkeyhint: 'search' });
+    let rendu = null, n = 0; const liste = h('div.choixLieu'), champ = h('input.c', { type: 'search', placeholder: aide, 'aria-label': titre, autocomplete: 'off', autocapitalize: 'off', spellcheck: 'false', enterkeyhint: 'search', value: texte });
     const prendre = (l) => { rendu = l; fermerDialogue(); }, maj = async () => { const moi = ++n, q = champ.value.trim(); if (!q) { const vus = D.recentes.filter((x) => pays || !x.estPays).slice(0, 5); mettre(liste, idees || !vus.length ? h('div.puces', (idees || DEPARTS).map((x) => h('button.puce', { onclick: async () => { if (!idees) { champ.value = x; return maj(); } const r = (await chercher(x, 1))[0]; if (r) prendre(r); } }, x))) : null, vus.length ? h('ul.liste', vus.map((l) => rangLieu(l, prendre))) : null); return; } const l = (await chercher(q, 9)).filter((x) => pays || !x.estPays); if (moi !== n) return; const bas = h('div'); mettre(liste, l.length ? h('ul.liste', l.map((x) => rangLieu(x, prendre))) : h('p.note', 'Rien à ce nom dans la liste hors connexion.'), bas);
       const enLigne = async () => { mettre(bas, attente()); try { const o = (await chercherEnLigne(q)).filter((x) => !l.some((y) => sansAccent(y.nom) === sansAccent(x.nom) && distance([y.lon, y.lat], [x.lon, x.lat]) < 8)); if (moi === n) mettre(bas, o.length ? h('ul.liste', o.map((x) => rangLieu(x, prendre))) : h('p.note', 'Rien de plus en ligne.'), h('p.source', 'Données © OpenStreetMap')); } catch (e) { if (moi === n) mettre(bas, h('p.note', direErreur(e))); } };
-      mettre(bas, h('button.btn.plein', { onclick: enLigne }, ico('globe'), 'Chercher en ligne')); champ.onsearch = null; champ.onkeydown = (e) => { if (e.key === 'Enter') { e.preventDefault(); champ.blur(); enLigne(); } }; };
+      mettre(bas, h('button.btn.plein', { onclick: enLigne }, ico('globe'), 'Chercher en ligne')); if (texte && moi === 1) enLigne(); champ.onsearch = null; champ.onkeydown = (e) => { if (e.key === 'Enter') { e.preventDefault(); champ.blur(); enLigne(); } }; };
     let t = 0; champ.oninput = () => { clearTimeout(t); t = setTimeout(maj, 110); };
-    dialogue(titre, [champ, liste], { fin: () => ok(rendu) }); setTimeout(() => champ.focus(), 60); maj();
+    dialogue(titre, [champ, liste], { fin: () => ok(rendu) }); if (!texte) setTimeout(() => champ.focus(), 60); maj();
   });
 }
 // Étape la plus proche d'un lieu, à moins de 150 km (choix), sinon la dernière.

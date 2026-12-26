@@ -126,7 +126,7 @@ export function peindre(o = {}) {
   for (const e of D.envies) if (voir.envies !== 0 && !e.estPays) m.push({ id: `v${e.nom}`, type: 'lieu', cat: 'envie', nom: e.nom, lon: e.lon, lat: e.lat, rang: 5, lieu: e, envie: 1 });
   if (choix.photos && voir.photos) m.push(...choix.photos);
   // Un même lieu ne s'écrit qu'une fois : le repère le plus important reste.
-  const noms = new Map(); for (const q of [...m].sort((a, b) => b.rang - a.rang)) if (q.nom) { const k = sansAccent(q.nom), l = noms.get(k) || []; if (l.some((x) => Math.abs(x.lat - q.lat) < 0.04 && Math.abs(x.lon - q.lon) < 0.04)) q.double = 1; else noms.set(k, [...l, q]); }
+  const noms = new Map(); for (const q of [...m].sort((a, b) => (b.actif ? 1 : 0) - (a.actif ? 1 : 0) || b.rang - a.rang)) if (q.nom) { const k = sansAccent(q.nom), l = noms.get(k) || []; if (l.some((x) => Math.abs(x.lat - q.lat) < 0.04 && Math.abs(x.lon - q.lon) < 0.04)) q.double = 1; else noms.set(k, [...l, q]); }
   const vus = m.filter((q) => !q.double); if (choix.lieu) for (const q of vus) if (q.etape && Math.abs(q.lat - choix.lieu.lat) < 0.04 && Math.abs(q.lon - choix.lieu.lon) < 0.04 && !vus.some((x) => x.id === 'choisi')) q.actif = true;
   calque.voir = { ...voir, photos: 1, lieux: 1 }; calque.mettre(vus);
   if (choix.jour?.length) { const pts = choix.jour.filter((l) => l.lat !== null && l.lat !== undefined); for (let i = 1; i < pts.length; i++) routes.push({ id: `j${i}`, de: [pts[i - 1].lon, pts[i - 1].lat], a: [pts[i].lon, pts[i].lat], mode: 'pied', fait: 1, coul: 0x0c2a36 }); }
@@ -138,7 +138,7 @@ export function peindre(o = {}) {
 export const redessiner = () => { signature = ''; peindre(); };
 // Déplace la caméra vers un lieu ou un groupe de lieux.
 export function viser(x, o = {}) { if (!x || (Array.isArray(x) && !x.length)) return Promise.resolve(false); if (Array.isArray(x) && x.length > 1) return globe.aller(globe.vuePour(x.map((p) => (Array.isArray(p) ? p : [p.lon, p.lat])), { part: 0.72, min: 0.006, ...o }), o); const p = Array.isArray(x) ? x[0] : x, q = Array.isArray(p) ? { lon: p[0], lat: p[1] } : p, d = o.d ?? (q.estPays ? Math.min(LOIN, Math.max(0.09, Math.sqrt(q.k || 6) * 0.062)) : q.genre === 'ile' || q.genre === 'nature' ? 0.13 : q.ville ? 0.05 : q.point ? 0.09 : 0.02); return globe.aller({ lon: q.lon, lat: q.lat, d, inc: o.inc ?? 0, cap: o.cap ?? 0 }, o); }
-export const voirVoyage = (v = voyage(), o) => { if (!v) return; const p = [...(v.depart ? [v.depart] : []), ...v.etapes]; if (p.length) viser(p.length > 1 ? p : p[0], o); };
+export const voirVoyage = (v = voyage(), o) => { const p = v ? [...(v.depart ? [v.depart] : []), ...v.etapes] : []; return p.length ? viser(p.length > 1 ? p : p[0], o) : Promise.resolve(false); };
 let tour = 0;
 // Un véhicule parcourt le voyage une fois, puis s'arrête : le globe redevient calme et la batterie est tranquille.
 export function promener(v = voyage()) {
