@@ -1,0 +1,194 @@
+# type|nom|code pays|lon|lat|autres noms
+ile|Zanzibar (île d’Unguja)|TZ|39.36|-6.13|unguja
+quartier|Stone Town|TZ|39.189|-6.162|zanzibar ville mji mkongwe
+plage|Paje|TZ|39.535|-6.268|zanzibar
+plage|Jambiani|TZ|39.546|-6.317|zanzibar
+plage|Kendwa|TZ|39.291|-5.752|zanzibar
+plage|Matemwe|TZ|39.352|-5.867|zanzibar
+nature|Atoll de Mnemba|TZ|39.383|-5.820|zanzibar
+nature|Forêt de Jozani|TZ|39.413|-6.270|zanzibar
+ile|Pemba|TZ|39.75|-5.15|
+nature|Kilimandjaro|TZ|37.355|-3.067|kilimanjaro
+nature|Serengeti|TZ|34.83|-2.33|
+nature|Cratère du Ngorongoro|TZ|35.587|-3.174|
+plage|Fidjrossè|BJ|2.36|6.352|cotonou
+site|Palais royaux d’Abomey|BJ|1.994|7.186|
+nature|Parc de la Pendjari|BJ|1.52|11.03|
+ile|Corse|FR|9.10|42.15|
+nature|Mont Blanc|FR|6.865|45.833|
+nature|Gorges du Verdon|FR|6.33|43.75|
+site|Mont-Saint-Michel|FR|-1.511|48.636|
+site|Tour Eiffel|FR|2.2945|48.8583|paris
+site|Château de Versailles|FR|2.1204|48.8049|
+site|Pont du Gard|FR|4.535|43.947|
+nature|Dune du Pilat|FR|-1.213|44.589|
+ile|Île de Ré|FR|-1.42|46.20|
+ile|Belle-Île|FR|-3.19|47.33|
+nature|Piton de la Fournaise|RE|55.713|-21.244|réunion
+nature|Cirque de Mafate|RE|55.42|-21.06|réunion
+ile|La Réunion|RE|55.53|-21.13|
+ile|Martinique|MQ|-61.02|14.65|
+ile|Guadeloupe|GP|-61.55|16.25|
+ile|Mayotte|YT|45.15|-12.83|
+ile|Tahiti|PF|-149.43|-17.65|
+ile|Bora-Bora|PF|-151.74|-16.50|
+ile|Moorea|PF|-149.83|-17.53|
+ile|Maurice (île)|MU|57.55|-20.28|ile maurice
+ile|Mahé|SC|55.48|-4.68|seychelles
+ile|Praslin|SC|55.74|-4.32|seychelles
+ile|Maldives (atoll de Malé)|MV|73.51|4.18|
+ile|Nosy Be|MG|48.26|-13.32|
+nature|Allée des baobabs|MG|44.418|-20.251|morondava
+ile|Majorque|ES|2.98|39.62|mallorca palma baléares
+ile|Minorque|ES|4.10|39.97|menorca baléares
+ile|Ibiza|ES|1.42|38.98|baléares
+ile|Formentera|ES|1.45|38.70|baléares
+ile|Tenerife|ES|-16.60|28.29|canaries
+ile|Lanzarote|ES|-13.63|29.03|canaries
+ile|Fuerteventura|ES|-14.02|28.36|canaries
+ile|Grande Canarie|ES|-15.58|27.95|gran canaria canaries
+site|Alhambra|ES|-3.588|37.176|grenade
+site|Sagrada Família|ES|2.1744|41.4036|barcelone
+ile|Madère|PT|-16.95|32.75|madeira
+ile|São Miguel|PT|-25.45|37.78|açores
+nature|Algarve|PT|-8.10|37.13|
+ile|Sardaigne|IT|9.10|40.10|
+ile|Sicile|IT|14.10|37.55|
+nature|Etna|IT|14.993|37.751|
+nature|Cinque Terre|IT|9.71|44.13|
+nature|Côte amalfitaine|IT|14.60|40.63|amalfi
+site|Pompéi|IT|14.485|40.751|
+site|Colisée|IT|12.4922|41.8902|rome
+nature|Dolomites|IT|11.85|46.43|
+ile|Capri|IT|14.24|40.55|
+ile|Crète|GR|24.90|35.23|
+ile|Santorin|GR|25.43|36.40|santorini thira
+ile|Mykonos|GR|25.36|37.45|
+ile|Rhodes|GR|27.98|36.17|
+ile|Corfou|GR|19.80|39.60|
+ile|Naxos|GR|25.48|37.05|
+ile|Paros|GR|25.19|37.06|
+ile|Zante|GR|20.78|37.80|zakynthos
+site|Acropole|GR|23.7263|37.9715|athènes
+nature|Météores|GR|21.63|39.72|
+nature|Plitvice|HR|15.61|44.87|croatie
+ile|Hvar|HR|16.65|43.15|
+ile|Djerba|TN|10.86|33.80|
+nature|Désert du Sahara (Merzouga)|MA|-3.98|31.08|dunes erg chebbi
+nature|Vallée du Dadès|MA|-5.95|31.45|
+site|Aït-ben-Haddou|MA|-7.13|31.047|
+nature|Djebel Toubkal|MA|-7.915|31.060|atlas
+site|Pyramides de Gizeh|EG|31.1342|29.9792|khéops sphinx le caire
+site|Louxor et Karnak|EG|32.657|25.719|vallée des rois
+site|Abou Simbel|EG|31.626|22.337|
+site|Mont Sinaï|EG|33.975|28.539|
+site|Pétra|JO|35.444|30.328|
+nature|Wadi Rum|JO|35.42|29.58|
+nature|Mer Morte|JO|35.55|31.55|
+site|Cappadoce|TR|34.85|38.65|göreme
+site|Éphèse|TR|27.341|37.941|
+nature|Pamukkale|TR|29.124|37.920|
+site|Stonehenge|GB|-1.8262|51.1789|
+site|Big Ben|GB|-0.1246|51.5007|londres
+nature|Loch Ness|GB|-4.45|57.32|
+ile|Île de Skye|GB|-6.22|57.27|
+nature|Chaussée des Géants|GB|-6.511|55.241|
+nature|Falaises de Moher|IE|-9.426|52.972|
+nature|Geysir et Gullfoss|IS|-20.30|64.31|cercle d’or
+nature|Lagon Bleu|IS|-22.449|63.880|
+nature|Vatnajökull|IS|-16.80|64.40|
+nature|Geirangerfjord|NO|7.09|62.10|
+ile|Îles Lofoten|NO|13.90|68.20|
+nature|Cap Nord|NO|25.783|71.169|
+nature|Laponie finlandaise|FI|26.50|67.80|
+site|Moulins de Kinderdijk|NL|4.641|51.883|
+site|Château de Neuschwanstein|DE|10.7498|47.5576|
+site|Porte de Brandebourg|DE|13.3777|52.5163|berlin
+nature|Cervin|CH|7.658|45.976|matterhorn
+nature|Hallstatt|AT|13.649|47.562|
+site|Place Rouge|RU|37.6208|55.7539|moscou saint-basile
+nature|Lac Baïkal|RU|107.80|53.50|
+site|Grande Muraille (Mutianyu)|CN|116.564|40.438|chine
+site|Cité interdite|CN|116.397|39.917|pékin
+nature|Zhangjiajie|CN|110.48|29.32|
+nature|Baie d’Along|VN|107.09|20.91|halong
+ile|Phu Quoc|VN|103.98|10.23|
+site|Angkor Vat|KH|103.867|13.4125|angkor siem reap
+site|Bagan|MM|94.86|21.17|
+ile|Koh Phi Phi|TH|98.77|7.74|
+ile|Koh Tao|TH|99.84|10.10|
+ile|Koh Lanta|TH|99.06|7.60|
+ile|Koh Phangan|TH|100.03|9.74|
+ile|Bali|ID|115.10|-8.37|
+nature|Mont Bromo|ID|112.95|-7.942|
+ile|Lombok|ID|116.32|-8.57|
+nature|Île de Komodo|ID|119.45|-8.58|
+site|Borobudur|ID|110.204|-7.608|
+ile|Palawan|PH|118.74|9.83|
+ile|Boracay|PH|121.925|11.968|
+ile|Bornéo|MY|116.50|5.50|sabah
+site|Taj Mahal|IN|78.0421|27.1751|agra
+nature|Kerala|IN|76.40|9.60|backwaters
+plage|Goa|IN|73.95|15.40|
+nature|Everest|NP|86.925|27.988|
+nature|Annapurna|NP|83.82|28.596|
+site|Sigiriya|LK|80.760|7.957|
+nature|Mont Fuji|JP|138.7274|35.3606|
+site|Sanctuaire de Miyajima|JP|132.3198|34.2959|itsukushima torii hiroshima
+ile|Okinawa|JP|127.95|26.50|
+ile|Jeju|KR|126.55|33.38|
+nature|Grande barrière de corail|AU|146.10|-17.50|
+nature|Uluru|AU|131.036|-25.345|ayers rock
+site|Opéra de Sydney|AU|151.2153|-33.8568|
+nature|Milford Sound|NZ|167.92|-44.64|
+ile|Fidji (Viti Levu)|FJ|178.0|-17.80|
+site|Moaïs de l’île de Pâques|CL|-109.2768|-27.1258|rapa nui
+nature|Désert d’Atacama|CL|-68.20|-22.91|
+nature|Torres del Paine|CL|-73.00|-50.98|patagonie
+nature|Perito Moreno|AR|-73.05|-50.47|patagonie glacier
+nature|Chutes d’Iguazú|AR|-54.437|-25.695|iguaçu
+nature|Salar d’Uyuni|BO|-67.50|-20.14|
+site|Machu Picchu|PE|-72.545|-13.163|
+nature|Lac Titicaca|PE|-69.80|-15.70|
+site|Lignes de Nazca|PE|-75.13|-14.74|
+ile|Îles Galápagos|EC|-90.45|-0.65|
+site|Christ Rédempteur|BR|-43.2105|-22.9519|rio corcovado
+nature|Amazonie (Manaus)|BR|-60.02|-3.12|
+nature|Lençóis Maranhenses|BR|-43.13|-2.53|
+nature|Salto Ángel|VE|-62.5356|5.9701|
+site|Chichén Itzá|MX|-88.5686|20.6829|
+site|Teotihuacan|MX|-98.844|19.692|
+plage|Tulum|MX|-87.45|20.18|
+site|Tikal|GT|-89.623|17.222|
+nature|Monteverde|CR|-84.81|10.31|
+site|Statue de la Liberté|US|-74.0445|40.6892|new york
+site|Golden Gate|US|-122.4786|37.8199|san francisco
+nature|Grand Canyon|US|-112.115|36.055|
+nature|Yellowstone|US|-110.60|44.60|
+nature|Yosemite|US|-119.54|37.75|
+nature|Monument Valley|US|-110.10|36.99|
+nature|Chutes du Niagara|CA|-79.0747|43.0799|
+nature|Banff|CA|-115.57|51.18|
+ile|Hawaï|US|-155.50|19.60|big island
+ile|Oahu|US|-157.97|21.45|hawaï
+nature|Denali|US|-151.006|63.069|alaska
+nature|Aurores boréales (Tromsø)|NO|18.96|69.65|
+site|Mosquée de Djenné|ML|-4.555|13.905|
+nature|Falaise de Bandiagara|ML|-3.50|14.40|dogon
+nature|Lac Rose|SN|-17.23|14.84|retba
+ile|Gorée|SN|-17.399|14.667|
+nature|Chutes Victoria|ZW|25.857|-17.924|
+nature|Delta de l’Okavango|BW|22.80|-19.30|
+nature|Montagne de la Table|ZA|18.403|-33.963|le cap
+nature|Parc Kruger|ZA|31.55|-24.00|
+nature|Désert du Namib (Sossusvlei)|NA|15.29|-24.73|
+nature|Masai Mara|KE|35.14|-1.49|
+site|Lalibela|ET|39.043|12.032|
+nature|Volcans de la Karisimbi|RW|29.45|-1.51|gorilles
+ile|Sal|CV|-22.93|16.73|cap-vert
+ile|Santo Antão|CV|-25.17|17.07|cap-vert
+ile|São Tomé|ST|6.61|0.24|
+site|Burj Khalifa|AE|55.2744|25.1972|dubaï
+ile|Socotra|YE|53.90|12.48|
+nature|Groenland (Ilulissat)|GL|-51.10|69.22|
+nature|Antarctique (péninsule)|AQ|-62.0|-64.8|

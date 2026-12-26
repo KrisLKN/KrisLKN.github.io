@@ -1,0 +1,24 @@
+{
+ "id": "./",
+ "name": "MonVoyage",
+ "short_name": "MonVoyage",
+ "description": "Un globe en 3D pour chercher un lieu, préparer un voyage, suivre son budget et garder ses souvenirs.",
+ "lang": "fr",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "orientation": "any",
+ "background_color": "#d9f1f1",
+ "theme_color": "#d9f1f1",
+ "categories": ["travel", "navigation", "lifestyle"],
+ "icons": [
+  { "src": "icons/192.png", "sizes": "192x192", "type": "image/png" },
+  { "src": "icons/512.png", "sizes": "512x512", "type": "image/png" },
+  { "src": "icons/masque.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+ ],
+ "shortcuts": [
+  { "name": "Mon voyage", "url": "./#voyage", "icons": [{ "src": "icons/192.png", "sizes": "192x192" }] },
+  { "name": "Noter une dépense", "url": "./#budget", "icons": [{ "src": "icons/192.png", "sizes": "192x192" }] },
+  { "name": "Mes souvenirs", "url": "./#souvenirs", "icons": [{ "src": "icons/192.png", "sizes": "192x192" }] }
+ ]
+}

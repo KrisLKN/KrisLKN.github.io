@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- Le navigateur bloque toute connexion qui n'est pas dans cette liste. La page Confidentialité dit à quoi sert chaque service. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://upload.wikimedia.org; media-src 'self' blob:; connect-src 'self' blob: data: https://nominatim.openstreetmap.org https://overpass.private.coffee https://ovp.dresel.systems https://api.open-meteo.com https://archive-api.open-meteo.com https://fr.wikipedia.org https://en.wikipedia.org https://commons.wikimedia.org https://upload.wikimedia.org https://open.er-api.com https://gibs.earthdata.nasa.gov https://tiles.maps.eox.at https://s3.amazonaws.com; worker-src 'self' blob:; form-action 'none'; base-uri 'self'">
+<title>MonVoyage</title>
+<meta name="description" content="Un globe en 3D pour chercher un lieu, préparer un voyage jour par jour, suivre son budget et garder ses souvenirs.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="MonVoyage">
+<meta property="og:description" content="Cherche un lieu, prépare ton voyage, survole la Terre en 3D.">
+<meta property="og:url" content="https://krislkn.github.io/monvoyage/">
+<meta property="og:image" content="https://krislkn.github.io/monvoyage/icons/apercu.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#d9f1f1">
+<meta name="apple-mobile-web-app-title" content="MonVoyage">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="format-detection" content="telephone=no">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/192.png">
+<link rel="apple-touch-icon" href="icons/180.png">
+<link rel="preload" href="vendor/sofia-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+<link rel="modulepreload" href="vendor/three.js">
+</head>
+<body>
+<div class="app" hidden>
+  <canvas id="globe" aria-hidden="true"></canvas>
+  <canvas id="calque" tabindex="0" role="application" aria-label="Globe. Flèches pour tourner, plus et moins pour zoomer."></canvas>
+  <header id="haut"></header>
+  <div id="legende" role="status"></div>
+  <div id="outils"></div>
+  <p id="credit"></p>
+  <main id="feuille"><div class="tete" id="tete"></div><div class="corps" id="corps"></div><div class="pied" id="pied" hidden></div></main>
+  <nav id="onglets" aria-label="Rubriques"></nav>
+</div>
+<div id="plein" hidden></div>
+<div id="dialogue" hidden></div>
+<div id="annonce" role="status"></div>
+<div id="entree" hidden></div>
+<p id="charge" role="status">Chargement du globe…</p>
+<script type="module" src="js/entree.js"></script>
+</body>
+</html>
