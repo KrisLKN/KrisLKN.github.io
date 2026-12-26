@@ -1,5 +1,5 @@
 // Hors connexion : réseau d'abord pour le code, copie gardée sinon. Les données et les bibliothèques viennent de la copie. Changer le nom du cache à chaque mise à jour.
-const CACHE = 'ciel-1';
+const CACHE = 'ciel-2';
 const FICHIERS = ['./', 'css/style.css', 'manifest.webmanifest', 'icons/192.png', 'vendor/three.js', 'vendor/astronomie.js', 'vendor/satellite.js', 'vendor/jost-latin.woff2', 'vendor/jost-latin-ext.woff2',
   ...['etoiles.bin', 'ciel.json', 'magnetisme.json', 'pays.json', 'figures.webp', 'voie-lactee.webp', 'lune.webp', 'astres.webp', 'espace.webp', 'terre-mini.webp'].map((f) => `data/${f}`),
   ...['affichages', 'affiche', 'app', 'astres', 'calque', 'capteurs', 'carnet', 'catalogue', 'cesoir', 'ciel', 'coquille', 'demarrage', 'dom', 'entree', 'espace', 'etat', 'evenements', 'evenements-atelier', 'fiche', 'jeu', 'lieu', 'magnetisme', 'maths', 'recherche', 'scene', 'station', 'vignettes', 'villes-atelier', 'voute'].map((f) => `js/${f}.js`)];

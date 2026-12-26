@@ -22,4 +22,5 @@ test('nord magnétique', () => { const m = JSON.parse(lire('magnetisme.json')), 
 test('dates et fuseaux', () => { T.E.lieu = { lat: 0, lon: 0, tz: 'Pacific/Auckland' }; assert.deepEqual(T.champs(T.instant('2027-03-05', '21:30')), ['2027-03-05', '21:30']); T.E.lieu = null; assert.equal(T.heure(new Date('2026-12-26T21:05:00Z')), '22\u00a0h\u00a005'); assert.equal(T.heure(new Date('2026-12-26T21:00:00Z')), '22\u00a0h'); });
 test('espaces insécables', () => assert.equal(D.typo('« Vu » : oui ?'), '«\u00a0Vu\u00a0»\u00a0: oui\u00a0?'));
 test('réfraction, repères', () => { pres(M.refraction(0), 0.48, 0.05); const [az, alt] = M.azAlt(M.horizon(123, 45)); pres(az, 123, 1e-9); pres(alt, 45, 1e-9); const b = M.base(200, 30); pres(M.pdt(b.slice(0, 3), b.slice(6)), 0, 1e-12); });
+test('premier du mois', () => assert.equal(T.jour(new Date('2027-08-01T12:00:00Z'), { weekday: 'long', day: 'numeric', month: 'long' }), 'dimanche 1er août'));
 console.log(`${n} contrôles passés`);

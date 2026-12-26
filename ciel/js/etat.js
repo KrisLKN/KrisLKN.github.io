@@ -19,7 +19,7 @@ const fmts = new Map(), fmt = (o) => { const z = tz(), k = z + JSON.stringify(o)
 const heure0 = (d) => { const p = Object.fromEntries(fmt({ hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).formatToParts(d).map((x) => [x.type, x.value])); return [+p.hour % 24, p.minute]; };
 export const heure = (d) => { if (!d) return '–'; const [a, b] = heure0(new Date(d)); return b === '00' ? `${a}\u00a0h` : `${a}\u00a0h\u00a0${b}`; };
 export const heureNum = (d) => { const [a, b] = heure0(new Date(d)); return a + b / 60; };
-export const jour = (d, o = { weekday: 'long', day: 'numeric', month: 'long' }) => fmt(o).format(new Date(d));
+export const jour = (d, o = { weekday: 'long', day: 'numeric', month: 'long' }) => fmt(o).format(new Date(d)).replace(/(^|\s)1 (?=\p{L}{3})/u, '$11er ');
 export const jourCourt = (d) => jour(d, { weekday: 'short', day: 'numeric', month: 'short' }), jourAn = (d) => jour(d, { day: 'numeric', month: 'long', year: 'numeric' });
 // AAAA-MM-JJ et HH:MM dans le fuseau du lieu, pour les champs de saisie.
 export const champs = (d) => { const p = Object.fromEntries(fmt({ year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).formatToParts(new Date(d)).map((x) => [x.type, x.value])); return [`${p.year}-${p.month}-${p.day}`, `${String(+p.hour % 24).padStart(2, '0')}:${p.minute}`]; };
