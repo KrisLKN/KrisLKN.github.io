@@ -1,0 +1,24 @@
+{
+ "id": "./",
+ "name": "Ciel en direct",
+ "short_name": "Ciel",
+ "description": "Lève ton téléphone : étoiles, planètes et constellations s’affichent à leur place, même sans réseau.",
+ "lang": "fr",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "orientation": "any",
+ "background_color": "#070c1a",
+ "theme_color": "#070c1a",
+ "categories": ["education", "navigation", "lifestyle"],
+ "icons": [
+  { "src": "icons/192.png", "sizes": "192x192", "type": "image/png" },
+  { "src": "icons/512.png", "sizes": "512x512", "type": "image/png" },
+  { "src": "icons/masque.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+ ],
+ "shortcuts": [
+  { "name": "Ce soir", "url": "./#soir", "icons": [{ "src": "icons/192.png", "sizes": "192x192" }] },
+  { "name": "Espace en 3D", "url": "./#espace", "icons": [{ "src": "icons/192.png", "sizes": "192x192" }] },
+  { "name": "Mon carnet", "url": "./#carnet", "icons": [{ "src": "icons/192.png", "sizes": "192x192" }] }
+ ]
+}

@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- Le navigateur bloque toute connexion qui n'est pas dans cette liste. L'écran « À propos » dit à quoi sert chaque service. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://alasky.cds.unistra.fr; media-src 'self' blob: mediastream:; connect-src 'self' https://api.open-meteo.com https://celestrak.org https://tle.ivanstanojevic.me https://api.wheretheiss.at; worker-src 'self' blob:; form-action 'none'; base-uri 'self'">
+<title>Ciel en direct</title>
+<meta name="description" content="Lève ton téléphone : étoiles, planètes et constellations s’affichent à leur place, même sans réseau.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Ciel en direct">
+<meta property="og:description" content="Lève ton téléphone : étoiles, planètes et constellations s’affichent à leur place, même sans réseau.">
+<meta property="og:url" content="https://krislkn.github.io/ciel/">
+<meta property="og:image" content="https://krislkn.github.io/ciel/icons/apercu.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#070c1a">
+<meta name="color-scheme" content="dark">
+<meta name="apple-mobile-web-app-title" content="Ciel">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="format-detection" content="telephone=no">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/192.png">
+<link rel="apple-touch-icon" href="icons/180.png">
+<link rel="preload" href="vendor/jost-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+<link rel="modulepreload" href="vendor/three.js">
+<link rel="modulepreload" href="vendor/astronomie.js">
+</head>
+<body>
+<div class="app">
+  <video id="camera" playsinline muted autoplay hidden></video>
+  <canvas id="ciel" aria-hidden="true"></canvas>
+  <canvas id="calque" tabindex="0" role="application" aria-label="Ciel. Flèches pour tourner, plus et moins pour grossir."></canvas>
+  <div id="mire" hidden aria-hidden="true"></div>
+  <div id="guide" hidden role="status"></div>
+  <header id="haut"></header>
+  <div id="cote"></div>
+  <div id="bas"></div>
+  <main id="feuille" hidden><div class="tete" id="tete"></div><div class="corps" id="corps"></div></main>
+  <nav id="onglets" aria-label="Rubriques"></nav>
+</div>
+<div id="plein" hidden></div>
+<div id="dialogue" hidden></div>
+<div id="entree" hidden></div>
+<div id="annonce" role="status"></div>
+<div id="charge">Chargement du ciel…</div>
+<noscript>Ciel en direct a besoin de JavaScript.</noscript>
+<script type="module" src="js/demarrage.js"></script>
+</body>
+</html>
