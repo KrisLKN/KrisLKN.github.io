@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>La France en relief</title>
+<meta name="description" content="Cinq projets en 3D avec des données publiques françaises : les prénoms, le climat, les âges, les voitures et le chômage.">
+<meta name="author" content="Kris Lokoun">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:title" content="La France en relief">
+<meta property="og:description" content="Cinq projets en 3D avec des données publiques françaises : prénoms, climat, âges, voitures, chômage.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://krislkn.github.io/france/commun/affiches/partage.jpg">
+<link rel="icon" href="commun/icone.svg" type="image/svg+xml">
+<style>
+@font-face { font-family: Geist; src: url(commun/polices/geist.woff2) format("woff2"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: Archivo; src: url(commun/polices/archivo.woff2) format("woff2"); font-weight: 100 900; font-stretch: 62% 125%; font-display: swap; }
+@font-face { font-family: "Young Serif"; src: url(commun/polices/young-serif.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: Fredoka; src: url(commun/polices/fredoka.woff2) format("woff2"); font-weight: 300 700; font-display: swap; }
+@font-face { font-family: Barlow; src: url(commun/polices/barlow-700.woff2) format("woff2"); font-weight: 700; font-display: swap; }
+:root { --bord: max(18px, 4vw); }
+* { box-sizing: border-box; min-width: 0; -webkit-tap-highlight-color: transparent; }
+body { margin: 0; background: #fff; color: #14161c; font: 400 17px/1.45 Geist, Inter, system-ui, sans-serif; }
+h1, h2, p { margin: 0; }
+a { color: inherit; }
+header { padding: max(26px, env(safe-area-inset-top)) max(var(--bord), env(safe-area-inset-right)) 26px max(var(--bord), env(safe-area-inset-left)); display: grid; gap: 10px 32px; align-items: end; }
+h1 { font-size: clamp(38px, 11vw, 64px); line-height: .98; font-weight: 700; letter-spacing: -.04em; }
+header p { max-width: 54ch; color: #474c59; }
+.liens { display: flex; flex-wrap: wrap; gap: 6px 20px; font-weight: 600; }
+.liens a, .liens button { min-height: 44px; display: inline-flex; align-items: center; padding: 0; border: 0; background: none; font: inherit; color: inherit; cursor: pointer; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px; text-decoration-color: #c9ccd4; }
+main { display: grid; }
+.projet { position: relative; display: block; height: min(128vw, 560px); overflow: hidden; color: var(--encre); background: var(--fond); text-decoration: none; }
+.projet img { position: absolute; left: 50%; bottom: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 100%; transform: translateX(-50%); transition: transform .5s cubic-bezier(.2, .7, .2, 1); }
+.projet div { position: relative; padding: 24px max(var(--bord), env(safe-area-inset-right)) 60px max(var(--bord), env(safe-area-inset-left)); display: grid; gap: 6px; background: linear-gradient(var(--fond) 58%, transparent); }
+.projet h2 { font: var(--titre); letter-spacing: -.02em; text-wrap: balance; }
+.projet p { font-size: 16px; line-height: 1.36; max-width: 38ch; }
+a:focus-visible, button:focus-visible { outline: 3px solid #1746ff; outline-offset: -3px; }
+#prenoms { --fond: #0b0916; --encre: #f7f4ff; --titre: 700 31px/1.04 Geist, sans-serif; }
+#climat { --fond: #143958; --encre: #f3f8fc; --titre: 800 29px/1.06 Archivo, Geist, sans-serif; }
+#ages { --fond: #f4d3c3; --encre: #2b1710; --titre: 400 31px/1.08 "Young Serif", Geist, serif; }
+#voitures { --fond: #bce5d1; --encre: #12302a; --titre: 600 33px/1.04 Fredoka, Geist, sans-serif; }
+#chomage { --fond: #dbeaf0; --encre: #17262c; --titre: 700 36px/1 Barlow, Geist, sans-serif; }
+footer { padding: 26px max(var(--bord), env(safe-area-inset-right)) max(34px, env(safe-area-inset-bottom)) max(var(--bord), env(safe-area-inset-left)); color: #474c59; font-size: 15px; }
+footer p { max-width: 76ch; }
+@media (min-width: 640px) and (max-width: 999px) { main { grid-template-columns: 1fr 1fr; } .projet { height: 560px; } #prenoms { grid-column: 1 / -1; } #prenoms img { object-position: 50% 38%; } }
+@media (min-width: 1000px) {
+  header { grid-template-columns: auto minmax(0, 1fr) auto; padding-block: 34px 30px; }
+  main { display: flex; height: max(520px, calc(100vh - 178px)); }
+  .projet { flex: 1 1 0; height: 100%; transition: flex-grow .45s cubic-bezier(.2, .7, .2, 1); }
+  .projet:hover, .projet:focus-visible { flex-grow: 1.45; }
+  .projet div { padding: 26px 24px 70px; width: max(20vw, 200px); background: none; }
+  .projet::after { content: ""; position: absolute; inset: 0 0 auto; height: 190px; background: linear-gradient(var(--fond) 45%, transparent); z-index: 0; }
+  .projet div { z-index: 1; }
+  .projet img { width: max(30vw, 100%); }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<header>
+  <h1 data-en="France in relief">La France en relief</h1>
+  <p data-en="Five 3D projects built on French public data. Same database, same checks, and one shape of its own for each subject.">Cinq projets en 3D avec des données publiques françaises. Une seule base, les mêmes contrôles, et une forme à elle pour chaque question.</p>
+  <nav class="liens"><a href="../" data-en="My portfolio">Mon portfolio</a><a href="https://github.com/KrisLKN/KrisLKN.github.io/tree/main/france" data-en="The code">Le code</a><button type="button" id="langue">English</button></nav>
+</header>
+<main>
+  <a class="projet" id="prenoms" href="prenoms/"><img src="commun/affiches/prenoms.webp" alt="" width="880" height="1414"><div><h2 data-en="The galaxy of first names">La galaxie des prénoms</h2><p data-en="52,340 stars, one per name given since 1900. Type yours.">52 340 étoiles, une par prénom donné depuis 1900. Tape le tien.</p></div></a>
+  <a class="projet" id="climat" href="climat/"><img src="commun/affiches/climat.webp" alt="" width="880" height="1414"><div><h2 data-en="The climate spiral">La spirale du climat</h2><p data-en="One step per year since 1951. The longer and redder, the warmer.">Une marche par année depuis 1951. Plus elle est longue et rouge, plus il a fait chaud.</p></div></a>
+  <a class="projet" id="ages" href="ages/"><img src="commun/affiches/ages.webp" alt="" width="880" height="1414"><div><h2 data-en="The vase of ages">Le vase des âges</h2><p data-en="France’s population, turned like a vase. Your generation is the golden ring.">La population tournée comme un vase. Ta génération est l’anneau d’or.</p></div></a>
+  <a class="projet" id="voitures" href="voitures/"><img src="commun/affiches/voitures.webp" alt="" width="880" height="1414" loading="lazy"><div><h2 data-en="The electric wave">La vague électrique</h2><p data-en="A hundred cars to see what your town drives.">Cent voitures pour voir ce qui roule dans ta commune.</p></div></a>
+  <a class="projet" id="chomage" href="chomage/"><img src="commun/affiches/chomage.webp" alt="" width="880" height="1414" loading="lazy"><div><h2 data-en="The unemployment range">Le relief du chômage</h2><p data-en="Forty-four years of highs and lows, as mountains.">Quarante-quatre ans de hauts et de bas, en montagnes.</p></div></a>
+</main>
+<footer><p data-en="Sources: Insee, Météo-France, SDES (Ministry for Ecological Transition), IGN. Each project explains its choices and limits under “How it is made”. By Kris Lokoun, Data Science student at IUT de Lille.">Sources : Insee, Météo-France, SDES (ministère de la Transition écologique), IGN. Chaque projet explique ses choix et ses limites dans « Comment c’est fait ». Par Kris Lokoun, étudiant en BUT Science des Données à l’IUT de Lille.</p></footer>
+<script>
+// La langue suit celle choisie dans les projets.
+{ const textes = [...document.querySelectorAll('[data-en]')]; for (const e of textes) e.dataset.fr = e.textContent;
+  const dire = (l) => { document.documentElement.lang = l; for (const e of textes) e.textContent = e.dataset[l]; document.title = textes[0].textContent; document.getElementById('langue').textContent = l === 'fr' ? 'English' : 'Français'; };
+  let l = 'fr'; try { l = localStorage.getItem('france-langue') || (navigator.language || 'fr').slice(0, 2); } catch { /* sans mémoire */ } dire(l === 'fr' ? 'fr' : 'en');
+  document.getElementById('langue').onclick = () => { l = document.documentElement.lang === 'fr' ? 'en' : 'fr'; try { localStorage.setItem('france-langue', l); } catch { /* sans mémoire */ } dire(l); }; }
+</script>
+</body>
+</html>

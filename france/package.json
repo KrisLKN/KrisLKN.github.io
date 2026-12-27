@@ -1,0 +1,7 @@
+{
+  "name": "la-france-en-relief",
+  "private": true,
+  "type": "module",
+  "description": "Cinq projets en 3D avec des données publiques françaises",
+  "scripts": { "verifier": "node tests/verifier.mjs" }
+}

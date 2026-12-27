@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>La vague électrique</title>
+<meta name="description" content="Cent petites voitures en 3D pour voir ce qui roule dans ta commune, de 2011 à 2026 : diesel, essence, hybride, électrique. Données du ministère de la Transition écologique.">
+<meta name="author" content="Kris Lokoun">
+<meta name="theme-color" content="#bfe3d0">
+<meta property="og:title" content="La vague électrique">
+<meta property="og:description" content="Cent petites voitures en 3D pour voir ce qui roule dans ta commune, de 2011 à 2026 : diesel, essence, hybride, électrique. Données du ministère de la Transition écologique.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://krislkn.github.io/france/voitures/img/partage.jpg">
+<link rel="icon" href="img/icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../commun/base.css">
+<link rel="stylesheet" href="style.css">
+<link rel="modulepreload" href="../commun/three.js">
+<link rel="preload" href="donnees/departements.json" as="fetch" crossorigin>
+</head>
+<body>
+<div id="app">
+  <canvas id="vue" aria-hidden="true"></canvas>
+  <canvas id="noms" aria-hidden="true"></canvas>
+  <div id="zone" tabindex="0" role="application"></div>
+  <header id="tete">
+    <div><p id="surtitre" hidden></p><h1 id="titre">La vague électrique</h1></div>
+    <div id="menu"></div>
+    <p id="phrase" role="status"></p>
+  </header>
+  <p id="attente"></p>
+  <section id="panneau"></section>
+</div>
+<dialog id="methode"></dialog>
+<script type="module" src="app.js"></script>
+</body>
+</html>

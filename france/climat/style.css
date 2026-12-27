@@ -1,0 +1,11 @@
+/* La spirale du climat : un ciel profond, des marches du bleu au rouge. */
+@font-face { font-family: Archivo; src: url(../commun/polices/archivo.woff2) format("woff2"); font-weight: 100 900; font-stretch: 62% 125%; font-display: swap; }
+:root {
+  color-scheme: dark;
+  --fond: #0d2740; --panneau: #081a2c; --bouton: #1b3a56; --encre: #f3f8fc; --doux: #a9c1d6; --accent: #ff7a50; --sur-accent: #1d0a05; --champ: #f3f8fc; --sur-champ: #0b2136; --doux-champ: #46617a;
+  --voile: rgba(16, 44, 70, .8); --titre: Archivo; --titre-gras: 800; --titre-serre: -.02em;
+}
+#app { background: radial-gradient(130% 90% at 62% 26%, #24527b 0%, #123554 42%, #0a2036 100%); }
+#titre { font-stretch: 112%; }
+#choses > * { color: var(--sur-champ); }
+@media (min-width: 900px) { #choses > * { color: var(--encre); } }

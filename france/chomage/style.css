@@ -1,0 +1,14 @@
+/* Le relief du chômage : une carte de randonnée. La mer est bleu pâle, l'altitude va du vert à la neige. */
+@font-face { font-family: Barlow; src: url(../commun/polices/barlow-600.woff2) format("woff2"); font-weight: 600; font-display: swap; }
+@font-face { font-family: Barlow; src: url(../commun/polices/barlow-700.woff2) format("woff2"); font-weight: 700; font-display: swap; }
+:root {
+  color-scheme: light;
+  --fond: #cfe3ea; --panneau: #ffffff; --bouton: #e2edf0; --encre: #17262c; --doux: #455a62; --accent: #cf1f2b; --sur-accent: #ffffff; --champ: #eef4f6; --sur-champ: #17262c; --doux-champ: #50646c;
+  --voile: rgba(220, 235, 240, .85); --titre: Barlow; --titre-gras: 700; --titre-serre: -.012em;
+}
+#app { background: linear-gradient(#dcebf0 0%, #c3dbe4 100%); }
+#titre { font-size: clamp(31px, 8.6vw, 52px); line-height: 1; }
+#titre.constat { font-size: clamp(25px, 6.8vw, 38px); line-height: 1.06; }
+#menu > button { background: #ffffff; }
+#date { min-width: 4em; }
+@media (min-width: 900px) { #choses > * { background: #ffffff; } }

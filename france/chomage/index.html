@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Le relief du chômage</title>
+<meta name="description" content="Quarante-quatre ans de chômage dans les 96 départements, en montagnes 3D. Tape ton département et suis son sentier. Données de l’Insee.">
+<meta name="author" content="Kris Lokoun">
+<meta name="theme-color" content="#f5f4ee">
+<meta property="og:title" content="Le relief du chômage">
+<meta property="og:description" content="Quarante-quatre ans de chômage dans les 96 départements, en montagnes 3D. Tape ton département et suis son sentier. Données de l’Insee.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://krislkn.github.io/france/chomage/img/partage.jpg">
+<link rel="icon" href="img/icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../commun/base.css">
+<link rel="stylesheet" href="style.css">
+<link rel="modulepreload" href="../commun/three.js">
+<link rel="preload" href="donnees/chomage.json" as="fetch" crossorigin>
+</head>
+<body>
+<div id="app">
+  <canvas id="vue" aria-hidden="true"></canvas>
+  <canvas id="noms" aria-hidden="true"></canvas>
+  <div id="zone" tabindex="0" role="application"></div>
+  <header id="tete">
+    <div><p id="surtitre" hidden></p><h1 id="titre">Le relief du chômage</h1></div>
+    <div id="menu"></div>
+    <p id="phrase" role="status"></p>
+  </header>
+  <p id="attente"></p>
+  <section id="panneau"></section>
+</div>
+<dialog id="methode"></dialog>
+<script type="module" src="app.js"></script>
+</body>
+</html>

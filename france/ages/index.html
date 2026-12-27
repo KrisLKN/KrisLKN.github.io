@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Le vase des âges</title>
+<meta name="description" content="La population de la France et de ses départements tournée comme un vase en 3D, de 1901 à 2026. Tape ton année de naissance et suis ta génération. Données de l’Insee.">
+<meta name="author" content="Kris Lokoun">
+<meta name="theme-color" content="#efcdbb">
+<meta property="og:title" content="Le vase des âges">
+<meta property="og:description" content="La population de la France et de ses départements tournée comme un vase en 3D, de 1901 à 2026. Tape ton année de naissance et suis ta génération. Données de l’Insee.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://krislkn.github.io/france/ages/img/partage.jpg">
+<link rel="icon" href="img/icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../commun/base.css">
+<link rel="stylesheet" href="style.css">
+<link rel="modulepreload" href="../commun/three.js">
+<link rel="preload" href="donnees/france.txt" as="fetch" crossorigin>
+</head>
+<body>
+<div id="app">
+  <canvas id="vue" aria-hidden="true"></canvas>
+  <canvas id="noms" aria-hidden="true"></canvas>
+  <div id="zone" tabindex="0" role="application"></div>
+  <header id="tete">
+    <div><p id="surtitre" hidden></p><h1 id="titre">Le vase des âges</h1></div>
+    <div id="menu"></div>
+    <p id="phrase" role="status"></p>
+  </header>
+  <p id="attente"></p>
+  <section id="panneau"></section>
+</div>
+<dialog id="methode"></dialog>
+<script type="module" src="app.js"></script>
+</body>
+</html>

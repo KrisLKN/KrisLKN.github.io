@@ -1,0 +1,4 @@
+pipeline/sortie/
+pipeline/brut/
+pipeline/__pycache__/
+node_modules/

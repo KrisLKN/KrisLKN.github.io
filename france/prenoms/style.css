@@ -1,0 +1,8 @@
+/* La galaxie des prénoms : une seule nuit, des couleurs réservées aux données. */
+:root {
+  color-scheme: dark;
+  --fond: #0b0916; --panneau: #15131f; --bouton: #2a2738; --encre: #f7f4ff; --doux: #b9b4cc; --accent: #34d399; --sur-accent: #04140d; --champ: #f7f4ff; --sur-champ: #15131f; --doux-champ: #5c566f; --voile: rgba(11, 9, 22, .88);
+}
+#titre { letter-spacing: -.03em; }
+#bas .groupe:first-child button { padding: 0 6px; font-size: 14px; }
+@media (max-width: 360px) { #bas .groupe:first-child button { padding: 0 3px; font-size: 13px; } }

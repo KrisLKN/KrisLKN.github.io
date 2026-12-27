@@ -1,0 +1,102 @@
+code;nom;dans;prefecture;latitude;longitude
+01;Ain;dans l’Ain;Bourg-en-Bresse;46.206;5.226
+02;Aisne;dans l’Aisne;Laon;49.563;3.627
+03;Allier;dans l’Allier;Moulins;46.565;3.332
+04;Alpes-de-Haute-Provence;dans les Alpes-de-Haute-Provence;Digne-les-Bains;44.093;6.232
+05;Hautes-Alpes;dans les Hautes-Alpes;Gap;44.559;6.079
+06;Alpes-Maritimes;dans les Alpes-Maritimes;Nice;43.703;7.266
+07;Ardèche;en Ardèche;Privas;44.735;4.599
+08;Ardennes;dans les Ardennes;Charleville-Mézières;49.769;4.725
+09;Ariège;en Ariège;Foix;42.965;1.607
+10;Aube;dans l’Aube;Troyes;48.301;4.085
+11;Aude;dans l’Aude;Carcassonne;43.216;2.349
+12;Aveyron;dans l’Aveyron;Rodez;44.353;2.573
+13;Bouches-du-Rhône;dans les Bouches-du-Rhône;Marseille;43.297;5.381
+14;Calvados;dans le Calvados;Caen;49.186;-0.359
+15;Cantal;dans le Cantal;Aurillac;44.925;2.44
+16;Charente;en Charente;Angoulême;45.65;0.153
+17;Charente-Maritime;en Charente-Maritime;La Rochelle;46.163;-1.152
+18;Cher;dans le Cher;Bourges;47.083;2.4
+19;Corrèze;en Corrèze;Tulle;45.266;1.772
+21;Côte-d’Or;en Côte-d’Or;Dijon;47.313;5.014
+22;Côtes-d’Armor;dans les Côtes-d’Armor;Saint-Brieuc;48.515;-2.768
+23;Creuse;dans la Creuse;Guéret;46.172;1.872
+24;Dordogne;en Dordogne;Périgueux;45.187;0.714
+25;Doubs;dans le Doubs;Besançon;47.249;6.018
+26;Drôme;dans la Drôme;Valence;44.926;4.91
+27;Eure;dans l’Eure;Évreux;49.024;1.151
+28;Eure-et-Loir;en Eure-et-Loir;Chartres;48.447;1.489
+29;Finistère;dans le Finistère;Quimper;47.996;-4.098
+2A;Corse-du-Sud;en Corse-du-Sud;Ajaccio;41.919;8.738
+2B;Haute-Corse;en Haute-Corse;Bastia;42.702;9.451
+30;Gard;dans le Gard;Nîmes;43.837;4.358
+31;Haute-Garonne;en Haute-Garonne;Toulouse;43.604;1.444
+32;Gers;dans le Gers;Auch;43.646;0.589
+33;Gironde;en Gironde;Bordeaux;44.841;-0.58
+34;Hérault;dans l’Hérault;Montpellier;43.611;3.876
+35;Ille-et-Vilaine;en Ille-et-Vilaine;Rennes;48.111;-1.674
+36;Indre;dans l’Indre;Châteauroux;46.812;1.694
+37;Indre-et-Loire;en Indre-et-Loire;Tours;47.395;0.704
+38;Isère;en Isère;Grenoble;45.179;5.715
+39;Jura;dans le Jura;Lons-le-Saunier;46.675;5.556
+40;Landes;dans les Landes;Mont-de-Marsan;43.89;-0.497
+41;Loir-et-Cher;dans le Loir-et-Cher;Blois;47.594;1.329
+42;Loire;dans la Loire;Saint-Étienne;45.434;4.39
+43;Haute-Loire;en Haute-Loire;Le Puy-en-Velay;45.044;3.885
+44;Loire-Atlantique;en Loire-Atlantique;Nantes;47.217;-1.553
+45;Loiret;dans le Loiret;Orléans;47.902;1.904
+46;Lot;dans le Lot;Cahors;44.449;1.437
+47;Lot-et-Garonne;dans le Lot-et-Garonne;Agen;44.202;0.621
+48;Lozère;en Lozère;Mende;44.522;3.5
+49;Maine-et-Loire;en Maine-et-Loire;Angers;47.472;-0.552
+50;Manche;dans la Manche;Saint-Lô;49.116;-1.09
+51;Marne;dans la Marne;Châlons-en-Champagne;48.954;4.367
+52;Haute-Marne;en Haute-Marne;Chaumont;48.111;5.141
+53;Mayenne;en Mayenne;Laval;48.072;-0.77
+54;Meurthe-et-Moselle;en Meurthe-et-Moselle;Nancy;48.684;6.185
+55;Meuse;dans la Meuse;Bar-le-Duc;48.773;5.161
+56;Morbihan;dans le Morbihan;Vannes;47.657;-2.762
+57;Moselle;en Moselle;Metz;49.119;6.173
+58;Nièvre;dans la Nièvre;Nevers;46.99;3.159
+59;Nord;dans le Nord;Lille;50.634;3.055
+60;Oise;dans l’Oise;Beauvais;49.433;2.083
+61;Orne;dans l’Orne;Alençon;48.435;0.093
+62;Pas-de-Calais;dans le Pas-de-Calais;Arras;50.293;2.782
+63;Puy-de-Dôme;dans le Puy-de-Dôme;Clermont-Ferrand;45.78;3.087
+64;Pyrénées-Atlantiques;dans les Pyrénées-Atlantiques;Pau;43.311;-0.356
+65;Hautes-Pyrénées;dans les Hautes-Pyrénées;Tarbes;43.234;0.071
+66;Pyrénées-Orientales;dans les Pyrénées-Orientales;Perpignan;42.698;2.895
+67;Bas-Rhin;dans le Bas-Rhin;Strasbourg;48.584;7.746
+68;Haut-Rhin;dans le Haut-Rhin;Colmar;48.081;7.356
+69;Rhône;dans le Rhône;Lyon;45.749;4.848
+70;Haute-Saône;en Haute-Saône;Vesoul;47.626;6.143
+71;Saône-et-Loire;en Saône-et-Loire;Mâcon;46.314;4.828
+72;Sarthe;dans la Sarthe;Le Mans;48.002;0.203
+73;Savoie;en Savoie;Chambéry;45.566;5.921
+74;Haute-Savoie;en Haute-Savoie;Annecy;45.909;6.126
+75;Paris;à Paris;Paris;48.853;2.349
+76;Seine-Maritime;en Seine-Maritime;Rouen;49.443;1.099
+77;Seine-et-Marne;en Seine-et-Marne;Melun;48.546;2.654
+78;Yvelines;dans les Yvelines;Versailles;48.804;2.134
+79;Deux-Sèvres;dans les Deux-Sèvres;Niort;46.323;-0.459
+80;Somme;dans la Somme;Amiens;49.9;2.3
+81;Tarn;dans le Tarn;Albi;43.93;2.148
+82;Tarn-et-Garonne;dans le Tarn-et-Garonne;Montauban;44.018;1.354
+83;Var;dans le Var;Toulon;43.124;5.928
+84;Vaucluse;dans le Vaucluse;Avignon;43.948;4.809
+85;Vendée;en Vendée;La Roche-sur-Yon;46.67;-1.428
+86;Vienne;dans la Vienne;Poitiers;46.583;0.343
+87;Haute-Vienne;en Haute-Vienne;Limoges;45.834;1.248
+88;Vosges;dans les Vosges;Épinal;48.183;6.453
+89;Yonne;dans l’Yonne;Auxerre;47.8;3.57
+90;Territoire de Belfort;dans le Territoire de Belfort;Belfort;47.642;6.854
+91;Essonne;dans l’Essonne;Évry-Courcouronnes;48.632;2.441
+92;Hauts-de-Seine;dans les Hauts-de-Seine;Nanterre;48.892;2.207
+93;Seine-Saint-Denis;en Seine-Saint-Denis;Bobigny;48.91;2.45
+94;Val-de-Marne;dans le Val-de-Marne;Créteil;48.793;2.466
+95;Val-d’Oise;dans le Val-d’Oise;Cergy;49.036;2.076
+971;Guadeloupe;en Guadeloupe;Basse-Terre;15.997;-61.732
+972;Martinique;en Martinique;Fort-de-France;14.604;-61.074
+973;Guyane;en Guyane;Cayenne;4.938;-52.335
+974;La Réunion;à La Réunion;Saint-Denis;-20.882;55.45
+976;Mayotte;à Mayotte;Mamoudzou;-12.782;45.229

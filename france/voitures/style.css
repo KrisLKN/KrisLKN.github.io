@@ -1,0 +1,12 @@
+/* La vague électrique : un parking de petites voitures en jouet, sur un tapis menthe. */
+@font-face { font-family: Fredoka; src: url(../commun/polices/fredoka.woff2) format("woff2"); font-weight: 300 700; font-display: swap; }
+:root {
+  color-scheme: light;
+  --fond: #b5e0cb; --panneau: #ffffff; --bouton: #dff2e9; --encre: #12302a; --doux: #3f5f57; --accent: #1746ff; --sur-accent: #ffffff; --champ: #edf7f2; --sur-champ: #12302a; --doux-champ: #48675f;
+  --titre: Fredoka; --titre-gras: 600; --titre-serre: -.012em; --rond: 16px; --voile: rgba(190, 230, 211, .88);
+}
+#app { background: radial-gradient(120% 90% at 50% 40%, #cdeedd 0%, #b5e0cb 55%, #a3d5bd 100%); }
+#titre { font-size: clamp(30px, 8.4vw, 50px); line-height: 1.04; }
+#titre.constat { font-size: clamp(24px, 6.4vw, 36px); line-height: 1.1; }
+#menu > button { background: #ffffff; }
+@media (min-width: 900px) { #choses > * { background: #ffffff; } }

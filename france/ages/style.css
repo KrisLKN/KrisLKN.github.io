@@ -1,0 +1,15 @@
+/* Le vase des âges : un atelier de potier. Porcelaine blanche, bleu de cobalt, un anneau d'or. */
+@font-face { font-family: "Young Serif"; src: url(../commun/polices/young-serif.woff2) format("woff2"); font-display: swap; }
+:root {
+  color-scheme: light;
+  --fond: #edc7b4; --panneau: #fff6f1; --bouton: #f3dccf; --encre: #2b1710; --doux: #6d4a3d; --accent: #21409a; --sur-accent: #ffffff; --champ: #ffffff; --sur-champ: #2b1710; --doux-champ: #6d4a3d;
+  --voile: rgba(246, 214, 199, .85); --titre: "Young Serif"; --titre-gras: 400; --titre-serre: -.012em;
+}
+#app { background: radial-gradient(120% 80% at 50% 38%, #f8ddcf 0%, #edc7b4 58%, #dfae97 100%); }
+#titre { font-size: clamp(29px, 8vw, 48px); }
+#titre.constat { font-size: clamp(22px, 5.9vw, 33px); line-height: 1.18; }
+#menu > button { background: #fff6f1; }
+#naissance { width: 8.4em; flex: none; height: 48px; padding: 0 12px; border: 0; border-radius: var(--rond); background: #fbe7a8; color: #3a2600; font-size: 16px; font-weight: 600; text-align: center; appearance: none; -webkit-appearance: none; }
+#naissance::placeholder { color: #5f4300; opacity: 1; font-weight: 500; }
+#recherche > #effacer { right: calc(8.4em * 1 + 10px); }
+@media (min-width: 900px) { #choses > * { background: #fff6f1; } }

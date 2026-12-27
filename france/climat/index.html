@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>La spirale du climat</title>
+<meta name="description" content="Un escalier en 3D : une marche par année depuis 1951, de plus en plus longue et de plus en plus rouge. Tape ta ville et monte. Données de Météo-France.">
+<meta name="author" content="Kris Lokoun">
+<meta name="theme-color" content="#0d2740">
+<meta property="og:title" content="La spirale du climat">
+<meta property="og:description" content="Un escalier en 3D : une marche par année depuis 1951, de plus en plus longue et de plus en plus rouge. Tape ta ville et monte. Données de Météo-France.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://krislkn.github.io/france/climat/img/partage.jpg">
+<link rel="icon" href="img/icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../commun/base.css">
+<link rel="stylesheet" href="style.css">
+<link rel="modulepreload" href="../commun/three.js">
+<link rel="preload" href="donnees/climat.json" as="fetch" crossorigin>
+</head>
+<body>
+<div id="app">
+  <canvas id="vue" aria-hidden="true"></canvas>
+  <canvas id="noms" aria-hidden="true"></canvas>
+  <div id="zone" tabindex="0" role="application"></div>
+  <header id="tete">
+    <div><p id="surtitre" hidden></p><h1 id="titre">La spirale du climat</h1></div>
+    <div id="menu"></div>
+    <p id="phrase" role="status"></p>
+  </header>
+  <p id="attente"></p>
+  <section id="panneau"></section>
+</div>
+<dialog id="methode"></dialog>
+<script type="module" src="app.js"></script>
+</body>
+</html>
