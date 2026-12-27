@@ -1150,6 +1150,61 @@ def dirigeants(j):
 
 
 @source
+def petits_pays(j):
+    """Les pays dont l'histoire est peu écrite : les mêmes familles d'événements, dès 2 langues au lieu de 6 (Wikidata, CC0)."""
+    import pyarrow as pa
+    con = duckdb.connect()
+    demander = interroger(j)
+    t = lambda n: f"'{SORTIE}/histoire_{n}.parquet'"
+    codes = "AD AE AG BB BH BI BJ BN BS BT BW BZ CF CI CR CV DJ DM EH FJ FK FM GA GD GL GM GN GQ GS GW GY HK HN JM KI KM KN LC LI LR LS LU MC MG MH MU MV MW MZ NC NI NR OM PA PF PG PR PW SB SC SG SL SM SR SS ST SV SZ TF TG TJ TL TM TO TT VA VC VU WS ZM".split()
+    iso = {c: x for x, c in con.execute(f"select x, code from '{SORTIE}/faits_iso.parquet'").fetchall()}
+    familles = {"guerre": "Q198", "bataille": "Q178561", "siege": "Q188055", "conflit": "Q180684", "revolution": "Q10931", "rebellion": "Q124734", "coup": "Q45382", "traite": "Q131569", "massacre": "Q3199915", "genocide": "Q41397", "assassinat": "Q3882219", "attentat": "Q2223653", "seisme": "Q7944", "eruption": "Q7692360", "inondation": "Q8068", "famine": "Q168247", "epidemie": "Q44512", "catastrophe": "Q3839081", "naturelle": "Q8065", "independance": "Q1464916", "referendum": "Q43109", "constitution": "Q7755", "manifestation": "Q273120", "expedition": "Q2401485", "periode": "Q11514315", "historique": "Q13418847", "annexion": "Q194465", "exposition": "Q172754", "jeux": "Q5389", "etat": "Q3024240", "royaume": "Q417175", "empire": "Q48349", "dynastie": "Q164950", "colonie": "Q133156", "operation": "Q645883", "crise": "Q1140229", "ere": "Q6428674", "unification": "Q1229765", "incident": "Q18669875"}
+    familles.pop("unification", None)
+    noms = {q: f for f, q in familles.items()}
+    connus = {r[0] for r in con.execute(f"select x from {t('elements')}").fetchall()}
+    E = {}
+    V = " ".join("wd:" + q for q in noms)
+    L = [iso[c] for c in codes if c in iso]
+    for i in range(0, len(L), 8):
+        P = " ".join("wd:" + q for q in L[i : i + 8])
+        for x, f, n in demander(f"SELECT DISTINCT ?x ?f ?n WHERE {{ VALUES ?p {{ {P} }} ?x wdt:P17 ?p . ?x wikibase:sitelinks ?n . FILTER(?n >= 2 && ?n < 6) ?x wdt:P31 ?c . {{ ?x wdt:P585 ?d }} UNION {{ ?x wdt:P580 ?d }} UNION {{ ?x wdt:P571 ?d }} ?c wdt:P279* ?f . VALUES ?f {{ {V} }} }}", f"petits_{i}"):
+            if x not in connus:
+                E.setdefault(x, [n, set()])[1].add(noms.get(f, f))
+
+    def ranger(nom, colonnes, lignes):
+        """Ajoute au complément déjà écrit par « dirigeants »."""
+        f = f"{SORTIE}/histoire_{nom}2.parquet"
+        lignes = [tuple(l) for l in lignes if len(l) == len(colonnes)]
+        if not lignes:
+            return
+        con.register("t", pa.table({c: [l[i] for l in lignes] for i, c in enumerate(colonnes)}))
+        con.execute("create or replace table u as select distinct * from t" + (f" union select * from '{f}'" if os.path.exists(f) else ""))
+        con.execute(f"copy u to '{f}' (format parquet, compression zstd, compression_level 19)")
+        con.unregister("t")
+        j[nom] = len(lignes)
+
+    f = f"{SORTIE}/histoire_elements2.parquet"
+    if os.path.exists(f):
+        os.remove(f)
+    ranger("elements", ["x", "n", "familles"], [(x, n, " ".join(sorted(f))) for x, (n, f) in E.items()])
+    tous = sorted(x for x in E if re.fullmatch(r"Q\d+", x))
+    dates, liens = [], []
+    for i in range(0, len(tous), 2500):
+        V = " ".join("wd:" + x for x in tous[i : i + 2500])
+        for q in ("P585", "P580", "P582", "P571", "P576"):
+            dates += [[a, q, *b] for a, *b in demander(f"SELECT ?x ?v ?pr WHERE {{ VALUES ?x {{ {V} }} ?x p:{q} ?s . ?s wikibase:rank ?r . FILTER(?r != wikibase:DeprecatedRank) ?s psv:{q} ?w . ?w wikibase:timeValue ?v ; wikibase:timePrecision ?pr }}", f"petits_{q}_{i}")]
+        liens += demander(f"SELECT ?x ?p ?v WHERE {{ VALUES ?x {{ {V} }} VALUES ?p {{ wdt:P17 wdt:P276 wdt:P131 wdt:P36 wdt:P31 wdt:P710 }} ?x ?p ?v }}", f"petits_liens_{i}")
+    ranger("dates", ["x", "p", "date", "precision"], dates)
+    ranger("liens", ["x", "p", "v"], liens)
+    lieux = sorted({x for x in set(tous) | {l[2] for l in liens if l[1] in ("P276", "P131", "P36")} if re.fullmatch(r"Q\d+", x)} - {r[0] for r in con.execute(f"select distinct x from {t('points')}").fetchall()})
+    points = []
+    for i in range(0, len(lieux), 4000):
+        points += demander("SELECT ?x ?v WHERE { VALUES ?x { " + " ".join("wd:" + x for x in lieux[i : i + 4000]) + " } ?x wdt:P625 ?v }", f"petits_points_{i}")
+    ranger("points", ["x", "point"], points)
+    nommer(set(tous), j, "histoire_noms3")
+
+
+@source
 def verifier_naissances(j):
     """Cherche chaque date de naissance dans l'article de Wikipédia du pays : l'année doit s'y trouver, avec les mots autour."""
     import csv
