@@ -27,8 +27,8 @@ export function dessiner(noms, zone, dt, encre, voile, trait) {
   for (const n of noms) {
     const h = n.lignes.length * n.f * 1.06, w = n.w * n.f, avant = vus.get(n.cle); let r;
     if (n.point) { const g = avant ? avant.gauche : false, cote = (gauche) => [n.x + (gauche ? -(n.epingle ? 13 : 9) - w : n.epingle ? 13 : 9), n.y - h / 2, n.x + (gauche ? -9 : 13 + w), n.y + h / 2]; r = cote(g); n.gauche = g; if (r[2] > zone[2] || r[0] < zone[0] || !libre(r)) { r = cote(!g); n.gauche = !g; } } else r = [n.x - w / 2, n.y - h / 2, n.x + w / 2, n.y + h / 2];
-    if (r[0] < zone[0] - (n.point ? 0 : w * .2) || r[2] > zone[2] + (n.point ? 0 : w * .2) || r[1] < zone[1] || r[3] > zone[3] || !libre(r)) continue;
-    pris.push([r[0] - 3, r[1] - 1, r[2] + 3, r[3] + 1]); n.a = Math.min(1, (avant?.a || 0) + dt * 4.5); garde.set(n.cle, n); if (garde.size > 90) break;
+    if (r[0] < zone[0] - (n.point ? 0 : w * .2) || r[2] > zone[2] + (n.point ? 0 : w * .2) || r[1] < zone[1] || r[3] > zone[3] || !libre(r)) { if (!n.epingle || n.x < 0 || n.x > zone[2] || n.y > zone[3] || n.y < zone[1]) continue; n.lignes = []; r = [n.x - 11, n.y - 11, n.x + 11, n.y + 11]; } // sans place pour son nom, le repère reste
+    pris.push([r[0] - 3, r[1] - 1, r[2] + 3, r[3] + 1]); if (n.epingle) pris.push([n.x - 11, n.y - 11, n.x + 11, n.y + 11]); n.a = Math.min(1, (avant?.a || 0) + dt * 4.5); garde.set(n.cle, n); if (garde.size > 90) break;
   }
   // Ceux qui sortent s'effacent là où ils étaient
   for (const [k, n] of vus) if (!garde.has(k) && n.a > .05) { n.a -= dt * 6; n.part = true; if (n.a > 0) garde.set(k, n); }
