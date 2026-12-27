@@ -53,7 +53,15 @@ Avant, chaque pays montrait les événements les plus connus du monde arrivés c
 
 ### Ceux qui l'ont dirigé
 
-Chefs d'État et de gouvernement du pays, souverains des anciens États dont la capitale était ici, et souverains des États d'ailleurs quand ils en tenaient au moins un quart. Un mandat sans date de fin n'est gardé que s'il est le dernier.
+La question du film est simple : **qui était à la tête de l'État qui tenait ce sol ?** Trajan pour la Gaule en 100, Émile Loubet pour le Sénégal en 1900, Senghor en 1960.
+
+1. On prend dans Wikidata les postes de chef d'État, de monarque et de chef de gouvernement, et ceux qui les ont tenus.
+2. Chaque poste est relié à son État, puis l'État à celui de nos cartes.
+3. `donnees/qui-dirige.csv` complète : une colonie a le chef de sa métropole, Charlemagne porte le titre de roi des Francs. `donnees/mandats-corriges.csv` écarte une erreur ou ajoute un règne, avec la raison.
+4. Un poste trop vague (« roi », « président ») ne compte pas, sauf si le pays est écrit à côté. Un maire, un évêque ou une région d'aujourd'hui ne dirigent pas le pays.
+5. Un mandat sans date de fin n'est gardé que s'il est le dernier.
+
+Depuis l'an 1, quelqu'un est nommé pour 61 % des dates où un État est dessiné. Ailleurs, la ligne reste vide : la source n'a personne, on n'invente pas.
 
 ## Contrôles
 

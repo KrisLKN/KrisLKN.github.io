@@ -202,13 +202,13 @@ def main() -> None:
         a = np.asarray(Image.open(f"{SORTIE}etats/e_{image}.webp").convert("L")).repeat(2, 0).repeat(2, 1).astype(np.int64)
         b = np.bincount((fin.astype(np.int64) * 256 + a).ravel(), AIRE.ravel(), (len(codes) + 1) * 256).reshape(-1, 256)
         for k in range(1, len(codes) + 1):
-            # Celui qui en tient le plus à cette date, et sa part ; en dessous de 5 %, personne. L'État du pays passe devant s'il en tient au moins un quart
+            # Celui qui en tient le plus à cette date, et sa part ; en dessous de 5 %, personne. L'État du pays passe devant s'il en tient au moins 15 %
             # Une petite île n'est que quelques points sur nos images : sa part est comptée sur les points tenus
             au = collections.defaultdict(float)
             tout = float(b[k, 1:].sum()) if petit[k] and b[k, 1:].sum() > total[k] * 0.1 else total[k]
             for v in np.nonzero(b[k, 1:])[0] + 1:
                 au[vrais[v - 1]] += float(b[k, v] / tout)
-            chez = {e: q for e, q in au.items() if q >= 0.25 and maison.get(e) == codes[k - 1]}
+            chez = {e: q for e, q in au.items() if q >= 0.15 and maison.get(e) == codes[k - 1]}
             e, q = max((chez or au).items(), key=lambda x: x[1], default=(-1, 0))
             e, q = (e, min(100, round(q * 100))) if q >= 0.05 else (-1, 0)
             if not tenue[k] or tenue[k][-1][1] != e or abs(tenue[k][-1][2] - q) >= 4:
@@ -296,34 +296,79 @@ def main() -> None:
         f["faits"] = h["faits"]
         if h["naissance"]:
             f["naissance"] = h["naissance"]
-        l = [[*x, -1] for x in h["chefs"]] + h["anciens"]
-        # À qui obéissait ce pays quand un État d'ailleurs en tenait au moins un quart : ses dirigeants à ce moment-là
+        l = [[*x, -1] for x in h["chefs"]] + [list(x) for x in h["anciens"]]
+        # À qui obéissait ce pays : les dirigeants de l'État qui le tenait, à ce moment-là
         t = f["tenue"]
+        ou = [{x[9]} for x in l]  # pour chaque dirigeant, les États des cartes qu'il dirigeait
+        titre = {}  # et son titre dans chacun : Guillaume II, empereur allemand ici, roi de Prusse là
         for i in range(0, len(t), 3):
             d, e, q = t[i : i + 3]
-            v = histoire["etats"].get(str(e))
-            if q < 25 or not v:
-                continue
             fin = (t[i + 3] if i + 3 < len(t) else 2027) - 1
-            for x in v.get("chefs") or [y for y in histoire["pays"][v["pays"]]["chefs"] if not y[7]]:
-                if x[4] <= fin and (x[5] or 2026) >= d and not any(y[6] == x[6] and y[4] <= (x[5] or 2026) and (y[5] or 2026) >= x[4] and not y[7] for y in l):
-                    l.append([*x, e])
-        # Choix : 160 au plus. On retire d'abord les chefs de gouvernement les moins connus, puis ceux venus d'ailleurs
-        while len(l) > 160:
-            pires = [x for x in l if x[7]] or [x for x in l if x[9] >= 0 and x not in h["anciens"]] or l
-            l.remove(min(pires, key=lambda x: x[8]))
-        l.sort(key=lambda x: (x[4], x[5] or 9999))
+            for x in histoire["etats"].get(str(e), []) if q >= 15 else []:
+                if x[4] <= fin and (x[5] or 2026) >= d:
+                    k = next((k for k, y in enumerate(l) if y[6] == x[6] and not y[7] and (y[4] == x[4] or (y[4] < (x[5] or 2027) and (y[5] or 2027) > x[4]))), None)
+                    if k is None:
+                        l.append([*x, e])
+                        ou.append({e})
+                        titre[len(l) - 1, e] = x[2:4]
+                    else:
+                        titre[k, e] = x[2:4]
+                        # Dans la liste, le titre d'un État qui a tenu ce sol passe devant celui d'un autre de ses royaumes
+                        if l[k][9] != -1 and not ou[k] & {t[i + 1] for i in range(0, len(t), 3)}:
+                            l[k][2:4] = x[2:4]
+                        # Un règne plus long que celui déjà noté le complète (Staline, que la source arrête en 1934)
+                        l[k][4], l[k][5] = min(l[k][4], x[4]), None if l[k][5] is None or x[5] is None else max(l[k][5], x[5])
+                        ou[k].add(e)
+
+        def tenant(a):
+            e = -1
+            for i in range(0, len(t), 3):
+                if t[i] <= a:
+                    e = t[i + 1]
+            return e
+
+        # Qui montrer à chaque date : le chef de l'État qui tient ce sol, sinon celui du pays
+        def tete(a):
+            e, m, r = tenant(a), None, 0
+            for k, x in enumerate(l):
+                if x[4] <= a <= (x[5] or 2026):
+                    q = (4 if e in ou[k] and e >= 0 else 2 if x[9] == -1 else -9) + (0 if x[7] else 1)
+                    if q > 0 and (m is None or (q, x[4], x[8]) > (r, l[m][4], l[m][8])):
+                        m, r = k, q
+            return m
+
+        dates = sorted({x[4] for x in l} | {x[5] + 1 for x in l if x[5] is not None} | set(t[::3]))
+        suite = []
+        for a in dates:
+            k = tete(a)
+            q = titre.get((k, tenant(a)), l[k][2:4]) if k is not None else None
+            if not suite or suite[-1][1:] != (k, q):
+                suite.append((a, k, q))
+        montres = {k for _, k, _ in suite if k is not None}
+        # Choix : tous ceux que le film montre, et 40 par époque au plus en tout, les plus connus
+        par_ep = collections.defaultdict(list)
+        for k, x in enumerate(l):
+            par_ep[sum(x[4] >= b for b in (-500, 500, 1450, 1760, 1914, 1991))].append(k)
+        garde = montres | {k for g in par_ep.values() for k in sorted(g, key=lambda k: (k not in montres, -l[k][8] - (20 if l[k][9] == -1 else 0), l[k][4]))[:40]}
+        ordre = sorted(garde, key=lambda k: (l[k][4], l[k][5] or 9999, l[k][6]))
+        rang = {k: i for i, k in enumerate(ordre)}
+        l = [l[k] for k in ordre]
         if l:
             noms_postes = []
             for x in l:
                 if x[2:4] not in noms_postes:
                     noms_postes.append(x[2:4])
+            for _, _, q in suite:
+                if q and q not in noms_postes:
+                    noms_postes.append(q)
+            f["tete"] = [v for a, k, q in suite for v in ((a, rang[k], noms_postes.index(q)) if k is not None else (a, -1, 0))]
             f["postes"] = noms_postes
             f["chefs"] = [[x[0], x[1], noms_postes.index(x[2:4]), x[4], x[5], x[6], x[7], x[9]] for x in l]
             # Les plus connus de ceux du pays lui-même : ils ont leur moment dans le film
             chez, vus = [], set()
             for i in sorted((i for i, x in enumerate(l) if x[:9] in h["chefs"] or x in h["anciens"]), key=lambda i: (-l[i][8], l[i][7], l[i][4])):
-                if l[i][6] not in vus and len(chez) < 8:
+                # Pas plus de deux depuis 1991 : sinon l'actualité prend toute la place
+                if l[i][6] not in vus and len(chez) < 8 and (l[i][4] < 1991 or sum(l[k][4] >= 1991 for k in chez) < 2):
                     vus.add(l[i][6])
                     chez.append(i)
             f["grands"] = chez  # du plus connu au moins connu

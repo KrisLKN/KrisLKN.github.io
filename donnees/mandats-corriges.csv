@@ -1,0 +1,34 @@
+action,nom,en,etat,de,a,titre_fr,titre_en,pourquoi
+ecarter,Hamoud ibn Mohammed,,EG,,,,,"Sultan de Zanzibar, pas d'Égypte"
+ecarter,El-Ouali Moustapha Sayed,,DZ,,,,,"Président de la République sahraouie, pas de l'Algérie"
+ecarter,Mahapadma Nanda,,CN,,,,,"Roi de Magadha, en Inde"
+ecarter,Jaya Indravarman IV,,BG,,,,,"Roi du Champa"
+ecarter,Vikrantavarman II,,BG,,,,,"Roi du Champa"
+ecarter,Ariobarzane II d'Atropatène,,BG,,,,,"Roi de Médie atropatène"
+titre,Adolf Hitler,,,,,Führer et chancelier du Reich,Führer and Reich Chancellor,"Il supprime le titre de président en 1934"
+titre,Marie-Thérèse d'Autriche,,,,,"archiduchesse d'Autriche, reine de Hongrie","archduchess of Austria, queen of Hungary",
+titre,Catherine II de Russie,,,,,impératrice de Russie,empress of Russia,
+titre,Élisabeth Ire de Russie,,,,,impératrice de Russie,empress of Russia,
+titre,Anne Ire de Russie,,,,,impératrice de Russie,empress of Russia,
+titre,Catherine Ire de Russie,,,,,impératrice de Russie,empress of Russia,
+ajouter,Vladimir Ilitch Lénine,Vladimir Lenin,Union soviétique,1922,1924,président du Conseil des commissaires du peuple,chairman of the Council of People's Commissars,
+ajouter,Joseph Staline,Joseph Stalin,Union soviétique,1922,1953,secrétaire général du Parti communiste,general secretary of the Communist Party,"La source s'arrête en 1934"
+ajouter,Méhémet Ali,Muhammad Ali of Egypt,Égypte de Méhémet Ali,1805,1848,vice-roi d'Égypte,viceroy of Egypt,
+ajouter,Abbas Ier Hilmi,Abbas I of Egypt,Égypte de Méhémet Ali,1848,1854,vice-roi d'Égypte,viceroy of Egypt,
+ajouter,Saïd Pacha,Sa'id of Egypt,Égypte de Méhémet Ali,1854,1863,vice-roi d'Égypte,viceroy of Egypt,
+ajouter,Ismaïl Pacha,Isma'il Pasha,Égypte de Méhémet Ali,1863,1867,vice-roi d'Égypte,viceroy of Egypt,
+ajouter,Ismaïl Pacha,Isma'il Pasha,Khédivat d'Égypte,1867,1879,khédive d'Égypte,khedive of Egypt,
+ajouter,Tawfiq Pacha,Tewfik Pasha,Khédivat d'Égypte,1879,1892,khédive d'Égypte,khedive of Egypt,
+ajouter,Gengis Khan,Genghis Khan,Empire mongol,1206,1227,grand khan des Mongols,great khan of the Mongols,
+ajouter,Ögedeï,Ögedei Khan,Empire mongol,1229,1241,grand khan des Mongols,great khan of the Mongols,
+ajouter,Güyük,Güyük Khan,Empire mongol,1246,1248,grand khan des Mongols,great khan of the Mongols,
+ajouter,Möngke,Möngke Khan,Empire mongol,1251,1259,grand khan des Mongols,great khan of the Mongols,
+ajouter,Kubilai Khan,Kublai Khan,Empire mongol,1260,1294,grand khan des Mongols,great khan of the Mongols,
+ajouter,Soundiata Keïta,Sundiata Keita,Empire du Mali,1235,1255,empereur du Mali,emperor of Mali,Dates approchées
+ajouter,Mansa Moussa,Mansa Musa,Empire du Mali,1312,1337,empereur du Mali,emperor of Mali,Dates approchées
+ajouter,Sonni Ali Ber,Sunni Ali,Empire songhaï,1464,1492,empereur songhaï,emperor of Songhai,
+ajouter,Mohammed Ier Touré,Askia Muhammad I,Empire songhaï,1493,1528,empereur songhaï,emperor of Songhai,
+ecarter,Zhu Youlang,,Dynastie Qing,,,,,"Prétendant Ming, contre les Qing"
+ecarter,Zhu Yousong,,Dynastie Qing,,,,,"Prétendant Ming, contre les Qing"
+ecarter,Zhu Yujian,,Dynastie Qing,,,,,"Prétendant Ming, contre les Qing"
+ecarter,Wang Jingwei,,République de Chine,,,,,"Chef du gouvernement mis en place par le Japon"
