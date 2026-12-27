@@ -122,7 +122,7 @@ def meteo_homogene(j):
 
 @source
 def voitures(j):
-    """Ministère de la Transition écologique (SDES), parc de voitures particulières par commune et par énergie, de 2011 à 2026."""
+    """Ministère de la Transition écologique (SDES), parc de voitures particulières par commune, par énergie et par type d'utilisateur, de 2011 à 2026."""
     d = json.loads(lire(f"{DATAGOUV}/689c430e4bdb87869ae1fce7/"))
     r = next(r for r in d["resources"] if r["format"] == "csv")
     j["edition"], chemin = r["last_modified"], f"{BRUT}/voitures.csv"
@@ -133,8 +133,8 @@ def voitures(j):
     annees = [c for (c, *_) in con.execute("describe v").fetchall() if c.startswith("PARC_")]
     con.execute(f"""
         copy (
-            select COMMUNE_CODE, any_value(COMMUNE_NOM) as COMMUNE_NOM, CARBURANT, {', '.join(f'sum(cast({a} as int))::int as {a}' for a in annees)}
-            from v where CATEGORIE = 'VP' group by COMMUNE_CODE, CARBURANT order by COMMUNE_CODE, CARBURANT
+            select COMMUNE_CODE, any_value(COMMUNE_NOM) as COMMUNE_NOM, STATUT_UTILISATEUR, CARBURANT, {', '.join(f'sum(cast({a} as int))::int as {a}' for a in annees)}
+            from v where CATEGORIE = 'VP' group by COMMUNE_CODE, STATUT_UTILISATEUR, CARBURANT order by COMMUNE_CODE, STATUT_UTILISATEUR, CARBURANT
         ) to '{SORTIE}/voitures_communes.parquet' (format parquet, compression zstd, compression_level 19)""")
     j["lignes"] = con.execute("select count(*) from v").fetchone()[0]
     j["voitures"] = con.execute(f"select sum(PARC_2026), sum(PARC_2026) filter (where CARBURANT = 'Electrique') from '{SORTIE}/voitures_communes.parquet'").fetchone()
