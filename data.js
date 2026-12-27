@@ -230,22 +230,22 @@ window.SITE = {
     {
       id: "fresque",
       perso: true,
-      line: { fr: "L'histoire du monde en 3D, de la naissance de la Terre à aujourd'hui", en: "World history in 3D, from the birth of the Earth to today" },
+      line: { fr: "La Terre en 3D à n'importe quelle date, de sa naissance à aujourd'hui", en: "The Earth in 3D at any date, from its birth to today" },
       cat: ["web", "py"],
       kicker: { fr: "Projet personnel · Histoire & 3D", en: "Personal project · History & 3D" },
       title: "Depuis toujours",
-      text: { fr: "Un film de 16 minutes calculé en direct par le navigateur : 13 chapitres, de la naissance de la Terre à aujourd'hui. La planète change de matière à chaque époque, du magma à la nuit électrique. On peut l'arrêter et la faire tourner à tout moment. C'est une maquette : les textes sont encore en relecture.",
-              en: "A 16-minute film computed live by the browser: 13 chapters, from the birth of the Earth to today. The planet changes material with every era, from magma to electric night. You can stop it and spin it at any time. It is a mock-up: the texts are still being reviewed." },
-      metrics: [ { v: "99", l: { fr: "plans en 3D", en: "3D shots" } }, { v: "13", l: { fr: "matières, une par époque", en: "materials, one per era" } }, { v: "103", l: { fr: "repères avec leur source", en: "facts with their source" } } ],
+      text: { fr: "Tire une règle du temps et regarde la Terre changer : ses États, ses villes, les gens nés cette année-là, les dinosaures trouvés sous tes pieds. Chaque pays s'ouvre comme un bloc de sol, une couche par époque. Un film de 16 minutes raconte tout d'une traite. La planète change de matière à chaque époque, du magma à la nuit électrique.",
+              en: "Drag a ruler through time and watch the Earth change: its states, its cities, the people born that year, the dinosaurs found under your feet. Each country opens up like a block of ground, one layer per era. A 16-minute film tells it all in one go. The planet changes material with every era, from magma to electric night." },
+      metrics: [ { v: "507", l: { fr: "cartes des États", en: "maps of states" } }, { v: "205", l: { fr: "pays, couche par couche", en: "countries, layer by layer" } }, { v: "19 139", l: { fr: "personnes placées sur la Terre", en: "people placed on the Earth" } } ],
       img: "assets/img/projets/fresque/cover.jpg",
-      skills: ["JavaScript", "Three.js", "GLSL", "Python", "DuckDB", "GitHub Actions"],
+      skills: ["JavaScript", "Three.js", "GLSL", "Python", "DuckDB", "Wikidata", "GitHub Actions"],
       demo: "depuis-toujours/",
       parts: [
-        { t: { fr: "Le temps des dinosaures", en: "The age of dinosaurs" }, href: "depuis-toujours/#chapitre-3", img: "assets/img/projets/fresque/affiche-3.webp" },
-        { t: { fr: "Les empires", en: "Empires" }, href: "depuis-toujours/#chapitre-7", img: "assets/img/projets/fresque/affiche-7.webp" },
-        { t: { fr: "Un monde relié", en: "A connected world" }, href: "depuis-toujours/#chapitre-8", img: "assets/img/projets/fresque/affiche-8.webp" },
-        { t: { fr: "Les révolutions", en: "Revolutions" }, href: "depuis-toujours/#chapitre-10", img: "assets/img/projets/fresque/affiche-10.webp" },
-        { t: { fr: "Aujourd'hui", en: "Today" }, href: "depuis-toujours/#chapitre-13", img: "assets/img/projets/fresque/affiche-13.webp" }
+        { t: { fr: "Explorer une année", en: "Explore a year" }, href: "depuis-toujours/#/an/1500", img: "assets/img/projets/fresque/affiche-explorer.webp" },
+        { t: { fr: "Un pays, couche par couche", en: "A country, layer by layer" }, href: "depuis-toujours/#/pays/FR", img: "assets/img/projets/fresque/affiche-pays.webp" },
+        { t: { fr: "Un thème : se déplacer", en: "A theme: getting around" }, href: "depuis-toujours/#/theme/se-deplacer/1", img: "assets/img/projets/fresque/affiche-theme.webp" },
+        { t: { fr: "La frise des États", en: "The river of states" }, href: "depuis-toujours/#/frise", img: "assets/img/projets/fresque/affiche-frise.webp" },
+        { t: { fr: "Le film", en: "The film" }, href: "depuis-toujours/#chapitre-7", img: "assets/img/projets/fresque/affiche-7.webp" }
       ],
       github: "https://github.com/KrisLKN/KrisLKN.github.io/tree/main/depuis-toujours"
     },

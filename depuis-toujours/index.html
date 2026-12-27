@@ -4,76 +4,123 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Depuis toujours : l'histoire du monde en 3D</title>
-<meta name="description" content="Une Terre en 3D qui change de matière à chaque époque : 13 chapitres et 99 plans, de la naissance de la planète à aujourd'hui.">
+<meta name="description" content="Une Terre en 3D à n'importe quelle date : frontières, personnes, événements, dinosaures. Un film de 13 chapitres, l'histoire de chaque pays, une grande frise, un jeu et des réponses avec leurs sources.">
 <meta name="theme-color" content="#120604">
 <link rel="canonical" href="https://krislkn.github.io/depuis-toujours/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="fr_FR">
 <meta property="og:title" content="Depuis toujours">
-<meta property="og:description" content="L'histoire du monde en 3D : 13 chapitres, 99 plans, une Terre qui change de matière à chaque époque.">
+<meta property="og:description" content="L'histoire du monde en 3D : la Terre à n'importe quelle date, un film, chaque pays couche par couche, une frise et un jeu.">
 <meta property="og:url" content="https://krislkn.github.io/depuis-toujours/">
 <meta property="og:image" content="https://krislkn.github.io/depuis-toujours/images/partage.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="./images/icone.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="./images/icone-180.png">
-<link rel="modulepreload" href="./vendor/three.js">
+<link rel="modulepreload" href="./vendor/three.js?v=3">
 <link rel="stylesheet" href="./style.css">
 </head>
 <body>
 <script>{ const rate = () => { if (!document.body.classList.contains('pret')) document.body.classList.add('rate'); }; addEventListener('error', rate, true); addEventListener('unhandledrejection', rate); }</script>
 <canvas id="terre" aria-label="La Terre en 3D"></canvas>
-<div id="noms" aria-hidden="true"></div>
+<canvas id="noms" aria-hidden="true"></canvas>
+<div id="lieux" aria-hidden="true"></div>
 <header>
-  <button type="button" id="marque" aria-label="Chapitres et sources"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg><span>Depuis toujours</span><em id="attente" data-fr="chargement…" data-en="loading…"></em></button>
-  <div class="outils"><button type="button" id="vitesse" aria-label="Vitesse">× 1</button><button type="button" id="plein" aria-label="Plein écran" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button><button type="button" id="langue" aria-label="English">EN</button></div>
+  <button type="button" id="marque" aria-label="Menu" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg><span>Depuis toujours</span><em id="attente" data-fr="chargement…" data-en="loading…"></em></button>
+  <div class="outils"><button type="button" id="vitesse" class="du-film" aria-label="Vitesse">× 1</button><button type="button" id="chercher" data-aide="Poser une question|Ask a question"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5"/></svg></button><button type="button" id="son" data-aide="Son|Sound"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path class="ondes" d="M15.5 9.2a4 4 0 010 5.6M18 6.8a7.5 7.5 0 010 10.4"/><path class="muet" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button><button type="button" id="plein" class="du-film" data-aide="Plein écran|Full screen" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button><button type="button" id="langue" aria-label="English">EN</button></div>
 </header>
-<div id="titre" aria-live="polite"><b id="numero"></b><span id="nom"></span></div>
-<section id="accueil">
+
+<section id="accueil" class="ecran">
   <h1>Depuis toujours</h1>
-  <p data-fr="L'histoire de la Terre et de ses habitants, en 13 chapitres et 99 plans. La planète change de matière à chaque époque." data-en="The story of the Earth and its people, in 13 chapters and 99 shots. The planet changes material with every era.">L'histoire de la Terre et de ses habitants, en 13 chapitres et 99 plans. La planète change de matière à chaque époque.</p>
-  <p id="rate" data-fr="Le film n'a pas démarré. Il a besoin de la 3D (WebGL 2) et d'une connexion. Recharge la page, ou essaie avec un autre navigateur." data-en="The film did not start. It needs 3D (WebGL 2) and a connection. Reload the page, or try another browser.">Le film n'a pas démarré. Il a besoin de la 3D (WebGL 2) et d'une connexion. Recharge la page, ou essaie avec un autre navigateur.</p>
-  <div class="choix"><button type="button" id="demarrer" disabled><i></i><span>Chargement…</span></button><button type="button" id="depart" data-fr="Depuis le début" data-en="From the start" hidden></button></div>
-  <p class="note" data-fr="Maquette de travail, environ 16 minutes, sans son. Tu peux faire tourner la Terre à tout moment." data-en="Working mock-up, about 16 minutes, no sound. You can spin the Earth at any time.">Maquette de travail, environ 16 minutes, sans son. Tu peux faire tourner la Terre à tout moment.</p>
-  <nav><button type="button" id="voirChapitres" data-fr="Les 13 chapitres" data-en="The 13 chapters">Les 13 chapitres</button><button type="button" id="voirSources" data-fr="Les sources" data-en="Sources">Les sources</button><a href="https://krislkn.github.io/" data-fr="Mon portfolio" data-en="My portfolio">Mon portfolio</a></nav>
-  <noscript><p>Ce film a besoin de JavaScript.</p></noscript>
+  <p class="accroche" data-fr="La Terre à n'importe quelle date, de sa naissance à aujourd'hui." data-en="The Earth at any date, from its birth to today."></p>
+  <p id="rate" data-fr="Le site n'a pas démarré. Il a besoin de la 3D (WebGL 2) et d'une connexion. Recharge la page, ou essaie avec un autre navigateur." data-en="The site did not start. It needs 3D (WebGL 2) and a connection. Reload the page, or try another browser."></p>
+  <button type="button" id="demander" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5"/></svg><span data-fr="Pose une question" data-en="Ask a question"></span></button>
+  <div id="exemples" class="puces"></div>
+  <div class="portes">
+    <button type="button" id="demarrer" class="porte grande" disabled><b data-fr="Regarder le film" data-en="Watch the film"></b><small data-fr="13 chapitres, 16 minutes" data-en="13 chapters, 16 minutes"></small></button>
+    <button type="button" class="porte large" data-va="#/an/1492" disabled><b data-fr="Explorer" data-en="Explore"></b><small data-fr="La Terre à la date de ton choix" data-en="The Earth at the date you choose"></small></button>
+    <button type="button" class="porte" data-va="#/pays" disabled><b data-fr="Un pays" data-en="A country"></b><small data-fr="Couche par couche" data-en="Layer by layer"></small></button>
+    <button type="button" class="porte" data-va="#/theme" disabled><b data-fr="Un thème" data-en="A theme"></b><small data-fr="Étape par étape" data-en="Step by step"></small></button>
+    <button type="button" class="porte" data-va="#/frise" disabled><b data-fr="La frise" data-en="The river"></b><small data-fr="5 400 ans d'États" data-en="5,400 years of states"></small></button>
+    <button type="button" class="porte" data-va="#/jeu" disabled><b data-fr="Jouer" data-en="Play"></b><small data-fr="Où, quand, qui" data-en="Where, when, who"></small></button>
+  </div>
+  <nav><button type="button" id="depart" hidden data-fr="Le film depuis le début" data-en="The film from the start"></button><button type="button" id="voirSources" data-fr="Les sources" data-en="Sources"></button><a href="https://krislkn.github.io/" data-fr="Mon portfolio" data-en="My portfolio"></a></nav>
+  <noscript><p>Ce site a besoin de JavaScript.</p></noscript>
 </section>
-<footer>
-  <div id="legende"><p id="date"></p><p id="compteur" hidden><b></b> <span></span></p><p id="phrase" aria-live="polite"></p></div>
-  <div id="barre"><button type="button" id="avant" aria-label="Chapitre précédent"><svg viewBox="0 0 24 24"><path d="M7 5v14M19 5.5v13L9.5 12z"/></svg></button><button type="button" id="lire" aria-label="Lire"><svg viewBox="0 0 24 24"><path class="l" d="M8 5.2v13.6L19 12z"/><path class="p" d="M8 5v14M16 5v14"/></svg></button><button type="button" id="apres" aria-label="Chapitre suivant"><svg viewBox="0 0 24 24"><path d="M17 5v14M5 5.5v13l9.5-6.5z"/></svg></button><div id="frise" role="group" aria-label="Les 13 chapitres"></div></div>
-  <button type="button" id="reprendre" data-fr="Reprendre le film" data-en="Back to the film"></button>
-</footer>
+
+<section id="film" class="ecran">
+  <div id="titre" aria-live="polite"><b id="numero"></b><span id="nom"></span></div>
+  <div class="bas">
+    <div id="legende"><p id="date"></p><p id="compteur" hidden><b></b> <span></span></p><p id="phrase" aria-live="polite"></p></div>
+    <div id="barre"><button type="button" id="avant" data-aide="Chapitre précédent|Previous chapter"><svg viewBox="0 0 24 24"><path d="M7 5v14M19 5.5v13L9.5 12z"/></svg></button><button type="button" id="lire" aria-label="Lire"><svg viewBox="0 0 24 24"><path class="l" d="M8 5.2v13.6L19 12z"/><path class="p" d="M8 5v14M16 5v14"/></svg></button><button type="button" id="apres" data-aide="Chapitre suivant|Next chapter"><svg viewBox="0 0 24 24"><path d="M17 5v14M5 5.5v13l9.5-6.5z"/></svg></button><div id="frise" role="group" data-aide="Les 13 chapitres|The 13 chapters"></div></div>
+    <button type="button" id="reprendre" class="plein" data-fr="Reprendre le film" data-en="Back to the film"></button>
+  </div>
+</section>
+
+<section id="explorer" class="ecran">
+  <div class="bas">
+    <div class="ligne"><div><p id="an" aria-live="off"></p><button type="button" id="resume"></button></div><button type="button" id="defiler" class="rond" data-aide="Faire défiler le temps|Let time run"><svg viewBox="0 0 24 24"><path class="l" d="M8 5.2v13.6L19 12z"/><path class="p" d="M8 5v14M16 5v14"/></svg></button></div>
+    <div id="couches" class="puces"></div>
+    <canvas id="regle" role="slider" tabindex="0"></canvas>
+  </div>
+</section>
+
+<section id="pays" class="ecran"></section>
+<section id="fleuve" class="ecran"></section>
+<section id="jeu" class="ecran"></section>
+<section id="theme" class="ecran"></section>
+
+<aside id="fiche" aria-live="polite" hidden></aside>
+
+<dialog id="question" aria-labelledby="titreQuestion"></dialog>
+
 <dialog id="menu" aria-labelledby="titreMenu">
   <div class="feuille">
-    <div class="tete"><h2 id="titreMenu" data-fr="Chapitres et sources" data-en="Chapters and sources">Chapitres et sources</h2><button type="button" id="fermer" aria-label="Fermer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <div class="tete"><h2 id="titreMenu">Depuis toujours</h2><button type="button" class="fermer" data-aide="Fermer|Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <nav id="lieuxDuSite"></nav>
+    <h2 class="inter" id="titreChapitres" data-fr="Les 13 chapitres du film" data-en="The 13 chapters of the film"></h2>
     <div id="chapitres"></div>
     <section id="sources">
       <h2 data-fr="Les sources" data-en="Sources">Les sources</h2>
       <div lang="fr">
-        <p>Chaque fait du film a été retrouvé dans une source, listée dans le plan du projet. C'est une maquette : une relecture par une autre personne reste à faire.</p>
-        <p><b>Frontières.</b> <a href="https://zenodo.org/records/13363121">Cliopatria</a>, Seshat Global History Databank, <a href="https://creativecommons.org/licenses/by/4.0/deed.fr">CC BY 4.0</a>. Ce sont des reconstitutions, redessinées en images.</p>
+        <p>Chaque fait du film et des thèmes a été retrouvé dans une source. Une relecture par une autre personne reste à faire.</p>
+        <p><b>Personnes, événements, monuments, questions.</b> <a href="https://www.wikidata.org">Wikidata</a>, <a href="https://creativecommons.org/publicdomain/zero/1.0/deed.fr">CC0</a>. On garde ce qui a un article dans beaucoup de langues : c'est un choix, et il avantage l'Europe et l'époque récente. Les passages cités viennent de <a href="https://fr.wikipedia.org">Wikipédia</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.fr">CC BY-SA 4.0</a>.</p>
+        <p><b>Où placer un événement.</b> Une guerre se passe en beaucoup d'endroits. J'ai choisi un lieu pour les 170 plus connues, souvent celui où elle commence, et la fiche dit lequel.</p>
+        <p><b>Villes d'Europe.</b> <a href="https://doi.org/10.17026/DANS-XZY-U62Q">Eltjo Buringh, European urban population, 700–2000</a>, <a href="https://creativecommons.org/publicdomain/zero/1.0/deed.fr">CC0</a>. Seules les villes d'au moins 10 000 habitants sont montrées. L'auteur a calculé une partie des chiffres, faute de source.</p>
+        <p><b>Fossiles.</b> <a href="https://paleobiodb.org">Paleobiology Database</a>, <a href="https://creativecommons.org/licenses/by/4.0/deed.fr">CC BY 4.0</a> : dinosaures, reptiles marins, reptiles volants et oiseaux, à leur place d'alors.</p>
+        <p><b>Traces humaines.</b> <a href="https://p3k14c.org">p3k14c</a>, dates au carbone 14, licence MIT, calibrées avec IntCal20 et SHCal20. Une trace par lieu et par siècle. Une zone vide montre surtout où l'on n'a pas fouillé.</p>
+        <p><b>Chiffres des pays.</b> <a href="https://www.gapminder.org/data/">Gapminder</a> depuis 1800 et <a href="https://www.rug.nl/ggdc/historicaldevelopment/maddison/releases/maddison-project-database-2023">Maddison 2023</a> avant, <a href="https://creativecommons.org/licenses/by/4.0/deed.fr">CC BY 4.0</a>. Les frontières comptées sont celles d'aujourd'hui.</p>
+        <p><b>La frise.</b> La largeur d'un ruban suit la surface de l'État, comparée à celle des autres États du moment. Les huit régions sont un découpage choisi par moi.</p>
+        <p><b>Frontières.</b> <a href="https://zenodo.org/records/13363121">Cliopatria</a>, Seshat Global History Databank, <a href="https://creativecommons.org/licenses/by/4.0/deed.fr">CC BY 4.0</a>. Ce sont des reconstitutions, redessinées en images. Une date de début ou de fin est celle de la carte : elle peut être décalée de quelques années. J'ai corrigé une vingtaine de noms restés après la fin d'un régime.</p>
         <p><b>Relief ancien.</b> <a href="https://zenodo.org/records/5460860">Scotese et Wright, 2018</a>, et <a href="https://zenodo.org/records/10596610">PALEOMAP, Scotese, 2016</a>, <a href="https://creativecommons.org/licenses/by/4.0/deed.fr">CC BY 4.0</a>, convertis en images.</p>
         <p><b>Relief d'aujourd'hui.</b> <a href="https://www.ncei.noaa.gov/products/etopo-global-relief-model">ETOPO 2022, NOAA</a>. Côtes : <a href="https://www.naturalearthdata.com">Natural Earth</a>.</p>
         <p><b>Lumières.</b> 78 558 villes d'au moins 4 000 habitants, <a href="https://www.geonames.org">GeoNames</a>, <a href="https://creativecommons.org/licenses/by/4.0/deed.fr">CC BY 4.0</a>.</p>
         <p><b>Satellites.</b> <a href="https://planet4589.org/space/gcat">GCAT, Jonathan McDowell</a>, 26 décembre 2026, <a href="https://creativecommons.org/licenses/by/4.0/deed.fr">CC BY 4.0</a>. La hauteur et l'inclinaison sont vraies, la place sur l'orbite est tirée au hasard.</p>
         <p><b>Animaux.</b> Silhouettes de <a href="https://www.phylopic.org">PhyloPic</a>, gonflées en volume : Fred Wierum (tyrannosaure, <a href="https://creativecommons.org/licenses/by/4.0/deed.fr">CC BY 4.0</a>), Mathew Wedel (brachiosaure, <a href="https://creativecommons.org/licenses/by/3.0/deed.fr">CC BY 3.0</a>), Ivan Iofrida (herrerasaure, <a href="https://creativecommons.org/licenses/by/4.0/deed.fr">CC BY 4.0</a>).</p>
-        <p><b>Ce qui est approximatif.</b> La forme des continents avant 540 millions d'années est inventée. Les glaces, les champs et les trajets sont dessinés à la main.</p>
+        <p><b>Ce qui est approximatif.</b> La forme des continents avant 540 millions d'années est inventée. Entre deux cartes anciennes, on passe de l'une à l'autre en fondu. Le bloc d'un pays suit sa plaque d'après le modèle PALEOMAP. Les glaces, les champs et les trajets sont dessinés à la main.</p>
         <p><a href="https://github.com/KrisLKN/KrisLKN.github.io/tree/depuis-toujours">Le plan complet du projet, les repères et leurs sources</a></p>
       </div>
       <div lang="en">
-        <p>Each fact in the film was found in a source, listed in the project plan. This is a mock-up: it still has to be reviewed by someone else.</p>
-        <p><b>Borders.</b> <a href="https://zenodo.org/records/13363121">Cliopatria</a>, Seshat Global History Databank, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. They are reconstructions, redrawn as images.</p>
+        <p>Each fact in the film and the themes was found in a source. It still has to be reviewed by someone else.</p>
+        <p><b>People, events, landmarks, questions.</b> <a href="https://www.wikidata.org">Wikidata</a>, <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a>. Only what has an article in many languages is kept: a choice, which favours Europe and recent times. Quoted passages come from <a href="https://en.wikipedia.org">Wikipedia</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</p>
+        <p><b>Where an event is placed.</b> A war happens in many places. I chose one place for the 170 best known, often where it started, and the card says which.</p>
+        <p><b>European cities.</b> <a href="https://doi.org/10.17026/DANS-XZY-U62Q">Eltjo Buringh, European urban population, 700–2000</a>, <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a>. Only cities of at least 10,000 people are shown. The author worked out some of the figures, for lack of a source.</p>
+        <p><b>Fossils.</b> <a href="https://paleobiodb.org">Paleobiology Database</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>: dinosaurs, marine reptiles, flying reptiles and birds, where they were then.</p>
+        <p><b>Human traces.</b> <a href="https://p3k14c.org">p3k14c</a>, carbon-14 dates, MIT licence, calibrated with IntCal20 and SHCal20. One trace per place and century. An empty area mostly shows where nobody has dug.</p>
+        <p><b>Country figures.</b> <a href="https://www.gapminder.org/data/">Gapminder</a> since 1800 and <a href="https://www.rug.nl/ggdc/historicaldevelopment/maddison/releases/maddison-project-database-2023">Maddison 2023</a> before, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Today's borders are used.</p>
+        <p><b>The river.</b> A ribbon's width follows the state's area, compared with the other states of the time. The eight regions are my own choice.</p>
+        <p><b>Borders.</b> <a href="https://zenodo.org/records/13363121">Cliopatria</a>, Seshat Global History Databank, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. They are reconstructions, redrawn as images. A start or end date is the one on the map: it can be a few years off. I corrected about twenty names that outlived their regime.</p>
         <p><b>Ancient relief.</b> <a href="https://zenodo.org/records/5460860">Scotese and Wright, 2018</a>, and <a href="https://zenodo.org/records/10596610">PALEOMAP, Scotese, 2016</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, converted to images.</p>
         <p><b>Present relief.</b> <a href="https://www.ncei.noaa.gov/products/etopo-global-relief-model">ETOPO 2022, NOAA</a>. Coasts: <a href="https://www.naturalearthdata.com">Natural Earth</a>.</p>
         <p><b>Lights.</b> 78,558 towns of at least 4,000 people, <a href="https://www.geonames.org">GeoNames</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
         <p><b>Satellites.</b> <a href="https://planet4589.org/space/gcat">GCAT, Jonathan McDowell</a>, 26 December 2026, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Height and tilt are real, the position along the orbit is random.</p>
         <p><b>Animals.</b> <a href="https://www.phylopic.org">PhyloPic</a> silhouettes, inflated into volumes: Fred Wierum (Tyrannosaurus, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>), Mathew Wedel (Brachiosaurus, <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>), Ivan Iofrida (Herrerasaurus, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>).</p>
-        <p><b>What is approximate.</b> The shape of the continents before 540 million years ago is invented. Ice, fields and routes are drawn by hand.</p>
+        <p><b>What is approximate.</b> The shape of the continents before 540 million years ago is invented. Between two ancient maps, one fades into the other. A country's block follows its plate, using the PALEOMAP model. Ice, fields and routes are drawn by hand.</p>
         <p><a href="https://github.com/KrisLKN/KrisLKN.github.io/tree/depuis-toujours">The full project plan, the facts and their sources (in French)</a></p>
       </div>
       <p class="sortie"><a href="https://krislkn.github.io/" data-fr="Mon portfolio" data-en="My portfolio">Mon portfolio</a></p>
     </section>
   </div>
 </dialog>
-<script type="module" src="./film.js"></script>
+<script type="module" src="./js/app.js"></script>
 </body>
 </html>

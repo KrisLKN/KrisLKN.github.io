@@ -28,32 +28,35 @@ window.CASES = {
   },
   fresque: {
     meta: {
-      fr: ["Projet personnel", "Décembre 2026", "Maquette, site statique sur GitHub Pages"],
-      en: ["Personal project", "December 2026", "Mock-up, static site on GitHub Pages"]
+      fr: ["Projet personnel", "Décembre 2026", "Site statique sur GitHub Pages"],
+      en: ["Personal project", "December 2026", "Static site on GitHub Pages"]
     },
     context: {
-      fr: "L'histoire s'apprend souvent par morceaux : un pays, un siècle, un thème. Le projet la raconte d'une traite, sur une seule Terre, en passant par tous les continents. La planète est à chaque fois faite de ce que l'époque a laissé : de la mosaïque pour Rome, de l'enluminure pour le Moyen Âge, des affiches pour le XIXᵉ siècle.",
-      en: "History is often learnt in pieces: a country, a century, a theme. This project tells it in one go, on a single Earth, passing through every continent. The planet is always made of what the era left behind: mosaic for Rome, illumination for the Middle Ages, posters for the 19th century."
+      fr: "L'histoire s'apprend souvent par morceaux : un pays, un siècle, un thème. Ici, tout se passe sur une seule Terre. On choisit une date, un pays ou un sujet, et on voit ce qui existait au même moment ailleurs. La planète est à chaque fois faite de ce que l'époque a laissé : de la mosaïque pour Rome, de l'enluminure pour le Moyen Âge, des affiches pour le XIXᵉ siècle.",
+      en: "History is often learnt in pieces: a country, a century, a theme. Here, everything happens on a single Earth. You pick a date, a country or a subject, and see what existed elsewhere at the same time. The planet is always made of what the era left behind: mosaic for Rome, illumination for the Middle Ages, posters for the 19th century."
     },
     goals: {
-      fr: ["Raconter 4,54 milliards d'années en 16 minutes", "Passer par tous les continents, pas seulement par l'Europe", "Appuyer chaque texte sur une source", "N'utiliser que des données à licence libre", "Tenir dans un navigateur de téléphone, sans serveur"],
-      en: ["Tell 4.54 billion years in 16 minutes", "Go through every continent, not only Europe", "Rest every line of text on a source", "Use only data with an open licence", "Fit in a phone browser, with no server"]
+      fr: ["Montrer la Terre à n'importe quelle date, de 4,54 milliards d'années à aujourd'hui", "Ouvrir chaque pays couche par couche", "Suivre un sujet étape par étape", "Répondre aux questions avec une source, ou dire « je ne sais pas »", "N'utiliser que des données à licence libre", "Tenir dans un navigateur de téléphone, sans serveur"],
+      en: ["Show the Earth at any date, from 4.54 billion years ago to today", "Open each country layer by layer", "Follow a subject step by step", "Answer questions with a source, or say “I do not know”", "Use only data with an open licence", "Fit in a phone browser, with no server"]
     },
-    flow: ["Cliopatria · Scotese · NOAA · GeoNames", "Python", "Images de données", "Shaders GLSL", "Three.js"],
+    flow: ["Cliopatria · Wikidata · Scotese · Paleobiology Database", "GitHub Actions", "Python · DuckDB", "Images et fichiers compacts", "Three.js · GLSL"],
     approach: {
-      fr: "Des programmes Python lisent les frontières anciennes, le relief des époques passées et les villes d'aujourd'hui, puis les rangent dans des images compactes. Le navigateur les relit et dessine la Terre avec 13 matières écrites en GLSL. Chaque plan est un fichier texte : caméra, durée, date, phrase. L'image ne dépend que de l'instant, donc on peut avancer, reculer ou s'arrêter. Un contrôle automatique photographie les 99 plans et mesure si les textes se lisent.",
-      en: "Python programs read ancient borders, the relief of past eras and today's towns, then store them in compact images. The browser reads them back and draws the Earth with 13 materials written in GLSL. Each shot is a text file: camera, length, date, sentence. The picture depends only on the moment, so you can go forward, go back or stop. An automatic check photographs the 99 shots and measures whether the texts can be read."
+      fr: "Une tâche GitHub récupère les données publiques, vérifie leur licence, puis des programmes Python les nettoient. Les frontières de 507 dates sont rangées dans des images où chaque point porte le numéro d'un État. La carte graphique les relit et dessine la Terre avec 13 matières écrites en GLSL. Chaque personne, événement, ville ou fossile a une date de début et de fin : seuls ceux de la date affichée apparaissent. J'ai corrigé ce que les sources disent mal : une vingtaine de régimes qui survivaient à leur fin, 35 villes aux coordonnées fausses. J'ai aussi placé 170 événements à la main, en écrivant pourquoi là.",
+      en: "A GitHub job fetches the public data and checks each licence, then Python programs clean it. The borders of 507 dates are stored in images where each point carries a state number. The graphics card reads them back and draws the Earth with 13 materials written in GLSL. Each person, event, city or fossil has a start and an end date: only those of the date on screen appear. I corrected what the sources get wrong: about twenty regimes that outlived their end, 35 cities with false coordinates. I also placed 170 events by hand, writing down why there."
     },
     results: {
-      fr: "Une maquette en ligne, en français et en anglais : 99 plans, 45 vols d'un lieu à l'autre, 33 objets en 3D. Ses limites sont écrites : les frontières anciennes sont des reconstitutions, les glaces et les trajets sont dessinés à la main, les textes sont encore en relecture.",
-      en: "A live mock-up in French and English: 99 shots, 45 flights from place to place, 33 objects in 3D. Its limits are written down: ancient borders are reconstructions, ice and routes are drawn by hand, and the texts are still being reviewed."
+      fr: "Un site en français et en anglais : un film de 99 plans, 205 pays, une frise de 5 400 ans, un jeu, un premier thème en 19 étapes. Le moteur de questions a été essayé sur 218 questions : 148 bonnes réponses sur 152 au niveau de base, et aucune réponse inventée aux 18 questions pièges. Les limites sont écrites dans le site : les frontières anciennes sont des reconstitutions, et Wikidata couvre mieux l'Europe et l'époque récente.",
+      en: "A site in French and English: a 99-shot film, 205 countries, a 5,400-year timeline, a game, a first theme in 19 steps. The question engine was tried on 218 questions: 144 right answers out of 152 at the basic level, and no made-up answer to the 18 trick questions. The limits are written in the site: ancient borders are reconstructions, and Wikidata covers Europe and recent times better."
     },
     gallery: [
-      ["assets/img/projets/fresque/mosaique.jpg", { fr: "Les empires : l'Empire romain en 117, en mosaïque", en: "Empires: the Roman Empire in 117, in mosaic" }],
-      ["assets/img/projets/fresque/enluminure.jpg", { fr: "Un monde relié : Angkor, en enluminure", en: "A connected world: Angkor, as an illuminated page" }],
-      ["assets/img/projets/fresque/lithographie.jpg", { fr: "Les révolutions : l'Afrique vers 1910, en affiche", en: "Revolutions: Africa around 1910, as a poster" }],
+      ["assets/img/projets/fresque/explorer.jpg", { fr: "Explorer : l'Europe en 1650, ses États et les gens de l'époque", en: "Explore: Europe in 1650, its states and the people of the time" }],
+      ["assets/img/projets/fresque/pays.jpg", { fr: "Un pays : la France en 14 couches, une par époque", en: "A country: France in 14 layers, one per era" }],
+      ["assets/img/projets/fresque/theme.jpg", { fr: "Un thème : se déplacer, le premier avion en 1903", en: "A theme: getting around, the first aeroplane in 1903" }],
+      ["assets/img/projets/fresque/frise.jpg", { fr: "La frise : la largeur d'un ruban suit la surface de l'État", en: "The river: a ribbon's width follows the state's area" }],
+      ["assets/img/projets/fresque/mosaique.jpg", { fr: "Le film : l'Empire romain en 117, en mosaïque", en: "The film: the Roman Empire in 117, in mosaic" }],
+      ["assets/img/projets/fresque/enluminure.jpg", { fr: "Le film : Angkor, en enluminure", en: "The film: Angkor, as an illuminated page" }],
       ["assets/img/projets/fresque/nuit.jpg", { fr: "Aujourd'hui : une lampe par ville d'au moins 4 000 habitants", en: "Today: one lamp for each town of at least 4,000 people" }],
-      ["assets/img/projets/fresque/telephone.jpg", { fr: "Sur téléphone : l'accueil, un plan et les chapitres", en: "On a phone: home, a shot and the chapters" }]
+      ["assets/img/projets/fresque/telephone.jpg", { fr: "Sur téléphone : l'accueil, une année, un pays, la frise", en: "On a phone: home, a year, a country, the timeline" }]
     ]
   },
   france: {
