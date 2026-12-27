@@ -935,6 +935,50 @@ def essai_questions(j):
         j[l] = (r.stdout + r.stderr)[-600:]
 
 
+@source
+def noms_utiles(j):
+    """Nom, description et article, en français et en anglais, des seuls éléments montrés par le site : personnes, événements, monuments et leurs lieux (Wikidata, CC0)."""
+    import gzip
+    con = duckdb.connect()
+    t = lambda n: f"'{SORTIE}/{n}.parquet'"
+    ids = {r[0] for r in con.execute(f"""select x from {t('wd_personnes')} union select lieu from {t('wd_personnes')} where lieu is not null
+        union select x from {t('wd_evenements')} where coalesce(date, debut, fin) is not null union select x from {t('wd_oeuvres')} where point is not null and date is not null union select x from {t('faits_patrimoine')} where n::int >= 30""").fetchall()}
+    con.execute("create table i (x varchar)")
+    con.executemany("insert into i values (?)", [(x,) for x in ids])
+    ids |= {r[0] for r in con.execute(f"select v from {t('faits_liens')} where p in ('P276', 'P17', 'P131') and x in (select x from {t('wd_evenements')})").fetchall()}
+    ids = sorted((x for x in ids if re.fullmatch(r"Q\d+", x or "")), key=lambda q: int(q[1:]))
+    j["a_nommer"] = len(ids)
+    lignes, rates = [], 0
+
+    def un(lot):
+        u = "https://www.wikidata.org/w/api.php?" + urllib.parse.urlencode({"action": "wbgetentities", "format": "json", "ids": "|".join(lot), "props": "labels|descriptions|sitelinks", "languages": "fr|en|mul", "sitefilter": "frwiki|enwiki"})
+        for essai in range(7):
+            try:
+                r = urllib.request.urlopen(urllib.request.Request(u, headers={"Accept-Encoding": "gzip", "User-Agent": "projet-etudiant-fresque/1.1 (https://krislkn.github.io)"}), timeout=60)
+                c = r.read()
+                d = json.loads(gzip.decompress(c) if r.headers.get("Content-Encoding") == "gzip" else c)
+                if "entities" in d:
+                    v = lambda e, k, l: e.get(k, {}).get(l, {}).get("value", "")
+                    return [(q, v(e, "labels", "fr"), v(e, "labels", "en"), v(e, "labels", "mul"), "", "", v(e, "descriptions", "fr"), v(e, "descriptions", "en"), e.get("sitelinks", {}).get("frwiki", {}).get("title", ""), e.get("sitelinks", {}).get("enwiki", {}).get("title", "")) for q, e in d["entities"].items()]
+                j["reponse"] = str(d)[:200]
+            except Exception as e:
+                j["dernière erreur"] = str(e)[:200]
+            time.sleep(3 * (essai + 1))
+        return []
+
+    with ThreadPoolExecutor(2) as ex:
+        for k, l in enumerate(ex.map(un, [ids[i : i + 50] for i in range(0, len(ids), 50)])):
+            lignes += l
+            rates += not l
+            if k % 50 == 0:
+                print("noms", k * 50, "sur", len(ids), "ratés", rates, flush=True)
+    import pyarrow as pa
+    c = ["x", "fr", "en", "mul", "autres_fr", "autres_en", "description_fr", "description_en", "wp_fr", "wp_en"]
+    con.register("n", pa.table({k: [l[i] for l in lignes] for i, k in enumerate(c)}))
+    con.execute(f"copy n to '{SORTIE}/faits_noms_sujets.parquet' (format parquet, compression zstd, compression_level 19)")
+    j["nommes"], j["lots_rates"] = len(lignes), rates
+
+
 if __name__ == "__main__":
     for nom in sys.argv[1:] or list(sources):
         t, j = time.time(), {}
