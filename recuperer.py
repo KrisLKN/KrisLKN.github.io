@@ -191,7 +191,13 @@ def relief_ancien(j, debut=0, fin=260, sortie_nom="relief_ancien"):
 
 
 @source
-def positions_anciennes(j):
+def positions_tres_anciennes(j):
+    """Le même calcul, de 260 à 540 millions d'années."""
+    positions_anciennes(j, 260, 540, "positions_tres_anciennes")
+
+
+@source
+def positions_anciennes(j, debut=0, fin=255, sortie_nom="positions_anciennes"):
     """Où était chaque point de la Terre d'aujourd'hui, tous les 5 millions d'années (modèle de plaques PALEOMAP)."""
     import numpy as np
     import pygplates
@@ -211,7 +217,7 @@ def positions_anciennes(j):
         f.set_name(f"{la},{lo}")
     avec = pygplates.partition_into_plates(fichiers, rot, traits, properties_to_copy=[pygplates.PartitionProperty.reconstruction_plate_id, pygplates.PartitionProperty.valid_time_period])
     index = {f"{la},{lo}": i for i, (la, lo) in enumerate(grille)}
-    temps = list(range(0, 256, 5))
+    temps = list(range(debut, fin + 1, 5))
     la = np.full((len(temps), len(grille)), 32767, "int16")
     lo = la.copy()
     for k, t in enumerate(temps):
@@ -221,7 +227,7 @@ def positions_anciennes(j):
             i = index[x.get_feature().get_name()]
             a, b = x.get_reconstructed_geometry().to_lat_lon()
             la[k, i], lo[k, i] = round(a * 100), round(b * 100)
-    np.savez_compressed(f"{SORTIE}/positions_anciennes.npz", latitude=la, longitude=lo, temps=np.array(temps))
+    np.savez_compressed(f"{SORTIE}/{sortie_nom}.npz", latitude=la, longitude=lo, temps=np.array(temps))
     j["points"] = len(grille)
     j["bouges"] = int((la[-1] != 32767).sum())
 
@@ -618,6 +624,36 @@ def questions(j):
         for l, vals in res:
             w.writerow([*l.values(), " ; ".join(noms.get(v, v) for v in vals)])
     j["questions"], j["articles_absents"] = len(lignes), [a for a, (_, q) in redir.items() if not q]
+
+
+@source
+def reperes(j):
+    """Cherche chaque repère historique dans l'article de Wikipédia cité, et garde la phrase où il se trouve."""
+    import csv
+    en_tete = {"User-Agent": "projet-etudiant-fresque/1.0 (https://krislkn.github.io)"}
+    res = []
+    for l in csv.DictReader(open("reperes.csv", encoding="utf8")):
+        phrase, titre, etat = "", "", "sans article"
+        if l["article"]:
+            r = lire_json("https://fr.wikipedia.org/w/api.php?" + urllib.parse.urlencode({"action": "query", "format": "json", "redirects": 1, "prop": "extracts", "explaintext": 1, "titles": l["article"]}), en_tete=en_tete)["query"]["pages"]
+            page = next(iter(r.values()))
+            texte, titre = page.get("extract", "").replace("\u202f", " ").replace("\xa0", " "), page.get("title", "")
+            etat = "article absent" if not texte else "non trouvé"
+            trouves = []
+            for p in re.split(r"(?<=[.!?])\s+|\n+", texte):
+                if re.search(l["motif"], p):
+                    trouves.append(p.strip()[:260])
+                if len(trouves) == 3:
+                    break
+            if trouves:
+                etat, phrase = "trouvé", " || ".join(trouves)
+            time.sleep(0.6)
+        res.append([l["id"], l["article"], titre, etat, phrase])
+    with open(f"{SORTIE}/reperes_lus.csv", "w", newline="", encoding="utf8") as f:
+        w = csv.writer(f)
+        w.writerow(["id", "article", "titre", "etat", "phrases"])
+        w.writerows(res)
+    j["etats"] = {e: sum(r[3] == e for r in res) for e in {r[3] for r in res}}
 
 
 if __name__ == "__main__":
