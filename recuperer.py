@@ -25,6 +25,16 @@ os.makedirs(BRUT, exist_ok=True)
 EN_TETE = {"User-Agent": "Mozilla/5.0 (projet etudiant, donnees ouvertes)"}
 GH = "https://raw.githubusercontent.com"
 journal, sources = {}, {}
+if os.path.exists(f"{SORTIE}/journal.json"):
+    journal = json.load(open(f"{SORTIE}/journal.json"))
+LIBRES = re.compile(r"cc[- ]?by(?![- ]?(nc|nd))|cc0|mit\b|etalab|odc[- ]?by|public domain", re.I)
+
+
+def verifier_licence(nom: str, licence: str, j: dict) -> None:
+    """Aucun fichier n'est gardé si sa licence n'autorise pas à le redistribuer."""
+    j.setdefault("licences", {})[nom] = licence
+    if not LIBRES.search(licence or "") or re.search(r"\bn[cd]\b", licence or "", re.I):
+        raise RuntimeError(f"licence non libre ou inconnue pour {nom} : {licence!r}")
 
 
 def lire(url: str, essais: int = 3, attente: int = 240, corps: bytes | None = None, en_tete: dict | None = None) -> bytes:
@@ -93,73 +103,6 @@ def clubs(j):
             garder("clubs_" + a["path"].replace("/", "_"), lire(f"{GH}/schochastics/football-data/master/{a['path']}"), j)
 
 
-@source
-def actions(j):
-    """Actions des tournois internationaux, geste par geste (StatsBomb Open Data)."""
-    base = f"{GH}/statsbomb/open-data/master"
-    for n in ("LICENSE.pdf", "README.md"):
-        garder(f"actions_{n}", lire(f"{base}/{n}"), j)
-    comps = lire_json(f"{base}/data/competitions.json")
-    garder("actions_competitions.json", json.dumps(comps, ensure_ascii=False).encode(), j)
-    garder_ces = [c for c in comps if c.get("competition_international") and not c.get("competition_youth")]
-    matchs = []
-    for c in garder_ces:
-        for m in lire_json(f"{base}/data/matches/{c['competition_id']}/{c['season_id']}.json"):
-            matchs.append({"id": m["match_id"], "competition": c["competition_name"], "saison": c["season_name"], "genre": c["competition_gender"], "date": m["match_date"], "heure": m.get("kick_off"),
-                           "a": m["home_team"]["home_team_name"], "b": m["away_team"]["away_team_name"], "score_a": m["home_score"], "score_b": m["away_score"],
-                           "phase": m["competition_stage"]["name"], "stade": (m.get("stadium") or {}).get("name"), "vues360": m.get("match_status_360")})
-    garder("actions_matchs.json", json.dumps(matchs, ensure_ascii=False).encode(), j)
-    evts, joueurs, onze, cadres = [], {}, {}, []
-
-    def un(m):
-        e = lire_json(f"{base}/data/events/{m['id']}.json")
-        c = None
-        if m["vues360"] == "available":
-            try:
-                c = lire_json(f"{base}/data/three-sixty/{m['id']}.json")
-            except Exception as x:
-                j[f"360_{m['id']}"] = str(x)[:80]
-        return m, e, c
-
-    def p(l, i):
-        return None if not l or len(l) <= i else round(float(l[i]), 1)
-
-    with ThreadPoolExecutor(12) as pool:
-        for m, e, c in pool.map(un, matchs):
-            rang = {}
-            for x in e:
-                rang[x["id"]] = x["index"]
-                t = x["type"]["name"]
-                jo = x.get("player") or {}
-                if jo:
-                    joueurs[jo["id"]] = jo["name"]
-                if t in ("Starting XI", "Tactical Shift"):
-                    onze.setdefault(m["id"], []).append({"i": x["index"], "type": t, "equipe": x["team"]["name"], "min": x["minute"], "dispositif": x["tactics"]["formation"],
-                                                         "joueurs": [[q["player"]["id"], q["jersey_number"], q["position"]["id"]] for q in x["tactics"]["lineup"]]})
-                d = x.get(t.lower().replace(" ", "_").replace("*", "")) or x.get({"Goal Keeper": "goalkeeper", "Ball Receipt*": "ball_receipt", "Foul Committed": "foul_committed"}.get(t, "_")) or {}
-                fin = d.get("end_location") or []
-                sh = x.get("shot") or {}
-                evts.append((m["id"], x["index"], x["period"], x["minute"], x["second"], int(float(x["timestamp"][6:]) * 1000), t, x["team"]["name"], x["possession"], x["possession_team"]["name"], x["play_pattern"]["name"],
-                             jo.get("id"), (x.get("position") or {}).get("id"), p(x.get("location"), 0), p(x.get("location"), 1), p(fin, 0), p(fin, 1), p(fin, 2), round(float(x.get("duration") or 0), 2),
-                             (d.get("outcome") or {}).get("name"), (d.get("type") or {}).get("name"), (d.get("height") or {}).get("name"), (d.get("body_part") or {}).get("name"), (d.get("technique") or {}).get("name"),
-                             ((x.get("pass") or {}).get("recipient") or {}).get("id"), ((x.get("substitution") or {}).get("replacement") or {}).get("id"), (d.get("card") or {}).get("name"),
-                             None if "statsbomb_xg" not in sh else round(sh["statsbomb_xg"], 4), bool(x.get("under_pressure")),
-                             json.dumps([[q["player"]["id"], int(q["teammate"]), q["position"]["id"], p(q["location"], 0), p(q["location"], 1)] for q in sh["freeze_frame"]]) if sh.get("freeze_frame") else None))
-            for q in c or []:
-                if q["event_uuid"] in rang:
-                    cadres.append((m["id"], rang[q["event_uuid"]], [round(v[0] * 10) for v in (f["location"] for f in q["freeze_frame"])], [round(v[1] * 10) for v in (f["location"] for f in q["freeze_frame"])],
-                                   [int(f["teammate"]) + 2 * int(f["actor"]) + 4 * int(f["keeper"]) for f in q["freeze_frame"]]))
-            joueurs.update({r: n for r, n in ((((x.get("substitution") or {}).get("replacement") or {}).get("id"), ((x.get("substitution") or {}).get("replacement") or {}).get("name")) for x in e) if r})
-            for x in e:
-                if x["type"]["name"] == "Starting XI":
-                    joueurs.update({q["player"]["id"]: q["player"]["name"] for q in x["tactics"]["lineup"]})
-    garder("actions_joueurs.json", json.dumps(joueurs, ensure_ascii=False).encode(), j)
-    garder("actions_onze.json", json.dumps(onze, ensure_ascii=False).encode(), j)
-    ecrire_lignes("actions_evenements", evts, ("match", "i", "periode", "minute", "seconde", "ms", "type", "equipe", "possession", "a_le_ballon", "origine", "joueur", "poste", "x", "y", "x2", "y2", "z2", "duree",
-                                               "issue", "genre", "hauteur", "partie", "technique", "vers", "remplacant", "carton", "xg", "sous_pression", "autour"), j)
-    ecrire_lignes("actions_360", cadres, ("match", "i", "x", "y", "qui"), j, morceaux=4)
-
-
 def ecrire_lignes(nom, lignes, colonnes, j, morceaux=1):
     import pyarrow as pa
     import pyarrow.parquet as pq
@@ -215,7 +158,7 @@ def relief_ancien(j):
         while b := r.read(1 << 22):
             f.write(b)
     z = zipfile.ZipFile(chemin)
-    noms = [n for n in z.namelist() if n.endswith(".nc")]
+    noms = [n for n in z.namelist() if n.endswith(".nc") and "__MACOSX" not in n and not n.split("/")[-1].startswith("._")]
     j["cartes"] = noms
     sortie = {}
     for n in noms:
@@ -383,6 +326,202 @@ def ufc(j):
             parquet("ufc_" + a["path"][:-4], brut(a["path"], lire(f"{GH}/{depot}/main/{a['path']}")), j)
         if re.match(r"(LICENSE|README)", a["path"], re.I):
             garder("ufc_" + a["path"], lire(f"{GH}/{depot}/main/{a['path']}"), j)
+
+
+@source
+def wyscout(j):
+    """Passes, tirs et coups francs de 1 941 matchs : 5 championnats 2017-2018, Euro 2016, Coupe du monde 2018 (Pappalardo et al., CC-BY 4.0)."""
+    api = "https://api.figshare.com/v2"
+    lignes = []
+    for a in lire_json(f"{api}/collections/4415000/articles?page_size=100"):
+        fiche = lire_json(f"{api}/articles/{a['id']}")
+        for f in fiche["files"]:
+            nom = f["name"]
+            verifier_licence(nom, fiche["license"]["name"], j)
+            c = lire(f["download_url"], attente=900)
+            if nom == "events.zip":
+                z = zipfile.ZipFile(io.BytesIO(c))
+                for n in z.namelist():
+                    if n.endswith(".json") and "__MACOSX" not in n:
+                        for e in json.loads(z.read(n)):
+                            p = e["positions"] + [{}, {}]
+                            lignes.append((n.split("_")[-1][:-5], e["matchId"], e["matchPeriod"], round(e["eventSec"], 1), e["eventName"], e["subEventName"], e["playerId"], e["teamId"],
+                                           p[0].get("x"), p[0].get("y"), p[1].get("x"), p[1].get("y"), [t["id"] for t in e["tags"]]))
+            elif len(c) < 30e6:
+                garder(f"wyscout_{nom}", c, j)
+    ecrire_lignes("wyscout_actions", lignes, ("competition", "match", "periode", "seconde", "type", "sous_type", "joueur", "equipe", "x", "y", "x2", "y2", "marques"), j)
+
+
+@source
+def joueurs(j):
+    """Joueurs, matchs, buts, passes décisives, valeurs et transferts (transfermarkt-datasets, David Cereijo, CC0)."""
+    b = "https://pub-e682421888d945d684bcae8890b0ec20.r2.dev/data"
+    con = duckdb.connect()
+    import gzip
+    for n in ("competitions", "clubs", "players", "games", "appearances", "transfers", "player_valuations", "game_events", "national_teams", "countries"):
+        try:
+            c = brut(f"tm_{n}.csv", gzip.decompress(lire(f"{b}/{n}.csv.gz", attente=900)))
+            con.execute(f"create or replace table t as select * from read_csv('{c}', header = true, sample_size = -1, ignore_errors = true)")
+            cols = [x[0] for x in con.execute("describe t").fetchall()]
+            garde = [x for x in cols if not re.search(r"image|agent|contract_exp|^url$|file(name)?$", x)]
+            con.execute(f"copy (select {', '.join(garde)} from t) to '{SORTIE}/joueurs_{n}.parquet' (format parquet, compression zstd, compression_level 19)")
+            j[n] = {"lignes": con.execute("select count(*) from t").fetchone()[0], "colonnes": garde}
+        except Exception as e:
+            j[n] = str(e)[:200]
+
+
+def sparql(q: str):
+    r = lire("https://query.wikidata.org/sparql", corps=urllib.parse.urlencode({"query": q, "format": "json"}).encode(), en_tete={"Accept": "application/sparql-results+json", "User-Agent": "projet-etudiant-foot/1.0 (https://krislkn.github.io)"}, attente=120)
+    return [{k: v["value"].replace("http://www.wikidata.org/entity/", "") for k, v in x.items()} for x in json.loads(r)["results"]["bindings"]]
+
+
+@source
+def wikidata_foot(j):
+    """Prêts de joueurs et meilleurs buteurs de chaque saison (Wikidata, CC0)."""
+    prets = sparql("SELECT ?p ?c ?d ?f WHERE { ?p p:P54 ?s . ?s ps:P54 ?c ; pq:P1642 wd:Q2914547 . OPTIONAL { ?s pq:P580 ?d } OPTIONAL { ?s pq:P582 ?f } }")
+    buteurs = sparql("SELECT ?s ?l ?d ?j ?b WHERE { ?s p:P3279 ?x . ?x ps:P3279 ?j . ?s wdt:P3450 ?l . ?l wdt:P641 wd:Q2736 . OPTIONAL { ?x pq:P1351 ?b } OPTIONAL { ?s wdt:P580 ?d } }")
+    garder("wikidata_prets.json", json.dumps(prets).encode(), j)
+    garder("wikidata_buteurs.json", json.dumps(buteurs).encode(), j)
+    j["prets"], j["buteurs"] = len(prets), len(buteurs)
+    ids = sorted({x["p"] for x in prets} | {x["c"] for x in prets} | {x[k] for x in buteurs for k in ("s", "l", "j")})
+    noms = {}
+    for i in range(0, len(ids), 400):
+        for e in sparql("SELECT ?e ?n ?t WHERE { VALUES ?e { " + " ".join("wd:" + x for x in ids[i:i + 400]) + " } ?e rdfs:label ?n . FILTER(LANG(?n) IN ('fr', 'en', 'mul')) OPTIONAL { ?e wdt:P2446 ?t } }"):
+            noms.setdefault(e["e"], e["n"])
+            if e.get("t"):
+                noms[e["e"] + "#tm"] = e["t"]
+    garder("wikidata_noms.json", json.dumps(noms, ensure_ascii=False).encode(), j)
+
+
+@source
+def positions_match(j):
+    """Sept matchs allemands : les 22 joueurs et le ballon, avec sa hauteur (Bassek et al., CC-BY 4.0)."""
+    import gzip
+    import xml.etree.ElementTree as ET
+    import numpy as np
+    fiche = lire_json("https://api.figshare.com/v2/articles/28196177")
+    verifier_licence("idsse", fiche["license"]["name"], j)
+    j["fichiers"] = [(f["name"], f["size"]) for f in fiche["files"]]
+    for f in fiche["files"]:
+        nom = f["name"]
+        if "position" not in nom.lower():
+            garder(f"match_{nom}.gz", gzip.compress(lire(f["download_url"], attente=900), 9), j)
+            continue
+        chemin = f"{BRUT}/{nom}"
+        with urllib.request.urlopen(urllib.request.Request(f["download_url"], headers=EN_TETE), timeout=1800) as r, open(chemin, "wb") as g:
+            while b := r.read(1 << 22):
+                g.write(b)
+        tout, cadre = {}, None
+        for ev, e in ET.iterparse(chemin, events=("start", "end")):
+            if e.tag == "FrameSet" and ev == "start":
+                cadre = (e.get("GameSection"), e.get("TeamId"), e.get("PersonId"))
+                l = tout.setdefault("|".join(map(str, cadre)), [])
+            elif e.tag == "Frame" and ev == "end":
+                n = int(e.get("N"))
+                if n % 5 == 0:
+                    l.append((n, round(float(e.get("X")) * 100), round(float(e.get("Y")) * 100), round(float(e.get("Z") or 0) * 100), int(float(e.get("BallStatus") or 0)), int(float(e.get("BallPossession") or 0))))
+                e.clear()
+            elif e.tag == "FrameSet" and ev == "end":
+                e.clear()
+        np.savez_compressed(f"{SORTIE}/match_{nom.rsplit('.', 1)[0]}.npz", **{k: np.array(v, "int32") for k, v in tout.items() if v})
+        os.remove(chemin)
+        j[nom] = {k: len(v) for k, v in list(tout.items())[:3]}
+
+
+@source
+def skillcorner(j):
+    """Dix matchs australiens suivis en continu, dont deux avec le squelette des joueurs (SkillCorner, MIT)."""
+    import gzip
+    arbre = lire_json("https://api.github.com/repos/SkillCorner/opendata/git/trees/master?recursive=1")["tree"]
+    j["fichiers"] = [(a["path"], a.get("size")) for a in arbre if a["type"] == "blob"][:120]
+    lic = lire(f"{GH}/SkillCorner/opendata/master/LICENSE").decode()[:60]
+    verifier_licence("skillcorner", lic, j)
+    for a in arbre:
+        p = a["path"]
+        if p.endswith(("README.md", "matches.json", "_match.json", "_dynamic_events.csv", "_phases_of_play.csv")):
+            garder("skillcorner_" + p.split("/")[-1] + ("" if p.endswith(".md") else ".gz") if not p.endswith("README.md") else "skillcorner_" + p.replace("/", "_"),
+                   lire(f"{GH}/SkillCorner/opendata/master/{p}") if p.endswith(".md") else gzip.compress(lire(f"{GH}/SkillCorner/opendata/master/{p}"), 9), j)
+        elif p.endswith("_tracking_extrapolated.jsonl"):
+            c = b""
+            for racine in ("https://media.githubusercontent.com/media", GH):
+                try:
+                    c = lire(f"{racine}/SkillCorner/opendata/master/{p}", attente=900)
+                    if len(c) > 1e5:
+                        break
+                except Exception as e:
+                    j[p] = str(e)[:120]
+            garder("skillcorner_" + p.split("/")[-1] + ".gz", gzip.compress(c, 9), j)
+    arbre = lire_json("https://huggingface.co/api/datasets/SkillCorner/opendata-bodypose/tree/main?recursive=true")
+    j["squelettes"] = [(a["path"], a.get("size")) for a in arbre]
+    for a in arbre:
+        if a["type"] == "file":
+            u = f"https://huggingface.co/datasets/SkillCorner/opendata-bodypose/resolve/main/{a['path']}"
+            r = urllib.request.urlopen(urllib.request.Request(u, headers={**EN_TETE, "Range": "bytes=0-400000"}), timeout=300).read(400001)
+            garder("skillcorner_debut_" + a["path"].replace("/", "_"), r, j)
+
+
+@source
+def frontieres(j):
+    """Contours des États et des empires, de 3400 av. J.-C. à 2024 (Cliopatria, Seshat, CC-BY 4.0)."""
+    fiche = lire_json("https://zenodo.org/api/records/13363121")
+    verifier_licence("cliopatria", (fiche["metadata"].get("license") or {}).get("id", ""), j)
+    f = fiche["files"][0]
+    z = zipfile.ZipFile(io.BytesIO(lire(f["links"]["self"], attente=900)))
+    j["contenu"] = [(i.filename, i.file_size) for i in z.infolist()][:40]
+    garder("frontieres_cliopatria.zip", lire(f["links"]["self"], attente=900), j)
+
+
+@source
+def carbone(j):
+    """Traces humaines datées au carbone 14 (p3k14c, CC0)."""
+    arbre = lire_json("https://api.github.com/repos/people3k/p3k14c/git/trees/main?recursive=1")["tree"]
+    j["fichiers"] = [(a["path"], a.get("size")) for a in arbre if a["type"] == "blob"][:80]
+    fiche = lire_json("https://zenodo.org/api/records/5597795")
+    verifier_licence("p3k14c", (fiche["metadata"].get("license") or {}).get("id", ""), j)
+    j["zenodo"] = [(f["key"], f["size"]) for f in fiche["files"]]
+    for f in fiche["files"]:
+        if f["size"] < 90e6:
+            garder("carbone_" + f["key"].split("/")[-1], lire(f["links"]["self"], attente=900), j)
+
+
+@source
+def personnes(j):
+    """2,29 millions de personnes célèbres, de 3500 av. J.-C. à 2018 (Laouenan et al., Licence Ouverte Etalab 2.0)."""
+    b = "https://data.sciencespo.fr/api"
+    fiche = lire_json(f"{b}/datasets/:persistentId/?persistentId=doi:10.21410/7E4/RDAG3O")["data"]["latestVersion"]
+    lic = fiche.get("license") or fiche.get("termsOfUse") or ""
+    lic = lic.get("name", "") if isinstance(lic, dict) else str(lic)
+    j["fichiers"] = [(f["dataFile"]["filename"], f["dataFile"]["filesize"]) for f in fiche["files"]]
+    j["conditions"] = lic[:600]
+    verifier_licence("personnes", lic, j)
+    f = max(fiche["files"], key=lambda f: f["dataFile"]["filesize"] if "verified" in f["dataFile"]["filename"] else 0)["dataFile"]
+    c = brut(f["filename"], lire(f"{b}/access/datafile/{f['id']}?format=original", attente=1800))
+    con = duckdb.connect()
+    con.execute(f"create table t as select * from read_csv('{c}', header = true, all_varchar = true, ignore_errors = true, encoding = 'latin-1', strict_mode = false)")
+    cols = [x[0] for x in con.execute("describe t").fetchall()]
+    j["colonnes"], j["lignes"] = cols, con.execute("select count(*) from t").fetchone()[0]
+    garde = [x for x in cols if re.search(r"^(wikidata_code|birth|death|gender|name|level[123]_main_occ|un_region|bplo1|bpla1|dplo1|dpla1|ranking_visib|area1|curid|string_citizenship)", x)]
+    con.execute(f"copy (select {', '.join(chr(34) + x + chr(34) for x in garde)} from t) to '{SORTIE}/personnes.parquet' (format parquet, compression zstd, compression_level 19)")
+
+
+@source
+def richesse(j):
+    """Revenu par habitant depuis l'an 1 (Maddison Project Database 2023, CC-BY 4.0) et population des villes depuis 3700 av. J.-C. (Reba, Reitsma et Seto)."""
+    b = "https://dataverse.nl/api"
+    fiche = lire_json(f"{b}/datasets/:persistentId/?persistentId=doi:10.34894/INZBF2")["data"]["latestVersion"]
+    lic = fiche.get("license") or fiche.get("termsOfUse") or ""
+    verifier_licence("maddison", lic.get("name", "") if isinstance(lic, dict) else str(lic), j)
+    for f in fiche["files"]:
+        if f["dataFile"]["filename"].endswith((".xlsx", ".tab", ".csv")):
+            garder("richesse_" + f["dataFile"]["filename"], lire(f"{b}/access/datafile/{f['dataFile']['id']}?format=original", attente=600), j)
+    for a in (2059494, 2059497, 2059500):
+        try:
+            fiche = lire_json(f"https://api.figshare.com/v2/articles/{a}")
+            verifier_licence(f"villes_{a}", fiche["license"]["name"], j)
+            for f in fiche["files"]:
+                garder("villes_" + f["name"], lire(f["download_url"]), j)
+        except Exception as e:
+            j[f"villes_{a}"] = str(e)[:200]
 
 
 if __name__ == "__main__":
