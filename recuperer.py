@@ -864,6 +864,43 @@ def faits(j):
     noms(valeurs - sujets, False)
 
 
+@source
+def noms_etats(j):
+    """Le nom français des États de Cliopatria, par leur article de Wikipédia (Wikidata, CC0)."""
+    import csv
+    z = zipfile.ZipFile(f"{SORTIE}/frontieres_cliopatria.zip")
+    i = zipfile.ZipFile(io.BytesIO(z.read(next(n for n in z.namelist() if n.endswith("cliopatria.geojson.zip")))))
+    d = json.loads(i.read(next(n for n in i.namelist() if n.endswith(".geojson") and "__MACOSX" not in n)))
+    titres = sorted({f["properties"]["Wikipedia"].strip() for f in d["features"] if (f["properties"]["Wikipedia"] or "").strip()})
+    titres = sorted({t for x in titres for t in ([x] if "|" not in x else x.split("|")) if t})
+    j["titres"] = len(titres)
+    en_tete = {"User-Agent": "projet-etudiant-fresque/1.1 (https://krislkn.github.io)"}
+    lignes, qids = [], {}
+    for k in range(0, len(titres), 40):
+        lot = [t.split("#")[0] for t in titres[k : k + 40]]
+        r = lire_json("https://en.wikipedia.org/w/api.php?" + urllib.parse.urlencode({"action": "query", "format": "json", "redirects": 1, "prop": "pageprops", "ppprop": "wikibase_item", "titles": "|".join(dict.fromkeys(lot))}), en_tete=en_tete).get("query", {})
+        vers = {t: t for t in lot}
+        for cle in ("normalized", "redirects"):
+            m = {x["from"]: x["to"] for x in r.get(cle, [])}
+            vers = {a: m.get(b, b) for a, b in vers.items()}
+        ids = {p.get("title"): p.get("pageprops", {}).get("wikibase_item") for p in r.get("pages", {}).values()}
+        for t, court in zip(titres[k : k + 40], lot):
+            qids[t] = (vers.get(court), ids.get(vers.get(court)))
+        time.sleep(0.6)
+    tous, fiches = sorted({q for _, q in qids.values() if q}), {}
+    for k in range(0, len(tous), 50):
+        fiches |= lire_json("https://www.wikidata.org/w/api.php?" + urllib.parse.urlencode({"action": "wbgetentities", "format": "json", "ids": "|".join(tous[k : k + 50]), "props": "labels|sitelinks|descriptions", "languages": "fr|en|mul", "sitefilter": "frwiki|enwiki"}), en_tete=en_tete).get("entities", {})
+        time.sleep(0.6)
+    for t, (article, q) in qids.items():
+        e = fiches.get(q or "", {})
+        v = lambda x, k: e.get(x, {}).get(k, {}).get("value", "")
+        lignes.append([t, article or "", q or "", v("labels", "fr") or v("labels", "mul"), v("labels", "en"), e.get("sitelinks", {}).get("frwiki", {}).get("title", ""), v("descriptions", "fr")])
+    t = io.StringIO()
+    csv.writer(t).writerows([["titre", "article", "element", "nom_fr", "nom_en", "article_fr", "description_fr"], *lignes])
+    garder("etats_noms.csv", t.getvalue().encode(), j)
+    j["trouvés en français"] = sum(1 for l in lignes if l[3])
+
+
 if __name__ == "__main__":
     for nom in sys.argv[1:] or list(sources):
         t, j = time.time(), {}
