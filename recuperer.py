@@ -142,7 +142,13 @@ def fossiles(j):
 
 
 @source
-def relief_ancien(j):
+def relief_tres_ancien(j):
+    """Le même relief, de 265 à 540 millions d'années."""
+    relief_ancien(j, 265, 540, "relief_tres_ancien")
+
+
+@source
+def relief_ancien(j, debut=0, fin=260, sortie_nom="relief_ancien"):
     """Le relief de la Terre tous les 5 millions d'années (PaleoDEM, Scotese et Wright, CC-BY 4.0)."""
     import netCDF4
     import numpy as np
@@ -163,7 +169,7 @@ def relief_ancien(j):
     sortie = {}
     for n in noms:
         m = re.search(r"_(\d+)Ma", n)
-        if not m or int(m[1]) > 260:
+        if not m or not debut <= int(m[1]) <= fin:
             continue
         d = netCDF4.Dataset("m", memory=z.read(n))
         nom = next(v for v in d.variables if d.variables[v].ndim == 2)
@@ -180,7 +186,7 @@ def relief_ancien(j):
             ll = (l // pas) * pas
             a = a[:hh, :ll].reshape(hh // pas, pas, ll // pas, pas).mean((1, 3))
         sortie[f"ma{int(m[1]):03d}"] = np.round(a).astype("int16")
-    np.savez_compressed(f"{SORTIE}/relief_ancien.npz", **sortie)
+    np.savez_compressed(f"{SORTIE}/{sortie_nom}.npz", **sortie)
     j["gardees"] = sorted(sortie)
 
 
@@ -337,7 +343,8 @@ def wyscout(j):
         fiche = lire_json(f"{api}/articles/{a['id']}")
         for f in fiche["files"]:
             nom = f["name"]
-            verifier_licence(nom, fiche["license"]["name"], j)
+            # La fiche ne porte plus de licence. L'article des auteurs la donne : « The data sets are released under the CC BY 4.0 License » (PMC6817871).
+            verifier_licence(nom, (fiche.get("license") or {}).get("name") or "CC BY 4.0, selon l'article PMC6817871", j)
             c = lire(f["download_url"], attente=900)
             if nom == "events.zip":
                 z = zipfile.ZipFile(io.BytesIO(c))
@@ -384,6 +391,7 @@ def wikidata_foot(j):
     garder("wikidata_buteurs.json", json.dumps(buteurs).encode(), j)
     j["prets"], j["buteurs"] = len(prets), len(buteurs)
     ids = sorted({x["p"] for x in prets} | {x["c"] for x in prets} | {x[k] for x in buteurs for k in ("s", "l", "j")})
+    ids = [x for x in ids if re.fullmatch(r"Q\d+", x)]
     noms = {}
     for i in range(0, len(ids), 400):
         for e in sparql("SELECT ?e ?n ?t WHERE { VALUES ?e { " + " ".join("wd:" + x for x in ids[i:i + 400]) + " } ?e rdfs:label ?n . FILTER(LANG(?n) IN ('fr', 'en', 'mul')) OPTIONAL { ?e wdt:P2446 ?t } }"):
@@ -473,15 +481,13 @@ def frontieres(j):
 
 @source
 def carbone(j):
-    """Traces humaines datées au carbone 14 (p3k14c, CC0)."""
-    arbre = lire_json("https://api.github.com/repos/people3k/p3k14c/git/trees/main?recursive=1")["tree"]
-    j["fichiers"] = [(a["path"], a.get("size")) for a in arbre if a["type"] == "blob"][:80]
-    fiche = lire_json("https://zenodo.org/api/records/5597795")
-    verifier_licence("p3k14c", (fiche["metadata"].get("license") or {}).get("id", ""), j)
-    j["zenodo"] = [(f["key"], f["size"]) for f in fiche["files"]]
-    for f in fiche["files"]:
-        if f["size"] < 90e6:
-            garder("carbone_" + f["key"].split("/")[-1], lire(f["links"]["self"], attente=900), j)
+    """Traces humaines datées au carbone 14 (p3k14c), depuis le dépôt des auteurs."""
+    depot = f"{GH}/people3k/p3k14c/main"
+    licence = lire(f"{depot}/LICENSE.md").decode()
+    j["licence_lue"] = licence[:200]
+    verifier_licence("p3k14c", "MIT" if "MIT License" in licence else licence[:80], j)
+    parquet("carbone_dates", brut("carbone.csv", lire(f"{depot}/inst/p3k14c_scrubbed_fuzzed.csv", attente=900)), j)
+    garder("carbone_README.md", lire(f"{depot}/README.md"), j)
 
 
 @source
@@ -522,6 +528,96 @@ def richesse(j):
                 garder("villes_" + f["name"], lire(f["download_url"]), j)
         except Exception as e:
             j[f"villes_{a}"] = str(e)[:200]
+
+
+@source
+def wikidata_monde(j):
+    """Personnes, événements, œuvres et États les plus connus, avec dates et lieux (Wikidata, CC0), par le moteur QLever de l'université de Fribourg."""
+    tete = """PREFIX wd: <http://www.wikidata.org/entity/>
+PREFIX wdt: <http://www.wikidata.org/prop/direct/>
+PREFIX wikibase: <http://wikiba.se/ontology#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+"""
+    noms = """ OPTIONAL { ?x rdfs:label ?fr . FILTER(LANG(?fr) = "fr") } OPTIONAL { ?x rdfs:label ?en . FILTER(LANG(?en) = "en") }"""
+    demandes = {
+        "personnes": "SELECT ?x ?n ?fr ?en ?naissance ?mort ?lieu ?point WHERE { ?x wdt:P31 wd:Q5 ; wikibase:sitelinks ?n . FILTER(?n >= 40) OPTIONAL { ?x wdt:P569 ?naissance } OPTIONAL { ?x wdt:P570 ?mort } OPTIONAL { ?x wdt:P19 ?lieu . OPTIONAL { ?lieu wdt:P625 ?point } }" + noms + " }",
+        "metiers": """SELECT ?x ?metier ?nom WHERE { ?x wdt:P31 wd:Q5 ; wikibase:sitelinks ?n ; wdt:P106 ?metier . FILTER(?n >= 40) ?metier rdfs:label ?nom . FILTER(LANG(?nom) = "fr") }""",
+        "evenements": "SELECT ?x ?n ?fr ?en ?type ?date ?debut ?fin ?point ?pays WHERE { ?x wikibase:sitelinks ?n ; wdt:P31 ?type . ?type wdt:P279* wd:Q1190554 . FILTER(?n >= 30) OPTIONAL { ?x wdt:P585 ?date } OPTIONAL { ?x wdt:P580 ?debut } OPTIONAL { ?x wdt:P582 ?fin } OPTIONAL { ?x wdt:P625 ?point } OPTIONAL { ?x wdt:P17 ?pays }" + noms + " }",
+        "oeuvres": "SELECT ?x ?n ?fr ?en ?type ?auteur ?date ?point WHERE { ?x wikibase:sitelinks ?n ; wdt:P31 ?type . { ?x wdt:P170 ?auteur } UNION { ?x wdt:P50 ?auteur } UNION { ?x wdt:P86 ?auteur } UNION { ?x wdt:P84 ?auteur } UNION { ?x wdt:P61 ?auteur } FILTER(?n >= 30) OPTIONAL { ?x wdt:P571 ?date } OPTIONAL { ?x wdt:P625 ?point }" + noms + " }",
+        "etats": "SELECT ?x ?n ?fr ?en ?debut ?fin ?point ?capitale WHERE { ?x wikibase:sitelinks ?n ; wdt:P31 ?type . ?type wdt:P279* wd:Q3024240 . FILTER(?n >= 15) OPTIONAL { ?x wdt:P571 ?debut } OPTIONAL { ?x wdt:P576 ?fin } OPTIONAL { ?x wdt:P625 ?point } OPTIONAL { ?x wdt:P36 ?capitale }" + noms + " }",
+        "patrimoine": """SELECT ?x ?n ?fr ?en ?debut ?point ?pays WHERE { ?x wdt:P1435 wd:Q9259 ; wikibase:sitelinks ?n . OPTIONAL { ?x wdt:P571 ?debut } OPTIONAL { ?x wdt:P625 ?point } OPTIONAL { ?x wdt:P17 ?pays }""" + noms + " }",
+        "pays": "SELECT ?x ?n ?fr ?en ?iso ?capitale ?point ?debut ?superficie ?population WHERE { ?x wdt:P31 wd:Q3624078 ; wikibase:sitelinks ?n ; wdt:P297 ?iso . OPTIONAL { ?x wdt:P36 ?capitale } OPTIONAL { ?x wdt:P625 ?point } OPTIONAL { ?x wdt:P571 ?debut } OPTIONAL { ?x wdt:P2046 ?superficie } OPTIONAL { ?x wdt:P1082 ?population }" + noms + " }",
+    }
+    for nom, q in demandes.items():
+        for adresse in ("https://qlever.cs.uni-freiburg.de/api/wikidata", "https://qlever.dev/api/wikidata"):
+            try:
+                c = lire(adresse, essais=2, attente=600, corps=urllib.parse.urlencode({"query": tete + q}).encode(), en_tete={"Accept": "text/csv", "Content-Type": "application/x-www-form-urlencoded", "User-Agent": "projet-etudiant-fresque/1.0 (https://krislkn.github.io)"})
+                if not c.startswith(b"x,"):
+                    raise RuntimeError(c[:300].decode("utf8", "replace"))
+                parquet(f"wd_{nom}", brut(f"wd_{nom}.csv", c.replace(b"http://www.wikidata.org/entity/", b"")), j)
+                break
+            except Exception as e:
+                j[f"{nom} sur {adresse.split('/')[2]}"] = str(e)[:300]
+        time.sleep(3)
+
+
+@source
+def questions(j):
+    """Vérifie dans Wikidata les réponses attendues du jeu de questions."""
+    import csv
+    api = "https://www.wikidata.org/w/api.php?"
+    en_tete = {"User-Agent": "projet-etudiant-fresque/1.0 (https://krislkn.github.io)"}
+    lignes = list(csv.DictReader(open("questions.csv", encoding="utf8")))
+    titres = sorted({l["article"] for l in lignes if l["article"]})
+    fiches, redir = {}, {}
+    for i in range(0, len(titres), 40):
+        r = lire_json("https://fr.wikipedia.org/w/api.php?" + urllib.parse.urlencode({"action": "query", "format": "json", "redirects": 1, "prop": "pageprops", "ppprop": "wikibase_item", "titles": "|".join(titres[i:i + 40])}), en_tete=en_tete)["query"]
+        vers = {t: t for t in titres[i:i + 40]}
+        for cle in ("normalized", "redirects"):
+            m = {x["from"]: x["to"] for x in r.get(cle, [])}
+            vers = {a: m.get(b, b) for a, b in vers.items()}
+        qids = {p["title"]: p.get("pageprops", {}).get("wikibase_item") for p in r["pages"].values()}
+        for a, b in vers.items():
+            redir[a] = (b, qids.get(b))
+        time.sleep(1)
+    ids = sorted({q for _, q in redir.values() if q})
+    for i in range(0, len(ids), 40):
+        fiches |= lire_json(api + urllib.parse.urlencode({"action": "wbgetentities", "format": "json", "ids": "|".join(ids[i:i + 40]), "props": "claims|labels", "languages": "fr|en|mul"}), en_tete=en_tete)["entities"]
+        time.sleep(1)
+    besoin, res = set(), []
+    for l in lignes:
+        titre, q = redir.get(l["article"], ("", None))
+        l["article_trouve"], l["wikidata"] = titre, q or ""
+        vals = []
+        if q and l["propriete"]:
+            cl = fiches[q].get("claims", {}).get(l["propriete"], [])
+            pref = [c for c in cl if c["rank"] == "preferred"] or [c for c in cl if c["rank"] == "normal"]
+            for c in pref:
+                v = c["mainsnak"].get("datavalue", {}).get("value")
+                if isinstance(v, dict) and "id" in v:
+                    besoin.add(v["id"]); vals.append(v["id"])
+                elif isinstance(v, dict) and "time" in v:
+                    vals.append(v["time"][:11] + "/" + str(v["precision"]))
+                elif isinstance(v, dict) and "amount" in v:
+                    vals.append(v["amount"].lstrip("+") + " " + v["unit"].split("/")[-1])
+                elif v is not None:
+                    vals.append(str(v))
+        point = [c["mainsnak"]["datavalue"]["value"] for c in fiches.get(q, {}).get("claims", {}).get("P625", []) if "datavalue" in c["mainsnak"]] if q else []
+        l["lat"], l["lon"] = (round(point[0]["latitude"], 3), round(point[0]["longitude"], 3)) if point else ("", "")
+        res.append((l, vals))
+    noms = {}
+    besoin = sorted(besoin)
+    for i in range(0, len(besoin), 40):
+        for k, e in lire_json(api + urllib.parse.urlencode({"action": "wbgetentities", "format": "json", "ids": "|".join(besoin[i:i + 40]), "props": "labels", "languages": "fr|en|mul"}), en_tete=en_tete)["entities"].items():
+            lab = e.get("labels", {})
+            noms[k] = next((lab[x]["value"] for x in ("fr", "mul", "en") if x in lab), k)
+        time.sleep(1)
+    with open(f"{SORTIE}/questions_verifiees.csv", "w", newline="", encoding="utf8") as f:
+        w = csv.writer(f)
+        w.writerow([*lignes[0].keys(), "valeurs"])
+        for l, vals in res:
+            w.writerow([*l.values(), " ; ".join(noms.get(v, v) for v in vals)])
+    j["questions"], j["articles_absents"] = len(lignes), [a for a, (_, q) in redir.items() if not q]
 
 
 if __name__ == "__main__":
