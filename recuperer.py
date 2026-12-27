@@ -273,15 +273,8 @@ def silhouettes(j):
 
 @source
 def satellites(j):
-    """Orbites du jour (CelesTrak) et catalogue général des objets spatiaux (Jonathan McDowell, GCAT, CC-BY 4.0)."""
+    """Catalogue général des objets spatiaux (Jonathan McDowell, GCAT, CC BY 4.0). CelesTrak n'écrit aucun droit de rediffusion : on ne le garde pas."""
     for nom, u in {
-        "satellites_actifs.csv": "https://celestrak.org/NORAD/elements/gp.php?GROUP=active&FORMAT=csv",
-        "satellites_catalogue.csv": "https://celestrak.org/pub/satcat.csv",
-        "satellites_debris_fengyun.csv": "https://celestrak.org/NORAD/elements/gp.php?GROUP=fengyun-1c-debris&FORMAT=csv",
-        "satellites_debris_cosmos1408.csv": "https://celestrak.org/NORAD/elements/gp.php?GROUP=cosmos-1408-debris&FORMAT=csv",
-        "satellites_debris_cosmos2251.csv": "https://celestrak.org/NORAD/elements/gp.php?GROUP=cosmos-2251-debris&FORMAT=csv",
-        "satellites_debris_iridium33.csv": "https://celestrak.org/NORAD/elements/gp.php?GROUP=iridium-33-debris&FORMAT=csv",
-        "satellites_stations.csv": "https://celestrak.org/NORAD/elements/gp.php?GROUP=stations&FORMAT=csv",
         "gcat_satcat.tsv": "https://planet4589.org/space/gcat/tsv/cat/satcat.tsv",
         "gcat_psatcat.tsv": "https://planet4589.org/space/gcat/tsv/cat/psatcat.tsv",
         "gcat_currentcat.tsv": "https://planet4589.org/space/gcat/tsv/derived/currentcat.tsv",
