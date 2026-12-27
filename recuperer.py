@@ -901,6 +901,31 @@ def noms_etats(j):
     j["trouvés en français"] = sum(1 for l in lignes if l[3])
 
 
+@source
+def villes_anciennes(j):
+    """La population des villes depuis 3700 av. J.-C. (Reba, Reitsma et Seto). Les fichiers des auteurs sont sur Figshare, la fiche de la NASA donne les conditions."""
+    fiche = lire_json("https://cmr.earthdata.nasa.gov/search/concepts/C1527281913-SEDAC.umm_json")
+    j["conditions"] = {k: fiche.get(k) for k in ("UseConstraints", "AccessConstraints", "ShortName", "Version", "DOI")}
+    j["adresses"] = [u.get("URL") for u in fiche.get("RelatedUrls", [])][:30]
+    texte = json.dumps(fiche.get("UseConstraints") or "")
+    verifier_licence("villes_anciennes", "CC BY 4.0" if re.search(r"licenses/by/4\.0|Attribution 4\.0", texte) else texte[:200], j)
+    for a in (2059494, 2059497, 2059500):
+        for x in lire_json(f"https://api.figshare.com/v2/articles/{a}")["files"]:
+            garder("villes_" + x["name"], lire(x["download_url"]), j)
+
+
+@source
+def population_ancienne(j):
+    """Combien de personnes par endroit depuis 10 000 av. J.-C. (HYDE 3.2.1, Klein Goldewijk) : on lit la licence, puis la liste des fichiers."""
+    for nom, base, doi in (("hyde", "https://phys-techsciences.datastations.nl", "doi:10.17026/DANS-25G-GEZ3"), ("anthromes", "https://dataverse.harvard.edu", "doi:10.7910/DVN/G0QDNQ"), ("villes_europe", "https://ssh.datastations.nl", "doi:10.17026/DANS-XZY-U62Q")):
+        try:
+            v = lire_json(f"{base}/api/datasets/:persistentId/?persistentId={doi}")["data"]["latestVersion"]
+            lic = v.get("license") or v.get("termsOfUse") or ""
+            j[nom] = {"licence": lic, "conditions": str(v.get("termsOfUse"))[:300], "demande": v.get("fileAccessRequest"), "fichiers": [(f.get("directoryLabel", ""), f["dataFile"]["filename"], f["dataFile"].get("filesize"), f["dataFile"]["id"], f.get("restricted")) for f in v["files"]][:400]}
+        except Exception as e:
+            j[nom] = str(e)[:300]
+
+
 if __name__ == "__main__":
     for nom in sys.argv[1:] or list(sources):
         t, j = time.time(), {}
