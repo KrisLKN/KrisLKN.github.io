@@ -1,0 +1,11 @@
+duckdb
+pyarrow
+numpy
+scipy
+shapely
+pillow
+openpyxl
+netCDF4
+rasterio
+pygplates
+plate-model-manager

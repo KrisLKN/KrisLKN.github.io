@@ -1,0 +1,105 @@
+id,article,motif
+terre,Âge de la Terre,"4,54|4,5[0-9]? milliards"
+lune,Hypothèse de l'impact géant,"4,[45]\d?\d? milliards|Théia"
+zircon,Jack Hills,"4[,.]\d+|milliards"
+stromatolites,Stromatolithe,"3,[45]\d* milliards"
+oxygene,Grande Oxydation,"2[,.][345]|2 ?[345]\d\d|oxygène"
+boule-de-neige,Glaciation Varanger,7[12]\d|635
+ediacara,Faune de l'Édiacarien,5[4-8]\d
+cambrien,Explosion cambrienne,5[34]\d|541|embranchements
+plantes,Histoire évolutive des végétaux,4[5-7]\d
+tiktaalik,Tiktaalik,375
+charbon,Carbonifère,charbon|houille
+pangee,Pangée,supercontinent|rassembl
+permien,Extinction Permien-Trias,25[12]|9[05] ?%|95
+eoraptor,Eoraptor,23\d|Ischigualasto
+atlantique,Océan Atlantique,Pangée|Jurassique|1[5-9]0 millions|200 millions
+morrison,Formation de Morrison,Jurassique|Diplodocus
+fleurs,Angiospermes,Crétacé
+trex,Tyrannosaurus,6[68]
+chicxulub,Cratère de Chicxulub,180|10 (?:km|kilom)
+extinction-cretace,Extinction Crétacé-Paléogène,trois quarts|75 ?%|oiseaux
+toumai,Toumaï,7 millions|7 Ma
+lucy,Lucy (australopithèque),"3,18|3,2"
+lomekwi,Lomekwi 3,"3,3"
+dmanisi,Dmanissi,"1,[78]\d* (?:million|Ma)"
+irhoud,Djebel Irhoud,3[01][05] ?000
+dispersion,Origine africaine de l'Homme moderne,Australie|70 ?000|60 ?000
+sulawesi,Art préhistorique,Sulawesi|Célèbes|Indonésie
+chauvet,Grotte Chauvet,"3[0-7][ , ]?\d{3}|36 ?000"
+lascaux,Grotte de Lascaux,1[7-9] ?000|2[01] ?000
+glaciaire,Dernier maximum glaciaire,1[1-3]\d (?:m|mètres)|1[1-3]\d
+amerique,Premier peuplement de l'Amérique,Béringie|Béring
+population-10000,Population mondiale,-?10 ?000|millions
+gobekli,Göbekli Tepe,"9[ ]?[0-6]00|X.{0,3} millénaire|piliers"
+croissant-fertile,Croissant fertile,blé|orge|domestication
+foyers-agricoles,Révolution néolithique,Chine|Nouvelle-Guinée|foyers
+catalhoyuk,Çatal Höyük,toit
+doggerland,Doggerland,6[ ]?[0-9]00|submerg|Grande-Bretagne
+sahara-vert,Sahara,humide|savane|lacs|vert
+uruk,Uruk,écriture|tablettes
+kheops,Pyramide de Khéops,14[67]
+indus,Civilisation de la vallée de l'Indus,2600|égout|évacuation
+os-oraculaires,Os oraculaire,Shang|Anyang
+olmeques,Têtes colossales olmèques,San Lorenzo|basalte
+alphabet,Alphabet phénicien,22|vingt-deux
+fer,Empire néo-assyrien,612|Babylon|Mèdes
+perse,Empire achéménide,Indus|Égypte
+athenes,Démocratie athénienne,femmes|esclaves|métèques
+alexandre,Alexandre le Grand,334|326|Indus
+qin,Qin Shi Huang,221
+soie,Route de la soie,Méditerranée|Antioche
+rome-117,Empire romain,117|Trajan
+maya,Civilisation maya,astronom|Vénus|calendrier
+rome-476,Romulus Augustule,476|Odoacre
+islam,Expansion de l'islam,711|732|Espagne|ibérique
+zero,Brahmagupta,zéro
+bagdad,Bagdad,762
+polynesie,Peuplement de l'Océanie,Hawa|Pâques|Nouvelle-Zélande
+terre-neuve,L'Anse aux Meadows,1021
+angkor,Angkor Vat,Suryavarman
+mongols,Empire mongol,vaste|contigu|seul tenant
+mansa-moussa,Mansa Moussa,1324|or\b
+peste,Peste noire,30 (?:à|et) 50|tiers|moitié
+zheng-he,Zheng He,1405|Afrique|sept
+inca,Qhapaq Ñan,30 ?000|22 ?\d00|40 ?000
+gutenberg,Johannes Gutenberg,145\d|caractères mobiles
+colomb,Christophe Colomb,12 octobre
+magellan,Expédition de Magellan,cinq|Victoria|1522
+conquetes,Conquête de l'Empire aztèque,1521|variole
+traite,Commerce triangulaire,"1[1-3](?:,\d)? ?millions|12,5"
+galilee,Galilée (savant),1609|1610|Jupiter
+newton,Philosophiæ naturalis principia mathematica,1687
+compagnies,Compagnie néerlandaise des Indes orientales,1602
+watt,James Watt,1769
+declarations,Déclaration des droits de l'homme et du citoyen de 1789,1789|égaux
+haiti,Révolution haïtienne,1804|1791
+rail,Premier chemin de fer transcontinental,1869
+berlin-1885,Partage de l'Afrique,Éthiopie|Liberia|Libéria
+vote-femmes,Droit de vote des femmes,1893
+inventions,Frères Wright,1903
+emigration,Ellis Island,12 millions|douze millions
+sarajevo,Attentat de Sarajevo,28 juin
+verdun,Bataille de Verdun,30\d ?000|306 ?000|300 ?000
+revolution-russe,Révolution russe,1917|1922
+grippe,Grippe de 1918,50 millions|20 à|100 millions
+crise-1929,Grande Dépression,1929|chômage
+guerre-39-45,Seconde Guerre mondiale,60 millions|1939
+shoah,Shoah,six millions|6 millions
+fin-1945,Bombardements atomiques d'Hiroshima et de Nagasaki,6 (?:et 9 )?août
+onu,Déclaration universelle des droits de l'homme,10 décembre 1948
+inde,Partition des Indes,1947
+chine-1949,République populaire de Chine,1949
+afrique-1960,Décolonisation de l'Afrique,1960
+mur-berlin,Mur de Berlin,13 août 1961|12 au 13
+lune-1969,Apollo 11,Aldrin
+arpanet,ARPANET,1969|quatre
+chute-mur,Chute du mur de Berlin,9 novembre
+fin-urss,Dislocation de l'URSS,2[56] décembre 1991|26 décembre
+web,World Wide Web,30 avril 1993|domaine public
+villes-2007,Population urbaine,200[678]|moitié|50 ?%
+climat-2024,Records de température,"1,5|2024"
+covid,Pandémie de Covid-19,11 mars 2020
+huit-milliards,Population mondiale,8 milliards|huit milliards
+satellites-2026,,
+aucun,,

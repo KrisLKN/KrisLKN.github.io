@@ -1,0 +1,9 @@
+node_modules/
+dist/
+planche/
+donnees/recu/
+donnees/brut/
+donnees/sortie/
+prive/
+.env
+__pycache__/

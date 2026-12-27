@@ -1,0 +1,283 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "Un chapitre de la fresque",
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "id",
+  "titre",
+  "periode",
+  "matiere",
+  "plans"
+ ],
+ "properties": {
+  "id": {
+   "type": "string",
+   "pattern": "^(0[1-9]|1[0-3])$"
+  },
+  "titre": {
+   "$ref": "#/$defs/deux_langues"
+  },
+  "periode": {
+   "type": "array",
+   "items": {
+    "type": "integer"
+   },
+   "minItems": 2,
+   "maxItems": 2,
+   "description": "Année de début et année de fin. Négatif avant notre ère, pas d'année zéro."
+  },
+  "matiere": {
+   "enum": [
+    "magma",
+    "ardoise",
+    "jungle",
+    "ocre",
+    "argile",
+    "tablette",
+    "mosaique",
+    "enluminure",
+    "gravure",
+    "lithographie",
+    "pellicule",
+    "quadrichromie",
+    "nuit"
+   ]
+  },
+  "plans": {
+   "type": "array",
+   "minItems": 4,
+   "maxItems": 10,
+   "items": {
+    "$ref": "#/$defs/plan"
+   }
+  }
+ },
+ "$defs": {
+  "deux_langues": {
+   "type": "object",
+   "required": [
+    "fr",
+    "en"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "fr": {
+     "type": "string",
+     "maxLength": 90
+    },
+    "en": {
+     "type": "string",
+     "maxLength": 90
+    }
+   }
+  },
+  "oeil": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "lat",
+    "lon",
+    "altitude"
+   ],
+   "properties": {
+    "lat": {
+     "type": "number",
+     "minimum": -90,
+     "maximum": 90
+    },
+    "lon": {
+     "type": "number",
+     "minimum": -180,
+     "maximum": 180
+    },
+    "altitude": {
+     "type": "number",
+     "minimum": 200,
+     "maximum": 400000,
+     "description": "Kilomètres au-dessus du sol"
+    },
+    "inclinaison": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 80,
+     "default": 0
+    },
+    "azimut": {
+     "type": "number",
+     "minimum": -180,
+     "maximum": 180,
+     "default": 0
+    }
+   }
+  },
+  "plan": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "id",
+    "duree",
+    "annee",
+    "mouvement",
+    "de",
+    "a",
+    "texte"
+   ],
+   "properties": {
+    "id": {
+     "type": "string",
+     "pattern": "^(0[1-9]|1[0-3])-(10|[1-9])$"
+    },
+    "duree": {
+     "type": "number",
+     "minimum": 3,
+     "maximum": 12
+    },
+    "annee": {
+     "type": "array",
+     "items": {
+      "type": "integer"
+     },
+     "minItems": 2,
+     "maxItems": 2
+    },
+    "mouvement": {
+     "enum": [
+      "orbite",
+      "plongee",
+      "survol",
+      "recul",
+      "arret",
+      "grue",
+      "traversee",
+      "envol",
+      "chute"
+     ]
+    },
+    "courbe": {
+     "enum": [
+      "douce",
+      "lente-fin",
+      "lente-debut",
+      "lineaire"
+     ],
+     "default": "douce"
+    },
+    "raccord": {
+     "enum": [
+      "suite",
+      "vol"
+     ],
+     "default": "suite",
+     "description": "vol : le moteur relie les deux plans en volant, 1,9 seconde. Il n'y a pas de coupe franche."
+    },
+    "de": {
+     "$ref": "#/$defs/oeil"
+    },
+    "a": {
+     "$ref": "#/$defs/oeil"
+    },
+    "texte": {
+     "$ref": "#/$defs/deux_langues"
+    },
+    "lieux": {
+     "type": "array",
+     "maxItems": 3,
+     "items": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "fr",
+       "en",
+       "lat",
+       "lon"
+      ],
+      "properties": {
+       "fr": {
+        "type": "string"
+       },
+       "en": {
+        "type": "string"
+       },
+       "lat": {
+        "type": "number"
+       },
+       "lon": {
+        "type": "number"
+       },
+       "ancien": {
+        "type": "array",
+        "items": {
+         "type": "number"
+        },
+        "minItems": 2,
+        "maxItems": 2,
+        "description": "Place du lieu à l'époque, [latitude, longitude], quand les continents n'étaient pas où ils sont."
+       }
+      }
+     }
+    },
+    "calques": {
+     "type": "array",
+     "items": {
+      "enum": [
+       "relief_ancien",
+       "fossiles",
+       "glaces",
+       "traces",
+       "population",
+       "cites",
+       "frontieres",
+       "evenements",
+       "personnes",
+       "oeuvres",
+       "langues",
+       "routes",
+       "satellites",
+       "lumieres"
+      ]
+     }
+    },
+    "route": {
+     "description": "Trajet dessiné, points [longitude, latitude]. Une liste de listes donne plusieurs branches qui partent ensemble.",
+     "type": "array",
+     "minItems": 2,
+     "items": {
+      "type": "array"
+     }
+    },
+    "objet": {
+     "type": "string",
+     "description": "Un modèle de apercu/objets.js. Il se pose au premier lieu, ou suit le trajet."
+    },
+    "compteur": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "valeur",
+      "unite"
+     ],
+     "properties": {
+      "valeur": {
+       "type": "number"
+      },
+      "unite": {
+       "$ref": "#/$defs/deux_langues"
+      }
+     }
+    },
+    "reperes": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "description": "Identifiants de donnees/reperes.csv qui justifient le texte"
+    },
+    "suivre": {
+     "type": "boolean",
+     "description": "La caméra suit la tête du trajet. Les lieux de « de » et « a » sont alors le début et la fin du trajet."
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,102 @@
+{
+ "id": "13",
+ "titre": {"fr": "Aujourd'hui", "en": "Today"},
+ "periode": [1991, 2026],
+ "matiere": "nuit",
+ "plans": [
+  {
+   "id": "13-1",
+   "duree": 7,
+   "annee": [1991, 1995],
+   "mouvement": "plongee",
+   "de": {"lat": 55, "lon": 60, "altitude": 9000, "inclinaison": 8, "azimut": 0},
+   "a": {"lat": 46.2, "lon": 6, "altitude": 700, "inclinaison": 60, "azimut": 0},
+   "texte": {"fr": "Au CERN, le Web devient libre et gratuit pour tous.", "en": "At CERN, the Web becomes free for all."},
+   "lieux": [
+    {"fr": "Genève", "en": "Geneva", "lat": 46.23, "lon": 6.05}
+   ],
+   "calques": ["lumieres"],
+   "reperes": ["web"]
+  },
+  {
+   "id": "13-2",
+   "duree": 9,
+   "annee": [1995, 2008],
+   "mouvement": "orbite",
+   "raccord": "vol",
+   "de": {"lat": 46.2, "lon": 6, "altitude": 9000, "inclinaison": 10, "azimut": 0},
+   "a": {"lat": 25, "lon": 110, "altitude": 12000, "inclinaison": 0, "azimut": 0},
+   "texte": {"fr": "Vers 2007, plus d'un humain sur deux vit en ville.", "en": "Around 2007, more than one human in two lives in a city."},
+   "calques": ["lumieres", "cites"],
+   "reperes": ["villes-2007"]
+  },
+  {
+   "id": "13-3",
+   "duree": 8,
+   "annee": [1991, 2024],
+   "mouvement": "arret",
+   "raccord": "vol",
+   "de": {"lat": 75, "lon": 0, "altitude": 9000, "inclinaison": 10, "azimut": 0},
+   "a": {"lat": 75, "lon": 6, "altitude": 9000, "inclinaison": 10, "azimut": 0},
+   "texte": {"fr": "2024 est la première année à dépasser 1,5 °C de réchauffement.", "en": "2024 is the first year to exceed 1.5 °C of warming."},
+   "calques": ["glaces"],
+   "compteur": {
+    "valeur": 1.5,
+    "unite": {"fr": "°C de réchauffement", "en": "°C of warming"}
+   },
+   "reperes": ["climat-2024"]
+  },
+  {
+   "id": "13-4",
+   "duree": 7,
+   "annee": [2020, 2021],
+   "mouvement": "orbite",
+   "de": {"lat": 75, "lon": 6, "altitude": 9000, "inclinaison": 10, "azimut": 0},
+   "a": {"lat": 30, "lon": 30, "altitude": 13000, "inclinaison": 0, "azimut": 0},
+   "texte": {"fr": "En 2020, un virus arrête une bonne partie du monde.", "en": "In 2020, a virus brings much of the world to a halt."},
+   "calques": ["lumieres"],
+   "reperes": ["covid"]
+  },
+  {
+   "id": "13-5",
+   "duree": 8,
+   "annee": [2022, 2022],
+   "mouvement": "orbite",
+   "de": {"lat": 30, "lon": 30, "altitude": 13000, "inclinaison": 0, "azimut": 0},
+   "a": {"lat": 20, "lon": 80, "altitude": 13000, "inclinaison": 0, "azimut": 0},
+   "texte": {"fr": "En novembre 2022, nous sommes huit milliards.", "en": "In November 2022, there are eight billion of us."},
+   "calques": ["population"],
+   "compteur": {
+    "valeur": 8,
+    "unite": {"fr": "milliards d'humains", "en": "billion humans"}
+   },
+   "reperes": ["huit-milliards"]
+  },
+  {
+   "id": "13-6",
+   "duree": 9,
+   "annee": [2026, 2026],
+   "mouvement": "envol",
+   "de": {"lat": 20, "lon": 80, "altitude": 13000, "inclinaison": 0, "azimut": 0},
+   "a": {"lat": 20, "lon": 120, "altitude": 60000, "inclinaison": 0, "azimut": 0},
+   "texte": {"fr": "Plus de 17 000 satellites actifs tournent au-dessus de nous.", "en": "More than 17,000 active satellites circle above us."},
+   "calques": ["satellites", "lumieres"],
+   "compteur": {
+    "valeur": 17000,
+    "unite": {"fr": "satellites actifs", "en": "active satellites"}
+   },
+   "reperes": ["satellites-2026"]
+  },
+  {
+   "id": "13-7",
+   "duree": 10,
+   "annee": [2026, 2026],
+   "mouvement": "plongee",
+   "de": {"lat": 20, "lon": 120, "altitude": 60000, "inclinaison": 0, "azimut": 0},
+   "a": {"lat": 47, "lon": 2.5, "altitude": 2500, "inclinaison": 40, "azimut": 0},
+   "texte": {"fr": "Tout cela tient sur une seule planète. Et chez toi, que s'est-il passé ?", "en": "All of this fits on a single planet. And where you live, what happened?"},
+   "calques": ["lumieres"],
+   "reperes": ["aucun"]
+  }
+ ]
+}

@@ -1,0 +1,141 @@
+{
+ "id": "09",
+ "titre": {"fr": "Les océans s'ouvrent", "en": "The oceans open"},
+ "periode": [1450, 1760],
+ "matiere": "gravure",
+ "plans": [
+  {
+   "id": "09-1",
+   "duree": 8,
+   "annee": [1450, 1500],
+   "mouvement": "survol",
+   "raccord": "vol",
+   "de": {"lat": -22.5, "lon": -68.8, "altitude": 1800, "inclinaison": 52, "azimut": 0},
+   "a": {"lat": -0.2, "lon": -78.5, "altitude": 1800, "inclinaison": 52, "azimut": 0},
+   "texte": {"fr": "Dans les Andes, l'Empire inca relie ses villes par environ 30 000 km de chemins.", "en": "In the Andes, the Inca Empire links its towns with some 30,000 km of roads."},
+   "lieux": [
+    {"fr": "Cuzco", "en": "Cusco", "lat": -13.52, "lon": -71.97},
+    {"fr": "Machu Picchu", "en": "Machu Picchu", "lat": -13.16, "lon": -72.54}
+   ],
+   "calques": ["frontieres", "routes"],
+   "route": [[-68.8, -22.5], [-69.6, -16.2], [-71.97, -13.52], [-75.2, -12.1], [-78.5, -7.2], [-78.5, -0.2]],
+   "reperes": ["inca"],
+   "suivre": true
+  },
+  {
+   "id": "09-2",
+   "duree": 7,
+   "annee": [1450, 1455],
+   "mouvement": "plongee",
+   "de": {"lat": 40, "lon": 20, "altitude": 8000, "inclinaison": 5, "azimut": 0},
+   "a": {"lat": 50, "lon": 8.3, "altitude": 700, "inclinaison": 60, "azimut": 0},
+   "texte": {"fr": "À Mayence, Gutenberg imprime avec des caractères mobiles.", "en": "In Mainz, Gutenberg prints with movable type."},
+   "lieux": [
+    {"fr": "Mayence", "en": "Mainz", "lat": 50, "lon": 8.27}
+   ],
+   "objet": "presse",
+   "reperes": ["gutenberg"],
+   "calques": ["frontieres"],
+   "raccord": "vol"
+  },
+  {
+   "id": "09-3",
+   "duree": 9,
+   "annee": [1492, 1492],
+   "mouvement": "survol",
+   "raccord": "vol",
+   "de": {"lat": 37.23, "lon": -6.89, "altitude": 2600, "inclinaison": 48, "azimut": 0},
+   "a": {"lat": 24.06, "lon": -74.5, "altitude": 2600, "inclinaison": 48, "azimut": 0},
+   "texte": {"fr": "Christophe Colomb atteint les Bahamas. Deux mondes se rencontrent.", "en": "Christopher Columbus reaches the Bahamas. Two worlds meet."},
+   "lieux": [
+    {"fr": "Palos", "en": "Palos", "lat": 37.23, "lon": -6.89},
+    {"fr": "Bahamas", "en": "Bahamas", "lat": 24.06, "lon": -74.5}
+   ],
+   "calques": ["frontieres", "routes"],
+   "route": [[-6.89, 37.23], [-15.4, 28.1], [-40, 27.5], [-60, 26.5], [-74.5, 24.06]],
+   "objet": "caravelle",
+   "reperes": ["colomb"],
+   "suivre": true
+  },
+  {
+   "id": "09-4",
+   "duree": 12,
+   "annee": [1519, 1522],
+   "mouvement": "survol",
+   "de": {"lat": 36.78, "lon": -6.35, "altitude": 13000, "inclinaison": 5, "azimut": 0},
+   "a": {"lat": 36.78, "lon": -6.35, "altitude": 13000, "inclinaison": 5, "azimut": 0},
+   "texte": {"fr": "Cinq navires partent vers l'ouest. Un seul revient, après le tour du monde.", "en": "Five ships sail west. Only one returns, having circled the globe."},
+   "calques": ["frontieres", "routes"],
+   "route": [[-6.35, 36.78], [-16, 28], [-35, -8], [-57, -35], [-70, -53], [-110, -35], [-150, -15], [144.8, 13.4], [124, 10.3], [127.4, 0.8], [80, -30], [20, -36], [-20, 10], [-6.35, 36.78]],
+   "objet": "caravelle",
+   "reperes": ["magellan"],
+   "suivre": true,
+   "raccord": "vol"
+  },
+  {
+   "id": "09-5",
+   "duree": 8,
+   "annee": [1519, 1535],
+   "mouvement": "traversee",
+   "raccord": "vol",
+   "de": {"lat": 19.4, "lon": -99.1, "altitude": 1500, "inclinaison": 50, "azimut": 0},
+   "a": {"lat": -13.5, "lon": -72, "altitude": 1500, "inclinaison": 50, "azimut": 0},
+   "texte": {"fr": "Les empires aztèque et inca tombent. Les maladies tuent plus que les armes.", "en": "The Aztec and Inca empires fall. Disease kills more than weapons."},
+   "lieux": [
+    {"fr": "Tenochtitlan", "en": "Tenochtitlan", "lat": 19.43, "lon": -99.13},
+    {"fr": "Cuzco", "en": "Cusco", "lat": -13.52, "lon": -71.97}
+   ],
+   "calques": ["frontieres"],
+   "reperes": ["conquetes"]
+  },
+  {
+   "id": "09-6",
+   "duree": 10,
+   "annee": [1501, 1760],
+   "mouvement": "arret",
+   "raccord": "vol",
+   "de": {"lat": 2, "lon": -20, "altitude": 8000, "inclinaison": 15, "azimut": 0},
+   "a": {"lat": 2, "lon": -24, "altitude": 8000, "inclinaison": 15, "azimut": 0},
+   "texte": {"fr": "De 1501 à 1866, 12,5 millions d'Africains sont embarqués de force.", "en": "From 1501 to 1866, 12.5 million Africans are forced onto ships."},
+   "lieux": [
+    {"fr": "Ouidah", "en": "Ouidah", "lat": 6.36, "lon": 2.08},
+    {"fr": "Luanda", "en": "Luanda", "lat": -8.84, "lon": 13.23},
+    {"fr": "Salvador", "en": "Salvador", "lat": -12.97, "lon": -38.5}
+   ],
+   "calques": ["frontieres", "routes"],
+   "route": [[2.08, 6.36], [-10, 0], [-38.5, -12.97]],
+   "compteur": {
+    "valeur": 12.5,
+    "unite": {"fr": "millions de personnes", "en": "million people"}
+   },
+   "reperes": ["traite"]
+  },
+  {
+   "id": "09-7",
+   "duree": 8,
+   "annee": [1609, 1687],
+   "mouvement": "plongee",
+   "raccord": "vol",
+   "de": {"lat": 45, "lon": 10, "altitude": 7000, "inclinaison": 8, "azimut": 0},
+   "a": {"lat": 43.8, "lon": 11.2, "altitude": 700, "inclinaison": 60, "azimut": 0},
+   "texte": {"fr": "Galilée tourne une lunette vers le ciel. Newton écrit la loi de la gravitation.", "en": "Galileo points a telescope at the sky. Newton writes the law of gravity."},
+   "lieux": [
+    {"fr": "Florence", "en": "Florence", "lat": 43.77, "lon": 11.25}
+   ],
+   "objet": "lunette",
+   "reperes": ["galilee", "newton"],
+   "calques": ["frontieres"]
+  },
+  {
+   "id": "09-8",
+   "duree": 8,
+   "annee": [1700, 1760],
+   "mouvement": "recul",
+   "de": {"lat": 43.8, "lon": 11.2, "altitude": 700, "inclinaison": 60, "azimut": 0},
+   "a": {"lat": 20, "lon": 20, "altitude": 14000, "inclinaison": 0, "azimut": 0},
+   "texte": {"fr": "Des compagnies et des royaumes d'Europe se partagent les routes du monde.", "en": "European companies and kingdoms divide up the world's routes."},
+   "calques": ["frontieres", "routes"],
+   "reperes": ["compagnies"]
+  }
+ ]
+}

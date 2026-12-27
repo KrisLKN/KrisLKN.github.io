@@ -1,0 +1,110 @@
+{
+ "id": "05",
+ "titre": {"fr": "Semer", "en": "Sowing"},
+ "periode": [-10000, -3300],
+ "matiere": "argile",
+ "plans": [
+  {
+   "id": "05-1",
+   "duree": 8,
+   "annee": [-10000, -9600],
+   "mouvement": "orbite",
+   "de": {"lat": 35, "lon": -105, "altitude": 14000, "inclinaison": 0, "azimut": 0},
+   "a": {"lat": 25, "lon": 10, "altitude": 13000, "inclinaison": 0, "azimut": 0},
+   "texte": {"fr": "Le climat se réchauffe. La Terre compte quelques millions d'humains.", "en": "The climate warms. The Earth holds a few million humans."},
+   "calques": ["population"],
+   "compteur": {
+    "valeur": 4,
+    "unite": {"fr": "millions d'humains, entre 1 et 10 selon les auteurs", "en": "million humans, between 1 and 10 depending on authors"}
+   },
+   "reperes": ["population-10000"]
+  },
+  {
+   "id": "05-2",
+   "duree": 8,
+   "annee": [-9500, -9000],
+   "mouvement": "plongee",
+   "de": {"lat": 25, "lon": 10, "altitude": 13000, "inclinaison": 0, "azimut": 0},
+   "a": {"lat": 37.2, "lon": 38.9, "altitude": 900, "inclinaison": 58, "azimut": 0},
+   "texte": {"fr": "À Göbekli Tepe, des chasseurs dressent de grands piliers sculptés.", "en": "At Göbekli Tepe, hunters raise great carved pillars."},
+   "lieux": [
+    {"fr": "Göbekli Tepe", "en": "Göbekli Tepe", "lat": 37.22, "lon": 38.92}
+   ],
+   "objet": "pilier-en-t",
+   "reperes": ["gobekli"]
+  },
+  {
+   "id": "05-3",
+   "duree": 8,
+   "annee": [-9000, -7500],
+   "mouvement": "survol",
+   "de": {"lat": 37.2, "lon": 38.9, "altitude": 900, "inclinaison": 58, "azimut": 0},
+   "a": {"lat": 33, "lon": 44, "altitude": 1800, "inclinaison": 50, "azimut": 0},
+   "texte": {"fr": "Blé, orge, moutons : on sème et on élève dans le Croissant fertile.", "en": "Wheat, barley, sheep: people sow and herd in the Fertile Crescent."},
+   "lieux": [
+    {"fr": "Croissant fertile", "en": "Fertile Crescent", "lat": 34.5, "lon": 41}
+   ],
+   "calques": ["population"],
+   "objet": "epi",
+   "reperes": ["croissant-fertile"]
+  },
+  {
+   "id": "05-4",
+   "duree": 10,
+   "annee": [-8000, -4000],
+   "mouvement": "orbite",
+   "raccord": "vol",
+   "de": {"lat": 33, "lon": 44, "altitude": 12000, "inclinaison": 5, "azimut": 0},
+   "a": {"lat": 5, "lon": 150, "altitude": 12500, "inclinaison": 0, "azimut": 0},
+   "texte": {"fr": "L'agriculture naît aussi en Chine, au Mexique, dans les Andes, en Nouvelle-Guinée.", "en": "Farming also begins in China, Mexico, the Andes and New Guinea."},
+   "lieux": [
+    {"fr": "Riz et millet", "en": "Rice and millet", "lat": 33, "lon": 113},
+    {"fr": "Taro", "en": "Taro", "lat": -5.8, "lon": 144.3}
+   ],
+   "calques": ["population"],
+   "reperes": ["foyers-agricoles"]
+  },
+  {
+   "id": "05-5",
+   "duree": 8,
+   "annee": [-7100, -5950],
+   "mouvement": "plongee",
+   "de": {"lat": 5, "lon": 150, "altitude": 12500, "inclinaison": 0, "azimut": 0},
+   "a": {"lat": 37.67, "lon": 32.83, "altitude": 800, "inclinaison": 60, "azimut": 0},
+   "texte": {"fr": "À Çatalhöyük, les maisons se touchent : on entre par le toit.", "en": "At Çatalhöyük, houses touch each other: people enter through the roof."},
+   "lieux": [
+    {"fr": "Çatalhöyük", "en": "Çatalhöyük", "lat": 37.67, "lon": 32.83}
+   ],
+   "objet": "maisons-collees",
+   "reperes": ["catalhoyuk"]
+  },
+  {
+   "id": "05-6",
+   "duree": 8,
+   "annee": [-6500, -6000],
+   "mouvement": "traversee",
+   "de": {"lat": 37.67, "lon": 32.83, "altitude": 800, "inclinaison": 60, "azimut": 0},
+   "a": {"lat": 54.5, "lon": 2.5, "altitude": 1600, "inclinaison": 45, "azimut": 0},
+   "texte": {"fr": "La mer monte. La Grande-Bretagne devient une île.", "en": "The sea rises. Great Britain becomes an island."},
+   "lieux": [
+    {"fr": "Doggerland", "en": "Doggerland", "lat": 55, "lon": 3}
+   ],
+   "calques": ["glaces"],
+   "reperes": ["doggerland"]
+  },
+  {
+   "id": "05-7",
+   "duree": 8,
+   "annee": [-5000, -3500],
+   "mouvement": "survol",
+   "raccord": "vol",
+   "de": {"lat": 24, "lon": -2, "altitude": 2600, "inclinaison": 45, "azimut": 0},
+   "a": {"lat": 22, "lon": 24, "altitude": 2600, "inclinaison": 45, "azimut": 0},
+   "texte": {"fr": "Le Sahara est encore vert. Il sèche peu à peu.", "en": "The Sahara is still green. It slowly dries out."},
+   "lieux": [
+    {"fr": "Sahara", "en": "Sahara", "lat": 23, "lon": 10}
+   ],
+   "reperes": ["sahara-vert"]
+  }
+ ]
+}

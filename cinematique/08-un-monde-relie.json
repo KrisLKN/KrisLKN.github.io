@@ -1,0 +1,179 @@
+{
+ "id": "08",
+ "titre": {"fr": "Un monde relié", "en": "A connected world"},
+ "periode": [500, 1450],
+ "matiere": "enluminure",
+ "plans": [
+  {
+   "id": "08-1",
+   "duree": 9,
+   "annee": [622, 732],
+   "mouvement": "orbite",
+   "de": {"lat": 24, "lon": 40, "altitude": 6500, "inclinaison": 15, "azimut": 0},
+   "a": {"lat": 30, "lon": 20, "altitude": 7500, "inclinaison": 15, "azimut": 0},
+   "texte": {"fr": "En un siècle, l'islam s'étend de l'Arabie à l'Espagne.", "en": "Within a century, Islam spreads from Arabia to Spain."},
+   "lieux": [
+    {"fr": "Médine", "en": "Medina", "lat": 24.47, "lon": 39.61},
+    {"fr": "Cordoue", "en": "Córdoba", "lat": 37.88, "lon": -4.78}
+   ],
+   "calques": ["frontieres"],
+   "reperes": ["islam"]
+  },
+  {
+   "id": "08-2",
+   "duree": 8,
+   "annee": [628, 628],
+   "mouvement": "plongee",
+   "raccord": "vol",
+   "de": {"lat": 25, "lon": 72, "altitude": 8000, "inclinaison": 5, "azimut": 0},
+   "a": {"lat": 25, "lon": 72.3, "altitude": 900, "inclinaison": 58, "azimut": 0},
+   "texte": {"fr": "En Inde, Brahmagupta donne au zéro ses règles de calcul.", "en": "In India, Brahmagupta sets out the rules for calculating with zero."},
+   "lieux": [
+    {"fr": "Bhinmal", "en": "Bhinmal", "lat": 25, "lon": 72.26}
+   ],
+   "calques": ["frontieres"],
+   "reperes": ["zero"]
+  },
+  {
+   "id": "08-3",
+   "duree": 9,
+   "annee": [762, 850],
+   "mouvement": "traversee",
+   "raccord": "vol",
+   "de": {"lat": 33.3, "lon": 44.4, "altitude": 1500, "inclinaison": 50, "azimut": 0},
+   "a": {"lat": 34.3, "lon": 109, "altitude": 1500, "inclinaison": 50, "azimut": 0},
+   "texte": {"fr": "Bagdad et Chang'an sont parmi les plus grandes villes du monde.", "en": "Baghdad and Chang'an are among the largest cities in the world."},
+   "lieux": [
+    {"fr": "Bagdad", "en": "Baghdad", "lat": 33.31, "lon": 44.37},
+    {"fr": "Chang'an", "en": "Chang'an", "lat": 34.27, "lon": 108.95}
+   ],
+   "calques": ["frontieres", "cites"],
+   "reperes": ["bagdad"]
+  },
+  {
+   "id": "08-4",
+   "duree": 9,
+   "annee": [985, 1021],
+   "mouvement": "survol",
+   "raccord": "vol",
+   "de": {"lat": 60.4, "lon": 5.3, "altitude": 3000, "inclinaison": 45, "azimut": 0},
+   "a": {"lat": 51.6, "lon": -55.53, "altitude": 2200, "inclinaison": 50, "azimut": 0},
+   "texte": {"fr": "Des Scandinaves vivent à Terre-Neuve. On y a daté du bois coupé en 1021.", "en": "Norse people live in Newfoundland. Wood cut there dates to 1021."},
+   "lieux": [
+    {"fr": "Islande", "en": "Iceland", "lat": 64.9, "lon": -18.5},
+    {"fr": "L'Anse aux Meadows", "en": "L'Anse aux Meadows", "lat": 51.6, "lon": -55.53}
+   ],
+   "calques": ["frontieres", "routes"],
+   "route": [[5.3, 60.4], [-7, 62], [-21.9, 64.1], [-45.4, 60.9], [-55.53, 51.6]],
+   "objet": "drakkar",
+   "reperes": ["terre-neuve"],
+   "suivre": true
+  },
+  {
+   "id": "08-5",
+   "duree": 10,
+   "annee": [1000, 1300],
+   "mouvement": "orbite",
+   "raccord": "vol",
+   "de": {"lat": -8, "lon": -150, "altitude": 10500, "inclinaison": 0, "azimut": 0},
+   "a": {"lat": -14, "lon": -158, "altitude": 10500, "inclinaison": 0, "azimut": 0},
+   "texte": {"fr": "Des Polynésiens gagnent Hawaï, l'île de Pâques, puis la Nouvelle-Zélande.", "en": "Polynesians reach Hawaii, Easter Island, then New Zealand."},
+   "lieux": [
+    {"fr": "Hawaï", "en": "Hawaii", "lat": 20.8, "lon": -156.3},
+    {"fr": "Île de Pâques", "en": "Easter Island", "lat": -27.12, "lon": -109.35},
+    {"fr": "Nouvelle-Zélande", "en": "New Zealand", "lat": -38.7, "lon": 176}
+   ],
+   "calques": ["frontieres", "routes"],
+   "route": [
+    [[-149.4, -17.6], [-153, 2], [-155.5, 19.6]],
+    [[-149.4, -17.6], [-134.9, -23.1], [-109.35, -27.12]],
+    [[-149.4, -17.6], [-159.8, -21.2], [-176, -31], [176, -38.7]]
+   ],
+   "objet": "pirogue-double",
+   "reperes": ["polynesie"]
+  },
+  {
+   "id": "08-6",
+   "duree": 7,
+   "annee": [1113, 1150],
+   "mouvement": "plongee",
+   "raccord": "vol",
+   "de": {"lat": 14, "lon": 104, "altitude": 8000, "inclinaison": 5, "azimut": 0},
+   "a": {"lat": 13.41, "lon": 103.87, "altitude": 700, "inclinaison": 62, "azimut": 0},
+   "texte": {"fr": "Au Cambodge, on bâtit Angkor Vat.", "en": "In Cambodia, Angkor Wat is built."},
+   "lieux": [
+    {"fr": "Angkor", "en": "Angkor", "lat": 13.41, "lon": 103.87}
+   ],
+   "calques": ["cites", "frontieres"],
+   "objet": "temple-khmer",
+   "reperes": ["angkor"]
+  },
+  {
+   "id": "08-7",
+   "duree": 9,
+   "annee": [1206, 1279],
+   "mouvement": "recul",
+   "raccord": "vol",
+   "de": {"lat": 47, "lon": 103, "altitude": 2500, "inclinaison": 45, "azimut": 0},
+   "a": {"lat": 45, "lon": 85, "altitude": 9000, "inclinaison": 8, "azimut": 0},
+   "texte": {"fr": "Gengis Khan et ses héritiers bâtissent le plus vaste empire d'un seul tenant.", "en": "Genghis Khan and his heirs build the largest contiguous empire."},
+   "lieux": [
+    {"fr": "Karakorum", "en": "Karakorum", "lat": 47.2, "lon": 102.84}
+   ],
+   "calques": ["frontieres"],
+   "reperes": ["mongols"]
+  },
+  {
+   "id": "08-8",
+   "duree": 10,
+   "annee": [1324, 1325],
+   "mouvement": "survol",
+   "raccord": "vol",
+   "de": {"lat": 11.4, "lon": -8.4, "altitude": 2600, "inclinaison": 48, "azimut": 0},
+   "a": {"lat": 21.42, "lon": 39.83, "altitude": 2600, "inclinaison": 48, "azimut": 0},
+   "texte": {"fr": "Mansa Moussa, roi du Mali, va à La Mecque avec une immense réserve d'or.", "en": "Mansa Musa, king of Mali, travels to Mecca with a vast store of gold."},
+   "lieux": [
+    {"fr": "Tombouctou", "en": "Timbuktu", "lat": 16.77, "lon": -3},
+    {"fr": "Le Caire", "en": "Cairo", "lat": 30.04, "lon": 31.24},
+    {"fr": "La Mecque", "en": "Mecca", "lat": 21.42, "lon": 39.83}
+   ],
+   "calques": ["frontieres", "routes"],
+   "route": [[-8.4, 11.4], [-3, 16.77], [3, 27], [15, 30], [31.24, 30.04], [39.83, 21.42]],
+   "objet": "caravane",
+   "reperes": ["mansa-moussa"],
+   "suivre": true
+  },
+  {
+   "id": "08-9",
+   "duree": 8,
+   "annee": [1347, 1351],
+   "mouvement": "arret",
+   "raccord": "vol",
+   "de": {"lat": 47, "lon": 12, "altitude": 4500, "inclinaison": 25, "azimut": 0},
+   "a": {"lat": 48, "lon": 12, "altitude": 4500, "inclinaison": 25, "azimut": 0},
+   "texte": {"fr": "La peste noire tue entre 30 et 60 % des Européens en cinq ou six ans.", "en": "The Black Death kills 30 to 60% of Europeans within five or six years."},
+   "calques": ["frontieres", "cites"],
+   "reperes": ["peste"]
+  },
+  {
+   "id": "08-10",
+   "duree": 10,
+   "annee": [1405, 1433],
+   "mouvement": "survol",
+   "raccord": "vol",
+   "de": {"lat": 32.06, "lon": 118.8, "altitude": 4200, "inclinaison": 38, "azimut": 0},
+   "a": {"lat": -3.22, "lon": 40.12, "altitude": 4200, "inclinaison": 38, "azimut": 0},
+   "texte": {"fr": "La flotte chinoise de Zheng He atteint l'Afrique de l'Est.", "en": "Zheng He's Chinese fleet reaches East Africa."},
+   "lieux": [
+    {"fr": "Nankin", "en": "Nanjing", "lat": 32.06, "lon": 118.8},
+    {"fr": "Calicut", "en": "Calicut", "lat": 11.25, "lon": 75.77},
+    {"fr": "Malindi", "en": "Malindi", "lat": -3.22, "lon": 40.12}
+   ],
+   "calques": ["frontieres", "routes"],
+   "route": [[118.8, 32.06], [119.5, 25.5], [109.2, 13.8], [102.2, 2.2], [80, 6], [75.77, 11.25], [56.45, 27.1], [45, 12.8], [40.12, -3.22]],
+   "objet": "jonque",
+   "reperes": ["zheng-he"],
+   "suivre": true
+  }
+ ]
+}

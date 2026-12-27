@@ -1,0 +1,98 @@
+{
+ "id": "02",
+ "titre": {"fr": "La vie sort de l'eau", "en": "Life leaves the water"},
+ "periode": [-540000000, -252000000],
+ "matiere": "ardoise",
+ "plans": [
+  {
+   "id": "02-1",
+   "duree": 9,
+   "annee": [-540000000, -500000000],
+   "mouvement": "orbite",
+   "de": {"lat": 5, "lon": 170, "altitude": 15000, "inclinaison": 0, "azimut": 0},
+   "a": {"lat": 5, "lon": -85, "altitude": 13000, "inclinaison": 0, "azimut": 0},
+   "texte": {"fr": "En une vingtaine de millions d'années, les grands groupes d'animaux apparaissent.", "en": "Within about twenty million years, the main groups of animals appear."},
+   "lieux": [
+    {
+     "fr": "Schistes de Burgess",
+     "en": "Burgess Shale",
+     "lat": 51.4,
+     "lon": -116.5,
+     "ancien": [1.1, -78.3]
+    }
+   ],
+   "calques": ["relief_ancien", "fossiles"],
+   "reperes": ["cambrien"]
+  },
+  {
+   "id": "02-2",
+   "duree": 8,
+   "annee": [-485000000, -460000000],
+   "mouvement": "plongee",
+   "de": {"lat": 5, "lon": -85, "altitude": 13000, "inclinaison": 0, "azimut": 0},
+   "a": {"lat": -42, "lon": -132, "altitude": 2500, "inclinaison": 45, "azimut": 0},
+   "texte": {"fr": "Les premières plantes gagnent la terre ferme.", "en": "The first plants reach dry land."},
+   "calques": ["relief_ancien"],
+   "objet": "mousse",
+   "reperes": ["plantes"]
+  },
+  {
+   "id": "02-3",
+   "duree": 8,
+   "annee": [-385000000, -375000000],
+   "mouvement": "traversee",
+   "de": {"lat": -42, "lon": -132, "altitude": 2500, "inclinaison": 45, "azimut": 0},
+   "a": {"lat": -0.6, "lon": -17.4, "altitude": 1500, "inclinaison": 50, "azimut": 0},
+   "texte": {"fr": "Des poissons aux nageoires solides ouvrent la voie aux animaux à quatre pattes.", "en": "Fish with sturdy fins pave the way for four-legged animals."},
+   "lieux": [
+    {
+     "fr": "Tiktaalik",
+     "en": "Tiktaalik",
+     "lat": 77.2,
+     "lon": -86.2,
+     "ancien": [-0.6, -17.4]
+    }
+   ],
+   "calques": ["relief_ancien", "fossiles"],
+   "objet": "tiktaalik",
+   "reperes": ["tiktaalik"]
+  },
+  {
+   "id": "02-4",
+   "duree": 8,
+   "annee": [-340000000, -300000000],
+   "mouvement": "survol",
+   "raccord": "vol",
+   "de": {"lat": -12.5, "lon": -21.9, "altitude": 1900, "inclinaison": 52, "azimut": 0},
+   "a": {"lat": -1.7, "lon": 12.8, "altitude": 1800, "inclinaison": 55, "azimut": 0},
+   "texte": {"fr": "D'immenses forêts s'enfouissent. Elles deviendront du charbon.", "en": "Vast forests get buried. They will become coal."},
+   "calques": ["relief_ancien"],
+   "reperes": ["charbon"]
+  },
+  {
+   "id": "02-5",
+   "duree": 9,
+   "annee": [-300000000, -270000000],
+   "mouvement": "recul",
+   "de": {"lat": -1.7, "lon": 12.8, "altitude": 1800, "inclinaison": 55, "azimut": 0},
+   "a": {"lat": 0, "lon": 10, "altitude": 15000, "inclinaison": 0, "azimut": 0},
+   "texte": {"fr": "Les continents se rejoignent en un seul : la Pangée.", "en": "The continents join into one: Pangaea."},
+   "lieux": [
+    {"fr": "Pangée", "en": "Pangaea", "lat": 5, "lon": 15}
+   ],
+   "calques": ["relief_ancien"],
+   "reperes": ["pangee"]
+  },
+  {
+   "id": "02-6",
+   "duree": 7,
+   "annee": [-256000000, -252000000],
+   "mouvement": "arret",
+   "de": {"lat": 0, "lon": 10, "altitude": 15000, "inclinaison": 0, "azimut": 0},
+   "a": {"lat": 0, "lon": 14, "altitude": 15000, "inclinaison": 0, "azimut": 0},
+   "texte": {"fr": "La plus grande extinction connue vide les mers et les terres.", "en": "The greatest known extinction empties seas and lands."},
+   "calques": ["relief_ancien", "fossiles"],
+   "reperes": ["permien"]
+  }
+ ]
+}

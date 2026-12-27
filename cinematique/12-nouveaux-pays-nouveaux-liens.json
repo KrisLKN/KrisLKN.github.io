@@ -1,0 +1,119 @@
+{
+ "id": "12",
+ "titre": {"fr": "Nouveaux pays, nouveaux liens", "en": "New nations, new links"},
+ "periode": [1945, 1991],
+ "matiere": "quadrichromie",
+ "plans": [
+  {
+   "id": "12-1",
+   "duree": 8,
+   "annee": [1945, 1948],
+   "mouvement": "plongee",
+   "de": {"lat": 25, "lon": 140, "altitude": 13000, "inclinaison": 0, "azimut": 0},
+   "a": {"lat": 40.8, "lon": -74, "altitude": 1200, "inclinaison": 52, "azimut": 0},
+   "texte": {"fr": "Les Nations unies naissent. En 1948, elles proclament les droits de l'homme.", "en": "The United Nations is born. In 1948 it proclaims human rights."},
+   "lieux": [
+    {"fr": "New York", "en": "New York", "lat": 40.75, "lon": -73.97}
+   ],
+   "calques": ["frontieres"],
+   "reperes": ["onu"]
+  },
+  {
+   "id": "12-2",
+   "duree": 8,
+   "annee": [1947, 1949],
+   "mouvement": "orbite",
+   "raccord": "vol",
+   "de": {"lat": 24, "lon": 70, "altitude": 7500, "inclinaison": 12, "azimut": 0},
+   "a": {"lat": 30, "lon": 100, "altitude": 7500, "inclinaison": 12, "azimut": 0},
+   "texte": {"fr": "L'Inde et le Pakistan deviennent indépendants. La Chine devient communiste.", "en": "India and Pakistan become independent. China becomes communist."},
+   "lieux": [
+    {"fr": "New Delhi", "en": "New Delhi", "lat": 28.61, "lon": 77.21},
+    {"fr": "Pékin", "en": "Beijing", "lat": 39.9, "lon": 116.4}
+   ],
+   "calques": ["frontieres"],
+   "reperes": ["inde", "chine-1949"]
+  },
+  {
+   "id": "12-3",
+   "duree": 9,
+   "annee": [1956, 1962],
+   "mouvement": "orbite",
+   "raccord": "vol",
+   "de": {"lat": 5, "lon": 12, "altitude": 8500, "inclinaison": 8, "azimut": 0},
+   "a": {"lat": 2, "lon": 24, "altitude": 8500, "inclinaison": 8, "azimut": 0},
+   "texte": {"fr": "En 1960, dix-sept pays d'Afrique deviennent indépendants.", "en": "In 1960, seventeen African countries become independent."},
+   "calques": ["frontieres"],
+   "compteur": {
+    "valeur": 17,
+    "unite": {"fr": "pays en 1960", "en": "countries in 1960"}
+   },
+   "reperes": ["afrique-1960"]
+  },
+  {
+   "id": "12-4",
+   "duree": 8,
+   "annee": [1961, 1962],
+   "mouvement": "plongee",
+   "raccord": "vol",
+   "de": {"lat": 45, "lon": 15, "altitude": 7000, "inclinaison": 10, "azimut": 0},
+   "a": {"lat": 52.5, "lon": 13.4, "altitude": 700, "inclinaison": 60, "azimut": 0},
+   "texte": {"fr": "Un mur coupe Berlin. Le monde se range en deux blocs.", "en": "A wall cuts Berlin. The world splits into two blocs."},
+   "lieux": [
+    {"fr": "Berlin", "en": "Berlin", "lat": 52.52, "lon": 13.4}
+   ],
+   "calques": ["frontieres"],
+   "reperes": ["mur-berlin"]
+  },
+  {
+   "id": "12-5",
+   "duree": 9,
+   "annee": [1969, 1969],
+   "mouvement": "envol",
+   "courbe": "lente-debut",
+   "raccord": "vol",
+   "de": {"lat": 28.6, "lon": -80.7, "altitude": 1500, "inclinaison": 30, "azimut": 0},
+   "a": {"lat": 10, "lon": -60, "altitude": 150000, "inclinaison": 0, "azimut": 0},
+   "texte": {"fr": "En juillet 1969, deux hommes marchent sur la Lune.", "en": "In July 1969, two men walk on the Moon."},
+   "lieux": [
+    {"fr": "Cap Canaveral", "en": "Cape Canaveral", "lat": 28.57, "lon": -80.65}
+   ],
+   "objet": "saturn-v",
+   "reperes": ["lune-1969"],
+   "calques": ["frontieres"]
+  },
+  {
+   "id": "12-6",
+   "duree": 8,
+   "annee": [1969, 1969],
+   "mouvement": "arret",
+   "raccord": "vol",
+   "de": {"lat": 39, "lon": -105, "altitude": 5000, "inclinaison": 20, "azimut": 0},
+   "a": {"lat": 39, "lon": -102, "altitude": 5000, "inclinaison": 20, "azimut": 0},
+   "texte": {"fr": "Quatre ordinateurs sont reliés en 1969. C'est le début d'internet.", "en": "Four computers are linked in 1969. It is the start of the internet."},
+   "lieux": [
+    {"fr": "Los Angeles", "en": "Los Angeles", "lat": 34.07, "lon": -118.44},
+    {"fr": "Salt Lake City", "en": "Salt Lake City", "lat": 40.76, "lon": -111.89}
+   ],
+   "calques": ["frontieres", "routes"],
+   "route": [[-118.44, 34.07], [-122.17, 37.42], [-111.89, 40.76]],
+   "reperes": ["arpanet"]
+  },
+  {
+   "id": "12-7",
+   "duree": 9,
+   "annee": [1989, 1991],
+   "mouvement": "recul",
+   "raccord": "vol",
+   "de": {"lat": 52.5, "lon": 13.4, "altitude": 900, "inclinaison": 58, "azimut": 0},
+   "a": {"lat": 55, "lon": 60, "altitude": 9000, "inclinaison": 8, "azimut": 0},
+   "texte": {"fr": "Le mur tombe en 1989. L'Union soviétique disparaît en 1991.", "en": "The wall falls in 1989. The Soviet Union disappears in 1991."},
+   "lieux": [
+    {"fr": "Berlin", "en": "Berlin", "lat": 52.52, "lon": 13.4},
+    {"fr": "Moscou", "en": "Moscow", "lat": 55.75, "lon": 37.62}
+   ],
+   "calques": ["frontieres"],
+   "reperes": ["chute-mur", "fin-urss"]
+  }
+ ]
+}

@@ -1,0 +1,80 @@
+{
+ "id": "01",
+ "titre": {"fr": "La naissance", "en": "Birth"},
+ "periode": [-4540000000, -540000000],
+ "matiere": "magma",
+ "plans": [
+  {
+   "id": "01-1",
+   "duree": 9,
+   "annee": [-4540000000, -4540000000],
+   "mouvement": "orbite",
+   "courbe": "lente-fin",
+   "de": {"lat": 0, "lon": 0, "altitude": 26000, "inclinaison": 0, "azimut": 0},
+   "a": {"lat": 0, "lon": 40, "altitude": 17000, "inclinaison": 0, "azimut": 0},
+   "texte": {"fr": "Il y a 4,54 milliards d'années, la Terre se forme.", "en": "4.54 billion years ago, the Earth forms."},
+   "reperes": ["terre"]
+  },
+  {
+   "id": "01-2",
+   "duree": 8,
+   "annee": [-4510000000, -4450000000],
+   "mouvement": "orbite",
+   "de": {"lat": 0, "lon": 40, "altitude": 17000, "inclinaison": 0, "azimut": 0},
+   "a": {"lat": 5, "lon": 90, "altitude": 16000, "inclinaison": 0, "azimut": 0},
+   "texte": {"fr": "Un astre la percute, sans doute. Les débris deviennent la Lune.", "en": "A body strikes it, most likely. The debris becomes the Moon."},
+   "reperes": ["lune"]
+  },
+  {
+   "id": "01-3",
+   "duree": 8,
+   "annee": [-4400000000, -3800000000],
+   "mouvement": "plongee",
+   "de": {"lat": 5, "lon": 90, "altitude": 16000, "inclinaison": 0, "azimut": 0},
+   "a": {"lat": -10, "lon": 110, "altitude": 3000, "inclinaison": 45, "azimut": 0},
+   "texte": {"fr": "La croûte durcit, la pluie tombe, les premiers océans apparaissent.", "en": "The crust hardens, rain falls, the first oceans appear."},
+   "reperes": ["zircon"]
+  },
+  {
+   "id": "01-4",
+   "duree": 8,
+   "annee": [-3500000000, -3400000000],
+   "mouvement": "survol",
+   "de": {"lat": -10, "lon": 110, "altitude": 3000, "inclinaison": 45, "azimut": 0},
+   "a": {"lat": -18, "lon": 125, "altitude": 1200, "inclinaison": 60, "azimut": 0},
+   "texte": {"fr": "Dans l'eau peu profonde, la vie laisse ses premières traces sûres.", "en": "In shallow water, life leaves its first certain traces."},
+   "objet": "stromatolite",
+   "reperes": ["stromatolites"]
+  },
+  {
+   "id": "01-5",
+   "duree": 8,
+   "annee": [-2400000000, -2000000000],
+   "mouvement": "grue",
+   "de": {"lat": -18, "lon": 125, "altitude": 1200, "inclinaison": 60, "azimut": 0},
+   "a": {"lat": 0, "lon": 140, "altitude": 9000, "inclinaison": 15, "azimut": 0},
+   "texte": {"fr": "Des microbes rejettent de l'oxygène. L'air change pour toujours.", "en": "Microbes release oxygen. The air changes forever."},
+   "reperes": ["oxygene"]
+  },
+  {
+   "id": "01-6",
+   "duree": 7,
+   "annee": [-720000000, -635000000],
+   "mouvement": "arret",
+   "de": {"lat": 0, "lon": 140, "altitude": 9000, "inclinaison": 15, "azimut": 0},
+   "a": {"lat": 0, "lon": 142, "altitude": 9000, "inclinaison": 15, "azimut": 0},
+   "texte": {"fr": "Deux fois, la glace recouvre presque toute la planète.", "en": "Twice, ice covers almost the whole planet."},
+   "reperes": ["boule-de-neige"]
+  },
+  {
+   "id": "01-7",
+   "duree": 8,
+   "annee": [-600000000, -540000000],
+   "mouvement": "recul",
+   "de": {"lat": 0, "lon": 142, "altitude": 9000, "inclinaison": 15, "azimut": 0},
+   "a": {"lat": 5, "lon": 170, "altitude": 15000, "inclinaison": 0, "azimut": 0},
+   "texte": {"fr": "La glace fond. Dans la mer, les premiers animaux apparaissent.", "en": "The ice melts. In the sea, the first animals appear."},
+   "reperes": ["ediacara"]
+  }
+ ]
+}

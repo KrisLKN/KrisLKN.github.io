@@ -1,0 +1,136 @@
+{
+ "id": "07",
+ "titre": {"fr": "Les empires", "en": "Empires"},
+ "periode": [-500, 500],
+ "matiere": "mosaique",
+ "plans": [
+  {
+   "id": "07-1",
+   "duree": 8,
+   "annee": [-500, -480],
+   "mouvement": "arret",
+   "de": {"lat": 33, "lon": 50, "altitude": 9500, "inclinaison": 5, "azimut": 0},
+   "a": {"lat": 33, "lon": 48, "altitude": 7500, "inclinaison": 12, "azimut": 0},
+   "texte": {"fr": "L'Empire perse va de l'Égypte à l'Indus.", "en": "The Persian Empire stretches from Egypt to the Indus."},
+   "lieux": [
+    {"fr": "Persépolis", "en": "Persepolis", "lat": 29.93, "lon": 52.89}
+   ],
+   "calques": ["frontieres"],
+   "reperes": ["perse"]
+  },
+  {
+   "id": "07-2",
+   "duree": 8,
+   "annee": [-508, -430],
+   "mouvement": "plongee",
+   "de": {"lat": 33, "lon": 48, "altitude": 7500, "inclinaison": 12, "azimut": 0},
+   "a": {"lat": 37.97, "lon": 23.7, "altitude": 800, "inclinaison": 60, "azimut": 0},
+   "texte": {"fr": "À Athènes, des citoyens votent. Les femmes et les esclaves, non.", "en": "In Athens, citizens vote. Women and slaves do not."},
+   "lieux": [
+    {"fr": "Athènes", "en": "Athens", "lat": 37.97, "lon": 23.73}
+   ],
+   "calques": ["cites", "frontieres"],
+   "objet": "temple",
+   "reperes": ["athenes"]
+  },
+  {
+   "id": "07-3",
+   "duree": 10,
+   "annee": [-334, -326],
+   "mouvement": "survol",
+   "raccord": "vol",
+   "de": {"lat": 40.76, "lon": 22.52, "altitude": 2200, "inclinaison": 50, "azimut": 0},
+   "a": {"lat": 31.5, "lon": 75, "altitude": 2600, "inclinaison": 48, "azimut": 0},
+   "texte": {"fr": "En moins de dix ans, Alexandre mène son armée jusqu'à l'Indus.", "en": "In less than ten years, Alexander leads his army to the Indus."},
+   "lieux": [
+    {"fr": "Alexandrie", "en": "Alexandria", "lat": 31.2, "lon": 29.92},
+    {"fr": "Babylone", "en": "Babylon", "lat": 32.54, "lon": 44.42}
+   ],
+   "calques": ["frontieres", "routes"],
+   "route": [[22.52, 40.76], [27.3, 39.9], [36.2, 36.8], [29.92, 31.2], [43.3, 36.4], [44.42, 32.54], [52.89, 29.93], [66.9, 39.65], [72, 34], [75, 31.5]],
+   "reperes": ["alexandre"],
+   "suivre": true
+  },
+  {
+   "id": "07-4",
+   "duree": 8,
+   "annee": [-230, -221],
+   "mouvement": "traversee",
+   "de": {"lat": 31.5, "lon": 75, "altitude": 2600, "inclinaison": 48, "azimut": 0},
+   "a": {"lat": 34.3, "lon": 108.8, "altitude": 1800, "inclinaison": 48, "azimut": 0},
+   "texte": {"fr": "En 221 av. J.-C., le roi de Qin réunit la Chine en un seul empire.", "en": "In 221 BC, the king of Qin unites China into a single empire."},
+   "lieux": [
+    {"fr": "Xianyang", "en": "Xianyang", "lat": 34.35, "lon": 108.7}
+   ],
+   "calques": ["frontieres"],
+   "objet": "soldat-terre-cuite",
+   "reperes": ["qin"]
+  },
+  {
+   "id": "07-5",
+   "duree": 10,
+   "annee": [-130, 100],
+   "mouvement": "survol",
+   "de": {"lat": 34.27, "lon": 108.95, "altitude": 3000, "inclinaison": 45, "azimut": 0},
+   "a": {"lat": 36.2, "lon": 36.16, "altitude": 3200, "inclinaison": 42, "azimut": 0},
+   "texte": {"fr": "La soie, les épices et les idées passent d'un empire à l'autre.", "en": "Silk, spices and ideas travel from one empire to the next."},
+   "lieux": [
+    {"fr": "Chang'an", "en": "Chang'an", "lat": 34.27, "lon": 108.95},
+    {"fr": "Samarcande", "en": "Samarkand", "lat": 39.65, "lon": 66.96},
+    {"fr": "Antioche", "en": "Antioch", "lat": 36.2, "lon": 36.16}
+   ],
+   "calques": ["frontieres", "routes"],
+   "route": [[108.95, 34.27], [94.66, 40.14], [75.99, 39.47], [66.96, 39.65], [61.83, 37.66], [44.58, 33.09], [36.16, 36.2]],
+   "objet": "caravane",
+   "reperes": ["soie"],
+   "suivre": true,
+   "raccord": "vol"
+  },
+  {
+   "id": "07-6",
+   "duree": 8,
+   "annee": [100, 117],
+   "mouvement": "recul",
+   "de": {"lat": 36.2, "lon": 36.16, "altitude": 3200, "inclinaison": 42, "azimut": 0},
+   "a": {"lat": 40, "lon": 16, "altitude": 5500, "inclinaison": 20, "azimut": 0},
+   "texte": {"fr": "En 117, Rome entoure toute la Méditerranée.", "en": "In 117, Rome surrounds the whole Mediterranean."},
+   "lieux": [
+    {"fr": "Rome", "en": "Rome", "lat": 41.9, "lon": 12.5}
+   ],
+   "calques": ["frontieres", "cites"],
+   "reperes": ["rome-117"]
+  },
+  {
+   "id": "07-7",
+   "duree": 8,
+   "annee": [250, 400],
+   "mouvement": "plongee",
+   "raccord": "vol",
+   "de": {"lat": 17, "lon": -89, "altitude": 9000, "inclinaison": 5, "azimut": 0},
+   "a": {"lat": 17.2, "lon": -89.6, "altitude": 800, "inclinaison": 60, "azimut": 0},
+   "texte": {"fr": "En Amérique centrale, les cités mayas calculent le cours des astres.", "en": "In Central America, Maya cities work out the paths of the stars."},
+   "lieux": [
+    {"fr": "Tikal", "en": "Tikal", "lat": 17.22, "lon": -89.62}
+   ],
+   "calques": ["frontieres", "cites"],
+   "objet": "pyramide-maya",
+   "reperes": ["maya"]
+  },
+  {
+   "id": "07-8",
+   "duree": 8,
+   "annee": [395, 476],
+   "mouvement": "arret",
+   "raccord": "vol",
+   "de": {"lat": 44, "lon": 14, "altitude": 4500, "inclinaison": 25, "azimut": 0},
+   "a": {"lat": 44, "lon": 15, "altitude": 4500, "inclinaison": 25, "azimut": 0},
+   "texte": {"fr": "En 476, l'empereur d'Occident est déposé à Ravenne. L'Orient continue.", "en": "In 476, the Western emperor is deposed in Ravenna. The East goes on."},
+   "lieux": [
+    {"fr": "Ravenne", "en": "Ravenna", "lat": 44.42, "lon": 12.2},
+    {"fr": "Constantinople", "en": "Constantinople", "lat": 41.01, "lon": 28.98}
+   ],
+   "calques": ["frontieres"],
+   "reperes": ["rome-476"]
+  }
+ ]
+}

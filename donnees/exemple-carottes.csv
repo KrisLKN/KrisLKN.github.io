@@ -1,0 +1,211 @@
+lieu,longitude,latitude,debut,fin,etat dans Cliopatria,article Wikipedia
+Paris,2.35,48.86,-50,-50,Roman Republic,Roman Republic
+Paris,2.35,48.86,-27,260,Roman Empire,Roman Empire
+Paris,2.35,48.86,261,282,Gallic Empire,Gallic Empire
+Paris,2.35,48.86,283,394,Roman Empire,Roman Empire
+Paris,2.35,48.86,395,475,Western Roman Empire,Western Roman Empire
+Paris,2.35,48.86,476,489,Kingdom of Soissons,Kingdom of Soissons
+Paris,2.35,48.86,490,509,Salian Franks,Salian Franks
+Paris,2.35,48.86,510,633,Kingdom of the Franks,Francia
+Paris,2.35,48.86,724,731,Kingdom of Neustria,Neustria
+Paris,2.35,48.86,772,849,Kingdom of the Franks,Francia
+Paris,2.35,48.86,850,989,West Franks,West Francia
+Paris,2.35,48.86,990,1421,Kingdom of France,Kingdom of France
+Paris,2.35,48.86,1422,1439,Kingdom of England,Kingdom of England
+Paris,2.35,48.86,1440,1791,Kingdom of France,Kingdom of France
+Paris,2.35,48.86,1792,1813,French First Republic,French First Republic
+Paris,2.35,48.86,1805,1813,First French Empire,First French Empire
+Paris,2.35,48.86,1814,1814,Grand Duchy of Berg,Grand Duchy of Berg
+Paris,2.35,48.86,1815,1847,Bourbon Kingdom of France,Bourbon Restoration in France
+Paris,2.35,48.86,1848,1852,French Second Republic,French Second Republic
+Paris,2.35,48.86,1853,1928,Second French Empire,Second French Empire
+Paris,2.35,48.86,1870,1870,French Third Republic,French Third Republic
+Paris,2.35,48.86,1871,1872,German Empire,German Empire
+Paris,2.35,48.86,1873,1939,French Third Republic,French Third Republic
+Paris,2.35,48.86,1940,1944,Nazi Germany,Nazi Germany
+Paris,2.35,48.86,1945,1957,French Fourth Republic,French Fourth Republic
+Paris,2.35,48.86,1958,2024,French Fifth Republic,French Fifth Republic
+Le Caire,31.24,30.04,-3000,-2501,Early Dynastic Period of Egypt,Early Dynastic Period (Egypt)
+Le Caire,31.24,30.04,-2500,-2201,Old Kingdom of Egypt,Old Kingdom of Egypt
+Le Caire,31.24,30.04,-2200,-2001,Lower Egypt,Lower Egypt
+Le Caire,31.24,30.04,-2000,-1601,Middle Kingdom of Egypt,Middle Kingdom of Egypt
+Le Caire,31.24,30.04,-1600,-1501,Hyksos,Hyksos
+Le Caire,31.24,30.04,-1500,-801,New Kingdom of Egypt,New Kingdom of Egypt
+Le Caire,31.24,30.04,-800,-701,Twenty-third Dynasty of Egypt,Twenty-third Dynasty of Egypt
+Le Caire,31.24,30.04,-700,-676,Kingdom of Kush,Kingdom of Kush
+Le Caire,31.24,30.04,-675,-616,Neo-Assyrian Empire,Neo-Assyrian Empire
+Le Caire,31.24,30.04,-650,-616,Assyrian Egypt,Assyrian conquest of Egypt
+Le Caire,31.24,30.04,-615,-501,Twenty-sixth Dynasty of Egypt,Twenty-sixth Dynasty of Egypt
+Le Caire,31.24,30.04,-500,-384,Achaemenid Empire,Achaemenid Empire
+Le Caire,31.24,30.04,-383,-338,Thirtieth Dynasty of Egypt,Thirtieth Dynasty of Egypt
+Le Caire,31.24,30.04,-337,-332,Achaemenid Empire,Achaemenid Empire
+Le Caire,31.24,30.04,-331,-32,Ptolemaic Kingdom,Ptolemaic Kingdom
+Le Caire,31.24,30.04,-27,260,Roman Empire,Roman Empire
+Le Caire,31.24,30.04,261,269,Palmyrene Empire,Palmyrene Empire
+Le Caire,31.24,30.04,270,394,Roman Empire,Roman Empire
+Le Caire,31.24,30.04,395,632,Eastern Roman Empire,Byzantine Empire
+Le Caire,31.24,30.04,633,640,Byzantine Empire,Byzantine Empire
+Le Caire,31.24,30.04,641,660,Rashidun Caliphate,Rashidun Caliphate
+Le Caire,31.24,30.04,661,750,Umayyad Caliphate,Umayyad Caliphate
+Le Caire,31.24,30.04,751,874,Abbasid Caliphate,Abbasid Caliphate
+Le Caire,31.24,30.04,875,910,Tulunids,Tulunids
+Le Caire,31.24,30.04,911,969,Abbasid Caliphate,Abbasid Caliphate
+Le Caire,31.24,30.04,970,1168,Fatimid Caliphate,Fatimid Caliphate
+Le Caire,31.24,30.04,1169,1176,Zengid dynasty,Zengid dynasty
+Le Caire,31.24,30.04,1177,1249,Ayyubid Sultanate,Ayyubid dynasty
+Le Caire,31.24,30.04,1250,1518,Mamluk Sultanate,Mamluk Sultanate
+Le Caire,31.24,30.04,1519,1798,Ottoman Empire,Ottoman Empire
+Le Caire,31.24,30.04,1799,1802,French First Republic,French First Republic
+Le Caire,31.24,30.04,1803,1804,Ottoman Empire,Ottoman Empire
+Le Caire,31.24,30.04,1805,1865,Muhammad Ali dynasty,History of Egypt under the Muhammad Ali dynasty
+Le Caire,31.24,30.04,1866,1884,Khedivate of Egypt,Khedivate of Egypt
+Le Caire,31.24,30.04,1885,1935,British Africa,Scramble for Africa
+Le Caire,31.24,30.04,1936,1939,Kingdom of Egypt,Kingdom of Egypt
+Le Caire,31.24,30.04,1940,1945,British Africa,Scramble for Africa
+Le Caire,31.24,30.04,1946,1952,Kingdom of Egypt,Kingdom of Egypt
+Le Caire,31.24,30.04,1953,1957,Republic of Egypt,Egypt
+Le Caire,31.24,30.04,1958,2013,United Arab Republic,United Arab Republic
+Le Caire,31.24,30.04,2014,2024,Arab Republic of Egypt,Egypt
+Pékin,116.4,39.9,-1000,-751,Zhou Dynasty,Zhou dynasty
+Pékin,116.4,39.9,-750,-405,Yan,Yan (state)
+Pékin,116.4,39.9,-404,-367,Zhao,Zhao (state)
+Pékin,116.4,39.9,-366,-292,Zhongshan,Zhongshan
+Pékin,116.4,39.9,-291,-223,Wei,Wei (state)
+Pékin,116.4,39.9,-222,-219,Qin,Qin (state)
+Pékin,116.4,39.9,-218,-209,Qin Dynasty,Qin dynasty
+Pékin,116.4,39.9,-208,-207,Xiongnu,Xiongnu
+Pékin,116.4,39.9,-206,-204,Yan,Eighteen Kingdoms
+Pékin,116.4,39.9,-203,-203,Han,Han (state)
+Pékin,116.4,39.9,-202,183,Han Dynasty,Han dynasty
+Pékin,116.4,39.9,207,223,Cao Cao,Cao Cao
+Pékin,116.4,39.9,224,264,Cao Wei,Cao Wei
+Pékin,116.4,39.9,265,336,Western Jin,Jin dynasty (266-420)
+Pékin,116.4,39.9,337,370,Former Yan,Former Yan
+Pékin,116.4,39.9,371,386,Former Qin,Former Qin
+Pékin,116.4,39.9,387,401,Later Yan,Later Yan
+Pékin,116.4,39.9,402,533,Northern Wei,Northern Wei
+Pékin,116.4,39.9,534,554,Eastern Wei,Eastern Wei
+Pékin,116.4,39.9,555,576,Northern Qi,Northern Qi
+Pékin,116.4,39.9,577,586,Northern Zhou,Northern Zhou
+Pékin,116.4,39.9,587,622,Sui Dynasty,Sui dynasty
+Pékin,116.4,39.9,623,625,Gao Kaidao,Gao Kaidao
+Pékin,116.4,39.9,626,910,Tang Dynasty,Tang dynasty
+Pékin,116.4,39.9,911,921,Yan Kingdom,Yan (Five Dynasties period)
+Pékin,116.4,39.9,922,925,Former Jin,Jin (Later Tang precursor)
+Pékin,116.4,39.9,926,935,Later Tang,Later Tang
+Pékin,116.4,39.9,936,1125,Liao Dynasty,Liao dynasty
+Pékin,116.4,39.9,1126,1215,Great Jin,Jin dynasty (1115-1234)
+Pékin,116.4,39.9,1216,1293,Mongol Empire,Mongol Empire
+Pékin,116.4,39.9,1294,1374,Yuan Dynasty,Yuan dynasty
+Pékin,116.4,39.9,1375,1644,Ming Dynasty,Ming dynasty
+Pékin,116.4,39.9,1645,1911,Qing Dynasty,Qing dynasty
+Pékin,116.4,39.9,1912,1915,Republic of China,Republic of China (1912-1949)
+Pékin,116.4,39.9,1916,1916,Empire of China,Empire of China (1915–1916)
+Pékin,116.4,39.9,1928,1929,Kuomintang,Kuomintang
+Pékin,116.4,39.9,1930,1937,Republic of China,Republic of China (1912-1949)
+Pékin,116.4,39.9,1938,1945,Empire of Japan,Empire of Japan
+Pékin,116.4,39.9,1946,1948,Republic of China,Republic of China (1912-1949)
+Pékin,116.4,39.9,1949,1949,Communist Party of China,Chinese Communist Party
+Pékin,116.4,39.9,1950,2024,People's Republic of China,China
+Dakar,-17.3,14.75,1236,1474,Mali Empire,Mali Empire
+Dakar,-17.3,14.75,1619,1672,Dutch Republic,Dutch Republic
+Dakar,-17.3,14.75,1653,1682,Dutch Cape Coast,Cape Coast
+Dakar,-17.3,14.75,1677,1761,New France,New France
+Dakar,-17.3,14.75,1762,1779,British Colonial Empire,British Empire
+Dakar,-17.3,14.75,1780,1790,New France,New France
+Dakar,-17.3,14.75,1791,1791,Kingdom of France,Kingdom of France
+Dakar,-17.3,14.75,1792,1813,French First Republic,French First Republic
+Dakar,-17.3,14.75,1809,1819,British Cape Colony,Cape Colony
+Dakar,-17.3,14.75,1820,1845,First French Empire,First French Empire
+Dakar,-17.3,14.75,1846,1957,French Africa,French Africa
+Dakar,-17.3,14.75,1958,1959,French Fifth Republic,French Fifth Republic
+Dakar,-17.3,14.75,1960,1960,Mali Federation,Mali Federation
+Dakar,-17.3,14.75,1961,2024,Republic of Senegal,Senegal
+Mexico,-99.13,19.43,1440,1520,Aztec Triple Alliance,Aztec Empire
+Mexico,-99.13,19.43,1521,1821,Spanish Empire,Spanish Empire
+Mexico,-99.13,19.43,1822,1823,First Mexican Empire,First Mexican Empire
+Mexico,-99.13,19.43,1824,1835,Federated Republic of Mexico,First Mexican Republic
+Mexico,-99.13,19.43,1836,1845,Centralist Mexico,Centralist Republic of Mexico
+Mexico,-99.13,19.43,1846,1863,Federated Republic of Mexico,First Mexican Republic
+Mexico,-99.13,19.43,1864,1864,Mexican Monarchists,Conservative Party (Mexico)
+Mexico,-99.13,19.43,1865,1867,Second Mexican Empire,Second Mexican Empire
+Mexico,-99.13,19.43,1868,2024,Mexico,Mexico
+Bagdad,44.37,33.31,-2500,-2301,Sumerian City-States,History of Sumer
+Bagdad,44.37,33.31,-2300,-2101,Akkadian Empire,Akkadian Empire
+Bagdad,44.37,33.31,-1750,-1241,Babylonia,Babylonia
+Bagdad,44.37,33.31,-1240,-1001,Assyria,Assyria
+Bagdad,44.37,33.31,-900,-616,Neo-Assyrian Empire,Neo-Assyrian Empire
+Bagdad,44.37,33.31,-650,-616,Assyrian Egypt,Assyrian conquest of Egypt
+Bagdad,44.37,33.31,-615,-601,Babylonia,Babylonia
+Bagdad,44.37,33.31,-600,-531,Neo-Babylonian Empire,Neo-Babylonian Empire
+Bagdad,44.37,33.31,-530,-327,Achaemenid Empire,Achaemenid Empire
+Bagdad,44.37,33.31,-326,-324,Ptolemaic Kingdom,Ptolemaic Kingdom
+Bagdad,44.37,33.31,-281,-127,Seleucid Empire,Seleucid dynasty
+Bagdad,44.37,33.31,-126,116,Parthian Empire,Parthian Empire
+Bagdad,44.37,33.31,117,126,Roman Empire,Roman Empire
+Bagdad,44.37,33.31,127,164,Parthian Empire,Parthian Empire
+Bagdad,44.37,33.31,165,183,Roman Empire,Roman Empire
+Bagdad,44.37,33.31,184,196,Parthian Empire,Parthian Empire
+Bagdad,44.37,33.31,197,206,Roman Empire,Roman Empire
+Bagdad,44.37,33.31,207,237,Parthian Empire,Parthian Empire
+Bagdad,44.37,33.31,238,282,Sasanian Empire,Sasanian Empire
+Bagdad,44.37,33.31,283,286,Roman Empire,Roman Empire
+Bagdad,44.37,33.31,287,637,Sasanian Empire,Sasanian Empire
+Bagdad,44.37,33.31,638,665,Rashidun Caliphate,Rashidun Caliphate
+Bagdad,44.37,33.31,666,750,Umayyad Caliphate,Umayyad Caliphate
+Bagdad,44.37,33.31,751,946,Abbasid Caliphate,Abbasid Caliphate
+Bagdad,44.37,33.31,947,969,Abbasid Caliphate/Buyid Dynasty,Abbasid Caliphate
+Bagdad,44.37,33.31,970,1055,Buyid Dynasty,Buyid dynasty
+Bagdad,44.37,33.31,1056,1201,Great Seljuk Empire,Seljuk Empire
+Bagdad,44.37,33.31,1202,1259,Abbasid Caliphate,Abbasid Caliphate
+Bagdad,44.37,33.31,1260,1293,Mongol Empire,Mongol Empire
+Bagdad,44.37,33.31,1294,1343,Ilkhanate,Ilkhanate
+Bagdad,44.37,33.31,1344,1401,Jalayirid Sultanate,Jalayirid Sultanate
+Bagdad,44.37,33.31,1407,1414,Timurid Empire,Timurid Empire
+Bagdad,44.37,33.31,1415,1467,Qara Qoyunlu,Qara Qoyunlu
+Bagdad,44.37,33.31,1468,1511,Aq Qoyunlu,Aq Qoyunlu
+Bagdad,44.37,33.31,1512,1533,Safavid Dynasty,Safavid dynasty
+Bagdad,44.37,33.31,1534,1608,Ottoman Empire,Ottoman Empire
+Bagdad,44.37,33.31,1609,1611,Safavid Dynasty,Safavid dynasty
+Bagdad,44.37,33.31,1612,1625,Ottoman Empire,Ottoman Empire
+Bagdad,44.37,33.31,1626,1639,Safavid Dynasty,Safavid dynasty
+Bagdad,44.37,33.31,1640,1916,Ottoman Empire,Ottoman Empire
+Bagdad,44.37,33.31,1917,1919,British Colonial Empire,British Empire
+Bagdad,44.37,33.31,1919,1919,British Africa,Scramble for Africa
+Bagdad,44.37,33.31,1920,1921,British Colonial Empire,British Empire
+Bagdad,44.37,33.31,1922,1931,British Africa,Scramble for Africa
+Bagdad,44.37,33.31,1932,1942,Kingdom of Iraq,Kingdom of Iraq
+Bagdad,44.37,33.31,1943,1945,British Africa,Scramble for Africa
+Bagdad,44.37,33.31,1946,1946,British Colonial Empire,British Empire
+Bagdad,44.37,33.31,1947,1957,Kingdom of Iraq,Kingdom of Iraq
+Bagdad,44.37,33.31,1958,1959,Arab Federation,Arab Federation
+Bagdad,44.37,33.31,1960,2005,Iragi Republic,Irag
+Bagdad,44.37,33.31,2006,2023,United States of America,United States
+Bagdad,44.37,33.31,2014,2024,Republic of Iraq,Iraq
+Delhi,77.2,28.6,-600,-405,Janapada of Kuru,Kuru Kingdom
+Delhi,77.2,28.6,-333,-319,Nanda Empire,Nanda Empire
+Delhi,77.2,28.6,-318,-226,Maurya Empire,Maurya Empire
+Delhi,77.2,28.6,-170,-165,Mahameghavahana Dynasty,Mahameghavahana dynasty
+Delhi,77.2,28.6,-164,-127,Greco-Bactrian Kingdom,Greco-Bactrian Kingdom
+Delhi,77.2,28.6,-126,-92,Indo-Greeks,Indo-Greek Kingdom
+Delhi,77.2,28.6,-91,-67,Shunga Empire,Shunga Empire
+Delhi,77.2,28.6,-66,-28,Kanva Dynasty,Kanva dynasty
+Delhi,77.2,28.6,91,237,Kushan Empire,Kushan Empire
+Delhi,77.2,28.6,238,269,Eastern Kushans,Kushan Empire
+Delhi,77.2,28.6,306,377,Yaudheya Republic,Yaudheya
+Delhi,77.2,28.6,378,554,Gupta Empire,Gupta Empire
+Delhi,77.2,28.6,612,646,Harsha's Empire,Harsha
+Delhi,77.2,28.6,732,771,Kannauj-Varman Dynasty,Kannauj
+Delhi,77.2,28.6,825,829,Pala Empire,Pala Empire
+Delhi,77.2,28.6,1028,1176,Ghaznavid Empire,Ghaznavids
+Delhi,77.2,28.6,1192,1209,Ghurid Dynasty,Ghurid dynasty
+Delhi,77.2,28.6,1210,1293,Mamluk Dynasty,Mamluk dynasty (Delhi)
+Delhi,77.2,28.6,1294,1325,Khalji Dynasty,Khalji dynasty
+Delhi,77.2,28.6,1326,1414,Tughlaq Dynasty,Tughlaq dynasty
+Delhi,77.2,28.6,1415,1452,Sayyid Dynasty,Sayyid dynasty
+Delhi,77.2,28.6,1453,1528,Lodi Dynasty,Lodi dynasty
+Delhi,77.2,28.6,1529,1539,Mughal Empire,Mughal Empire
+Delhi,77.2,28.6,1540,1555,Sur Empire,Sur Empire
+Delhi,77.2,28.6,1556,1858,Mughal Empire,Mughal Empire
+Delhi,77.2,28.6,1859,1946,British Raj,British Raj
+Delhi,77.2,28.6,1947,2024,Republic of India,India

@@ -1,0 +1,48 @@
+relation,tournures_fr,tournures_en,propriete,sens,reponse_fr,reponse_en,a_montrer
+capitale,quelle est la capitale de X ; capitale de X ; X a pour capitale,what is the capital of X ; capital of X,P36,direct,{valeur} est la capitale {de X}.,{valeur} is the capital of {X}.,Plongée sur la capitale
+capitale de quel pays,X est la capitale de quel pays ; de quel pays X est-elle la capitale,X is the capital of which country,P1376,direct,{X} est la capitale {de valeur}.,{X} is the capital of {valeur}.,Contour du pays
+monnaie,quelle est la monnaie de X ; quelle monnaie utilise X ; avec quoi paie-t-on en X,what is the currency of X ; which currency does X use,P38,direct,On paie en {valeur} {en X}.,The currency of {X} is the {valeur}.,Contour du pays
+langue officielle,quelle est la langue officielle de X ; quelle langue parle-t-on en X,what is the official language of X,P37,direct,Langue officielle {de X} : {valeur}.,Official language of {X}: {valeur}.,Contour du pays
+continent,sur quel continent est X ; dans quel continent se trouve X,which continent is X on,P30,direct,{X} se trouve en {valeur}.,{X} is in {valeur}.,Recul sur le continent
+pays,dans quel pays se trouve X ; où est X ; où se trouve X,which country is X in ; where is X,P17,direct,{X} se trouve {en valeur}.,{X} is in {valeur}.,Plongée sur le lieu
+ville,dans quelle ville se trouve X,which city is X in,P131,direct,{X} se trouve à {valeur}.,{X} is in {valeur}.,Plongée sur la ville
+musée,où peut-on voir X ; dans quel musée est X ; où se trouve le tableau X,where can I see X ; which museum has X,P195 puis P276,direct,{X} est au {valeur}.,{X} is at {valeur}.,Plongée sur le musée
+auteur d'une image,qui a peint X ; qui a sculpté X ; qui a créé X,who painted X ; who sculpted X ; who made X,P170,direct,{valeur} a {verbe} {X}.,{valeur} {verbe} {X}.,Ligne de vie de l'artiste
+auteur d'un texte,qui a écrit X ; qui est l'auteur de X ; de qui est X,who wrote X ; who is the author of X,P50,direct,{valeur} a écrit {X}.,{valeur} wrote {X}.,Ligne de vie de l'auteur
+compositeur,qui a composé X ; de qui est la musique X,who composed X,P86,direct,{valeur} a composé {X}.,{valeur} composed {X}.,Ligne de vie du compositeur
+réalisateur,qui a réalisé X ; de qui est le film X,who directed X,P57,direct,{valeur} a réalisé {X}.,{valeur} directed {X}.,Ligne de vie
+architecte,qui a dessiné X ; qui a construit X ; qui est l'architecte de X,who designed X ; who built X,P84,direct,{valeur} a dessiné {X}.,{valeur} designed {X}.,Plongée sur le bâtiment
+inventeur,qui a inventé X ; qui est l'inventeur de X,who invented X,P61,direct,{valeur} a inventé {X}.,{valeur} invented {X}.,Lieu et date de l'invention
+découvreur,qui a découvert X,who discovered X,P61,direct,{valeur} a découvert {X}.,{valeur} discovered {X}.,Lieu et date de la découverte
+date de découverte,quand a été découvert X ; quand a-t-on découvert X,when was X discovered,P575,direct,{X} : découverte en {valeur}.,{X} was discovered in {valeur}.,Frise à la date
+œuvres de,qu'a peint X ; qu'a écrit X ; quelles sont les œuvres de X,what did X paint ; what did X write,P170 ou P50 ou P86,inverse,{X} est l'auteur de {valeurs}.,{X} made {valeurs}.,Points des œuvres
+naissance,quand est né X ; date de naissance de X ; en quelle année est né X,when was X born,P569,direct,{X} est né{e} le {valeur}.,{X} was born on {valeur}.,"Ligne de vie, frise à la naissance"
+mort,quand est mort X ; en quelle année est mort X,when did X die,P570,direct,{X} est mort{e} le {valeur}.,{X} died on {valeur}.,"Ligne de vie, frise à la mort"
+lieu de naissance,où est né X ; X est né où ; d'où vient X,where was X born,P19,direct,{X} est né{e} à {valeur}.,{X} was born in {valeur}.,"Plongée sur la ville, à cette date"
+lieu de mort,où est mort X,where did X die,P20,direct,{X} est mort{e} à {valeur}.,{X} died in {valeur}.,"Plongée sur la ville, à cette date"
+âge,quel âge avait X à sa mort ; à quel âge est mort X,how old was X when they died,P569 et P570,calcul,{X} avait {valeur} ans.,{X} was {valeur}.,Ligne de vie
+père,qui est le père de X,who was the father of X,P22,direct,Le père {de X} est {valeur}.,The father of {X} is {valeur}.,Deux lignes de vie
+mère,qui est la mère de X,who was the mother of X,P25,direct,La mère {de X} est {valeur}.,The mother of {X} is {valeur}.,Deux lignes de vie
+enfants,qui sont les enfants de X ; combien d'enfants a eu X,who are the children of X ; how many children did X have,P40,direct,{X} a eu {nombre} enfants : {valeurs}.,{X} had {nombre} children: {valeurs}.,Lignes de vie
+date d'un événement,quand a eu lieu X ; en quelle année X ; c'était quand X ; date de X,when was X ; what year was X,"P585, sinon P580",direct,{X} a lieu {valeur}.,{X} took place {valeur}.,"Frise à la date, plongée sur le lieu"
+début,quand a commencé X ; début de X,when did X begin ; when did X start,P580,direct,{X} commence {valeur}.,{X} began {valeur}.,Frise à la date
+fin,quand s'est terminé X ; quand a fini X ; fin de X,when did X end,P582,direct,{X} se termine {valeur}.,{X} ended {valeur}.,Frise à la date
+durée,combien de temps a duré X,how long did X last,P580 et P582,calcul,{X} dure {valeur}.,{X} lasted {valeur}.,Segment sur la frise
+création,quand a été créé X ; quand a été fondé X ; quand X est-il devenu indépendant,when was X founded ; when was X created ; when did X become independent,P571,direct,{X} : {valeur}.,{X}: {valeur}.,Frise à la date
+disparition,quand X a-t-il disparu ; quand X est-il tombé,when did X end ; when did X fall,P576,direct,{X} disparaît {valeur}.,{X} ended {valeur}.,Contour qui s'efface
+ouverture,quand X a-t-il été inauguré ; quand a ouvert X,when was X opened,P1619,direct,{X} ouvre {valeur}.,{X} opened {valeur}.,Plongée sur le lieu
+parution,quand est paru X ; quand est sorti X,when was X published ; when did X come out,P577,direct,{X} paraît {valeur}.,{X} came out {valeur}.,Frise à la date
+hauteur,quelle est la hauteur de X ; combien mesure X,how tall is X,P2048,direct,{X} mesure {valeur}.,{X} is {valeur} tall.,Objet à l'échelle
+altitude,quelle est l'altitude de X ; à quelle hauteur est X,how high is X,P2044,direct,{X} culmine à {valeur}.,{X} rises to {valeur}.,Plongée inclinée
+longueur,quelle est la longueur de X ; combien mesure le fleuve X,how long is X,P2043,direct,"{X} mesure {valeur}, selon la façon de compter.","{X} is {valeur} long, depending on how it is measured.",Trajet qui se dessine
+superficie,quelle est la superficie de X ; quelle est la taille de X,what is the area of X ; how big is X,P2046,direct,{X} s'étend sur {valeur}.,{X} covers {valeur}.,"Contour, puis comparaison avec la France"
+population,combien d'habitants a X ; quelle est la population de X,how many people live in X ; what is the population of X,"P1082, sinon Gapminder",direct,{X} compte {valeur} habitants ({année}).,{X} has {valeur} inhabitants ({année}).,Courbe et contour
+population à une date,combien d'habitants avait X en A ; population de X en A,what was the population of X in A,"Maddison, Gapminder",calcul,"En {A}, {X} compte environ {valeur} habitants.","In {A}, {X} had about {valeur} inhabitants.","Frise à la date, courbe"
+le plus,quel est le plus grand X ; le pays le plus peuplé ; la plus haute montagne,what is the largest X ; most populous country ; highest mountain,classement local,calcul,"{valeur}, avec {mesure}.","{valeur}, with {mesure}.","Les trois premiers, en hauteur"
+symbole chimique,quel est le symbole chimique de X,what is the chemical symbol for X,P246,direct,Le symbole {de X} est {valeur}.,The symbol for {X} is {valeur}.,Case du tableau périodique
+numéro atomique,quel est le numéro atomique de X,what is the atomic number of X,P1086,direct,Le numéro atomique {de X} est {valeur}.,The atomic number of {X} is {valeur}.,Case du tableau périodique
+vainqueur,qui a gagné X ; vainqueur de X,who won X,P1346,direct,{valeur} gagne {X}.,{valeur} won {X}.,Lieu de la finale
+qui régnait,qui régnait en X en A ; qui dirigeait X en A,who ruled X in A,P35 ou P6 avec dates,calcul,"En {A}, {valeur} dirige {X}.","In {A}, {valeur} ruled {X}.",Contour à la date
+quel État ici,à qui appartenait X en A ; quel pays tenait X en A,who controlled X in A,Cliopatria,calcul,"En {A}, ce lieu fait partie {de valeur}, d'après une reconstitution.","In {A}, this place was part of {valeur}, according to a reconstruction.",Contour à la date
+en même temps,qui vivait en même temps que X ; que se passait-il en X en A,who lived at the same time as X ; what was happening in X in A,croisement de dates,calcul,{valeurs}.,{valeurs}.,Lignes de vie superposées
+écart,combien de temps entre X et Y ; combien d'années séparent X et Y,how long between X and Y,dates des deux,calcul,{valeur} ans les séparent.,{valeur} years lie between them.,Segment sur la frise

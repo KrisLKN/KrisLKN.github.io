@@ -1,0 +1,118 @@
+{
+ "id": "03",
+ "titre": {"fr": "Le temps des dinosaures", "en": "The age of dinosaurs"},
+ "periode": [-252000000, -66000000],
+ "matiere": "jungle",
+ "plans": [
+  {
+   "id": "03-1",
+   "duree": 8,
+   "annee": [-251000000, -240000000],
+   "mouvement": "orbite",
+   "de": {"lat": 0, "lon": 14, "altitude": 15000, "inclinaison": 0, "azimut": 0},
+   "a": {"lat": -10, "lon": 8, "altitude": 13000, "inclinaison": 0, "azimut": 0},
+   "texte": {"fr": "La Pangée s'étend presque d'un pôle à l'autre. La vie se relève lentement.", "en": "Pangaea stretches almost from pole to pole. Life slowly recovers."},
+   "calques": ["relief_ancien"],
+   "reperes": ["pangee", "permien"]
+  },
+  {
+   "id": "03-2",
+   "duree": 8,
+   "annee": [-233000000, -228000000],
+   "mouvement": "plongee",
+   "de": {"lat": -10, "lon": 8, "altitude": 13000, "inclinaison": 0, "azimut": 0},
+   "a": {"lat": -45, "lon": -33.7, "altitude": 1200, "inclinaison": 55, "azimut": 0},
+   "texte": {"fr": "Plusieurs des premiers dinosaures connus vivent dans l'actuelle Argentine.", "en": "Several of the first known dinosaurs live in what is now Argentina."},
+   "lieux": [
+    {
+     "fr": "Ischigualasto",
+     "en": "Ischigualasto",
+     "lat": -30.16,
+     "lon": -67.84,
+     "ancien": [-45.0, -33.7]
+    }
+   ],
+   "calques": ["relief_ancien", "fossiles"],
+   "objet": "petit-theropode",
+   "reperes": ["eoraptor"]
+  },
+  {
+   "id": "03-3",
+   "duree": 9,
+   "annee": [-200000000, -170000000],
+   "mouvement": "recul",
+   "de": {"lat": -45, "lon": -33.7, "altitude": 1200, "inclinaison": 55, "azimut": 0},
+   "a": {"lat": 18, "lon": -35, "altitude": 11000, "inclinaison": 5, "azimut": 0},
+   "texte": {"fr": "La Pangée se déchire. L'Atlantique s'ouvre.", "en": "Pangaea tears apart. The Atlantic opens."},
+   "calques": ["relief_ancien"],
+   "reperes": ["atlantique"]
+  },
+  {
+   "id": "03-4",
+   "duree": 8,
+   "annee": [-155000000, -148000000],
+   "mouvement": "plongee",
+   "de": {"lat": 18, "lon": -35, "altitude": 11000, "inclinaison": 5, "azimut": 0},
+   "a": {"lat": 37.1, "lon": -60.9, "altitude": 1100, "inclinaison": 60, "azimut": 0},
+   "texte": {"fr": "Des géants de plus de vingt mètres broutent les cimes.", "en": "Giants over twenty metres long graze the treetops."},
+   "calques": ["relief_ancien", "fossiles"],
+   "objet": "sauropode",
+   "reperes": ["morrison"]
+  },
+  {
+   "id": "03-5",
+   "duree": 8,
+   "annee": [-130000000, -95000000],
+   "mouvement": "grue",
+   "de": {"lat": 37.1, "lon": -60.9, "altitude": 1100, "inclinaison": 60, "azimut": 0},
+   "a": {"lat": 20, "lon": -20, "altitude": 13000, "inclinaison": 5, "azimut": 0},
+   "texte": {"fr": "Les fleurs apparaissent. Les continents prennent leur place.", "en": "Flowers appear. The continents drift into place."},
+   "calques": ["relief_ancien"],
+   "reperes": ["fleurs"]
+  },
+  {
+   "id": "03-6",
+   "duree": 7,
+   "annee": [-68000000, -66000000],
+   "mouvement": "plongee",
+   "de": {"lat": 20, "lon": -20, "altitude": 13000, "inclinaison": 5, "azimut": 0},
+   "a": {"lat": 53.6, "lon": -81.9, "altitude": 900, "inclinaison": 60, "azimut": 0},
+   "texte": {"fr": "Le tyrannosaure est l'un des tout derniers grands dinosaures.", "en": "Tyrannosaurus is one of the very last large dinosaurs."},
+   "calques": ["relief_ancien", "fossiles"],
+   "objet": "tyrannosaure",
+   "reperes": ["trex"]
+  },
+  {
+   "id": "03-7",
+   "duree": 6,
+   "annee": [-66000000, -66000000],
+   "mouvement": "chute",
+   "de": {"lat": 53.6, "lon": -81.9, "altitude": 900, "inclinaison": 60, "azimut": 0},
+   "a": {"lat": 25.3, "lon": -71.5, "altitude": 2600, "inclinaison": 40, "azimut": 0},
+   "texte": {"fr": "Un astéroïde d'une dizaine de kilomètres frappe le Mexique actuel.", "en": "An asteroid about ten kilometres wide strikes present-day Mexico."},
+   "lieux": [
+    {
+     "fr": "Chicxulub",
+     "en": "Chicxulub",
+     "lat": 21.3,
+     "lon": -89.5,
+     "ancien": [25.3, -71.5]
+    }
+   ],
+   "calques": ["relief_ancien"],
+   "objet": "asteroide",
+   "reperes": ["chicxulub"]
+  },
+  {
+   "id": "03-8",
+   "duree": 8,
+   "annee": [-66000000, -60000000],
+   "mouvement": "recul",
+   "de": {"lat": 25.3, "lon": -71.5, "altitude": 2600, "inclinaison": 40, "azimut": 0},
+   "a": {"lat": 10, "lon": -40, "altitude": 15000, "inclinaison": 0, "azimut": 0},
+   "texte": {"fr": "Environ trois espèces sur quatre disparaissent. Les oiseaux, eux, survivent.", "en": "About three species in four vanish. Birds survive."},
+   "calques": ["relief_ancien"],
+   "reperes": ["extinction-cretace"]
+  }
+ ]
+}

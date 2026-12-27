@@ -1,0 +1,118 @@
+{
+ "id": "06",
+ "titre": {"fr": "Les premières villes", "en": "The first cities"},
+ "periode": [-3300, -500],
+ "matiere": "tablette",
+ "plans": [
+  {
+   "id": "06-1",
+   "duree": 8,
+   "annee": [-3300, -3200],
+   "mouvement": "plongee",
+   "de": {"lat": 22, "lon": 24, "altitude": 2600, "inclinaison": 45, "azimut": 0},
+   "a": {"lat": 31.3, "lon": 45.6, "altitude": 800, "inclinaison": 58, "azimut": 0},
+   "texte": {"fr": "À Uruk, on écrit pour compter le grain et les bêtes.", "en": "In Uruk, people write to count grain and livestock."},
+   "lieux": [
+    {"fr": "Uruk", "en": "Uruk", "lat": 31.32, "lon": 45.64}
+   ],
+   "calques": ["frontieres", "cites"],
+   "objet": "tablette",
+   "reperes": ["uruk"]
+  },
+  {
+   "id": "06-2",
+   "duree": 8,
+   "annee": [-2600, -2560],
+   "mouvement": "traversee",
+   "de": {"lat": 31.3, "lon": 45.6, "altitude": 800, "inclinaison": 58, "azimut": 0},
+   "a": {"lat": 29.98, "lon": 31.1, "altitude": 700, "inclinaison": 62, "azimut": 0},
+   "texte": {"fr": "En Égypte, la pyramide de Khéops s'élève à près de 147 mètres.", "en": "In Egypt, the pyramid of Khufu rises to nearly 147 metres."},
+   "lieux": [
+    {"fr": "Gizeh", "en": "Giza", "lat": 29.98, "lon": 31.13}
+   ],
+   "calques": ["cites", "frontieres"],
+   "objet": "pyramide",
+   "reperes": ["kheops"]
+  },
+  {
+   "id": "06-3",
+   "duree": 8,
+   "annee": [-2600, -1900],
+   "mouvement": "traversee",
+   "de": {"lat": 29.98, "lon": 31.1, "altitude": 700, "inclinaison": 62, "azimut": 0},
+   "a": {"lat": 27.3, "lon": 68.1, "altitude": 1000, "inclinaison": 55, "azimut": 0},
+   "texte": {"fr": "Les villes de l'Indus ont des rues droites et des égouts.", "en": "The cities of the Indus have straight streets and drains."},
+   "lieux": [
+    {"fr": "Mohenjo-daro", "en": "Mohenjo-daro", "lat": 27.33, "lon": 68.14}
+   ],
+   "calques": ["frontieres", "cites"],
+   "objet": "ville-damier",
+   "reperes": ["indus"]
+  },
+  {
+   "id": "06-4",
+   "duree": 8,
+   "annee": [-1250, -1200],
+   "mouvement": "traversee",
+   "de": {"lat": 27.3, "lon": 68.1, "altitude": 1000, "inclinaison": 55, "azimut": 0},
+   "a": {"lat": 36.1, "lon": 114.3, "altitude": 1000, "inclinaison": 55, "azimut": 0},
+   "texte": {"fr": "En Chine, on grave des questions sur des os.", "en": "In China, questions are carved on bones."},
+   "lieux": [
+    {"fr": "Anyang", "en": "Anyang", "lat": 36.12, "lon": 114.32}
+   ],
+   "calques": ["cites", "frontieres"],
+   "objet": "os-grave",
+   "reperes": ["os-oraculaires"]
+  },
+  {
+   "id": "06-5",
+   "duree": 8,
+   "annee": [-1200, -900],
+   "mouvement": "plongee",
+   "raccord": "vol",
+   "de": {"lat": 20, "lon": -95, "altitude": 9000, "inclinaison": 5, "azimut": 0},
+   "a": {"lat": 17.75, "lon": -94.8, "altitude": 900, "inclinaison": 55, "azimut": 0},
+   "texte": {"fr": "Au Mexique, les Olmèques sculptent des têtes géantes.", "en": "In Mexico, the Olmecs carve giant heads."},
+   "lieux": [
+    {"fr": "San Lorenzo", "en": "San Lorenzo", "lat": 17.75, "lon": -94.76}
+   ],
+   "objet": "tete-olmeque",
+   "reperes": ["olmeques"],
+   "calques": ["frontieres"]
+  },
+  {
+   "id": "06-6",
+   "duree": 9,
+   "annee": [-1050, -750],
+   "mouvement": "survol",
+   "raccord": "vol",
+   "de": {"lat": 34.12, "lon": 35.65, "altitude": 2000, "inclinaison": 50, "azimut": 0},
+   "a": {"lat": 36.5, "lon": -6.3, "altitude": 2200, "inclinaison": 48, "azimut": 0},
+   "texte": {"fr": "Les marins phéniciens répandent un alphabet de 22 lettres.", "en": "Phoenician sailors spread an alphabet of 22 letters."},
+   "lieux": [
+    {"fr": "Byblos", "en": "Byblos", "lat": 34.12, "lon": 35.65},
+    {"fr": "Carthage", "en": "Carthage", "lat": 36.85, "lon": 10.32}
+   ],
+   "calques": ["frontieres", "routes"],
+   "route": [[35.65, 34.12], [33.6, 34.9], [25.1, 35.3], [15.3, 37.1], [10.32, 36.85], [-6.3, 36.5]],
+   "objet": "navire-antique",
+   "reperes": ["alphabet"],
+   "suivre": true
+  },
+  {
+   "id": "06-7",
+   "duree": 8,
+   "annee": [-800, -540],
+   "mouvement": "recul",
+   "de": {"lat": 36.5, "lon": -6.3, "altitude": 2200, "inclinaison": 48, "azimut": 0},
+   "a": {"lat": 33, "lon": 50, "altitude": 9500, "inclinaison": 5, "azimut": 0},
+   "texte": {"fr": "Le fer se répand. L'Assyrie, Babylone puis la Perse dominent le Proche-Orient.", "en": "Iron spreads. Assyria, Babylon, then Persia dominate the Near East."},
+   "lieux": [
+    {"fr": "Ninive", "en": "Nineveh", "lat": 36.36, "lon": 43.15},
+    {"fr": "Babylone", "en": "Babylon", "lat": 32.54, "lon": 44.42}
+   ],
+   "calques": ["frontieres"],
+   "reperes": ["fer"]
+  }
+ ]
+}

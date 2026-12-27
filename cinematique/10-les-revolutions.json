@@ -1,0 +1,132 @@
+{
+ "id": "10",
+ "titre": {"fr": "Les révolutions", "en": "Revolutions"},
+ "periode": [1760, 1914],
+ "matiere": "lithographie",
+ "plans": [
+  {
+   "id": "10-1",
+   "duree": 7,
+   "annee": [1769, 1800],
+   "mouvement": "plongee",
+   "de": {"lat": 20, "lon": 20, "altitude": 14000, "inclinaison": 0, "azimut": 0},
+   "a": {"lat": 52.5, "lon": -1.9, "altitude": 700, "inclinaison": 60, "azimut": 0},
+   "texte": {"fr": "La machine à vapeur remplace les bras, l'eau et le vent.", "en": "The steam engine replaces arms, water and wind."},
+   "lieux": [
+    {"fr": "Birmingham", "en": "Birmingham", "lat": 52.48, "lon": -1.9}
+   ],
+   "objet": "machine-a-vapeur",
+   "reperes": ["watt"],
+   "calques": ["frontieres"]
+  },
+  {
+   "id": "10-2",
+   "duree": 9,
+   "annee": [1776, 1789],
+   "mouvement": "traversee",
+   "raccord": "vol",
+   "de": {"lat": 39.95, "lon": -75.2, "altitude": 1200, "inclinaison": 52, "azimut": 0},
+   "a": {"lat": 48.85, "lon": 2.35, "altitude": 1200, "inclinaison": 52, "azimut": 0},
+   "texte": {"fr": "En Amérique puis en France, on proclame les hommes égaux. L'esclavage continue.", "en": "In America, then France, men are declared equal. Slavery goes on."},
+   "lieux": [
+    {"fr": "Philadelphie", "en": "Philadelphia", "lat": 39.95, "lon": -75.15},
+    {"fr": "Paris", "en": "Paris", "lat": 48.85, "lon": 2.35}
+   ],
+   "calques": ["frontieres"],
+   "reperes": ["declarations"]
+  },
+  {
+   "id": "10-3",
+   "duree": 8,
+   "annee": [1791, 1804],
+   "mouvement": "traversee",
+   "de": {"lat": 48.85, "lon": 2.35, "altitude": 1200, "inclinaison": 52, "azimut": 0},
+   "a": {"lat": 19, "lon": -72.5, "altitude": 900, "inclinaison": 58, "azimut": 0},
+   "texte": {"fr": "En Haïti, des esclaves se libèrent et fondent un État.", "en": "In Haiti, enslaved people free themselves and found a state."},
+   "lieux": [
+    {"fr": "Haïti", "en": "Haiti", "lat": 19.45, "lon": -72.68}
+   ],
+   "calques": ["frontieres"],
+   "reperes": ["haiti"]
+  },
+  {
+   "id": "10-4",
+   "duree": 9,
+   "annee": [1825, 1870],
+   "mouvement": "survol",
+   "raccord": "vol",
+   "de": {"lat": 40.71, "lon": -74.01, "altitude": 2200, "inclinaison": 50, "azimut": 0},
+   "a": {"lat": 37.8, "lon": -122.27, "altitude": 2200, "inclinaison": 50, "azimut": 0},
+   "texte": {"fr": "Avec le rail, on traverse l'Amérique en quelques jours au lieu de plusieurs mois.", "en": "By rail, crossing America takes days instead of months."},
+   "lieux": [
+    {"fr": "New York", "en": "New York", "lat": 40.71, "lon": -74.01},
+    {"fr": "Promontory", "en": "Promontory", "lat": 41.62, "lon": -112.55}
+   ],
+   "calques": ["frontieres", "routes"],
+   "route": [[-74.01, 40.71], [-87.65, 41.88], [-95.94, 41.26], [-112.55, 41.62], [-122.27, 37.8]],
+   "objet": "locomotive",
+   "reperes": ["rail"],
+   "suivre": true
+  },
+  {
+   "id": "10-5",
+   "duree": 9,
+   "annee": [1884, 1914],
+   "mouvement": "orbite",
+   "raccord": "vol",
+   "de": {"lat": 5, "lon": 10, "altitude": 9000, "inclinaison": 8, "azimut": 0},
+   "a": {"lat": 2, "lon": 24, "altitude": 8500, "inclinaison": 8, "azimut": 0},
+   "texte": {"fr": "En trente ans, des pays d'Europe s'emparent de presque toute l'Afrique.", "en": "In thirty years, European countries seize almost all of Africa."},
+   "lieux": [
+    {"fr": "Éthiopie", "en": "Ethiopia", "lat": 9.1, "lon": 39.6}
+   ],
+   "calques": ["frontieres"],
+   "reperes": ["berlin-1885"]
+  },
+  {
+   "id": "10-6",
+   "duree": 8,
+   "annee": [1893, 1893],
+   "mouvement": "plongee",
+   "raccord": "vol",
+   "de": {"lat": -30, "lon": 172, "altitude": 8000, "inclinaison": 5, "azimut": 0},
+   "a": {"lat": -41, "lon": 174.8, "altitude": 900, "inclinaison": 58, "azimut": 0},
+   "texte": {"fr": "En Nouvelle-Zélande, les femmes obtiennent le droit de vote. C'est une première.", "en": "In New Zealand, women win the vote. It is a world first."},
+   "lieux": [
+    {"fr": "Wellington", "en": "Wellington", "lat": -41.29, "lon": 174.78}
+   ],
+   "reperes": ["vote-femmes"],
+   "calques": ["frontieres"]
+  },
+  {
+   "id": "10-7",
+   "duree": 8,
+   "annee": [1893, 1903],
+   "mouvement": "arret",
+   "raccord": "vol",
+   "de": {"lat": 45, "lon": -30, "altitude": 11000, "inclinaison": 5, "azimut": 0},
+   "a": {"lat": 45, "lon": -26, "altitude": 11000, "inclinaison": 5, "azimut": 0},
+   "texte": {"fr": "Lampe, voiture, cinéma, avion : tout arrive en une génération.", "en": "Light bulb, car, cinema, plane: all within one generation."},
+   "calques": ["frontieres", "evenements"],
+   "reperes": ["inventions"]
+  },
+  {
+   "id": "10-8",
+   "duree": 8,
+   "annee": [1880, 1914],
+   "mouvement": "survol",
+   "de": {"lat": 53.4, "lon": -3, "altitude": 3000, "inclinaison": 45, "azimut": 0},
+   "a": {"lat": 40.7, "lon": -74.04, "altitude": 3000, "inclinaison": 45, "azimut": 0},
+   "texte": {"fr": "Des millions d'Européens traversent l'Atlantique.", "en": "Millions of Europeans cross the Atlantic."},
+   "lieux": [
+    {"fr": "Ellis Island", "en": "Ellis Island", "lat": 40.7, "lon": -74.04}
+   ],
+   "calques": ["frontieres", "routes"],
+   "route": [[-3, 53.4], [-8.3, 51.85], [-40, 46], [-74.04, 40.7]],
+   "objet": "paquebot",
+   "reperes": ["emigration"],
+   "suivre": true,
+   "raccord": "vol"
+  }
+ ]
+}

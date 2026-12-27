@@ -1,0 +1,120 @@
+{
+ "id": "04",
+ "titre": {"fr": "Les premiers humains", "en": "The first humans"},
+ "periode": [-7000000, -10000],
+ "matiere": "ocre",
+ "plans": [
+  {
+   "id": "04-1",
+   "duree": 8,
+   "annee": [-7000000, -6000000],
+   "mouvement": "plongee",
+   "de": {"lat": 10, "lon": -40, "altitude": 15000, "inclinaison": 0, "azimut": 0},
+   "a": {"lat": 15, "lon": 17.5, "altitude": 2600, "inclinaison": 45, "azimut": 0},
+   "texte": {"fr": "Au Tchad vit Toumaï, peut-être l'un des plus anciens de notre lignée.", "en": "In Chad lives Toumaï, perhaps among the oldest of our lineage."},
+   "lieux": [
+    {"fr": "Toumaï", "en": "Toumaï", "lat": 16.25, "lon": 17.49}
+   ],
+   "reperes": ["toumai"]
+  },
+  {
+   "id": "04-2",
+   "duree": 8,
+   "annee": [-3300000, -3180000],
+   "mouvement": "survol",
+   "de": {"lat": 15, "lon": 17.5, "altitude": 2600, "inclinaison": 45, "azimut": 0},
+   "a": {"lat": 9, "lon": 39.5, "altitude": 1500, "inclinaison": 55, "azimut": 0},
+   "texte": {"fr": "Lucy marche debout. À la même époque, des pierres sont déjà taillées.", "en": "Lucy walks upright. Around the same time, stones are already knapped."},
+   "lieux": [
+    {"fr": "Lucy", "en": "Lucy", "lat": 11.1, "lon": 40.6},
+    {"fr": "Lomekwi", "en": "Lomekwi", "lat": 3.9, "lon": 35.8}
+   ],
+   "objet": "biface",
+   "reperes": ["lucy", "lomekwi"]
+  },
+  {
+   "id": "04-3",
+   "duree": 8,
+   "annee": [-1900000, -1800000],
+   "mouvement": "traversee",
+   "de": {"lat": 9, "lon": 39.5, "altitude": 1500, "inclinaison": 55, "azimut": 0},
+   "a": {"lat": 41.3, "lon": 44.3, "altitude": 1500, "inclinaison": 50, "azimut": 0},
+   "texte": {"fr": "Des humains quittent l'Afrique. Il y a 1,8 million d'années, ils sont en Géorgie.", "en": "Humans leave Africa. By 1.8 million years ago they are in Georgia."},
+   "lieux": [
+    {"fr": "Dmanissi", "en": "Dmanisi", "lat": 41.34, "lon": 44.34}
+   ],
+   "route": [[35.35, -2.99], [35.9, 14.5], [35.2, 31.8], [44.34, 41.34]],
+   "reperes": ["dmanisi"]
+  },
+  {
+   "id": "04-4",
+   "duree": 8,
+   "annee": [-315000, -300000],
+   "mouvement": "traversee",
+   "de": {"lat": 41.3, "lon": 44.3, "altitude": 1500, "inclinaison": 50, "azimut": 0},
+   "a": {"lat": 31.85, "lon": -8.9, "altitude": 1300, "inclinaison": 55, "azimut": 0},
+   "texte": {"fr": "Homo sapiens apparaît en Afrique. Le plus ancien connu est au Maroc.", "en": "Homo sapiens appears in Africa. The oldest known is in Morocco."},
+   "lieux": [
+    {"fr": "Djebel Irhoud", "en": "Jebel Irhoud", "lat": 31.85, "lon": -8.87}
+   ],
+   "reperes": ["irhoud"]
+  },
+  {
+   "id": "04-5",
+   "duree": 10,
+   "annee": [-70000, -42000],
+   "mouvement": "orbite",
+   "raccord": "vol",
+   "de": {"lat": 31.85, "lon": -8.9, "altitude": 9000, "inclinaison": 20, "azimut": 0},
+   "a": {"lat": 15, "lon": 110, "altitude": 11000, "inclinaison": 10, "azimut": 0},
+   "texte": {"fr": "Notre espèce gagne l'Asie, l'Australie, puis l'Europe.", "en": "Our species reaches Asia, Australia, then Europe."},
+   "calques": ["glaces", "traces"],
+   "reperes": ["dispersion"]
+  },
+  {
+   "id": "04-6",
+   "duree": 9,
+   "annee": [-51000, -20000],
+   "mouvement": "traversee",
+   "de": {"lat": -5, "lon": 119.6, "altitude": 1300, "inclinaison": 52, "azimut": 0},
+   "a": {"lat": 44.6, "lon": 3, "altitude": 900, "inclinaison": 55, "azimut": 0},
+   "texte": {"fr": "De l'Indonésie à la France, on peint des animaux et des mains dans les grottes.", "en": "From Indonesia to France, people paint animals and hands in caves."},
+   "lieux": [
+    {"fr": "Chauvet", "en": "Chauvet", "lat": 44.39, "lon": 4.42},
+    {"fr": "Lascaux", "en": "Lascaux", "lat": 45.05, "lon": 1.17},
+    {"fr": "Sulawesi", "en": "Sulawesi", "lat": -4.98, "lon": 119.65}
+   ],
+   "calques": ["glaces"],
+   "objet": "main-peinte",
+   "reperes": ["sulawesi", "chauvet", "lascaux"],
+   "raccord": "vol"
+  },
+  {
+   "id": "04-7",
+   "duree": 8,
+   "annee": [-26000, -19000],
+   "mouvement": "recul",
+   "de": {"lat": 44.6, "lon": 3, "altitude": 900, "inclinaison": 55, "azimut": 0},
+   "a": {"lat": 60, "lon": 0, "altitude": 10000, "inclinaison": 10, "azimut": 0},
+   "texte": {"fr": "La glace est à son maximum. La mer est environ 120 mètres plus bas.", "en": "Ice is at its peak. The sea is about 120 metres lower."},
+   "calques": ["glaces"],
+   "compteur": {
+    "valeur": -120,
+    "unite": {"fr": "mètres", "en": "metres"}
+   },
+   "reperes": ["glaciaire"]
+  },
+  {
+   "id": "04-8",
+   "duree": 9,
+   "annee": [-23000, -13000],
+   "mouvement": "survol",
+   "raccord": "vol",
+   "de": {"lat": 65, "lon": -168, "altitude": 3500, "inclinaison": 40, "azimut": 0},
+   "a": {"lat": 35, "lon": -105, "altitude": 4500, "inclinaison": 35, "azimut": 0},
+   "texte": {"fr": "À pied ou le long des côtes, des humains entrent en Amérique.", "en": "On foot or along the coast, humans enter the Americas."},
+   "calques": ["glaces", "traces"],
+   "reperes": ["amerique"]
+  }
+ ]
+}

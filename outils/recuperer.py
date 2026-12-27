@@ -1,0 +1,529 @@
+"""Télécharge les fichiers publics de la fresque et les range en fichiers compacts, sans changer un chiffre.
+
+    python outils/recuperer.py                          tout
+    python outils/recuperer.py frontieres carbone       seulement ces sources
+
+Chaque source est indépendante : si l'une échoue, les autres continuent et l'erreur est notée dans journal.json.
+"""
+import io
+import json
+import os
+import re
+import sys
+import time
+import traceback
+import urllib.parse
+import urllib.request
+import zipfile
+from concurrent.futures import ThreadPoolExecutor
+
+import duckdb
+
+SORTIE, BRUT = "donnees/sortie", "donnees/brut"
+os.makedirs(SORTIE, exist_ok=True)
+os.makedirs(BRUT, exist_ok=True)
+EN_TETE = {"User-Agent": "depuis-toujours/1.0 (projet etudiant ; https://krislkn.github.io)"}
+GH = "https://raw.githubusercontent.com"
+journal, sources = {}, {}
+if os.path.exists(f"{SORTIE}/journal.json"):
+    journal = json.load(open(f"{SORTIE}/journal.json"))
+LIBRES = re.compile(r"cc[- ]?by(?![- ]?(nc|nd))|cc0|mit\b|etalab|odc[- ]?by|public domain", re.I)
+
+
+def verifier_licence(nom: str, licence: str, j: dict) -> None:
+    """Aucun fichier n'est gardé si sa licence n'autorise pas à le redistribuer."""
+    j.setdefault("licences", {})[nom] = licence
+    if not LIBRES.search(licence or "") or re.search(r"\bn[cd]\b", licence or "", re.I):
+        raise RuntimeError(f"licence non libre ou inconnue pour {nom} : {licence!r}")
+
+
+def lire(url: str, essais: int = 3, attente: int = 240, corps: bytes | None = None, en_tete: dict | None = None) -> bytes:
+    for i in range(essais):
+        try:
+            return urllib.request.urlopen(urllib.request.Request(url, data=corps, headers={**EN_TETE, **(en_tete or {})}), timeout=attente).read()
+        except Exception as e:
+            if i == essais - 1:
+                raise RuntimeError(f"{url} : {e}") from e
+            time.sleep(4 * (i + 1))
+
+
+def lire_json(url: str, **o):
+    return json.loads(lire(url, **o))
+
+
+def garder(nom: str, contenu: bytes, j: dict) -> None:
+    with open(f"{SORTIE}/{nom}", "wb") as f:
+        f.write(contenu)
+    j[nom] = len(contenu)
+
+
+def parquet(nom: str, chemin: str, j: dict, ou: str = "", sep: str = ",", tout_texte: bool = True) -> None:
+    """Un CSV devient un parquet : mêmes valeurs, dix fois moins lourd."""
+    con = duckdb.connect()
+    con.execute(f"create table t as select * from read_csv('{chemin}', all_varchar = {str(tout_texte).lower()}, header = true, sep = '{sep}', ignore_errors = false, max_line_size = 20000000) {ou}")
+    con.execute(f"copy t to '{SORTIE}/{nom}.parquet' (format parquet, compression zstd, compression_level 19)")
+    j[nom] = {"lignes": con.execute("select count(*) from t").fetchone()[0], "colonnes": [c[0] for c in con.execute("describe t").fetchall()]}
+
+
+def brut(nom: str, contenu: bytes) -> str:
+    with open(f"{BRUT}/{nom}", "wb") as f:
+        f.write(contenu)
+    return f"{BRUT}/{nom}"
+
+
+def source(f):
+    sources[f.__name__] = f
+    return f
+
+
+def ecrire_lignes(nom, lignes, colonnes, j, morceaux=1):
+    import pyarrow as pa
+    import pyarrow.parquet as pq
+    n = len(lignes)
+    for k in range(morceaux):
+        part = lignes[n * k // morceaux:n * (k + 1) // morceaux]
+        if part:
+            pq.write_table(pa.table({c: [x[i] for x in part] for i, c in enumerate(colonnes)}), f"{SORTIE}/{nom}{'' if morceaux == 1 else f'_{k}'}.parquet", compression="zstd", compression_level=19)
+    j[nom] = n
+
+
+def lieux(j):
+    """Villes du monde, pour placer les matchs sur le globe (GeoNames, CC-BY 4.0)."""
+    z = zipfile.ZipFile(io.BytesIO(lire("https://download.geonames.org/export/dump/cities1000.zip")))
+    con = duckdb.connect()
+    c = brut("cities1000.txt", z.read("cities1000.txt"))
+    noms = "geonameid name asciiname alternatenames latitude longitude feature_class feature_code country cc2 admin1 admin2 admin3 admin4 population elevation dem timezone modification".split()
+    con.execute(f"create table t as select name, asciiname, alternatenames, latitude, longitude, country, population from read_csv('{c}', sep = '\t', header = false, quote = '', all_varchar = true, names = {noms})")
+    con.execute(f"copy t to '{SORTIE}/lieux_villes.parquet' (format parquet, compression zstd, compression_level 19)")
+    j["villes"] = con.execute("select count(*) from t").fetchone()[0]
+    garder("lieux_pays.txt", lire("https://download.geonames.org/export/dump/countryInfo.txt"), j)
+
+
+def fossiles(j):
+    """Dinosaures et reptiles du Mésozoïque : chaque découverte, son âge, son lieu d'aujourd'hui et d'alors (Paleobiology Database, CC-BY 4.0)."""
+    api = "https://paleobiodb.org/data1.2"
+    groupes = "Dinosauria^Aves,Pterosauria,Ichthyosauromorpha,Sauropterygia,Mosasauridae"
+    u = f"{api}/occs/list.csv?base_name={urllib.parse.quote(groupes, safe=',^')}&show=coords,paleoloc,class,ident,loc,strat,ref&pgm=scotese,gplates"
+    try:
+        parquet("fossiles_decouvertes", brut("occs.csv", lire(u, attente=900)), j)
+    except Exception as e:
+        j["erreur_occs"] = str(e)[:400]
+        parquet("fossiles_decouvertes", brut("occs.csv", lire(u.replace("&pgm=scotese,gplates", ""), attente=900)), j)
+    parquet("fossiles_genres", brut("taxa.csv", lire(f"{api}/taxa/list.csv?base_name={urllib.parse.quote(groupes, safe=',^')}&rank=genus&show=attr,app,size,class,common,ecospace,img", attente=900)), j)
+
+
+def relief_tres_ancien(j):
+    """Le même relief, de 265 à 540 millions d'années."""
+    relief_ancien(j, 265, 540, "relief_tres_ancien")
+
+
+def relief_ancien(j, debut=0, fin=260, sortie_nom="relief_ancien"):
+    """Le relief de la Terre tous les 5 millions d'années (PaleoDEM, Scotese et Wright, CC-BY 4.0)."""
+    import netCDF4
+    import numpy as np
+    fiche = lire_json("https://zenodo.org/api/records/5460860")
+    j["licence"] = fiche["metadata"].get("license")
+    j["fichiers"] = [(f["key"], f["size"]) for f in fiche["files"]]
+    zips = [f for f in fiche["files"] if f["key"].endswith(".zip") and "nc" in f["key"].lower()]
+    choix = sorted(zips, key=lambda f: -f["size"])
+    choix = next((f for f in choix if f["size"] < 4e9), None)
+    j["choisi"] = choix["key"]
+    chemin = f"{BRUT}/dem.zip"
+    with urllib.request.urlopen(urllib.request.Request(choix["links"]["self"], headers=EN_TETE), timeout=1800) as r, open(chemin, "wb") as f:
+        while b := r.read(1 << 22):
+            f.write(b)
+    z = zipfile.ZipFile(chemin)
+    noms = [n for n in z.namelist() if n.endswith(".nc") and "__MACOSX" not in n and not n.split("/")[-1].startswith("._")]
+    j["cartes"] = noms
+    sortie = {}
+    for n in noms:
+        m = re.search(r"_(\d+)Ma", n)
+        if not m or not debut <= int(m[1]) <= fin:
+            continue
+        d = netCDF4.Dataset("m", memory=z.read(n))
+        nom = next(v for v in d.variables if d.variables[v].ndim == 2)
+        a = np.asarray(d.variables[nom][:], dtype="float32")
+        lat = np.asarray(d.variables[next(v for v in d.variables if v.lower().startswith("lat") or v == "y")][:])
+        if lat[0] < lat[-1]:
+            a = a[::-1]
+        j.setdefault("tailles", {})[m[1]] = list(a.shape)
+        # Une valeur tous les quarts de degré : moyenne des points voisins.
+        h, l = a.shape
+        if h > 721:
+            pas = (h - 1) // 720 if h % 2 else h // 720
+            hh = (h // pas) * pas
+            ll = (l // pas) * pas
+            a = a[:hh, :ll].reshape(hh // pas, pas, ll // pas, pas).mean((1, 3))
+        sortie[f"ma{int(m[1]):03d}"] = np.round(a).astype("int16")
+    np.savez_compressed(f"{SORTIE}/{sortie_nom}.npz", **sortie)
+    j["gardees"] = sorted(sortie)
+
+
+def positions_tres_anciennes(j):
+    """Le même calcul, de 260 à 540 millions d'années."""
+    positions_anciennes(j, 260, 540, "positions_tres_anciennes")
+
+
+def positions_anciennes(j, debut=0, fin=255, sortie_nom="positions_anciennes"):
+    """Où était chaque point de la Terre d'aujourd'hui, tous les 5 millions d'années (modèle de plaques PALEOMAP)."""
+    import numpy as np
+    import pygplates
+    from plate_model_manager import PlateModelManager
+    g = PlateModelManager()
+    j["modeles"] = g.get_available_model_names()
+    nom = next(n for n in j["modeles"] if "paleomap" in n.lower())
+    m = g.get_model(nom, data_dir=f"{BRUT}/plaques")
+    rot = pygplates.RotationModel(m.get_rotation_model())
+    couches = m.get_avail_layers()
+    j["couches"] = couches
+    fichiers = m.get_layer(next(c for c in couches if "static" in c.lower()) if any("static" in c.lower() for c in couches) else couches[0])
+    grille = [(la, lo) for la in np.arange(89.5, -90, -1.0) for lo in np.arange(-179.5, 180, 1.0)]
+    traits = [pygplates.Feature() for _ in grille]
+    for f, (la, lo) in zip(traits, grille):
+        f.set_geometry(pygplates.PointOnSphere(float(la), float(lo)))
+        f.set_name(f"{la},{lo}")
+    avec = pygplates.partition_into_plates(fichiers, rot, traits, properties_to_copy=[pygplates.PartitionProperty.reconstruction_plate_id, pygplates.PartitionProperty.valid_time_period])
+    index = {f"{la},{lo}": i for i, (la, lo) in enumerate(grille)}
+    temps = list(range(debut, fin + 1, 5))
+    la = np.full((len(temps), len(grille)), 32767, "int16")
+    lo = la.copy()
+    for k, t in enumerate(temps):
+        r = []
+        pygplates.reconstruct(avec, rot, r, float(t))
+        for x in r:
+            i = index[x.get_feature().get_name()]
+            a, b = x.get_reconstructed_geometry().to_lat_lon()
+            la[k, i], lo[k, i] = round(a * 100), round(b * 100)
+    np.savez_compressed(f"{SORTIE}/{sortie_nom}.npz", latitude=la, longitude=lo, temps=np.array(temps))
+    j["points"] = len(grille)
+    j["bouges"] = int((la[-1] != 32767).sum())
+
+
+def silhouettes(j):
+    """Silhouettes d'animaux libres de droits (PhyloPic)."""
+    genres = """Tyrannosaurus Triceratops Stegosaurus Velociraptor Brachiosaurus Diplodocus Spinosaurus Ankylosaurus Allosaurus Parasaurolophus Iguanodon Pachycephalosaurus Gallimimus Deinonychus Carnotaurus Giganotosaurus
+    Archaeopteryx Compsognathus Dilophosaurus Coelophysis Plateosaurus Protoceratops Oviraptor Therizinosaurus Edmontosaurus Styracosaurus Baryonyx Apatosaurus Brontosaurus Camarasaurus Argentinosaurus Amargasaurus Euoplocephalus
+    Kentrosaurus Maiasaura Corythosaurus Lambeosaurus Ouranosaurus Suchomimus Carcharodontosaurus Albertosaurus Tarbosaurus Utahraptor Microraptor Sinosauropteryx Yutyrannus Psittacosaurus Centrosaurus Chasmosaurus Pachyrhinosaurus
+    Hypsilophodon Dryosaurus Camptosaurus Heterodontosaurus Lesothosaurus Scelidosaurus Massospondylus Eoraptor Herrerasaurus Ceratosaurus Megalosaurus Troodon Struthiomimus Ornithomimus Deinocheirus Mamenchisaurus Shunosaurus Nigersaurus
+    Patagotitan Dreadnoughtus Titanosaurus Saltasaurus Majungasaurus Ampelosaurus Variraptor Pteranodon Quetzalcoatlus Pterodactylus Rhamphorhynchus Dimorphodon Ichthyosaurus Plesiosaurus Elasmosaurus Mosasaurus Liopleurodon
+    Ophthalmosaurus Shonisaurus Nothosaurus Kronosaurus Tylosaurus""".split()
+    api, h = "https://api.phylopic.org", {"Accept": "application/vnd.phylopic.v2+json"}
+    build = lire_json(api, en_tete=h)["build"]
+    os.makedirs(f"{SORTIE}/silhouettes", exist_ok=True)
+    fiches, libres = {}, ("publicdomain/zero", "publicdomain/mark", "licenses/by/")
+
+    def un(g):
+        n = lire_json(f"{api}/nodes?build={build}&filter_name={g.lower()}&page=0&embed_items=true", en_tete=h)
+        for noeud in n.get("_embedded", {}).get("items", [])[:3]:
+            ident = noeud["uuid"]
+            im = lire_json(f"{api}/images?build={build}&filter_clade={ident}&page=0&embed_items=true", en_tete=h)
+            for i in im.get("_embedded", {}).get("items", []):
+                lic = i["_links"]["license"]["href"]
+                v = (i["_links"].get("vectorFile") or i["_links"].get("sourceFile") or {}).get("href", "")
+                if any(l in lic for l in libres) and v.endswith(".svg"):
+                    return g, {"licence": lic, "auteur": i.get("attribution"), "image": i["uuid"], "svg": lire(v).decode("utf8", "replace")}
+        return g, None
+
+    for g in genres:
+        try:
+            g, f = un(g)
+            if f:
+                with open(f"{SORTIE}/silhouettes/{g}.svg", "w") as s:
+                    s.write(f.pop("svg"))
+            fiches[g] = f
+        except Exception as e:
+            fiches[g] = {"erreur": str(e)[:160]}
+    garder("silhouettes.json", json.dumps(fiches, ensure_ascii=False).encode(), j)
+    j["trouvees"] = sum(1 for f in fiches.values() if f and "erreur" not in f)
+
+
+def satellites(j):
+    """Catalogue général des objets spatiaux (Jonathan McDowell, GCAT, CC BY 4.0).
+
+    CelesTrak donne aussi la place exacte de chaque satellite, mais n'écrit aucun droit de rediffusion : on ne le garde pas.
+    """
+    for nom, u in {
+        "gcat_satcat.tsv": "https://planet4589.org/space/gcat/tsv/cat/satcat.tsv",
+        "gcat_psatcat.tsv": "https://planet4589.org/space/gcat/tsv/cat/psatcat.tsv",
+        "gcat_currentcat.tsv": "https://planet4589.org/space/gcat/tsv/derived/currentcat.tsv",
+        "gcat_orgs.tsv": "https://planet4589.org/space/gcat/tsv/tables/orgs.tsv",
+        "gcat_sites.tsv": "https://planet4589.org/space/gcat/tsv/tables/sites.tsv",
+        "gcat_launch.tsv": "https://planet4589.org/space/gcat/tsv/launch/launch.tsv",
+    }.items():
+        try:
+            c = lire(u)
+            import gzip
+            garder(nom + ".gz", gzip.compress(c, 9), j)
+            j[nom] = {"octets": len(c), "lignes": c.count(b"\n"), "debut": c[:300].decode("utf8", "replace")}
+        except Exception as e:
+            j[nom] = str(e)[:200]
+        time.sleep(1)
+
+
+def langues(j):
+    """Toutes les langues du monde, leurs familles et leur vitalité (Glottolog, CC-BY 4.0)."""
+    b = f"{GH}/glottolog/glottolog-cldf/master"
+    parquet("langues_langues", brut("languages.csv", lire(f"{b}/cldf/languages.csv")), j)
+    parquet("langues_codes", brut("codes.csv", lire(f"{b}/cldf/codes.csv")), j)
+    parquet("langues_parametres", brut("parameters.csv", lire(f"{b}/cldf/parameters.csv")), j)
+    v = brut("values.csv", lire(f"{b}/cldf/values.csv", attente=900))
+    parquet("langues_valeurs", v, j, "where Parameter_ID in ('level','category','classification','subclassification','aes','med','medtype')")
+    parquet("langues_noms", brut("names.csv", lire(f"{b}/cldf/names.csv", attente=900)), j)
+    garder("langues_lisezmoi.md", lire(f"{b}/README.md"), j)
+
+
+def pays(j):
+    """Richesse, durée de vie, population et autres mesures par pays depuis 1800 (Gapminder, CC-BY 4.0)."""
+    for depot in ("ddf--gapminder--fasttrack", "ddf--gapminder--systema_globalis"):
+        arbre = lire_json(f"https://api.github.com/repos/open-numbers/{depot}/git/trees/master?recursive=1")["tree"]
+        fichiers = [(a["path"], a.get("size") or 0) for a in arbre if a["type"] == "blob"]
+        j[depot] = [f for f in fichiers if "datapoints" not in f[0]][:60]
+        j[depot + "_mesures"] = len(fichiers)
+        garder(f"pays_{depot[16:]}_liste.json", json.dumps(fichiers).encode(), j)
+        motif = r"datapoints--(gdp_pcap|lex|pop|child_mortality_0_5_year_olds_dying_per_1000_born|children_per_woman_total_fertility|co2_pcap_cons|co2_pcap_terr|co2_emissions_tonnes_per_person|mean_years_in_school_women_percent_men_25_to_34_years|mean_years_in_school_men_25_years_and_older|mean_years_in_school_women_25_years_and_older|income_per_person_gdppercapita_ppp_inflation_adjusted|life_expectancy_years|total_population_with_projections|population_total|urban_population_percent_of_total|internet_users|median_age_years|gini)--by--(geo|country)--(time|year)\.csv$|entities--geo--country\.csv$|concepts.*\.csv$"
+        for c, _ in fichiers:
+            if re.search(motif, c):
+                garder(f"pays_{depot[16:]}__{c.split('/')[-1]}", lire(f"{GH}/open-numbers/{depot}/master/{c}"), j)
+
+
+def frontieres(j):
+    """Contours des États et des empires, de 3400 av. J.-C. à 2024 (Cliopatria, Seshat, CC-BY 4.0)."""
+    fiche = lire_json("https://zenodo.org/api/records/13363121")
+    verifier_licence("cliopatria", (fiche["metadata"].get("license") or {}).get("id", ""), j)
+    f = fiche["files"][0]
+    z = zipfile.ZipFile(io.BytesIO(lire(f["links"]["self"], attente=900)))
+    j["contenu"] = [(i.filename, i.file_size) for i in z.infolist()][:40]
+    garder("frontieres_cliopatria.zip", lire(f["links"]["self"], attente=900), j)
+
+
+def carbone(j):
+    """Traces humaines datées au carbone 14 (p3k14c), depuis le dépôt des auteurs."""
+    depot = f"{GH}/people3k/p3k14c/main"
+    licence = lire(f"{depot}/LICENSE.md").decode()
+    j["licence_lue"] = licence[:200]
+    verifier_licence("p3k14c", "MIT" if "MIT License" in licence else licence[:80], j)
+    c = brut("carbone.csv", lire(f"{depot}/inst/p3k14c_scrubbed_fuzzed.csv", attente=900))
+    con = duckdb.connect()
+    con.execute(f"create table t as select * from read_csv('{c}', all_varchar = true, header = true, strict_mode = false, ignore_errors = true, null_padding = true, parallel = false)")
+    con.execute(f"copy t to '{SORTIE}/carbone_dates.parquet' (format parquet, compression zstd, compression_level 19)")
+    j["carbone_dates"] = {"lignes": con.execute("select count(*) from t").fetchone()[0], "lignes_du_fichier": sum(1 for _ in open(c, encoding="utf8", errors="replace")) - 1, "colonnes": [x[0] for x in con.execute("describe t").fetchall()]}
+    garder("carbone_README.md", lire(f"{depot}/README.md"), j)
+
+
+def richesse(j):
+    """Revenu par habitant depuis l'an 1 (Maddison Project Database 2023, CC-BY 4.0)."""
+    b = "https://dataverse.nl/api"
+    fiche = lire_json(f"{b}/datasets/:persistentId/?persistentId=doi:10.34894/INZBF2")["data"]["latestVersion"]
+    lic = fiche.get("license") or fiche.get("termsOfUse") or ""
+    verifier_licence("maddison", lic.get("name", "") if isinstance(lic, dict) else str(lic), j)
+    for f in fiche["files"]:
+        if f["dataFile"]["filename"].endswith((".xlsx", ".tab", ".csv")):
+            garder("richesse_" + f["dataFile"]["filename"], lire(f"{b}/access/datafile/{f['dataFile']['id']}?format=original", attente=600), j)
+
+
+def wikidata_monde(j):
+    """Personnes, événements, œuvres et États les plus connus, avec dates et lieux (Wikidata, CC0), par le moteur QLever de l'université de Fribourg."""
+    tete = """PREFIX wd: <http://www.wikidata.org/entity/>
+PREFIX wdt: <http://www.wikidata.org/prop/direct/>
+PREFIX wikibase: <http://wikiba.se/ontology#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+"""
+    noms = """ OPTIONAL { ?x rdfs:label ?fr . FILTER(LANG(?fr) = "fr") } OPTIONAL { ?x rdfs:label ?en . FILTER(LANG(?en) = "en") }"""
+    demandes = {
+        "personnes": "SELECT ?x ?n ?fr ?en ?naissance ?mort ?lieu ?point WHERE { ?x wdt:P31 wd:Q5 ; wikibase:sitelinks ?n . FILTER(?n >= 40) OPTIONAL { ?x wdt:P569 ?naissance } OPTIONAL { ?x wdt:P570 ?mort } OPTIONAL { ?x wdt:P19 ?lieu . OPTIONAL { ?lieu wdt:P625 ?point } }" + noms + " }",
+        "metiers": """SELECT ?x ?metier ?nom WHERE { ?x wdt:P31 wd:Q5 ; wikibase:sitelinks ?n ; wdt:P106 ?metier . FILTER(?n >= 40) ?metier rdfs:label ?nom . FILTER(LANG(?nom) = "fr") }""",
+        "evenements": "SELECT ?x ?n ?fr ?en ?type ?date ?debut ?fin ?point ?pays WHERE { ?x wikibase:sitelinks ?n ; wdt:P31 ?type . ?type wdt:P279* wd:Q1190554 . FILTER(?n >= 30) OPTIONAL { ?x wdt:P585 ?date } OPTIONAL { ?x wdt:P580 ?debut } OPTIONAL { ?x wdt:P582 ?fin } OPTIONAL { ?x wdt:P625 ?point } OPTIONAL { ?x wdt:P17 ?pays }" + noms + " }",
+        "oeuvres": "SELECT ?x ?n ?fr ?en ?type ?auteur ?date ?point WHERE { ?x wikibase:sitelinks ?n ; wdt:P31 ?type . { ?x wdt:P170 ?auteur } UNION { ?x wdt:P50 ?auteur } UNION { ?x wdt:P86 ?auteur } UNION { ?x wdt:P84 ?auteur } UNION { ?x wdt:P61 ?auteur } FILTER(?n >= 30) OPTIONAL { ?x wdt:P571 ?date } OPTIONAL { ?x wdt:P625 ?point }" + noms + " }",
+        "etats": "SELECT ?x ?n ?fr ?en ?debut ?fin ?point ?capitale WHERE { ?x wikibase:sitelinks ?n ; wdt:P31 ?type . ?type wdt:P279* wd:Q3024240 . FILTER(?n >= 15) OPTIONAL { ?x wdt:P571 ?debut } OPTIONAL { ?x wdt:P576 ?fin } OPTIONAL { ?x wdt:P625 ?point } OPTIONAL { ?x wdt:P36 ?capitale }" + noms + " }",
+        "patrimoine": """SELECT ?x ?n ?fr ?en ?debut ?point ?pays WHERE { ?x wdt:P1435 wd:Q9259 ; wikibase:sitelinks ?n . OPTIONAL { ?x wdt:P571 ?debut } OPTIONAL { ?x wdt:P625 ?point } OPTIONAL { ?x wdt:P17 ?pays }""" + noms + " }",
+        "pays": "SELECT ?x ?n ?fr ?en ?iso ?capitale ?point ?debut ?superficie ?population WHERE { ?x wdt:P31 wd:Q3624078 ; wikibase:sitelinks ?n ; wdt:P297 ?iso . OPTIONAL { ?x wdt:P36 ?capitale } OPTIONAL { ?x wdt:P625 ?point } OPTIONAL { ?x wdt:P571 ?debut } OPTIONAL { ?x wdt:P2046 ?superficie } OPTIONAL { ?x wdt:P1082 ?population }" + noms + " }",
+    }
+    for nom, q in demandes.items():
+        if os.path.exists(f"{SORTIE}/wd_{nom}.parquet"):
+            continue
+        time.sleep(75)
+        for adresse in ("https://qlever.dev/api/wikidata",):
+            try:
+                c = lire(adresse, essais=1, attente=600, corps=urllib.parse.urlencode({"query": tete + q}).encode(), en_tete={"Accept": "text/csv", "Content-Type": "application/x-www-form-urlencoded", "User-Agent": "projet-etudiant-fresque/1.0 (https://krislkn.github.io)"})
+                if not c.startswith(b"x,"):
+                    raise RuntimeError(c[:300].decode("utf8", "replace"))
+                parquet(f"wd_{nom}", brut(f"wd_{nom}.csv", c.replace(b"http://www.wikidata.org/entity/", b"")), j)
+                break
+            except Exception as e:
+                j[f"{nom} sur {adresse.split('/')[2]}"] = str(e)[:300]
+        time.sleep(3)
+
+
+def questions(j):
+    """Vérifie dans Wikidata les réponses attendues du jeu de questions."""
+    import csv
+    api = "https://www.wikidata.org/w/api.php?"
+    en_tete = {"User-Agent": "projet-etudiant-fresque/1.0 (https://krislkn.github.io)"}
+    lignes = list(csv.DictReader(open("questions/a-verifier.csv", encoding="utf8")))
+    titres = sorted({l["article"] for l in lignes if l["article"] and not re.fullmatch(r"Q\d+", l["article"])})
+    fiches, redir = {}, {l["article"]: (l["article"], l["article"]) for l in lignes if re.fullmatch(r"Q\d+", l["article"])}
+    for i in range(0, len(titres), 40):
+        r = lire_json("https://fr.wikipedia.org/w/api.php?" + urllib.parse.urlencode({"action": "query", "format": "json", "redirects": 1, "prop": "pageprops", "ppprop": "wikibase_item", "titles": "|".join(titres[i:i + 40])}), en_tete=en_tete)["query"]
+        vers = {t: t for t in titres[i:i + 40]}
+        for cle in ("normalized", "redirects"):
+            m = {x["from"]: x["to"] for x in r.get(cle, [])}
+            vers = {a: m.get(b, b) for a, b in vers.items()}
+        qids = {p["title"]: p.get("pageprops", {}).get("wikibase_item") for p in r["pages"].values()}
+        for a, b in vers.items():
+            redir[a] = (b, qids.get(b))
+        time.sleep(1)
+    ids = sorted({q for _, q in redir.values() if q})
+    for i in range(0, len(ids), 40):
+        fiches |= lire_json(api + urllib.parse.urlencode({"action": "wbgetentities", "format": "json", "ids": "|".join(ids[i:i + 40]), "props": "claims|labels", "languages": "fr|en|mul"}), en_tete=en_tete)["entities"]
+        time.sleep(1)
+    besoin, res = set(), []
+    for l in lignes:
+        titre, q = redir.get(l["article"], ("", None))
+        l["article_trouve"], l["wikidata"] = titre, q or ""
+        vals = []
+        if q and l["propriete"]:
+            cl = fiches[q].get("claims", {}).get(l["propriete"], [])
+            pref = [c for c in cl if c["rank"] == "preferred"] or [c for c in cl if c["rank"] == "normal"]
+            for c in pref:
+                v = c["mainsnak"].get("datavalue", {}).get("value")
+                if isinstance(v, dict) and "id" in v:
+                    besoin.add(v["id"]); vals.append(v["id"])
+                elif isinstance(v, dict) and "time" in v:
+                    vals.append(v["time"][:11] + "/" + str(v["precision"]))
+                elif isinstance(v, dict) and "amount" in v:
+                    vals.append(v["amount"].lstrip("+") + " " + v["unit"].split("/")[-1])
+                elif v is not None:
+                    vals.append(str(v))
+        point = [c["mainsnak"]["datavalue"]["value"] for c in fiches.get(q, {}).get("claims", {}).get("P625", []) if "datavalue" in c["mainsnak"]] if q else []
+        l["lat"], l["lon"] = (round(point[0]["latitude"], 3), round(point[0]["longitude"], 3)) if point else ("", "")
+        res.append((l, vals))
+    noms = {}
+    besoin = sorted(besoin)
+    for i in range(0, len(besoin), 40):
+        for k, e in lire_json(api + urllib.parse.urlencode({"action": "wbgetentities", "format": "json", "ids": "|".join(besoin[i:i + 40]), "props": "labels", "languages": "fr|en|mul"}), en_tete=en_tete)["entities"].items():
+            lab = e.get("labels", {})
+            noms[k] = next((lab[x]["value"] for x in ("fr", "mul", "en") if x in lab), k)
+        time.sleep(1)
+    with open(f"{SORTIE}/questions_verifiees.csv", "w", newline="", encoding="utf8") as f:
+        w = csv.writer(f)
+        w.writerow([*lignes[0].keys(), "valeurs"])
+        for l, vals in res:
+            w.writerow([*l.values(), " ; ".join(noms.get(v, v) for v in vals)])
+    j["questions"], j["articles_absents"] = len(lignes), [a for a, (_, q) in redir.items() if not q]
+
+
+def reperes(j):
+    """Cherche chaque repère historique dans l'article de Wikipédia cité, et garde la phrase où il se trouve."""
+    import csv
+    en_tete = {"User-Agent": "projet-etudiant-fresque/1.0 (https://krislkn.github.io)"}
+    res = []
+    for l in csv.DictReader(open("donnees/reperes-a-lire.csv", encoding="utf8")):
+        phrase, titre, etat = "", "", "sans article"
+        if l["article"]:
+            r = lire_json("https://fr.wikipedia.org/w/api.php?" + urllib.parse.urlencode({"action": "query", "format": "json", "redirects": 1, "prop": "extracts", "explaintext": 1, "titles": l["article"]}), en_tete=en_tete)["query"]["pages"]
+            page = next(iter(r.values()))
+            texte, titre = page.get("extract", "").replace("\u202f", " ").replace("\xa0", " "), page.get("title", "")
+            etat = "article absent" if not texte else "non trouvé"
+            trouves = []
+            for p in re.split(r"(?<=[.!?])\s+|\n+", texte):
+                if re.search(l["motif"], p):
+                    trouves.append(p.strip()[:260])
+                if len(trouves) == 3:
+                    break
+            if trouves:
+                etat, phrase = "trouvé", " || ".join(trouves)
+            time.sleep(0.6)
+        res.append([l["id"], l["article"], titre, etat, phrase])
+    with open(f"{SORTIE}/reperes_lus.csv", "w", newline="", encoding="utf8") as f:
+        w = csv.writer(f)
+        w.writerow(["id", "article", "titre", "etat", "phrases"])
+        w.writerows(res)
+    j["etats"] = {e: sum(r[3] == e for r in res) for e in {r[3] for r in res}}
+
+
+def coder_relief(h):
+    """Altitude en mètres vers 0-255 : 128 au niveau de la mer, racine carrée pour garder du détail près des côtes."""
+    import numpy as np
+    return np.clip(np.where(h >= 0, 128 + 127 * np.sqrt(np.clip(h, 0, 8000) / 8000), 128 - 128 * np.sqrt(np.clip(-h, 0, 8000) / 8000)), 0, 255).astype("uint8")
+
+
+def pentes(h, lat, pas_km_lat, pas_deg_lon):
+    """Pente vers l'est et vers le nord, codée 0-255 autour de 128 (128 = plat, racine carrée)."""
+    import numpy as np
+    est = np.gradient(h, axis=1) / (pas_deg_lon * 111320 * np.maximum(np.cos(np.radians(lat)), 0.05))[:, None]
+    nord = -np.gradient(h, axis=0) / (pas_km_lat * 1000)
+    f = lambda p: np.clip(128 + 127 * np.sign(p) * np.sqrt(np.clip(np.abs(p), 0, 0.5) / 0.5), 0, 255).astype("uint8")
+    return f(est), f(nord)
+
+
+def relief_fin(j):
+    """Relief d'aujourd'hui très fin pour les gros plans du film (ETOPO 2022, NOAA, CC0), et relief ancien en pleine définition."""
+    import netCDF4
+    import numpy as np
+    import rasterio
+    from PIL import Image
+    verifier_licence("etopo2022", "CC0-1.0, fiche gov.noaa.ngdc.mgg.dem:etopo_2022", j)
+    chemin = f"{BRUT}/etopo.tif"
+    for u in ("https://www.ngdc.noaa.gov/mgg/global/relief/ETOPO2022/data/60s/60s_surface_elev_gtif/ETOPO_2022_v1_60s_N90W180_surface.tif", "https://www.ngdc.noaa.gov/thredds/fileServer/global/ETOPO2022/60s/60s_surface_elev_gtif/ETOPO_2022_v1_60s_N90W180_surface.tif"):
+        try:
+            with urllib.request.urlopen(urllib.request.Request(u, headers=EN_TETE), timeout=1800) as r, open(chemin, "wb") as f:
+                while b := r.read(1 << 22):
+                    f.write(b)
+            break
+        except Exception as e:
+            j["adresse refusée"] = f"{u} : {e}"[:200]
+    with rasterio.open(chemin) as d:
+        a = d.read(1).astype("float32")
+        j["taille"], j["bornes"] = list(a.shape), list(d.bounds)
+    os.makedirs(f"{SORTIE}/fresque", exist_ok=True)
+    H, L = a.shape
+    # Toute la Terre
+    g = np.asarray(Image.fromarray(a).resize((4096, 2048), Image.BOX))
+    lat = 90 - (np.arange(2048) + 0.5) * 180 / 2048
+    e, n = pentes(g, lat, 180 / 2048 * 111.32, 360 / 4096)
+    Image.fromarray(coder_relief(g)).save(f"{SORTIE}/fresque/terre-altitude.webp", quality=88, method=6)
+    Image.fromarray(e).save(f"{SORTIE}/fresque/terre-pente-est.webp", quality=78, method=6)
+    Image.fromarray(n).save(f"{SORTIE}/fresque/terre-pente-nord.webp", quality=78, method=6)
+    # Une image de détail par gros plan : altitude, pente est et pente nord, l'une sous l'autre
+    par = H / 180
+    for la, lo, t in json.load(open("donnees/gros-plans-demandes.json")):
+        dlat, dlon = t, min(360, t / max(0.35, np.cos(np.radians(la))))
+        h0 = max(-90, min(90 - dlat, la - dlat / 2)); y0 = round((90 - h0 - dlat) * par); y1 = round((90 - h0) * par)
+        xs = (np.arange(round((lo - dlon / 2 + 180) * par), round((lo + dlon / 2 + 180) * par))) % L
+        p = np.asarray(Image.fromarray(a[y0:y1][:, xs]).resize((1024, 1024), Image.BOX))
+        la2 = h0 + dlat - (np.arange(1024) + 0.5) * dlat / 1024
+        e, n = pentes(p, la2, dlat / 1024 * 111.32, dlon / 1024)
+        Image.fromarray(np.vstack([coder_relief(p), e, n])).save(f"{SORTIE}/fresque/gros_{la}_{lo}_{t}.webp", quality=76, method=6)
+        j.setdefault("gros_plans", []).append([la, lo, t, round(float(h0), 3), round(float(lo - dlon / 2), 3), round(float(dlat), 3), round(float(dlon), 3)])
+    # Le relief ancien, sans réduction
+    z = zipfile.ZipFile(io.BytesIO(lire(next(f["links"]["self"] for f in lire_json("https://zenodo.org/api/records/5460860")["files"] if "6minX6min" in f["key"] and f["key"].endswith(".zip")), attente=1800)))
+    voulus = [540, 500, 470, 440, 400, 375, 340, 320, 300, 270, 250, 230, 200, 170, 150, 130, 95, 65]
+    dispo = {int(re.search(r"_(\d+)Ma", n)[1]): n for n in z.namelist() if n.endswith(".nc") and "__MACOSX" not in n and "/._" not in n and re.search(r"_(\d+)Ma", n)}
+    j["ages_disponibles"] = sorted(dispo)
+    for v in voulus:
+        k = min(dispo, key=lambda x: abs(x - v))
+        d = netCDF4.Dataset("m", memory=z.read(dispo[k]))
+        nom = next(x for x in d.variables if d.variables[x].ndim == 2)
+        h = np.asarray(d.variables[nom][:], dtype="float32")
+        la1 = np.asarray(d.variables[next(x for x in d.variables if x.lower().startswith("lat") or x == "y")][:])
+        h = (h[::-1] if la1[0] < la1[-1] else h)[:1800, :3600]
+        lat = 90 - (np.arange(1800) + 0.5) * 0.1
+        e, n = pentes(h, lat, 11.132, 0.1)
+        T = (2880, 1440)
+        Image.fromarray(np.vstack([np.asarray(Image.fromarray(x).resize(T, Image.BICUBIC)) for x in (coder_relief(h), e, n)])).save(f"{SORTIE}/fresque/ancien_{k}.webp", quality=78, method=6)
+    j["poids"] = {f: os.path.getsize(f"{SORTIE}/fresque/{f}") for f in sorted(os.listdir(f"{SORTIE}/fresque"))}
+
+
+if __name__ == "__main__":
+    for nom in sys.argv[1:] or list(sources):
+        t, j = time.time(), {}
+        try:
+            sources[nom](j)
+        except Exception as e:
+            j["erreur"] = f"{type(e).__name__}: {e}"[:900]
+            j["trace"] = traceback.format_exc()[-900:]
+        j["secondes"] = round(time.time() - t)
+        journal[nom] = j
+        print(nom, j.get("erreur", "ok"), j["secondes"], "s", flush=True)
+        with open(f"{SORTIE}/journal.json", "w") as f:
+            json.dump(journal, f, ensure_ascii=False, indent=1, default=str)

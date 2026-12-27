@@ -1,0 +1,115 @@
+{
+ "id": "11",
+ "titre": {"fr": "Les guerres mondiales", "en": "The world wars"},
+ "periode": [1914, 1945],
+ "matiere": "pellicule",
+ "plans": [
+  {
+   "id": "11-1",
+   "duree": 8,
+   "annee": [1914, 1914],
+   "mouvement": "plongee",
+   "de": {"lat": 41, "lon": -65, "altitude": 8000, "inclinaison": 8, "azimut": 0},
+   "a": {"lat": 43.9, "lon": 18.4, "altitude": 900, "inclinaison": 58, "azimut": 0},
+   "texte": {"fr": "Un attentat à Sarajevo. Cinq semaines plus tard, l'Europe est en guerre.", "en": "An assassination in Sarajevo. Five weeks later, Europe is at war."},
+   "lieux": [
+    {"fr": "Sarajevo", "en": "Sarajevo", "lat": 43.86, "lon": 18.43}
+   ],
+   "calques": ["frontieres"],
+   "reperes": ["sarajevo"]
+  },
+  {
+   "id": "11-2",
+   "duree": 8,
+   "annee": [1916, 1916],
+   "mouvement": "survol",
+   "raccord": "vol",
+   "de": {"lat": 50.9, "lon": 2.9, "altitude": 900, "inclinaison": 58, "azimut": 0},
+   "a": {"lat": 49.2, "lon": 5.4, "altitude": 700, "inclinaison": 60, "azimut": 0},
+   "texte": {"fr": "À Verdun, environ 300 000 soldats meurent ou disparaissent en dix mois.", "en": "At Verdun, about 300,000 soldiers die or go missing in ten months."},
+   "lieux": [
+    {"fr": "Verdun", "en": "Verdun", "lat": 49.16, "lon": 5.39}
+   ],
+   "calques": ["frontieres"],
+   "reperes": ["verdun"]
+  },
+  {
+   "id": "11-3",
+   "duree": 8,
+   "annee": [1917, 1922],
+   "mouvement": "traversee",
+   "de": {"lat": 49.2, "lon": 5.4, "altitude": 700, "inclinaison": 60, "azimut": 0},
+   "a": {"lat": 59.9, "lon": 30.3, "altitude": 1200, "inclinaison": 52, "azimut": 0},
+   "texte": {"fr": "En Russie, la révolution fait naître l'Union soviétique.", "en": "In Russia, revolution gives birth to the Soviet Union."},
+   "lieux": [
+    {"fr": "Petrograd", "en": "Petrograd", "lat": 59.94, "lon": 30.31}
+   ],
+   "calques": ["frontieres"],
+   "reperes": ["revolution-russe"]
+  },
+  {
+   "id": "11-4",
+   "duree": 8,
+   "annee": [1918, 1920],
+   "mouvement": "recul",
+   "de": {"lat": 59.9, "lon": 30.3, "altitude": 1200, "inclinaison": 52, "azimut": 0},
+   "a": {"lat": 30, "lon": -20, "altitude": 14000, "inclinaison": 0, "azimut": 0},
+   "texte": {"fr": "Une grippe fait le tour du monde et tue des dizaines de millions de personnes.", "en": "An influenza circles the world and kills tens of millions."},
+   "calques": ["frontieres", "cites"],
+   "reperes": ["grippe"]
+  },
+  {
+   "id": "11-5",
+   "duree": 8,
+   "annee": [1929, 1939],
+   "mouvement": "orbite",
+   "de": {"lat": 30, "lon": -20, "altitude": 14000, "inclinaison": 0, "azimut": 0},
+   "a": {"lat": 40, "lon": 20, "altitude": 11000, "inclinaison": 0, "azimut": 0},
+   "texte": {"fr": "La crise ruine des millions de gens. Des dictatures s'installent.", "en": "The crash ruins millions. Dictatorships take hold."},
+   "calques": ["frontieres"],
+   "reperes": ["crise-1929"]
+  },
+  {
+   "id": "11-6",
+   "duree": 9,
+   "annee": [1939, 1942],
+   "mouvement": "orbite",
+   "de": {"lat": 40, "lon": 20, "altitude": 11000, "inclinaison": 0, "azimut": 0},
+   "a": {"lat": 25, "lon": 110, "altitude": 12500, "inclinaison": 0, "azimut": 0},
+   "texte": {"fr": "La guerre s'étend à l'Europe, à l'Asie, à l'Afrique et aux océans.", "en": "War spreads to Europe, Asia, Africa and the oceans."},
+   "calques": ["frontieres", "evenements"],
+   "reperes": ["guerre-39-45"]
+  },
+  {
+   "id": "11-7",
+   "duree": 8,
+   "annee": [1941, 1945],
+   "mouvement": "arret",
+   "raccord": "vol",
+   "de": {"lat": 51, "lon": 20, "altitude": 2600, "inclinaison": 40, "azimut": 0},
+   "a": {"lat": 51, "lon": 20.6, "altitude": 2600, "inclinaison": 40, "azimut": 0},
+   "texte": {"fr": "Les nazis et leurs complices assassinent environ six millions de Juifs : la Shoah.", "en": "The Nazis and their accomplices murder about six million Jews: the Holocaust."},
+   "lieux": [
+    {"fr": "Auschwitz", "en": "Auschwitz", "lat": 50.03, "lon": 19.18}
+   ],
+   "reperes": ["shoah"],
+   "calques": []
+  },
+  {
+   "id": "11-8",
+   "duree": 9,
+   "annee": [1945, 1945],
+   "mouvement": "recul",
+   "raccord": "vol",
+   "de": {"lat": 34.4, "lon": 132.4, "altitude": 900, "inclinaison": 58, "azimut": 0},
+   "a": {"lat": 25, "lon": 140, "altitude": 13000, "inclinaison": 0, "azimut": 0},
+   "texte": {"fr": "Deux bombes atomiques. La guerre s'arrête, après plus de 60 millions de morts.", "en": "Two atomic bombs. The war ends, after more than 60 million deaths."},
+   "lieux": [
+    {"fr": "Hiroshima", "en": "Hiroshima", "lat": 34.39, "lon": 132.45},
+    {"fr": "Nagasaki", "en": "Nagasaki", "lat": 32.75, "lon": 129.88}
+   ],
+   "reperes": ["fin-1945"],
+   "calques": ["frontieres"]
+  }
+ ]
+}
