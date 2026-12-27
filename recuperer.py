@@ -930,9 +930,8 @@ def population_ancienne(j):
 def essai_questions(j):
     """Pose les 218 questions du jeu d'essai au moteur du site, en français puis en anglais, avec Wikidata et Wikipédia en direct."""
     import subprocess
-    for l in ("fr", "en"):
-        r = subprocess.run(["node", "essai/outils/essai-questions.mjs", l, f"{SORTIE}/essai_{l}.json"], capture_output=True, text=True, timeout=3000)
-        j[l] = (r.stdout + r.stderr)[-600:]
+    r = subprocess.run(["node", "essai/outils/essai-questions.mjs", SORTIE], capture_output=True, text=True, timeout=3000)
+    j["resultat"] = (r.stdout + r.stderr)[-900:]
 
 
 @source
