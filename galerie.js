@@ -21,19 +21,27 @@
     demo: { fr: "Démo", en: "Demo" }, details: { fr: "Page détaillée", en: "Detailed page" }, next: { fr: "Projet suivant", en: "Next project" },
     skills: { fr: "Compétences", en: "Skills" }, numbers: { fr: "En chiffres", en: "In numbers" }, facts: { fr: "Repères", en: "Facts" },
     reco: { fr: "Recommandation", en: "Recommendation" }, classic: { fr: "Version classique", en: "Classic version" },
-    journey: { fr: "Parcours", en: "Journey" }
+    journey: { fr: "Parcours", en: "Journey" },
+    open: { fr: "Ouvrir", en: "Open" }, caseStudy: { fr: "Étude de cas", en: "Case study" }, online: { fr: "projets en ligne", en: "live projects" }
   };
 
   /* ---------- contenus ---------- */
   var TL = {};
   S.timeline.forEach(function (it) { if (it.id) TL[it.id] = it; });
-  var ITEMS = S.projects.map(function (p) { return { id: p.id, kind: "case", p: p, cover: "assets/img/covers/" + p.id + ".jpg" }; });
+  var ALL = S.projects.map(function (p) { return { id: p.id, kind: "case", p: p, cover: "assets/img/covers/" + p.id + ".jpg" }; });
   ["vdl", "aio"].forEach(function (id) {
-    if (X[id] && TL[id]) ITEMS.push({ id: "xp-" + id, raw: id, kind: "xp", x: X[id], tl: TL[id], cover: "assets/img/covers/" + id + ".jpg" });
+    if (X[id] && TL[id]) ALL.push({ id: "xp-" + id, raw: id, kind: "xp", x: X[id], tl: TL[id], cover: "assets/img/covers/" + id + ".jpg" });
   });
-  function title(it) { return it.kind === "case" ? it.p.title : it.tl.org.split("·")[0].trim(); }
-  function kicker(it) { return it.kind === "case" ? tr(it.p.kicker) : tr(it.tl.title) + " · " + tr(it.tl.when); }
-  function byId(id) { for (var i = 0; i < ITEMS.length; i++) if (ITEMS[i].id === id) return i; return -1; }
+  /* L'espace « Projets perso » : un seul écran dans le carrousel, tous les projets à l'intérieur. */
+  var PERSO = ALL.filter(function (it) { return it.p && it.p.perso; });
+  var HUB = { id: "perso", kind: "hub", cover: "assets/img/covers/perso.jpg" };
+  var ITEMS = ALL.filter(function (it) { return PERSO.indexOf(it) < 0; });
+  if (PERSO.length) ITEMS.splice(1, 0, HUB);
+  function title(it) { return it.kind === "hub" ? tr(S.perso.title) : it.kind === "case" ? it.p.title : it.tl.org.split("·")[0].trim(); }
+  function kicker(it) { return it.kind === "hub" ? PERSO.length + " " + tr(L.online) : it.kind === "case" ? tr(it.p.kicker) : tr(it.tl.title) + " · " + tr(it.tl.when); }
+  function find(id) { return id === HUB.id && PERSO.length ? HUB : ALL.filter(function (it) { return it.id === id; })[0]; }
+  /* place dans le carrousel : un projet perso est rangé derrière l'écran « Projets perso » */
+  function byId(id) { var it = find(id); return it ? ITEMS.indexOf(PERSO.indexOf(it) < 0 ? it : HUB) : -1; }
 
   /* ---------- schéma (colonnes de boîtes reliées) ---------- */
   function schemaSvg(cols) {
@@ -74,8 +82,26 @@
   function list(arr, tag) { return arr && arr.length ? '<' + tag + '>' + arr.map(function (g) { return '<li>' + esc(g) + '</li>'; }).join("") + '</' + tag + '>' : ""; }
   function gallery(g) { return (g || []).map(function (x) { return fig(x[0], tr(x[1]), null, "frame"); }).join(""); }
 
+  function out(href, label, cls) { return '<a class="' + (cls || "") + '" href="' + esc(href) + '" target="_blank" rel="noopener">' + label + '</a>'; }
+  function hubHtml() {
+    function links(p) { return '<p class="hub-lnk">' + out(p.demo, esc(tr(L.open)) + " ↗") + '<button type="button" data-open="' + p.id + '">' + esc(tr(L.caseStudy)) + '</button></p>'; }
+    function words(p) { return '<div class="hub-w"><h3>' + out(p.demo, esc(p.title)) + '</h3><p>' + esc(tr(p.line)) + '</p>' + links(p) + '</div>'; }
+    var big = PERSO.filter(function (it) { return it.p.parts; }), small = PERSO.filter(function (it) { return !it.p.parts; });
+    return '<div class="hub"><header><h2 id="sheetTitle">' + esc(tr(S.perso.title)) + '</h2><p class="lead">' + esc(tr(S.perso.text)) + '</p></header>' +
+      big.map(function (it) {
+        return '<section class="hub-big"><div class="hub-parts">' + it.p.parts.map(function (x) {
+          return out(x.href, '<img src="' + esc(x.img) + '" alt="" loading="lazy"><b>' + esc(tr(x.t)) + '</b>');
+        }).join("") + '</div>' + words(it.p) + '</section>';
+      }).join("") +
+      '<div class="hub-grid">' + small.map(function (it) {
+        return '<article>' + out(it.p.demo, '<img src="' + esc(it.p.vig || it.p.img) + '" alt="" loading="lazy">', "hub-img") + words(it.p) + '</article>';
+      }).join("") + '</div></div>';
+  }
+
   function sheetHtml(it) {
-    var left = "", right = "", nextIt = ITEMS[(byId(it.id) + 1) % ITEMS.length];
+    if (it.kind === "hub") return hubHtml();
+    var inHub = PERSO.indexOf(it) > -1, row = inHub ? PERSO : ITEMS;
+    var left = "", right = "", nextIt = row[(row.indexOf(it) + 1) % row.length];
     if (it.kind === "case") {
       var p = it.p, c = C[p.id] || {}, meta = tr(c.meta) || [], main = p.demo || p.details || p.github;
       left = '<h2 id="sheetTitle">' + esc(p.title) + '</h2><p class="lead">' + esc(tr(p.text)) + '</p>' +
@@ -110,26 +136,39 @@
         gallery(x.gallery);
     }
     right += '<button class="next" type="button" data-open="' + nextIt.id + '"><span>' + esc(tr(L.next)) + '</span><b>' + esc(title(nextIt)) + ' →</b></button>';
+    if (inHub) left = '<button class="back" type="button" data-open="perso">← ' + esc(tr(S.perso.title)) + '</button>' + left;
     return '<div class="sheet-l">' + left + '</div><div class="sheet-r">' + right + '</div>';
   }
 
   var openId = null, lastFocus = null;
+  var hubScroll = 0;
   function openSheet(id, silent) {
-    var i = byId(id); if (i < 0) return;
-    openId = id; lastFocus = document.activeElement;
-    $("#sheetIn").innerHTML = sheetHtml(ITEMS[i]);
-    $("#sheetWrap").hidden = false; $("#sheet").scrollTop = 0;
+    var i = byId(id); if (i < 0 || id === openId) return;
+    var from = openId; if (from === HUB.id) hubScroll = $("#sheet").scrollTop;
+    if (!from) { lastFocus = document.activeElement; hubScroll = 0; }
+    openId = id;
+    $("#sheetIn").innerHTML = sheetHtml(find(id)); $("#sheet").classList.toggle("is-hub", id === HUB.id);
+    $("#sheetWrap").hidden = false; $("#sheet").scrollTop = id === HUB.id ? hubScroll : 0;
     requestAnimationFrame(function () { requestAnimationFrame(function () { root.classList.add("sheet-open"); }); });
     $("#sheet").focus({ preventScroll: true });
     goTo(i);
-    if (!silent) try { history.replaceState(null, "", "#case-" + id); } catch (e) {}
+    /* « Retour » du téléphone : la fiche revient à l'espace perso, puis l'espace perso à la galerie. */
+    if (!silent) try {
+      var depth = (history.state && history.state.depth) || 0, deeper = !from || (from === HUB.id && id !== HUB.id);
+      if (id === HUB.id && from && depth > 1) return history.back();
+      history[deeper ? "pushState" : "replaceState"]({ depth: deeper ? depth + 1 : depth }, "", "#case-" + id);
+    } catch (e) {}
   }
-  function closeSheet() {
+  function hideSheet() {
     if (!openId) return;
     openId = null; root.classList.remove("sheet-open");
     setTimeout(function () { if (!openId) $("#sheetWrap").hidden = true; }, 900);
-    try { history.replaceState(null, "", location.pathname + location.search); } catch (e) {}
     if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
+  }
+  function closeSheet() {
+    if (!openId) return;
+    var depth = (history.state && history.state.depth) || 0; hideSheet();
+    try { if (depth) history.go(-depth); else history.replaceState(null, "", location.pathname + location.search); } catch (e) {}
   }
   $("#sheetX").addEventListener("click", closeSheet);
   $("#sheetWrap").addEventListener("click", function (e) {
@@ -187,7 +226,7 @@
     $("#viewFeat").textContent = tr(L.feat); $("#viewIndex").textContent = tr(L.index);
     $("#officeLnk").textContent = tr(L.office); $("#hint").textContent = tr(L.hint);
     renderIndex(); renderProfile(); setCaption(front, true);
-    if (openId) $("#sheetIn").innerHTML = sheetHtml(ITEMS[byId(openId)]);
+    if (openId) $("#sheetIn").innerHTML = sheetHtml(find(openId));
   }
   $("#langBtn").addEventListener("click", function () {
     lang = lang === "fr" ? "en" : "fr"; root.lang = lang;
@@ -352,7 +391,7 @@
   /* ---------- intro de chargement : présentation en quatre temps, barre et pourcentage ---------- */
   var isReady = false, real = 0, introP = 0, introStep = -1, introT0 = performance.now(), introSwap = 0;
   var seen = false; try { seen = sessionStorage.getItem("kl-intro") === "1"; } catch (e) {}
-  var deep = /^#(case-|profil|profile|index)/.test(location.hash);
+  var deep = /^#(case-|perso|profil|profile|index)/.test(location.hash);
   var INTRO_MS = deep ? 500 : seen ? 1500 : 5600;
   var LINES = [
     { h: { fr: "Kris LOKOUN", en: "Kris LOKOUN" }, s: { fr: "Bonjour, bienvenue dans mon portfolio", en: "Hello, welcome to my portfolio" } },
@@ -401,10 +440,12 @@
   if (hasGL) { requestAnimationFrame(frame); }
   else { root.classList.add("no-gl"); $("#viewFeat").hidden = true; document.querySelector(".corner.bl i").hidden = true; setView("index"); }
   function fromHash() {
-    var m = /^#case-(.+)$/.exec(location.hash);
-    if (m && byId(m[1]) >= 0) openSheet(m[1], true);
-    else if (location.hash === "#profil" || location.hash === "#profile") setProfile(true);
+    var m = /^#case-(.+)$/.exec(location.hash) || (location.hash === "#perso" && ["", "perso"]);
+    if (m && byId(m[1]) >= 0) return openSheet(m[1], true);
+    hideSheet();
+    if (!location.hash) return;
+    if (location.hash === "#profil" || location.hash === "#profile") setProfile(true);
     else if (location.hash === "#index") setView("index");
   }
-  window.addEventListener("hashchange", fromHash); fromHash();
+  window.addEventListener("popstate", fromHash); fromHash();
 })();

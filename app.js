@@ -144,7 +144,8 @@
   }
 
   function renderProjects() {
-    $("#projectList").innerHTML = S.projects.map(function (p, i) {
+    var perso = S.projects.filter(function (p) { return p.perso; });
+    $("#projectList").innerHTML = S.projects.filter(function (p) { return !p.perso; }).map(function (p, i) {
       return '<article class="project reveal" data-id="' + p.id + '">' +
         '<div class="stage"><div class="stage-inner">' +
         (p.img2 ? '<div class="screen s2"><img src="' + p.img2 + '" alt="" loading="lazy"></div>' : "") +
@@ -159,7 +160,11 @@
         (p.demo ? '<a class="link-btn" href="' + p.demo + '" target="_blank" rel="noopener">' + esc(t("projects.demo")) + ' ' + arrow + '</a>' : "") +
         '<a class="link-btn" href="' + p.github + '" target="_blank" rel="noopener">GitHub ' + arrow + '</a>' +
         '</div></div></article>';
-    }).join("");
+    }).join("") + (perso.length ? '<section class="perso" id="perso"><h3>' + esc(tr(S.perso.title)) + '</h3><p>' + esc(tr(S.perso.text)) + '</p><div class="perso-grid">' + perso.map(function (p) {
+      return '<article class="project ptile" data-id="' + p.id + '"><a class="ptile-img" href="' + p.demo + '" target="_blank" rel="noopener" tabindex="-1"><img src="' + (p.vig || p.img) + '" alt="" loading="lazy"></a>' +
+        '<h4><a href="' + p.demo + '" target="_blank" rel="noopener">' + esc(p.title) + '</a></h4><p>' + esc(tr(p.line)) + '</p>' +
+        '<p class="ptile-lnk"><a href="' + p.demo + '" target="_blank" rel="noopener">' + esc(t("projects.demo")) + ' ' + arrow + '</a><button type="button" data-case="' + p.id + '">' + esc(t("projects.case")) + '</button></p></article>';
+    }).join("") + '</div></section>' : "");
     applyFilter();
   }
 
@@ -189,6 +194,7 @@
       $$(".tag", el).forEach(function (tg) { tg.classList.toggle("match", !!activeSkill && tg.dataset.skill === activeSkill); });
       if (ok) shown++;
     });
+    var box = $("#perso"); if (box) box.classList.toggle("is-hidden", !$$(".ptile", box).some(function (el) { return !el.classList.contains("is-hidden"); }));
     $("#projectsEmpty").hidden = shown > 0;
     stageScroll();
   }

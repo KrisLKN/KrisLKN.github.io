@@ -951,3 +951,23 @@ main, .footer { position: relative; z-index: 1; }
   .aurora i, .hero h1 .accent { animation: none; }
   .btn::after { display: none; }
 }
+
+/* espace « Projets perso » */
+.perso { margin-top: 34px; }
+.perso.is-hidden { display: none; }
+.perso > h3 { font-size: clamp(1.6rem, 3vw, 2.3rem); letter-spacing: -.035em; margin: 0 0 6px; }
+.perso > p { color: var(--muted); margin: 0 0 24px; max-width: 46em; }
+.perso-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 30px 20px; }
+.project.ptile { display: block; padding: 0; background: none; border: 0; box-shadow: none; border-radius: 0; overflow: visible; min-height: 0; transform: none; opacity: 1; }
+.project.ptile.is-hidden { display: none; }
+.ptile-img { display: block; aspect-ratio: 16 / 10; border-radius: 14px; overflow: hidden; background: var(--surface-2); box-shadow: 0 0 0 1px var(--line); }
+.ptile-img img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .8s cubic-bezier(.2,.8,.2,1); }
+.ptile h4 { margin: 14px 0 3px; font-size: 1.1rem; letter-spacing: -.02em; line-height: 1.25; }
+.ptile h4 a { color: var(--text); text-decoration: none; }
+.ptile p { margin: 0; color: var(--muted); font-size: .95rem; line-height: 1.4; }
+.ptile .ptile-lnk { display: flex; flex-wrap: wrap; gap: 0 18px; margin-top: 6px; }
+.ptile-lnk a, .ptile-lnk button { padding: 7px 0; border: 0; background: none; font: 600 .88rem/1.2 inherit; font-family: inherit; color: var(--accent); cursor: pointer; text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 4px; }
+.ptile-lnk a:hover, .ptile-lnk button:hover { text-decoration-color: currentColor; }
+@media (hover: hover) { .ptile-img:hover img { transform: scale(1.04); } }
+@media (max-width: 860px) { .perso-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 12px; } .ptile-img { aspect-ratio: 1 / 1; } .ptile h4 { font-size: 1rem; } .ptile p { font-size: .88rem; } }
+@media (prefers-reduced-motion: reduce) { .ptile-img img { transition: none; } }

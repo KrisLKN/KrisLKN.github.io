@@ -56,6 +56,165 @@ window.CASES = {
       ["assets/img/projets/france/chomage.jpg", { fr: "Le relief du chômage, une ligne par département", en: "The unemployment range, one ridge per department" }]
     ]
   },
+  ciel: {
+    meta: {
+      fr: ["Projet personnel", "Décembre 2026", "Site statique sur GitHub Pages"],
+      en: ["Personal project", "December 2026", "Static site on GitHub Pages"]
+    },
+    context: {
+      fr: "Savoir ce qu'on regarde dans le ciel demande trois choses : l'heure, le lieu et la direction. Un téléphone a les trois. Le projet les réunit pour nommer ce qui est au-dessus de soi, même loin de tout réseau.",
+      en: "Knowing what you are looking at in the sky takes three things: the time, the place and the direction. A phone has all three. The project brings them together to name what is above you, even far from any network."
+    },
+    goals: {
+      fr: ["Placer étoiles, planètes et constellations à leur vraie position", "Suivre les mouvements du téléphone, sur iPhone et Android", "Dire ce qui se voit cette nuit depuis un lieu donné", "Montrer le système solaire et les constellations en relief", "Fonctionner hors ligne, sans compte ni serveur"],
+      en: ["Place stars, planets and constellations where they really are", "Follow the phone's movements, on iPhone and Android", "Tell what can be seen tonight from a given place", "Show the solar system and the constellations in depth", "Work offline, with no account and no server"]
+    },
+    flow: ["Catalogues d'étoiles", "Calcul des positions", "Capteurs", "Rendu WebGL", "Fiches et quiz"],
+    approach: {
+      fr: "Les positions des astres sont calculées dans le navigateur, pour l'instant et le lieu choisis. Les capteurs du téléphone donnent la direction visée, corrigée du nord magnétique. Le ciel entier est dessiné par la carte graphique : Voie lactée, étoiles, traits des constellations, planètes éclairées.",
+      en: "Positions are computed in the browser, for the chosen time and place. The phone's sensors give the direction it points to, corrected for magnetic north. The whole sky is drawn by the graphics card: Milky Way, stars, constellation lines, lit planets."
+    },
+    results: {
+      fr: "Un site en ligne, installable sur téléphone, avec cinq espaces : le ciel, ce soir, l'espace en 3D, un jeu et un carnet. Les seuils, comme la hauteur minimale d'un astre ou l'éclat visible en ville, sont écrits comme des choix.",
+      en: "A live site, installable on a phone, with five areas: the sky, tonight, space in 3D, a game and a logbook. Thresholds, such as the minimum height of an object or the brightness visible in a city, are written down as choices."
+    },
+    gallery: [
+      ["assets/img/projets/ciel/cover.jpg", { fr: "La constellation du Bouvier", en: "The constellation Boötes" }],
+      ["assets/img/projets/ciel/espace.jpg", { fr: "Ce soir et l'espace en 3D", en: "Tonight and space in 3D" }]
+    ]
+  },
+  voyage: {
+    meta: {
+      fr: ["Projet personnel", "Décembre 2026", "Site statique sur GitHub Pages"],
+      en: ["Personal project", "December 2026", "Static site on GitHub Pages"]
+    },
+    context: {
+      fr: "Préparer un voyage demande une carte, une météo, un budget et des notes. Le projet réunit le tout autour d'un globe. C'est la suite de MonVoyage, une application Python faite pendant mes études.",
+      en: "Preparing a trip takes a map, a forecast, a budget and notes. The project brings them together around a globe. It follows MonVoyage, a Python application made during my studies."
+    },
+    goals: {
+      fr: ["Chercher une ville ou un pays, même hors connexion", "Comparer des destinations selon le mois, la distance et ses envies", "Préparer le voyage : étapes, valise, budget", "Survoler le relief et voir un quartier en 3D", "Garder les données sur l'appareil, protégées par un code si on le souhaite"],
+      en: ["Search for a town or a country, even offline", "Compare destinations by month, distance and interests", "Prepare the trip: stops, packing, budget", "Fly over the terrain and see a neighbourhood in 3D", "Keep data on the device, protected by a code if wanted"]
+    },
+    flow: ["Données ouvertes", "Globe WebGL", "Carnet de voyage", "Budget", "Souvenirs"],
+    approach: {
+      fr: "Le globe est dessiné avec Three.js, avec cinq styles et des noms qui ne se recouvrent pas. La recherche des villes tient dans un fichier lu par le navigateur. Les services en ligne, comme la météo ou les images satellite, ne sont appelés que lorsqu'un écran en a besoin. Les profils protégés sont chiffrés sur l'appareil.",
+      en: "The globe is drawn with Three.js, with five styles and labels that never overlap. The town search fits in one file read by the browser. Online services, such as weather or satellite images, are only called when a screen needs them. Protected profiles are encrypted on the device."
+    },
+    results: {
+      fr: "Un site en ligne, sur téléphone et sur ordinateur, qui va de l'idée de départ aux souvenirs : globe, comparaison, programme, budget, valise, photos et film du voyage.",
+      en: "A live site, on phones and computers, that goes from the first idea to the memories: globe, comparison, schedule, budget, packing, photos and a film of the trip."
+    },
+    gallery: [
+      ["assets/img/projets/voyage/cover.jpg", { fr: "Le globe et ses monuments miniatures", en: "The globe and its miniature landmarks" }],
+      ["assets/img/projets/voyage/ecran.jpg", { fr: "L'écran « Où veux-tu aller ? »", en: "The \"Where do you want to go?\" screen" }]
+    ]
+  },
+  gabarit: {
+    meta: {
+      fr: ["Projet personnel", "Décembre 2026", "Site statique sur GitHub Pages"],
+      en: ["Personal project", "December 2026", "Static site on GitHub Pages"]
+    },
+    context: {
+      fr: "Pendant une séance de musculation, on veut savoir quel muscle travaille, si le mouvement est bon et si l'on progresse. Le projet montre les trois sur un corps en 3D, à ses propres mesures.",
+      en: "During a workout, you want to know which muscle is working, whether the move is right and whether you are improving. The project shows all three on a 3D body, with your own measurements."
+    },
+    goals: {
+      fr: ["Montrer un corps en 3D déformé selon ses mesures", "Animer 79 mouvements avec les muscles ciblés", "Construire un programme de 8 semaines selon le but choisi", "Compter les répétitions avec la caméra", "Garder toutes les données sur l'appareil"],
+      en: ["Show a 3D body shaped by your measurements", "Animate 79 moves with their target muscles", "Build an 8-week programme for the chosen goal", "Count repetitions with the camera", "Keep all data on the device"]
+    },
+    flow: ["Mesures", "Corps 3D", "Programme", "Caméra", "Suivi"],
+    approach: {
+      fr: "Le corps vient de modèles libres (MakeHuman, CC0) et se déforme selon les mesures saisies. Chaque exercice est une animation avec ses zones musculaires. La caméra suit les articulations dans le navigateur pour compter les répétitions et mesurer l'amplitude. Les profils protégés sont chiffrés sur l'appareil.",
+      en: "The body comes from free models (MakeHuman, CC0) and changes with the measurements entered. Each exercise is an animation with its muscle areas. The camera follows the joints in the browser to count repetitions and measure range of motion. Protected profiles are encrypted on the device."
+    },
+    results: {
+      fr: "Un site en ligne, installable sur téléphone : séances guidées, mouvements animés, repas, mesures, photos de progression et bilan du mois. Les règles chiffrées du programme sont réunies au même endroit, écrites comme des choix.",
+      en: "A live site, installable on a phone: guided workouts, animated moves, meals, measurements, progress photos and a monthly review. The programme's numeric rules are kept in one place, written as choices."
+    },
+    gallery: [
+      ["assets/img/projets/gabarit/cover.jpg", { fr: "Le squat et les muscles qui travaillent", en: "The squat and the muscles at work" }],
+      ["assets/img/projets/gabarit/ecran.jpg", { fr: "La fiche d'un exercice", en: "An exercise sheet" }]
+    ]
+  },
+  anime: {
+    meta: {
+      fr: ["Projet personnel", "Décembre 2026", "Site statique sur GitHub Pages"],
+      en: ["Personal project", "December 2026", "Static site on GitHub Pages"]
+    },
+    context: {
+      fr: "Les chiffres de l'anime et du manga sont dispersés entre catalogues, classements et rapports de l'industrie. Le projet les réunit sur un seul site, avec la source de chaque chiffre.",
+      en: "Anime and manga figures are scattered between catalogues, charts and industry reports. The project brings them together on one site, with the source of every figure."
+    },
+    goals: {
+      fr: ["Lire le marché mondial de l'animation japonaise depuis 2019", "Suivre 1 500 anime et 1 500 mangas parmi les plus suivis", "Montrer où chaque anime est regardé, pays par pays", "Mettre les données à jour chaque jour sans intervention"],
+      en: ["Read the world market of Japanese animation since 2019", "Track 1,500 anime and 1,500 manga among the most followed", "Show where each anime is watched, country by country", "Refresh the data every day with no manual step"]
+    },
+    flow: ["AniList · Netflix · AJA", "Node.js", "GitHub Actions", "Fichiers de données", "GitHub Pages"],
+    approach: {
+      fr: "Un script Node.js sans dépendance relit chaque jour les catalogues et les classements, puis GitHub Actions enregistre le résultat. Les graphiques, les cartes et la galerie de l'accueil sont écrits à la main en SVG, HTML et CSS.",
+      en: "A dependency-free Node.js script re-reads catalogues and charts every day, then GitHub Actions saves the result. Charts, maps and the home gallery are hand-written in SVG, HTML and CSS."
+    },
+    results: {
+      fr: "Un site de sept pages, en français et en anglais, qui se tient à jour seul. Ce qui n'a pas pu être vérifié auprès d'une source publique n'est pas affiché.",
+      en: "A seven-page site, in French and English, that keeps itself up to date. What could not be checked against a public source is not shown."
+    },
+    gallery: [
+      ["assets/img/projets/anime/cover.jpg", { fr: "Semaines d'un anime dans le Top 10 Netflix, pays par pays", en: "Weeks of an anime in the Netflix Top 10, country by country" }]
+    ]
+  },
+  opendatadesk: {
+    meta: {
+      fr: ["Projet personnel", "Décembre 2026", "Code ouvert, licence MIT"],
+      en: ["Personal project", "December 2026", "Open code, MIT licence"]
+    },
+    context: {
+      fr: "Lire un gros CSV, le nettoyer ou le résumer peut obliger à installer un logiciel ou à envoyer ses fichiers à un service en ligne. OpenDataDesk fait ces gestes dans le navigateur.",
+      en: "Reading a large CSV, cleaning it or summarising it can mean installing software or sending files to an online service. OpenDataDesk does it all in the browser."
+    },
+    goals: {
+      fr: ["Ouvrir des fichiers CSV et Excel, même lourds", "Nettoyer : doublons, espaces, dates, nombres", "Convertir, découper, fusionner", "Résumer chaque colonne dans un rapport à imprimer", "Ne jamais envoyer un fichier"],
+      en: ["Open CSV and Excel files, even heavy ones", "Clean: duplicates, spaces, dates, numbers", "Convert, split, merge", "Summarise every column in a printable report", "Never send a file"]
+    },
+    flow: ["CSV · Excel", "Lecture locale", "Profil des colonnes", "Graphiques", "Rapport"],
+    approach: {
+      fr: "Les fichiers sont lus et calculés sur l'appareil. Chaque colonne reçoit un profil, et le rapport écrit les constats en phrases simples. Le site est reconstruit et publié par GitHub Actions à chaque modification.",
+      en: "Files are read and computed on the device. Each column gets a profile, and the report writes the findings in plain sentences. The site is rebuilt and published by GitHub Actions at every change."
+    },
+    results: {
+      fr: "Dix outils en ligne, sans compte ni paiement, et un rapport qui s'imprime ou s'enregistre en PDF.",
+      en: "Ten live tools, with no account and no payment, and a report that can be printed or saved as PDF."
+    },
+    gallery: [
+      ["assets/img/projets/opendatadesk/cover.jpg", { fr: "Le rapport d'un fichier de commandes d'exemple", en: "The report of a sample orders file" }]
+    ]
+  },
+  tennis: {
+    meta: {
+      fr: ["Projet personnel", "Décembre 2026", "Data Engineering & Machine Learning"],
+      en: ["Personal project", "December 2026", "Data Engineering & Machine Learning"]
+    },
+    context: {
+      fr: "Prévoir un match de tennis est un bon terrain d'essai pour le machine learning : beaucoup de matchs, un seul gagnant, et un risque permanent d'utiliser sans le vouloir une information du futur. Le projet porte d'abord sur la méthode.",
+      en: "Forecasting a tennis match is a good testing ground for machine learning: many matches, one winner, and a constant risk of using information from the future by accident. The project is about method first."
+    },
+    goals: {
+      fr: ["Réunir les matchs ATP et WTA depuis 2000 dans une base SQLite", "Calculer 105 variables avec le passé seulement", "Comparer cinq modèles, puis un arbitre qui réunit leurs avis", "Écrire chaque pronostic avant le match et le vérifier ensuite", "Relancer toute la chaîne toutes les 6 heures"],
+      en: ["Gather ATP and WTA matches since 2000 in a SQLite database", "Compute 105 variables from past data only", "Compare five models, then a referee that combines them", "Write each forecast before the match and check it afterwards", "Run the whole pipeline every 6 hours"]
+    },
+    flow: ["Résultats ATP et WTA", "SQLite", "105 variables", "5 modèles + arbitre", "Page de pronostics"],
+    approach: {
+      fr: "Des contrôles bloquent la chaîne en cas d'anomalie. Le niveau de chaque joueur est suivi dans le temps par un filtre de Kalman, et une chaîne de Markov donne les scores en sets. Chaque saison depuis 2012 est jugée par des modèles entraînés avant elle.",
+      en: "Checks stop the pipeline if something is wrong. Each player's level is tracked over time with a Kalman filter, and a Markov chain gives the scores in sets. Every season since 2012 is judged by models trained before it."
+    },
+    results: {
+      fr: "De 2024 à fin décembre 2026, les pronostics classés « sûrs » ont eu 88,1 % de réussite chez les hommes, sur 15 % des matchs, et 91,2 % chez les femmes, sur 11 % des matchs. Les blessures, la météo et les cotes ne sont pas prises en compte.",
+      en: "From 2024 to the end of December 2026, forecasts labelled \"safe\" were right 88.1% of the time for men, on 15% of matches, and 91.2% for women, on 11% of matches. Injuries, weather and odds are not taken into account."
+    },
+    gallery: [
+      ["assets/img/projets/tennis/cover.jpg", { fr: "Le court et les chances de chaque joueur", en: "The court and each player's chances" }]
+    ]
+  },
   streaming: {
     meta: {
       fr: ["Projet personnel", "Décembre 2026", "Site statique sur GitHub Pages"],

@@ -315,14 +315,16 @@
   var arrow = ' <span aria-hidden="true">↗</span>';
   var RENDER = {
     projects: function () {
-      return '<p class="kicker">' + esc(t("projects.kicker")) + '</p><h2>' + esc(t("projects.title")) + '</h2>' + S.projects.map(function (p) {
+      return '<p class="kicker">' + esc(t("projects.kicker")) + '</p><h2>' + esc(t("projects.title")) + '</h2>' + S.projects.filter(function (p) { return !p.perso; }).map(function (p) {
         return '<article class="card"><img src="' + p.img + '" alt="" loading="lazy"><div class="card-b"><p class="mini">' + esc(tr(p.kicker)) + '</p><h3>' + esc(p.title) + '</h3><p>' + esc(tr(p.text)) + '</p>' +
           '<div class="metrics">' + p.metrics.map(function (m) { return '<div><b>' + esc(m.v) + '</b><span>' + esc(tr(m.l)) + '</span></div>'; }).join("") + '</div>' +
           '<div class="tags">' + p.skills.map(tag).join("") + '</div><div class="links">' +
           '<a class="btn primary" href="index.html#case-' + p.id + '">' + esc(t("projects.case")) + ' →</a>' +
           (p.demo ? '<a class="btn" href="' + p.demo + '" target="_blank" rel="noopener">' + esc(t("projects.demo")) + arrow + '</a>' : "") +
           '<a class="btn" href="' + p.github + '" target="_blank" rel="noopener">GitHub' + arrow + '</a></div></div></article>';
-      }).join("");
+      }).join("") + '<h2 class="perso-t">' + esc(tr(S.perso.title)) + '</h2><p>' + esc(tr(S.perso.text)) + '</p><div class="perso-g">' + S.projects.filter(function (p) { return p.perso; }).map(function (p) {
+        return '<a href="' + p.demo + '" target="_blank" rel="noopener"><img src="' + (p.vig || p.img) + '" alt="" loading="lazy"><b>' + esc(p.title) + '</b><span>' + esc(tr(p.line)) + '</span></a>';
+      }).join("") + '</div>';
     },
     journey: function () {
       return '<p class="kicker">' + esc(t("journey.kicker")) + '</p><h2>' + esc(t("journey.title")) + '</h2><ol class="tl">' + S.timeline.map(function (it) {

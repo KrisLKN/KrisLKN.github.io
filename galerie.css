@@ -187,3 +187,43 @@ html.profile-open .stage { opacity: .07; }
   .sheet h2 { font-size: clamp(1.7rem, 8vw, 2.2rem); }
   .nums b { font-size: 1.25rem; }
 }
+
+/* l'espace « Projets perso » : tout est visible en entrant */
+.sheet.is-hub .sheet-in { display: block; padding-right: clamp(22px, 3vw, 44px); }
+.hub { max-width: 1320px; margin: 0 auto; }
+.hub header { padding-right: 90px; margin-bottom: clamp(24px, 4.5vh, 44px); }
+.hub header h2 { font-size: clamp(2.3rem, 5vw, 4.2rem); margin-bottom: 14px; }
+.hub header .lead { max-width: 34em; margin: 0; }
+.hub a { text-decoration: none; }
+.hub-big { margin-bottom: clamp(30px, 5vh, 56px); }
+.hub-parts { display: flex; gap: 8px; height: clamp(250px, 44vh, 430px); }
+.hub-parts a { position: relative; flex: 1 1 0; min-width: 0; border-radius: 14px; overflow: hidden; background: #111; transition: flex-grow .7s var(--ease); }
+.hub-parts img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.hub-parts b { position: absolute; left: 0; right: 0; bottom: 0; padding: 60px 16px 15px; color: #fff; font-size: .98rem; font-weight: 600; letter-spacing: -.02em; line-height: 1.15; background: linear-gradient(transparent, rgba(0,0,0,.72)); }
+.hub-w { padding-top: 13px; }
+.hub-w h3 { margin: 0 0 3px; font-size: 1.18rem; font-weight: 600; letter-spacing: -.03em; line-height: 1.2; }
+.hub-w > p { margin: 0; font-size: .96rem; line-height: 1.38; color: #555; }
+.hub-w .hub-lnk { display: flex; flex-wrap: wrap; gap: 2px 18px; margin-top: 7px; }
+.hub-lnk a, .hub-lnk button { padding: 6px 0; font: 600 .84rem/1.2 Geist, sans-serif; color: #000; text-decoration: underline; text-decoration-color: rgba(0,0,0,.28); text-underline-offset: 4px; }
+.hub-lnk a:hover, .hub-lnk button:hover { text-decoration-color: #000; }
+.hub-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(26px, 4vh, 44px) clamp(14px, 1.8vw, 26px); }
+.hub-img { display: block; position: relative; aspect-ratio: 16 / 10; border-radius: 14px; overflow: hidden; background: #f1f1f1; }
+.hub-img::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1px rgba(0,0,0,.09); pointer-events: none; }
+.hub-img img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .9s var(--ease); }
+.sheet .back { margin: 0 0 20px; padding: 6px 0; font: 600 .84rem/1.2 Geist, sans-serif; color: #000; text-decoration: underline; text-decoration-color: rgba(0,0,0,.28); text-underline-offset: 4px; }
+.sheet .back:hover { text-decoration-color: #000; }
+@media (hover: hover) { .hub-parts a:hover { flex-grow: 1.9; } .hub-img:hover img { transform: scale(1.045); } }
+@media (max-width: 820px) {
+  .sheet.is-hub .sheet-in { padding: 22px 16px 80px; }
+  .hub header { padding-right: 54px; }
+  .hub-parts { gap: 5px; height: 190px; }
+  .hub-parts a { border-radius: 10px; }
+  .hub-parts b { display: none; }
+  .hub-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 12px; }
+  .hub-img { aspect-ratio: 1 / 1; }
+  .hub-grid article:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .hub-grid article:last-child:nth-child(odd) .hub-img { aspect-ratio: 16 / 9; }
+  .hub-w h3 { font-size: 1.02rem; }
+  .hub-w > p { font-size: .88rem; }
+}
+@media (prefers-reduced-motion: reduce) { .hub-parts a, .hub-img img { transition: none; } }
