@@ -35,7 +35,7 @@ def main():
             noms.append([c["fr"][0].upper() + c["fr"][1:], c["en"], noms[a][2], 0, *noms[a][4:]])
         n, de, fin = 0, int(c["de"]), int(c["a"])
         for p in list(b["phases"]):
-            if p[0] != a or p[2] < de or p[1] > fin or (c["lat_min"] and not float(c["lat_min"]) <= p[5] <= float(c["lat_max"])):
+            if p[0] != a or p[2] < de or p[1] > fin or not float(c["lat_min"] or -90) <= p[5] <= float(c["lat_max"] or 90):
                 continue
             # Une phase à cheval sur la date est coupée en deux
             if p[1] < de:

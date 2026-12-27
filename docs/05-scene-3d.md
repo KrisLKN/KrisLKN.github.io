@@ -11,7 +11,7 @@ Ce document dit comment la Terre est faite, et ce qui reste approximatif.
 | Pente | Deux images l'une sous l'autre : vers l'est, vers le nord. Elles donnent les ombres. | `donnees/pente_*.webp` |
 | Côte | Distance à la côte, en degrés, signée. Elle sert à tous les traits et à toutes les vagues. | `donnees/cote_*.webp` |
 | Gros plans | 45 images de détail, quatre bandes chacune : altitude, deux pentes, côte. Un point vaut 2,4 à 5 km. | `donnees/gros_*.webp` |
-| États | Une image par date : chaque point porte le rang de son État, du plus grand au plus petit. 507 dates. | `donnees/etats/` |
+| États | Une image par date : chaque point porte le rang de son État, du plus grand au plus petit. 550 dates. | `donnees/etats/` |
 
 **Pourquoi l'altitude en racine carrée.** Une image n'a que 256 valeurs. La racine carrée en met beaucoup près de la mer, là où se jouent les côtes, et peu en haut des montagnes.
 

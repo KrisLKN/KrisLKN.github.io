@@ -13,8 +13,8 @@ import sys
 
 import duckdb
 import numpy as np
-import pycountry
 import shapely
+from contours import geometries
 from PIL import Image, ImageDraw
 from shapely.geometry import MultiPolygon, Polygon
 from shapely.ops import unary_union
@@ -24,41 +24,6 @@ MONDE, ATLAS = sys.argv[1], sys.argv[2]
 SORTIE = f"{ICI}/site/donnees/"
 con = duckdb.connect()
 L, H = 2048, 1024
-
-
-def geometries() -> dict:
-    """Les pays de world-atlas, déroulés quand ils passent la ligne de changement de date."""
-    t = json.load(open(f"{ATLAS}/countries-50m.json"))
-    (ex, ey), (tx, ty), arcs = t["transform"]["scale"], t["transform"]["translate"], []
-    for arc in t["arcs"]:
-        x = y = 0
-        p = []
-        for dx, dy in arc:
-            x, y = x + dx, y + dy
-            p.append((x * ex + tx, y * ey + ty))
-        arcs.append(p)
-
-    def anneau(l):
-        p = []
-        for i in l:
-            a = arcs[i] if i >= 0 else arcs[~i][::-1]
-            p += a if not p else a[1:]
-        return p
-
-    sortie = {}
-    for g in t["objects"]["countries"]["geometries"]:
-        polys = g["arcs"] if g["type"] == "MultiPolygon" else [g["arcs"]]
-        geo = unary_union([Polygon(anneau(p[0]), [anneau(q) for q in p[1:]]).buffer(0) for p in polys])
-        nom = g["properties"]["name"]
-        c = pycountry.countries.get(numeric=str(g["id"]).zfill(3)) if g.get("id") else None
-        code = c.alpha_2 if c else {"Kosovo": "XK"}.get(nom)
-        # Deux formes portent parfois le même code (l'Australie et de petites îles) : on les réunit sous le nom de la plus grande
-        if code and code in sortie:
-            autre = sortie[code]
-            nom, geo = nom if geo.area > autre[2].area else autre[0], unary_union([geo, autre[2]])
-        if code:
-            sortie[code] = (nom, c.alpha_3 if c else "XKX", geo)
-    return sortie
 
 
 def recoller(geo):
@@ -133,7 +98,7 @@ def series() -> dict:
 
 def main() -> None:
     os.makedirs(f"{SORTIE}pays", exist_ok=True)
-    G = geometries()
+    G = geometries(ATLAS)
     chiffres = series()
     codes = sorted(c for c, (n, a3, g) in G.items() if (a3 in chiffres and "pop" in chiffres[a3]) or aire(g) > 2000)
     codes = [c for c in codes if c not in ("AQ",)]
@@ -144,7 +109,8 @@ def main() -> None:
     contours, fiches = {}, {}
     for k, c in sorted(enumerate(codes, 1), key=lambda x: -aire(G[x[1]][2])):
         for p in G[c][2].geoms if isinstance(G[c][2], MultiPolygon) else [G[c][2]]:
-            dr.polygon([((x + 180) / 360 * L * 2, (90 - y) / 180 * H * 2) for x, y in p.exterior.coords], fill=k)
+            for dx in (-360, 0, 360):
+                dr.polygon([((x + dx + 180) / 360 * L * 2, (90 - y) / 180 * H * 2) for x, y in p.exterior.coords], fill=k)
     grille = np.asarray(im)
     Image.fromarray(grille[::2, ::2]).save(f"{SORTIE}pays.webp", lossless=True, quality=100, method=6)
 
@@ -218,19 +184,38 @@ def main() -> None:
     AIRE = np.repeat(np.cos(np.radians(90 - (np.arange(H * 2) + 0.5) * 90 / H))[:, None], L * 2, 1)
     total = np.bincount(fin.ravel(), AIRE.ravel(), len(codes) + 1)
     parts = [collections.defaultdict(list) for _ in range(len(codes) + 1)]
+    histoire = json.load(open(f"{ICI}/donnees/sortie/histoire.json", encoding="utf8"))
+    maison = {int(e): c for e, c in histoire["maison"].items()}
+    petit = [False] + [aire(G[c][2]) < 6000 for c in codes]
+    tenue = [[] for _ in range(len(codes) + 1)]
     par_debut = collections.defaultdict(list)
     for q in corrige:
         par_debut[q[3], q[4], q[5]].append(q)
-    for n, d in enumerate(E["dates"]):
-        fin_d = (E["dates"][n + 1] if n + 1 < len(E["dates"]) else 2025) - 1
-        actifs = sorted((i for i, p in enumerate(E["phases"]) if p[1] <= d <= p[2]), key=lambda i: (-E["phases"][i][3], i))
+    # Un nom peut changer entre deux images (la Grande-Bretagne en 1707) : même image, nouveau nom
+    images = E["dates"]
+    dates = sorted(set(images) | {q[1] for q in corrige if q[1] >= images[0]})
+    for n, d in enumerate(dates):
+        fin_d = (dates[n + 1] if n + 1 < len(dates) else 2025) - 1
+        image = max(x for x in images if x <= d)
+        actifs = sorted((i for i, p in enumerate(E["phases"]) if p[1] <= image <= p[2]), key=lambda i: (-E["phases"][i][3], i))
         vrais = [next((q[0] for q in par_debut.get((E["phases"][i][3], E["phases"][i][4], E["phases"][i][5]), []) if q[1] <= d <= q[2]), E["phases"][i][0]) for i in actifs]
-        a = np.asarray(Image.open(f"{SORTIE}etats/e_{d}.webp").convert("L")).repeat(2, 0).repeat(2, 1).astype(np.int64)
+        a = np.asarray(Image.open(f"{SORTIE}etats/e_{image}.webp").convert("L")).repeat(2, 0).repeat(2, 1).astype(np.int64)
         b = np.bincount((fin.astype(np.int64) * 256 + a).ravel(), AIRE.ravel(), (len(codes) + 1) * 256).reshape(-1, 256)
         for k in range(1, len(codes) + 1):
-            for v in np.nonzero(b[k, 1:] > total[k] * 0.02)[0] + 1:
+            # Celui qui en tient le plus à cette date, et sa part ; en dessous de 5 %, personne. L'État du pays passe devant s'il en tient au moins un quart
+            # Une petite île n'est que quelques points sur nos images : sa part est comptée sur les points tenus
+            au = collections.defaultdict(float)
+            tout = float(b[k, 1:].sum()) if petit[k] and b[k, 1:].sum() > total[k] * 0.1 else total[k]
+            for v in np.nonzero(b[k, 1:])[0] + 1:
+                au[vrais[v - 1]] += float(b[k, v] / tout)
+            chez = {e: q for e, q in au.items() if q >= 0.25 and maison.get(e) == codes[k - 1]}
+            e, q = max((chez or au).items(), key=lambda x: x[1], default=(-1, 0))
+            e, q = (e, min(100, round(q * 100))) if q >= 0.05 else (-1, 0)
+            if not tenue[k] or tenue[k][-1][1] != e or abs(tenue[k][-1][2] - q) >= 4:
+                tenue[k].append([int(d), int(e), q])
+            for v in np.nonzero(b[k, 1:] > tout * 0.02)[0] + 1:
                 e = vrais[v - 1]
-                q = float(b[k, v] / total[k])
+                q = float(b[k, v] / tout)
                 l = parts[k][e]
                 if l and l[-1][1] >= d - 1:
                     l[-1] = [l[-1][0], fin_d, max(l[-1][2], q)]
@@ -242,6 +227,7 @@ def main() -> None:
         l = [[e, x[0], x[1], round(x[2] * 100)] for e, y in parts[k].items() for x in y if x[2] >= 0.08 or total[k] < 60]
         l.sort(key=lambda x: (x[1], -x[3]))
         fiches[c]["etats"] = [v for x in l for v in x]
+        fiches[c]["tenue"] = [v for x in tenue[k] for v in x]
 
     # Les chiffres
     for c in codes:
@@ -281,7 +267,7 @@ def main() -> None:
         bornes = [-55000, -40000, -30000, -20000, -15000, -10000, -8000, -6000, -5000, -4000, -3300, -2000, -1000, 1, 500, 1000, 1500, 1950]
         m = (d + f) / 2
         fiches[c]["traces"] = {"n": len(i), "vieille": [int(a[2, o]) * 2, int(a[3, o]) * 2, noms.get(f"{round(a[0, o] / 360, 2):g},{round(a[1, o] / 180, 2):g}", "")], "par": [int(((m >= bornes[j]) & (m < bornes[j + 1])).sum()) for j in range(len(bornes) - 1)]}
-    for nom, garde in (("gens", 60), ("faits", 40), ("monuments", 24)):
+    for nom, garde in (("gens", 60), ("monuments", 24)):
         f = f"{ICI}/donnees/sortie/{nom}.json"
         if not os.path.exists(f):
             continue
@@ -304,6 +290,43 @@ def main() -> None:
         for c in codes:
             if nom in fiches[c]:
                 fiches[c][nom] = [e[:-1] for e in fiches[c][nom]]
+    # Son histoire à lui : naissance, grands moments, et ceux qui l'ont dirigé (outils/histoire.py)
+    for c in codes:
+        h, f = histoire["pays"][c], fiches[c]
+        f["faits"] = h["faits"]
+        if h["naissance"]:
+            f["naissance"] = h["naissance"]
+        l = [[*x, -1] for x in h["chefs"]] + h["anciens"]
+        # À qui obéissait ce pays quand un État d'ailleurs en tenait au moins un quart : ses dirigeants à ce moment-là
+        t = f["tenue"]
+        for i in range(0, len(t), 3):
+            d, e, q = t[i : i + 3]
+            v = histoire["etats"].get(str(e))
+            if q < 25 or not v:
+                continue
+            fin = (t[i + 3] if i + 3 < len(t) else 2027) - 1
+            for x in v.get("chefs") or [y for y in histoire["pays"][v["pays"]]["chefs"] if not y[7]]:
+                if x[4] <= fin and (x[5] or 2026) >= d and not any(y[6] == x[6] and y[4] <= (x[5] or 2026) and (y[5] or 2026) >= x[4] and not y[7] for y in l):
+                    l.append([*x, e])
+        # Choix : 160 au plus. On retire d'abord les chefs de gouvernement les moins connus, puis ceux venus d'ailleurs
+        while len(l) > 160:
+            pires = [x for x in l if x[7]] or [x for x in l if x[9] >= 0 and x not in h["anciens"]] or l
+            l.remove(min(pires, key=lambda x: x[8]))
+        l.sort(key=lambda x: (x[4], x[5] or 9999))
+        if l:
+            noms_postes = []
+            for x in l:
+                if x[2:4] not in noms_postes:
+                    noms_postes.append(x[2:4])
+            f["postes"] = noms_postes
+            f["chefs"] = [[x[0], x[1], noms_postes.index(x[2:4]), x[4], x[5], x[6], x[7], x[9]] for x in l]
+            # Les plus connus de ceux du pays lui-même : ils ont leur moment dans le film
+            chez, vus = [], set()
+            for i in sorted((i for i, x in enumerate(l) if x[:9] in h["chefs"] or x in h["anciens"]), key=lambda i: (-l[i][8], l[i][7], l[i][4])):
+                if l[i][6] not in vus and len(chez) < 8:
+                    vus.add(l[i][6])
+                    chez.append(i)
+            f["grands"] = chez  # du plus connu au moins connu
     json.dump({"codes": codes, "lieux": [[*fiches[c]["centre"], fiches[c]["rayon"], fiches[c]["aire"]] for c in codes], "ages": [int(x) for x in temps]}, open(f"{SORTIE}pays.json", "w"), separators=(",", ":"))
     for c in codes:
         fiches[c].pop("ages", None)

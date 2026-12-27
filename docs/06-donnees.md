@@ -89,6 +89,10 @@ Chacun a été rencontré dans les vrais fichiers.
 - **Des lignes très courtes.** Paris passe un an sous le « Grand Duchy of Berg ». Seuil choisi : on masque une couche de moins de 3 ans, sauf entre 1789 et 1815 et entre 1939 et 1945.
 - **Les noms sont en anglais.** La colonne `Wikipedia` donne l'article anglais, donc le nom français par Wikidata.
 - 11 formes sur 14 108 sont à réparer avant tout calcul de surface.
+- **Des ensembles sans membre.** « (Roman Empire) » de 299 à 393 n'a pour membres que des personnes : Dioclétien, Maximien. Un ensemble est gardé quand 40 % de ses terres ne sont à personne d'autre.
+- **Des terres au mauvais État.** L'Islande au Danemark jusqu'en 2024, la Tchécoslovaquie à l'URSS de 1969 à 1990, la Syrie à l'« Afrique britannique ». `donnees/terres-corrigees.csv` rend ces terres à leur État, une ligne par correction, avec la raison : 179 lignes.
+- **Des indépendances en retard.** Beaucoup sont notées un à trois ans trop tard. Elles suivent maintenant `donnees/naissance-des-pays.csv`.
+- **Des noms échangés.** De 1895 à 1897, l'Iran et les Indes néerlandaises ont le nom l'un de l'autre. `donnees/phases-corrigees.csv` : 56 lignes.
 
 ### Wikidata
 - **Les noms propres manquent en français.** Pour beaucoup de personnes, le nom est rangé sous l'étiquette `mul` (toutes langues). Lire `fr`, puis `mul`, puis `en`.

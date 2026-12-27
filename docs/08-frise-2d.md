@@ -15,4 +15,4 @@ Toucher un ruban ouvre la fiche de l'État, avec sa courbe de surface et un lien
 
 ## Technique
 
-Un canvas 2D. Le calcul est fait une fois pour le monde et une fois par région : 507 dates, plus de mille rubans. Un nom est écrit seulement s'il tient dans son ruban.
+Un canvas 2D. Le calcul est fait une fois pour le monde et une fois par région : 550 dates, plus de mille rubans. Un nom est écrit seulement s'il tient dans son ruban.

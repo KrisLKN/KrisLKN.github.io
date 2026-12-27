@@ -12,7 +12,7 @@ L'histoire du monde en 3D, dans le navigateur, sans serveur. Cette branche conti
 |---|---|
 | `docs/` | La vision, le parcours, la scène 3D, les données, les questions, les contrôles et les décisions |
 | `cinematique/` | Chaque plan du film : caméra, durée, date, texte français et anglais |
-| `donnees/` | Les sources avec leur licence, 103 repères avec leur source, et les corrections faites à la main : noms des États, lieux des événements, noms des villes |
+| `donnees/` | Les sources avec leur licence, 103 repères avec leur source, et les corrections faites à la main : noms des États, terres données au mauvais État, naissance des pays, lieux des événements, noms des villes |
 | `themes/` | Les thèmes, un fichier CSV chacun, avec la source de chaque étape |
 | `questions/` | 47 tournures, 218 questions de test |
 | `outils/` | Les programmes Python et Node : récupérer, préparer, dessiner, contrôler |
