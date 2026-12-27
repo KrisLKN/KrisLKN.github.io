@@ -1,0 +1,167 @@
+{
+ "prenoms": {
+  "titre": "Insee, fichier des prénoms, naissances de 1900 à 2025, France et départements.",
+  "prenoms-2025-nat_csv.zip": 724645,
+  "prenoms-2025-dpt_csv.zip": 3969540,
+  "etat": "ok",
+  "secondes": 36
+ },
+ "population": {
+  "titre": "Insee, estimations de population par département, sexe et âge, de 1975 à 2026, et pyramides nationales.",
+  "population_estim-pop-dep-sexe-aq-1975-2026.xlsx": 2207700,
+  "population_estim-pop-dep-sexe-gca-1975-2026.xlsx": 940542,
+  "population_evolution-population-dep-2012-2026.xlsx": 23403,
+  "pyramide_3_Pop1janv_age.xlsx": 786746,
+  "pyramide_irsocsd2025_pop.zip": 1367822,
+  "etat": "ok",
+  "secondes": 24
+ },
+ "chomage": {
+  "titre": "Insee, taux de chômage localisés, tous les trimestres depuis 1982.",
+  "chomage_TAUX-CHOMAGE.xml.gz": 87874,
+  "etat": "ok",
+  "secondes": 4
+ },
+ "meteo": {
+  "titre": "Météo-France, données climatologiques de base mensuelles, depuis 1950, toutes les stations.",
+  "fichiers": 211,
+  "edition": "2026-12-27T06:54:20+00:00",
+  "lignes": [
+   1616646,
+   5182,
+   "195001",
+   "202612"
+  ],
+  "etat": "ok",
+  "secondes": 41
+ },
+ "meteo_homogene": {
+  "titre": "Météo-France, longues séries homogénéisées (LSH) : températures mensuelles corrigées des déplacements de stations.",
+  "edition": "2026-07-09T10:06:27.520000+00:00",
+  "ressources": [
+   [
+    "CLIMATOLOGIE_Description_LSH.pdf",
+    "pdf",
+    369722,
+    "https://static.data.gouv.fr/resources/donnees-changement-climatique-lsh-longues-series-homogeneisees/20260709-100626/climatologie-description-lsh-20260709.pdf"
+   ],
+   [
+    "Liste_SH_IN_metro.csv",
+    "csv",
+    2767,
+    "https://meteofrance.s3.sbg.io.cloud.ovh.net/data/synchro_ftp/REF_CC/LSH/Liste_SH_IN_metro.csv"
+   ],
+   [
+    "Liste_SH_RR_OM.csv",
+    "csv",
+    9981,
+    "https://meteofrance.s3.sbg.io.cloud.ovh.net/data/synchro_ftp/REF_CC/LSH/Liste_SH_RR_OM.csv"
+   ],
+   [
+    "Liste_SH_RR_metro.csv",
+    "csv",
+    122301,
+    "https://meteofrance.s3.sbg.io.cloud.ovh.net/data/synchro_ftp/REF_CC/LSH/Liste_SH_RR_metro.csv"
+   ],
+   [
+    "Liste_SH_TN_OM.csv",
+    "csv",
+    3638,
+    "https://meteofrance.s3.sbg.io.cloud.ovh.net/data/synchro_ftp/REF_CC/LSH/Liste_SH_TN_OM.csv"
+   ],
+   [
+    "Liste_SH_TN_metro.csv",
+    "csv",
+    27297,
+    "https://meteofrance.s3.sbg.io.cloud.ovh.net/data/synchro_ftp/REF_CC/LSH/Liste_SH_TN_metro.csv"
+   ],
+   [
+    "Liste_SH_TX_OM.csv",
+    "csv",
+    3377,
+    "https://meteofrance.s3.sbg.io.cloud.ovh.net/data/synchro_ftp/REF_CC/LSH/Liste_SH_TX_OM.csv"
+   ],
+   [
+    "Liste_SH_TX_metro.csv",
+    "csv",
+    29843,
+    "https://meteofrance.s3.sbg.io.cloud.ovh.net/data/synchro_ftp/REF_CC/LSH/Liste_SH_TX_metro.csv"
+   ],
+   [
+    "SH_IN_metropole",
+    "zip",
+    137423,
+    "https://meteofrance.s3.sbg.io.cloud.ovh.net/data/synchro_ftp/REF_CC/LSH/SH_IN_metropole.zip"
+   ],
+   [
+    "SH_RR_Outremer",
+    "zip",
+    419354,
+    "https://meteofrance.s3.sbg.io.cloud.ovh.net/data/synchro_ftp/REF_CC/LSH/SH_RR_Outremer.zip"
+   ],
+   [
+    "SH_RR_metropole",
+    "zip",
+    5713979,
+    "https://meteofrance.s3.sbg.io.cloud.ovh.net/data/synchro_ftp/REF_CC/LSH/SH_RR_metropole.zip"
+   ],
+   [
+    "SH_TN_Outremer",
+    "zip",
+    112660,
+    "https://meteofrance.s3.sbg.io.cloud.ovh.net/data/synchro_ftp/REF_CC/LSH/SH_TN_Outremer.zip"
+   ],
+   [
+    "SH_TN_metropole",
+    "zip",
+    1085745,
+    "https://meteofrance.s3.sbg.io.cloud.ovh.net/data/synchro_ftp/REF_CC/LSH/SH_TN_metropole.zip"
+   ],
+   [
+    "SH_TX_Outremer",
+    "zip",
+    104389,
+    "https://meteofrance.s3.sbg.io.cloud.ovh.net/data/synchro_ftp/REF_CC/LSH/SH_TX_Outremer.zip"
+   ],
+   [
+    "SH_TX_metropole",
+    "zip",
+    1207520,
+    "https://meteofrance.s3.sbg.io.cloud.ovh.net/data/synchro_ftp/REF_CC/LSH/SH_TX_metropole.zip"
+   ]
+  ],
+  "lsh_climatologie-description-lsh-20260709.pdf": 369722,
+  "lsh_Liste_SH_IN_metro.csv": 2767,
+  "lsh_Liste_SH_RR_OM.csv": 9981,
+  "lsh_Liste_SH_RR_metro.csv": 122301,
+  "lsh_Liste_SH_TN_OM.csv": 3638,
+  "lsh_Liste_SH_TN_metro.csv": 27297,
+  "lsh_Liste_SH_TX_OM.csv": 3377,
+  "lsh_Liste_SH_TX_metro.csv": 29843,
+  "lsh_SH_TN_Outremer.zip": 112660,
+  "lsh_SH_TN_metropole.zip": 1085745,
+  "lsh_SH_TX_Outremer.zip": 104389,
+  "lsh_SH_TX_metropole.zip": 1207520,
+  "etat": "ok",
+  "secondes": 7
+ },
+ "voitures": {
+  "titre": "Ministère de la Transition écologique (SDES), parc de voitures particulières par commune, par énergie et par type d'utilisateur, de 2011 à 2026.",
+  "edition": "2026-07-10T13:00:15.841000+00:00",
+  "lignes": 2128015,
+  "voitures": [
+   39947297,
+   1412828
+  ],
+  "etat": "ok",
+  "secondes": 73
+ },
+ "contours": {
+  "titre": "Contours des départements et des régions (IGN Admin Express, simplifiés par Etalab).",
+  "departements-1000m.geojson": 337867,
+  "departements-100m.geojson": 2754761,
+  "regions-1000m.geojson": 147941,
+  "etat": "ok",
+  "secondes": 4
+ }
+}
