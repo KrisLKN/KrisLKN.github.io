@@ -4,8 +4,8 @@
 
 | Quoi | Qui | Licence | Ce qui a changé |
 |---|---|---|---|
-| Frontières | [Cliopatria](https://zenodo.org/records/13363121), Seshat Global History Databank | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.fr) | Formes redessinées en images, une par date ; noms traduits, et corrigés quand ils avaient survécu à leur régime |
-| Personnes, événements, monuments, questions | [Wikidata](https://www.wikidata.org) | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/deed.fr) | Seulement ce qui a un article dans beaucoup de langues ; lieu choisi à la main pour 170 événements |
+| Frontières | [Cliopatria](https://zenodo.org/records/13363121), Seshat Global History Databank | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.fr) | Formes redessinées en images, une par date ; noms traduits, et corrigés quand ils avaient survécu à leur régime ; 179 terres rendues à leur vrai État |
+| Personnes, événements, dirigeants, monuments, questions | [Wikidata](https://www.wikidata.org) | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/deed.fr) | Seulement ce qui a un article dans beaucoup de langues ; lieu choisi à la main pour 170 événements |
 | Passages cités dans les réponses | [Wikipédia](https://fr.wikipedia.org), lue en direct | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.fr) | |
 | Fossiles | [Paleobiology Database](https://paleobiodb.org) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.fr) | Un point par genre et par lieu de fouille |
 | Traces humaines | [p3k14c](https://www.p3k14c.org), dates au carbone 14 | MIT | Calibrées avec IntCal20 et SHCal20, une par lieu et par siècle |

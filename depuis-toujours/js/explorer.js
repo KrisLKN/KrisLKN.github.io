@@ -19,7 +19,7 @@ export async function entrer(quoi = {}) {
 }
 export const depuisPays = (x, plus) => globalThis.film.ouvrirAn(Math.round(x) || 1, plus);
 export function sortir() { arreter(); Fiche.fermer(); choisi = null; Noms.effacer(); Points.cacher(); }
-let attente = 0; function ecrireAdresse() { clearTimeout(attente); attente = setTimeout(() => { if (etat.mode === 'explorer') history.replaceState(null, '', `#/an/${an}`); }, 350); }
+let attente = 0; function ecrireAdresse() { clearTimeout(attente); attente = setTimeout(() => { if (etat.mode === 'explorer' && /^#\/an\//.test(location.hash)) history.replaceState(null, '', `#/an/${an}`); }, 350); }
 export function arreter() { defile = false; document.body.classList.remove('defile'); $('#defiler').setAttribute('aria-label', dit(['Faire défiler le temps', 'Let time run'])); }
 $('#defiler').onclick = () => { if (defile) return arreter(); defile = true; document.body.classList.add('defile'); $('#defiler').setAttribute('aria-label', dit(['Arrêter le temps', 'Stop time'])); if (an >= 2025) temps.aller(-540e6); };
 export const allerA = (x, doucement = true) => { arreter(); if (doucement) temps.aller(x, true); else { temps.aller(x); an = x; aChange = true; } };
@@ -54,15 +54,20 @@ export function langue() { dernierTexte = ''; const r = $('#regle'); r.setAttrib
 const pixels = (P) => { // points d'écran par degré, à cet endroit
   const { est } = M.reperesLocaux(P), a = M.ecran(P), b = M.ecran(P.clone().addScaledVector(est, .0175).normalize()); return Math.hypot(a[0] - b[0], a[1] - b[1]);
 };
-export function apres(e, dt) {
-  const corps = getComputedStyle(document.body), encre = corps.getPropertyValue('--encre').trim(), voile = corps.getPropertyValue('--voile').trim(), police = corps.getPropertyValue('--titre').trim() || 'Texte', noms = [], l = etat.langue === 'fr' ? 0 : 1;
-  noms.push(...Points.noms(e, encre)); if (repere) { const P = M.vecteur(repere.lat, repere.lon), [x, y, vu] = M.ecran(P), t = repere.nom || dit(['Ici', 'Here']); if (vu) noms.unshift({ cle: 'repere', x, y, f: 17, lignes: [t], w: Noms.largeur(t, 'Texte'), police: 'Texte', point: true, epingle: '#ff8a30', choisi: true }); } if (choisi) noms.sort((a, b) => (b.choisi ? 1 : 0) - (a.choisi ? 1 : 0));
-  if (e.et && Points.active('etats')) {
+// Choix : un État porte son nom s'il occupe au moins 18 points d'écran
+export function nomsDesEtats(e, police) {
+  if (!e.et) return []; const l = etat.langue === 'fr' ? 0 : 1, noms = [];
     const d = e.et[1], prets = []; for (const i of Monde.actifs(d)) { const p = Monde.E.phases[i]; if (!p[6]) continue; const P = M.vecteur(p[5], p[4]); if (P.dot(M.camera.position) < 1.12) continue; const [x, y] = M.ecran(P); if (x < -80 || x > M.W + 80 || y < 20 || y > M.H) continue; const k = pixels(P); prets.push([p, k, x, y, Math.sqrt(p[3]) / 222 * k]); }
     prets.sort((a, b) => b[4] - a[4]);
     // Choix : un État porte son nom s'il occupe au moins 18 points d'écran ; le nom grandit avec le pays
     for (const [p, k, x, y, cote] of prets) { const ch = choisi?.etat === p[0]; if (cote < 9 && !ch) continue; const nom = Monde.E.noms[p[0]][l], c = Noms.couper(nom, police), f = Math.min(borne(p[6] * k * c.f * 1.12, 11.5, 30), M.W * .5 / c.w); noms.push({ cle: 'e' + p[0], x, y, f: ch ? Math.max(14, f) : f, lignes: c.lignes, w: c.w, police }); if (noms.length > 160) break; }
-  }
+  return noms;
+}
+export function apres(e, dt) {
+  const corps = getComputedStyle(document.body), encre = corps.getPropertyValue('--encre').trim(), voile = corps.getPropertyValue('--voile').trim(), police = corps.getPropertyValue('--titre').trim() || 'Texte', noms = [], l = etat.langue === 'fr' ? 0 : 1;
+  noms.push(...Points.noms(e, encre)); if (repere) { const P = M.vecteur(repere.lat, repere.lon), [x, y, vu] = M.ecran(P), t = repere.nom || dit(['Ici', 'Here']); if (vu) noms.unshift({ cle: 'repere', x, y, f: 17, lignes: [t], w: Noms.largeur(t, 'Texte'), police: 'Texte', point: true, epingle: '#ff8a30', choisi: true }); } if (choisi) noms.sort((a, b) => (b.choisi ? 1 : 0) - (a.choisi ? 1 : 0));
+  // Un grand État écrit son nom avant les points, un petit après
+  if (Points.active('etats')) { const t = nomsDesEtats(e, police); noms.unshift(...t.filter((n) => n.f >= 21)); noms.push(...t.filter((n) => n.f < 21)); if (repere || choisi) noms.sort((a, b) => (b.choisi ? 1 : 0) - (a.choisi ? 1 : 0)); }
   const bord = M.W > 900 && Fiche.ouverte() ? M.W - 420 : M.W, fond = M.H - (M.W > 900 ? bas.offsetHeight - 70 : Math.max(bas.offsetHeight - 70, Fiche.hauteur())); Noms.dessiner(noms, [4, 62, bord - 4, fond], dt, encre, voile);
 }
 

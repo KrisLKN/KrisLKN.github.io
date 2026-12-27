@@ -66,11 +66,11 @@ export function fabriquer(fiche) {
   return {
     ep, hauteur: ep * N, centreDe: (rotation) => C.clone().applyMatrix3(rotation || rot.value), rot: rot.value,
     // position : 0 = aujourd'hui, N - 1 = la naissance. Entre deux entiers, la couche du dessus se soulève et s'efface.
-    regler({ position, montee, quat, op, mat, vers, masque: mq }) {
+    regler({ position, montee, quat, op, mat, vers, masque: mq, fil: seul }) {
       const i = Math.min(N - 1, Math.floor(position + 1e-6)), u = position - i, haut = (N - i) * montee, bas = (N - i - 1) * montee; if (quat) { Q.set(...quat).normalize(); const { x: a, y: b, z: c, w: d } = Q; rot.value.set(1 - 2 * (b * b + c * c), 2 * (a * b - c * d), 2 * (a * c + b * d), 2 * (a * b + c * d), 1 - 2 * (a * a + c * c), 2 * (b * c - a * d), 2 * (a * c - b * d), 2 * (b * c + a * d), 1 - 2 * (a * a + b * b)); }
       const part = u > .001 && i < N - 1, sommet = 1 + (part ? bas : haut) * ep, l = doux(0, 1, u), nom = vers && mq > .5 ? vers : mat, visible = op > .01;
       corps.visible = toit.visible = fil.visible = visible; corps.material.uniforms.uHaut.value = part ? bas : haut; corps.material.uniforms.uOp.value = op; plus.uSommet.value = sommet; plus.uOp.value = op; toit.material = M.habitBloc(nom, plus); Object.assign(toit.material.uniforms, plus); fil.material.uniforms.ecran.value.set(M.toile.width, M.toile.height); fil.material.uniforms.ep.value = 1.7 * M.U.uDpr.value; fil.material.uniforms.uOp.value = op;
-      levee.visible = visible && part; toitLeve.visible = false; if (part) { const w = levee.material.uniforms; w.uBas.value = bas; w.uHaut.value = haut; w.uLeve.value = l * ep * N * .55; w.uOp.value = op * (1 - doux(.25, .95, u)); }
+      if (seul) corps.visible = toit.visible = false; levee.visible = visible && part && !seul; toitLeve.visible = false; if (part) { const w = levee.material.uniforms; w.uBas.value = bas; w.uHaut.value = haut; w.uLeve.value = l * ep * N * .55; w.uOp.value = op * (1 - doux(.25, .95, u)); }
     },
     retirer() { for (const m of tout) M.scene.remove(m); for (const g of [dessus, cotes, bord]) g.dispose(); masque.dispose(); corps.material.dispose(); levee.material.dispose(); fil.material.dispose(); },
   };

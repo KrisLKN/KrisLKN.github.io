@@ -29,7 +29,7 @@ export function entreDeux(a, b) { if (a == null && b == null) return ''; if (b =
 /* ---------- Un élément HTML en une ligne ---------- */
 export function el(nom, props = {}, ...enfants) { const e = document.createElement(nom); for (const [k, v] of Object.entries(props)) if (k === 'class') e.className = v; else if (k.startsWith('on')) e[k] = v; else if (k === 'style') Object.assign(e.style, v); else if (v != null && v !== false) e.setAttribute(k, v === true ? '' : v); e.append(...enfants.flat().filter((x) => x != null && x !== false)); return e; }
 // À changer quand un fichier de données change : l'appareil ne garde pas l'ancien
-export const VERSION = 3, adresseDonnee = (nom) => `./donnees/${nom}?v=${VERSION}`;
+export const VERSION = 4, adresseDonnee = (nom) => `./donnees/${nom}?v=${VERSION}`;
 export const lireJson = async (nom) => { const r = await fetch(adresseDonnee(nom)); if (!r.ok) throw new Error(`${nom} : ${r.status}`); return r.json(); };
 // Un fichier demandé une seule fois ; un échec n'est pas gardé
 const recus = new Map(); export function donnees(nom) { if (!recus.has(nom)) recus.set(nom, lireJson(nom).catch((x) => { recus.delete(nom); throw x; })); return recus.get(nom); }
