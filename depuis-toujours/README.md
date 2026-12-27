@@ -55,7 +55,7 @@ Des adresses directes : `#/an/1492`, `#/pays/FR`, `#/pays/FR/film`, `#/theme/se-
 
 ## Limites
 
-- Les frontières anciennes sont des reconstitutions. Leurs dates peuvent être décalées de quelques années. 179 terres données au mauvais État par la source ont été corrigées, et les territoires disputés portent le nom employé par l'ONU.
+- Les frontières anciennes sont des reconstitutions. Leurs dates peuvent être décalées de quelques années. 180 terres données au mauvais État par la source ont été corrigées, et les territoires disputés portent le nom employé par l'ONU.
 - Les personnes et les événements viennent de Wikidata : l'Europe et l'époque récente y sont mieux couvertes.
 - La forme des continents avant 540 millions d'années est inventée.
 - Les glaces, les champs et les trajets du film sont dessinés à la main.

@@ -17,11 +17,9 @@ export function suite(f) { // [État, de, à, part au plus, [date, part]…] : c
   const s = [], T = f.tenue || []; for (let i = 0; i < T.length; i += 3) { const [d, e, p] = T.slice(i, i + 3), fin = (T[i + 3] ?? 2027) - 1, av = s.at(-1); if (av && av[0] === e) { av[2] = fin; av[3] = Math.max(av[3], p); av[4].push([d, p]); } else s.push([e, d, fin, p, [[d, p]]]); } return s.filter((x) => x[0] >= 0);
 }
 const partA = (x, a) => { let p = 0; for (const [d, q] of x[4]) if (d <= a) p = q; return p; };
-export const chefA = (f, a) => { 
-  // Celui qui dirige l'État qui tient ce sol ; un roi d'une autre partie du pays n'est pas écrit
-  const e = tenant(a, f)?.[0]; let m = null, r = -1; for (const c of f.chefs || []) { if (c[3] > a || a > (c[4] ?? 2026)) continue; const q = (c[7] === e ? 4 : c[7] < 0 ? 2 : -9) + (c[6] ? 0 : 1); if (q > 0 && (q > r || (q === r && c[3] >= m[3]))) { m = c; r = q; } } return m;
+export const chefA = (f, a) => { // qui était à la tête de l'État qui tenait ce sol : calculé d'avance, [date, rang ou -1, titre]…
+  const t = f.tete || []; let k = -1; for (let i = 0; i < t.length && t[i] <= a; i += 3) k = i; return k < 0 || t[k + 1] < 0 ? null : { chef: f.chefs[t[k + 1]], poste: f.postes[t[k + 2]] };
 };
-export const posteDe = (f, c) => f.postes[c[2]][l01()];
 
 /* ---------- Le déroulé ---------- */
 // Choix : 36 moments au plus, pour deux minutes environ
@@ -53,16 +51,18 @@ export function lire(v) { if (v && t >= total - .05) { t = 0; k = -1; } joue = v
 export const aller = (i) => { const m = L[borne(i, 0, L.length - 1)]; t = m.debut + .4; };
 
 /* ---------- Le panneau ---------- */
-let Q = {}; function dessiner(nom) {
+let Q = {}; function dessiner(nom) { serree = '';
   const bouton = (d, aide, f, c) => { const b = el('button', { type: 'button', class: c, 'aria-label': aide, onclick: f }); b.innerHTML = d; return b; }, trait = (d) => `<svg viewBox="0 0 24 24"><path d="${d}"/></svg>`;
   Q = { nom: el('p', { class: 'recit-pays' }, nom), an: el('p', { class: 'recit-an' }), etat: el('span', {}), part: el('span', {}), chef: el('p', { class: 'recit-chef' }), genre: el('p', { class: 'recit-genre' }), titre: el('h2', {}), texte: el('p', { class: 'texte' }), moment: el('div', { class: 'recit-moment', 'aria-live': 'off' }), regle: el('input', { type: 'range', min: 0, max: 1000, value: 0, 'aria-label': dit(['Le temps', 'Time']) }) };
   Q.moment.append(Q.genre, Q.titre, Q.texte); Q.regle.oninput = () => { t = Q.regle.value / 1000 * (total - .01); if (joue) lire(false); }; Q.regle.style.setProperty('--reperes', L.map((m) => { const p = (m.debut / total * 100).toFixed(2); return `linear-gradient(90deg, transparent calc(${p}% - 1px), currentColor calc(${p}% - 1px) calc(${p}% + 1px), transparent calc(${p}% + 1px))`; }).join(','));
   bas.replaceChildren(el('div', { class: 'recit-tete' }, el('div', {}, Q.nom, Q.an), bouton(trait('M6 6l12 12M18 6L6 18'), dit(['Fermer', 'Close']), () => arreter(), 'fermer')), el('p', { class: 'recit-etat' }, Q.etat, Q.part), Q.chef, Q.moment, Q.regle, el('div', { class: 'barre-theme' }, bouton(trait('M15 5l-7 7 7 7'), dit(['Moment précédent', 'Previous moment']), () => aller(k - 1), 'fleche'), bouton('<svg viewBox="0 0 24 24"><path class="l" d="M8 5.2v13.6L19 12z"/><path class="p" d="M8 5v14M16 5v14"/></svg>', '', () => lire(!joue), 'rond'), bouton(trait('M9 5l7 7-7 7'), dit(['Moment suivant', 'Next moment']), () => aller(k + 1), 'fleche'), Q.lien = el('button', { type: 'button', class: 'lien', onclick: () => { const m = L[Math.max(0, k)]; globalThis.film.Explorer.depuisPays(m.an, m.lat != null ? { lat: m.lat, lon: m.lon, nom: m.titre[l01()], repere: true } : { lat: pays.centre[0], lon: pays.centre[1], altitude: 5000 }); } }, dit(['Voir sur la Terre', 'See on the Earth']))));
 }
-const poser = (q, v) => { if (ecrits[q] === v) return; ecrits[q] = v; Q[q].textContent = v; if (q === 'an') { const n = bas.clientWidth / 26; Q.an.style.setProperty('--serre', v.length > n ? (n / v.length).toFixed(2) : 1); } };
+const poser = (q, v) => { if (ecrits[q] === v) return; ecrits[q] = v; Q[q].textContent = v; };
+// La date rétrécit si elle est trop longue pour sa police : mesurée quand sa longueur ou l'époque change
+let serree = ''; function serrer() { const c = `${(ecrits.an || '').length}|${document.body.dataset.matiere}|${document.fonts.status}|${bas.clientWidth}`; if (c === serree) return; serree = c; Q.an.style.setProperty('--serre', 1); const r = Q.an.clientWidth / Q.an.scrollWidth; if (r < 1) Q.an.style.setProperty('--serre', (r * .95).toFixed(3)); }
 function ecrire(m, visible) {
-  poser('an', dateEcrite(Math.abs(an) > 1e6 ? an : Math.round(an) || 1)); const e = an >= Monde.PREMIERE ? tenant(an) : null; poser('part', e ? `\u00a0· ${partA(e, an)}${dit([' %', '%'])}` : ''); poser('etat', e ? nomEtat(e[0]) : an >= Monde.PREMIERE ? dit(['Aucun État dessiné ici', 'No state drawn here']) : dit(['Avant les États', 'Before states'])); const c = an > -3400 ? chefA(pays, an) : null; const nc = c ? (l01() ? c[1] || c[0] : c[0]) : '', pc = c ? posteDe(pays, c) : ''; poser('chef', c ? (nc.length + pc.length < 44 ? `${nc}, ${pc}` : nc) : '\u00a0');
-  if (m) { poser('genre', GENRES[m.g][l01()]); poser('titre', m.titre[l01()] || m.titre[0]); poser('texte', m.texte[l01()] || ''); } Q.moment.style.opacity = visible; if (document.activeElement !== Q.regle || joue) Q.regle.value = Math.round(t / total * 1000); Q.regle.setAttribute('aria-valuetext', ecrits.an || '');
+  poser('an', dateEcrite(Math.abs(an) > 1e6 ? an : Math.round(an) || 1)); const e = an >= Monde.PREMIERE ? tenant(an) : null; poser('part', e ? `\u00a0· ${partA(e, an)}${dit([' %', '%'])}` : ''); poser('etat', e ? nomEtat(e[0]) : an >= Monde.PREMIERE ? dit(['Aucun État dessiné ici', 'No state drawn here']) : dit(['Avant les États', 'Before states'])); const c = an > -3400 ? chefA(pays, an) : null; const nc = c ? (l01() ? c.chef[1] || c.chef[0] : c.chef[0]) : '', pc = c ? c.poste[l01()] : ''; poser('chef', c ? (nc.length + pc.length < 44 ? `${nc}, ${pc}` : nc) : '\u00a0');
+  if (m) { poser('genre', GENRES[m.g][l01()]); poser('titre', m.titre[l01()] || m.titre[0]); poser('texte', m.texte[l01()] || ''); } serrer(); Q.moment.style.opacity = visible; if (document.activeElement !== Q.regle || joue) Q.regle.value = Math.round(t / total * 1000); Q.regle.setAttribute('aria-valuetext', ecrits.an || '');
 }
 let S = null, Spour = null; function tenant(a, f = pays) { if (Spour !== f) { S = suite(f); Spour = f; } return S.find((x) => x[1] <= a && a <= x[2]); }
 

@@ -128,7 +128,7 @@ dialog { border: 0; padding: 0; color: #fff6e6; background: #160907; color-schem
 }
 @media (max-width: 900px) { .fichee #explorer .bas { opacity: 0; visibility: hidden; } }
 @media (max-height: 640px) and (max-width: 900px) { #accueil { background: linear-gradient(rgba(12, 5, 3, .35), rgba(12, 5, 3, .86) 34%, rgba(12, 5, 3, .95)); justify-content: flex-start; } }
-@media (max-width: 350px) { [data-mode=film] #plein { display: none; } }
+@media (max-width: 380px) { [data-mode=film] #plein { display: none; } }
 @media (max-height: 520px) { #legende { min-height: 84px; } .bas { padding-top: 26px; } }
 @media (prefers-reduced-motion: reduce) { .ecran, #fiche { transition: none; animation: none; } }
 .courbe { display: block; width: 100%; height: auto; margin-top: 12px; stroke: none; } .courbe { height: 74px; } .courbe path { fill: #ff8a30; } .courbe line { stroke: var(--encre); stroke-width: 2.5; vector-effect: non-scaling-stroke; }
