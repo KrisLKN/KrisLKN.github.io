@@ -1080,6 +1080,41 @@ PREFIX wikibase: <http://wikiba.se/ontology#>
     nommer(set(tous) | {m[0] for m in mandats} | {m[1] for m in mandats} | {c[2] for c in chefs} | {l[2] for l in liens if l[1] in ("P276", "P36")}, j, "histoire_noms")
 
 
+@source
+def verifier_naissances(j):
+    """Cherche chaque date de naissance dans l'article de Wikipédia du pays : l'année doit s'y trouver, avec les mots autour."""
+    import csv
+    P = {c: x for x, c in duckdb.connect().execute(f"select x, code from '{SORTIE}/faits_iso.parquet'").fetchall()}
+    e = {"User-Agent": "projet-etudiant-fresque/1.1 (https://krislkn.github.io)"}
+    lignes = []
+    for r in csv.DictReader(open("naissance-des-pays.csv", encoding="utf8")):
+        if not r["an"] or r["code"] not in P:
+            continue
+        trouve = []
+        try:
+            d = lire_json(f"https://www.wikidata.org/w/api.php?action=wbgetentities&format=json&ids={P[r['code']]}&props=sitelinks&sitefilter=frwiki|enwiki", en_tete=e)
+            t = {k: v["title"] for k, v in d["entities"][P[r["code"]]]["sitelinks"].items()}
+            for l in ("fr", "en"):
+                if l + "wiki" not in t:
+                    continue
+                u = f"https://{l}.wikipedia.org/w/api.php?" + urllib.parse.urlencode({"action": "query", "format": "json", "formatversion": 2, "prop": "extracts", "explaintext": 1, "titles": t[l + "wiki"]})
+                x = re.sub(r"\s+", " ", lire_json(u, en_tete=e)["query"]["pages"][0].get("extract", ""))
+                for m in list(re.finditer(rf"\b{r['an']}\b", x)):
+                    p = x[max(0, m.start() - 110) : m.end() + 110]
+                    if re.search(r"ind[ée]pend|fond|found|unif|uni[ot]n|r[ée]publi|kingdom|royaume|roi|king|empire|trait[ée]|treaty|tsar|proclam|cr[ée]", p, re.I):
+                        trouve.append(l + " : " + p)
+                        break
+                time.sleep(0.4)
+        except Exception as x:
+            trouve.append("erreur " + str(x)[:120])
+        lignes.append((r["code"], r["an"], r["fr"], *(trouve + ["", ""])[:2]))
+    import pyarrow as pa
+    c = duckdb.connect()
+    c.register("n", pa.table({k: [str(l[i]) for l in lignes] for i, k in enumerate(["code", "an", "fr", "trouve", "trouve2"])}))
+    c.execute(f"copy n to '{SORTIE}/naissances_verifiees.csv' (header)")
+    j["lignes"], j["sans"] = len(lignes), [l[0] for l in lignes if not l[3]]
+
+
 if __name__ == "__main__":
     for nom in sys.argv[1:] or list(sources):
         t, j = time.time(), {}
