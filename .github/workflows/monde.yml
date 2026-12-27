@@ -1,0 +1,23 @@
+name: Monde, récupération des données publiques
+on:
+  push: {branches: [monde-atelier]}
+  workflow_dispatch:
+permissions: {contents: write}
+concurrency: monde-atelier
+jobs:
+  donnees:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -q duckdb pyarrow numpy netCDF4 pygplates plate-model-manager
+      - run: python3 recuperer.py $(cat sources.txt)
+      - name: Publier sur la branche monde-data (jamais sur main)
+        if: always()
+        run: |
+          URL=$(git remote get-url origin); AUTH=$(git config --get http.https://github.com/.extraheader || true)
+          mkdir -p sortie && cd sortie && git init -q -b monde-data && git add -A
+          git -c user.name=robot-monde -c user.email=robot@users.noreply.github.com commit -q -m "Données publiques du $(date -u +%F)"
+          git -c http.https://github.com/.extraheader="$AUTH" push --force "$URL" monde-data
