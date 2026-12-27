@@ -656,6 +656,80 @@ def reperes(j):
     j["etats"] = {e: sum(r[3] == e for r in res) for e in {r[3] for r in res}}
 
 
+def coder_relief(h):
+    """Altitude en mètres vers 0-255 : 128 au niveau de la mer, racine carrée pour garder du détail près des côtes."""
+    import numpy as np
+    return np.clip(np.where(h >= 0, 128 + 127 * np.sqrt(np.clip(h, 0, 8000) / 8000), 128 - 128 * np.sqrt(np.clip(-h, 0, 8000) / 8000)), 0, 255).astype("uint8")
+
+
+def pentes(h, lat, pas_km_lat, pas_deg_lon):
+    """Pente vers l'est et vers le nord, codée 0-255 autour de 128 (128 = plat, racine carrée)."""
+    import numpy as np
+    est = np.gradient(h, axis=1) / (pas_deg_lon * 111320 * np.maximum(np.cos(np.radians(lat)), 0.05))[:, None]
+    nord = -np.gradient(h, axis=0) / (pas_km_lat * 1000)
+    f = lambda p: np.clip(128 + 127 * np.sign(p) * np.sqrt(np.clip(np.abs(p), 0, 0.5) / 0.5), 0, 255).astype("uint8")
+    return f(est), f(nord)
+
+
+@source
+def relief_fin(j):
+    """Relief d'aujourd'hui très fin pour les gros plans du film (ETOPO 2022, NOAA, CC0), et relief ancien en pleine définition."""
+    import netCDF4
+    import numpy as np
+    import rasterio
+    from PIL import Image
+    verifier_licence("etopo2022", "CC0-1.0, fiche gov.noaa.ngdc.mgg.dem:etopo_2022", j)
+    chemin = f"{BRUT}/etopo.tif"
+    for u in ("https://www.ngdc.noaa.gov/mgg/global/relief/ETOPO2022/data/60s/60s_surface_elev_gtif/ETOPO_2022_v1_60s_N90W180_surface.tif", "https://www.ngdc.noaa.gov/thredds/fileServer/global/ETOPO2022/60s/60s_surface_elev_gtif/ETOPO_2022_v1_60s_N90W180_surface.tif"):
+        try:
+            with urllib.request.urlopen(urllib.request.Request(u, headers=EN_TETE), timeout=1800) as r, open(chemin, "wb") as f:
+                while b := r.read(1 << 22):
+                    f.write(b)
+            break
+        except Exception as e:
+            j["adresse refusée"] = f"{u} : {e}"[:200]
+    with rasterio.open(chemin) as d:
+        a = d.read(1).astype("float32")
+        j["taille"], j["bornes"] = list(a.shape), list(d.bounds)
+    os.makedirs(f"{SORTIE}/fresque", exist_ok=True)
+    H, L = a.shape
+    # Toute la Terre
+    g = np.asarray(Image.fromarray(a).resize((4096, 2048), Image.BOX))
+    lat = 90 - (np.arange(2048) + 0.5) * 180 / 2048
+    e, n = pentes(g, lat, 180 / 2048 * 111.32, 360 / 4096)
+    Image.fromarray(coder_relief(g)).save(f"{SORTIE}/fresque/terre-altitude.webp", quality=88, method=6)
+    Image.fromarray(e).save(f"{SORTIE}/fresque/terre-pente-est.webp", quality=78, method=6)
+    Image.fromarray(n).save(f"{SORTIE}/fresque/terre-pente-nord.webp", quality=78, method=6)
+    # Une image de détail par gros plan : altitude, pente est et pente nord, l'une sous l'autre
+    par = H / 180
+    for la, lo, t in json.load(open("gros_plans.json")):
+        dlat, dlon = t, min(360, t / max(0.35, np.cos(np.radians(la))))
+        h0 = max(-90, min(90 - dlat, la - dlat / 2)); y0 = round((90 - h0 - dlat) * par); y1 = round((90 - h0) * par)
+        xs = (np.arange(round((lo - dlon / 2 + 180) * par), round((lo + dlon / 2 + 180) * par))) % L
+        p = np.asarray(Image.fromarray(a[y0:y1][:, xs]).resize((1024, 1024), Image.BOX))
+        la2 = h0 + dlat - (np.arange(1024) + 0.5) * dlat / 1024
+        e, n = pentes(p, la2, dlat / 1024 * 111.32, dlon / 1024)
+        Image.fromarray(np.vstack([coder_relief(p), e, n])).save(f"{SORTIE}/fresque/gros_{la}_{lo}_{t}.webp", quality=76, method=6)
+        j.setdefault("gros_plans", []).append([la, lo, t, round(float(h0), 3), round(float(lo - dlon / 2), 3), round(float(dlat), 3), round(float(dlon), 3)])
+    # Le relief ancien, sans réduction
+    z = zipfile.ZipFile(io.BytesIO(lire(next(f["links"]["self"] for f in lire_json("https://zenodo.org/api/records/5460860")["files"] if "6minX6min" in f["key"] and f["key"].endswith(".zip")), attente=1800)))
+    voulus = [540, 500, 470, 440, 400, 375, 340, 320, 300, 270, 250, 230, 200, 170, 150, 130, 95, 65]
+    dispo = {int(re.search(r"_(\d+)Ma", n)[1]): n for n in z.namelist() if n.endswith(".nc") and "__MACOSX" not in n and "/._" not in n and re.search(r"_(\d+)Ma", n)}
+    j["ages_disponibles"] = sorted(dispo)
+    for v in voulus:
+        k = min(dispo, key=lambda x: abs(x - v))
+        d = netCDF4.Dataset("m", memory=z.read(dispo[k]))
+        nom = next(x for x in d.variables if d.variables[x].ndim == 2)
+        h = np.asarray(d.variables[nom][:], dtype="float32")
+        la1 = np.asarray(d.variables[next(x for x in d.variables if x.lower().startswith("lat") or x == "y")][:])
+        h = (h[::-1] if la1[0] < la1[-1] else h)[:1800, :3600]
+        lat = 90 - (np.arange(1800) + 0.5) * 0.1
+        e, n = pentes(h, lat, 11.132, 0.1)
+        T = (2880, 1440)
+        Image.fromarray(np.vstack([np.asarray(Image.fromarray(x).resize(T, Image.BICUBIC)) for x in (coder_relief(h), e, n)])).save(f"{SORTIE}/fresque/ancien_{k}.webp", quality=78, method=6)
+    j["poids"] = {f: os.path.getsize(f"{SORTIE}/fresque/{f}") for f in sorted(os.listdir(f"{SORTIE}/fresque"))}
+
+
 if __name__ == "__main__":
     for nom in sys.argv[1:] or list(sources):
         t, j = time.time(), {}
