@@ -1,0 +1,23 @@
+name: France, récupération des données publiques
+on:
+  push: {branches: [france-atelier]}
+  workflow_dispatch:
+permissions: {contents: write}
+concurrency: france-atelier
+jobs:
+  donnees:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.13"}
+      - run: pip install -q duckdb
+      - run: python3 recuperer.py
+      - name: Publier sur la branche france-data (jamais sur main)
+        if: always()
+        run: |
+          URL=$(git remote get-url origin); AUTH=$(git config --get http.https://github.com/.extraheader || true)
+          cd sortie && git init -q -b france-data && git add -A
+          git -c user.name=robot-france -c user.email=robot@users.noreply.github.com commit -q -m "Données publiques du $(date -u +%F)"
+          git -c http.https://github.com/.extraheader="$AUTH" push --force "$URL" france-data
