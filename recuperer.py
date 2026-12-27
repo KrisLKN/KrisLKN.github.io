@@ -730,6 +730,140 @@ def relief_fin(j):
     j["poids"] = {f: os.path.getsize(f"{SORTIE}/fresque/{f}") for f in sorted(os.listdir(f"{SORTIE}/fresque"))}
 
 
+def interroger(q: str, j: dict, nom: str, essais: int = 3) -> list:
+    """Une question à Wikidata : le service officiel d'abord, QLever ensuite. Rend des lignes, sans l'adresse des éléments."""
+    import csv
+    tete = """PREFIX wd: <http://www.wikidata.org/entity/>
+PREFIX wdt: <http://www.wikidata.org/prop/direct/>
+PREFIX p: <http://www.wikidata.org/prop/>
+PREFIX ps: <http://www.wikidata.org/prop/statement/>
+PREFIX psv: <http://www.wikidata.org/prop/statement/value/>
+PREFIX psn: <http://www.wikidata.org/prop/statement/value-normalized/>
+PREFIX pq: <http://www.wikidata.org/prop/qualifier/>
+PREFIX wikibase: <http://wikiba.se/ontology#>
+"""
+    erreurs = []
+    for i in range(essais):
+        for service, texte in (("https://query.wikidata.org/sparql", q), ("https://qlever.dev/api/wikidata", tete + re.sub(r"hint:\S+ hint:\S+ \S+ \.", "", q))):
+            time.sleep(12 + 30 * i)
+            try:
+                r = urllib.request.Request(service, data=urllib.parse.urlencode({"query": texte}).encode(), headers={"Accept": "text/csv", "Content-Type": "application/x-www-form-urlencoded", "User-Agent": "projet-etudiant-fresque/1.1 (https://krislkn.github.io)"})
+                c = urllib.request.urlopen(r, timeout=300).read().decode("utf8", "replace")
+                if "Exception" in c[-4000:]:
+                    raise RuntimeError("réponse coupée")
+                l = list(csv.reader(io.StringIO(c.replace("http://www.wikidata.org/entity/", "").replace("http://www.wikidata.org/prop/direct/", ""))))
+                j.setdefault("demandes", {})[nom] = {"service": service.split("/")[2], "lignes": len(l) - 1, "essai": i + 1}
+                return l[1:]
+            except Exception as e:
+                erreurs.append(f"{service.split('/')[2]} : {str(e)[:140]}")
+                if "429" in str(e):
+                    time.sleep(60)
+    j.setdefault("demandes", {})[nom] = {"erreurs": erreurs}
+    return []
+
+
+@source
+def faits(j):
+    """Les faits de culture générale : 45 propriétés de tous les éléments de Wikidata présents dans 40 langues ou plus (CC0)."""
+    import gzip
+    S = "hint:Query hint:optimizer \"None\" . ?x wikibase:sitelinks ?n . hint:Prior hint:rangeSafe true . FILTER(?n >= 40) "
+    con = duckdb.connect()
+
+    def ranger(nom, colonnes, lignes):
+        lignes = [tuple(l) for l in lignes if len(l) == len(colonnes)]
+        if not lignes:
+            return
+        import pyarrow as pa
+        con.register("t", pa.table({c: [l[i] for l in lignes] for i, c in enumerate(colonnes)}))
+        con.execute(f"copy (select distinct * from t) to '{SORTIE}/faits_{nom}.parquet' (format parquet, compression zstd, compression_level 19)")
+        con.unregister("t")
+        j[f"faits_{nom}"] = len(lignes)
+
+    liste = interroger("SELECT ?x ?n WHERE { " + S + "}", j, "liste")
+    ranger("liste", ["x", "n"], liste)
+    sujets = {l[0] for l in liste}
+
+    groupes = ["P31", "P279", "P17 P30 P36", "P131 P276 P195", "P361 P47 P1376 P38 P37", "P625", "P19 P20 P27", "P21 P106", "P22 P25 P26 P40", "P800 P112 P61 P189", "P170 P50 P86 P57 P84", "P136 P175 P641 P710", "P403 P610 P206 P138 P397 P398", "P246 P1086 P474 P1346 P828", "P1001 P1308 P1435 P85"]
+    lignes = []
+    for g in groupes:
+        r = interroger("SELECT ?x ?p ?v WHERE { " + S + "VALUES ?p { " + " ".join("wdt:" + x for x in g.split()) + " } ?x ?p ?v }", j, g)
+        if not r and len(g.split()) > 1:
+            for x in g.split():
+                r += interroger("SELECT ?x ?p ?v WHERE { " + S + f"VALUES ?p {{ wdt:{x} }} ?x ?p ?v }}", j, x, 2)
+        lignes += r
+        ranger("liens", ["x", "p", "v"], lignes)
+
+    dates = []
+    for g in ("P569 P570", "P571 P576", "P577 P575 P1619", "P580 P582 P585"):
+        for x in g.split():
+            dates += [[a, x, *b] for a, *b in interroger("SELECT ?x ?v ?pr ?c WHERE { " + S + f"?x p:{x} ?s . ?s a wikibase:BestRank ; psv:{x} ?w . ?w wikibase:timeValue ?v ; wikibase:timePrecision ?pr ; wikibase:timeCalendarModel ?c }}", j, x)]
+        ranger("dates", ["x", "p", "date", "precision", "calendrier"], dates)
+
+    nombres = []
+    for x in ("P2048", "P2044", "P2043", "P2046", "P2386", "P2120", "P2067", "P2250", "P2052", "P2054", "P2101", "P2102", "P2146", "P2583", "P4214", "P3063", "P1128", "P1110"):
+        nombres += [[a, x, *b] for a, *b in interroger("SELECT ?x ?v ?u WHERE { " + S + f"?x p:{x} ?s . ?s a wikibase:BestRank ; psn:{x} ?w . ?w wikibase:quantityAmount ?v ; wikibase:quantityUnit ?u }}", j, x, 2)]
+        ranger("nombres", ["x", "p", "valeur", "unite"], nombres)
+
+    ranger("population", ["x", "valeur", "date"], interroger("SELECT ?x ?v ?d WHERE { " + S + "?x p:P1082 ?s . ?s a wikibase:BestRank ; ps:P1082 ?v . OPTIONAL { ?s pq:P585 ?d } }", j, "population"))
+    ranger("postes", ["x", "poste", "debut", "fin"], interroger("SELECT ?x ?v ?d ?f WHERE { " + S + "?x p:P39 ?s . ?s ps:P39 ?v . OPTIONAL { ?s pq:P580 ?d } OPTIONAL { ?s pq:P582 ?f } }", j, "postes"))
+    ranger("juridictions", ["poste", "v"], interroger("SELECT DISTINCT ?p ?v WHERE { " + S + "?x p:P39/ps:P39 ?p . ?p wdt:P1001 ?v }", j, "juridictions"))
+    dirigeants = []
+    for x in ("P35", "P6"):
+        dirigeants += [[a, x, *b] for a, *b in interroger("SELECT ?x ?v ?d ?f WHERE { " + S + f"?x p:{x} ?s . ?s ps:{x} ?v . OPTIONAL {{ ?s pq:P580 ?d }} OPTIONAL {{ ?s pq:P582 ?f }} }}", j, x)]
+    ranger("dirigeants", ["x", "p", "personne", "debut", "fin"], dirigeants)
+    prix = "Q38104 Q44585 Q80061 Q37922 Q35637 Q47170 Q28835 Q166177 Q179808 Q102427 Q103360 Q103916 Q103618"
+    ranger("prix", ["x", "prix", "date"], interroger("SELECT ?x ?v ?d WHERE { VALUES ?v { " + " ".join("wd:" + x for x in prix.split()) + " } ?x p:P166 ?s . ?s ps:P166 ?v . OPTIONAL { ?s pq:P585 ?d } }", j, "prix"))
+    ranger("vainqueurs", ["x", "vainqueur"], interroger("SELECT ?x ?v WHERE { ?x wikibase:sitelinks ?n ; wdt:P1346 ?v . FILTER(?n >= 25) }", j, "vainqueurs"))
+    ranger("patrimoine", ["x", "n", "point", "pays", "debut"], interroger("SELECT ?x ?n ?point ?pays ?debut WHERE { ?x wdt:P1435 wd:Q9259 ; wikibase:sitelinks ?n . OPTIONAL { ?x wdt:P625 ?point } OPTIONAL { ?x wdt:P17 ?pays } OPTIONAL { ?x wdt:P571 ?debut } }", j, "patrimoine"))
+    ranger("iso", ["x", "code", "trois"], interroger("SELECT ?x ?c ?t WHERE { ?x wdt:P297 ?c . OPTIONAL { ?x wdt:P298 ?t } }", j, "iso"))
+
+    # Les noms : français, anglais, surnoms, description, titre des articles
+    ecarter = {"Q4167836", "Q11266439", "Q4167410", "Q13406463", "Q577", "Q3186692", "Q14795564", "Q15184295", "Q47150325", "Q36330215", "Q17442446", "Q21286738", "Q19842659", "Q20010800", "Q11753321", "Q24046192", "Q56876519", "Q59541917"}
+    nature = {}
+    for x, p, v in lignes:
+        if p == "P31":
+            nature.setdefault(x, set()).add(v)
+    sujets = {x for x in sujets if not nature.get(x, set()) & ecarter}
+    valeurs = set()
+    for f in ("liens", "postes", "juridictions", "dirigeants", "prix", "vainqueurs", "patrimoine"):
+        try:
+            for l in con.execute(f"select * from '{SORTIE}/faits_{f}.parquet'").fetchall():
+                valeurs |= {v for v in l if v and re.fullmatch(r"Q\d+", v)}
+        except Exception as e:
+            j[f"relire {f}"] = str(e)[:120]
+    valeurs -= {v for v in valeurs if nature.get(v, set()) & ecarter}
+    j["sujets"], j["valeurs"] = len(sujets), len(valeurs - sujets)
+
+    def noms(ids, complet):
+        sortie, ids = [], sorted(ids, key=lambda q: int(q[1:]))
+        for i in range(0, len(ids), 50):
+            u = "https://www.wikidata.org/w/api.php?" + urllib.parse.urlencode({"action": "wbgetentities", "format": "json", "maxlag": 5, "ids": "|".join(ids[i : i + 50]), "props": "labels|aliases|descriptions|sitelinks" if complet else "labels", "languages": "fr|en|mul", **({"sitefilter": "frwiki|enwiki"} if complet else {})})
+            for essai in range(6):
+                try:
+                    r = urllib.request.urlopen(urllib.request.Request(u, headers={"Accept-Encoding": "gzip", "User-Agent": "projet-etudiant-fresque/1.1 (https://krislkn.github.io)"}), timeout=120)
+                    c = r.read()
+                    d = json.loads(gzip.decompress(c) if r.headers.get("Content-Encoding") == "gzip" else c)
+                    if "entities" not in d:
+                        raise RuntimeError(str(d)[:200])
+                    for q, e in d["entities"].items():
+                        l, al, de, si = e.get("labels", {}), e.get("aliases", {}), e.get("descriptions", {}), e.get("sitelinks", {})
+                        t = lambda x, k: x.get(k, {}).get("value", "")
+                        a = lambda k: "|".join(y["value"].replace("|", "/") for y in al.get(k, [])[:14])
+                        sortie.append((q, t(l, "fr"), t(l, "en"), t(l, "mul"), a("fr"), a("en"), t(de, "fr"), t(de, "en"), si.get("frwiki", {}).get("title", ""), si.get("enwiki", {}).get("title", "")))
+                    break
+                except Exception as e:
+                    j["dernière erreur de noms"] = str(e)[:200]
+                    time.sleep(8 * (essai + 1))
+            time.sleep(0.25)
+            if i % 5000 == 0:
+                print("noms", i, "sur", len(ids), flush=True)
+                ranger("noms_sujets" if complet else "noms_valeurs", ["x", "fr", "en", "mul", "autres_fr", "autres_en", "description_fr", "description_en", "wp_fr", "wp_en"], sortie)
+        ranger("noms_sujets" if complet else "noms_valeurs", ["x", "fr", "en", "mul", "autres_fr", "autres_en", "description_fr", "description_en", "wp_fr", "wp_en"], sortie)
+
+    noms(sujets, True)
+    noms(valeurs - sujets, False)
+
+
 if __name__ == "__main__":
     for nom in sys.argv[1:] or list(sources):
         t, j = time.time(), {}
