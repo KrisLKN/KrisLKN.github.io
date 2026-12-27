@@ -979,6 +979,16 @@ def noms_utiles(j):
     j["nommes"], j["lots_rates"] = len(lignes), rates
 
 
+@source
+def villes_europe(j):
+    """Population des villes d'Europe de 700 à 2000 (Buringh, DANS, CC0)."""
+    base = "https://ssh.datastations.nl"
+    v = lire_json(f"{base}/api/datasets/:persistentId/?persistentId=doi:10.17026/DANS-XZY-U62Q")["data"]["latestVersion"]
+    verifier_licence("villes_europe", v["license"]["name"], j)
+    f = next(f for f in v["files"] if f["dataFile"]["filename"].endswith(".tab"))
+    garder("villes_europe.tab", lire(f"{base}/api/access/datafile/{f['dataFile']['id']}", attente=600), j)
+
+
 if __name__ == "__main__":
     for nom in sys.argv[1:] or list(sources):
         t, j = time.time(), {}
