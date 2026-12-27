@@ -1,1 +1,1 @@
-dirigeants petits_pays
+noms_dirigeants

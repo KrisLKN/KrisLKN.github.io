@@ -1205,6 +1205,31 @@ def petits_pays(j):
 
 
 @source
+def noms_dirigeants(j):
+    """Les noms des dirigeants et de leurs postes (liste a-nommer.txt), puis les liens des États mal connus (Wikidata, CC0)."""
+    import pyarrow as pa
+    con = duckdb.connect()
+    ids = [x for x in open("a-nommer.txt").read().split() if re.fullmatch(r"Q\d+", x)]
+    nommer(set(ids), j, "histoire_noms2")
+    demander = interroger(j)
+    choix = f"(select poste from '{SORTIE}/histoire_genres.parquet' where genres like '%etat%' or genres like '%monarque%')"
+    deja = {r[0] for r in con.execute(f"select distinct x from '{SORTIE}/histoire_liens.parquet'").fetchall()}
+    etats = sorted({r[0] for r in con.execute(f"select distinct etat from '{SORTIE}/histoire_postes2.parquet' where poste in {choix}").fetchall()} - deja)
+    j["etats"] = len(etats)
+    V = " ".join("wd:" + x for x in etats[:4000] if re.fullmatch(r"Q\d+", x))
+    demandes = {
+        "liens3": (["x", "p", "v"], f"SELECT ?x ?p ?v WHERE {{ VALUES ?x {{ {V} }} VALUES ?p {{ wdt:P17 wdt:P276 wdt:P131 wdt:P36 wdt:P31 }} ?x ?p ?v }}"),
+        "points3": (["x", "point"], f"SELECT ?x ?v WHERE {{ VALUES ?x {{ {V} }} ?x wdt:P625 ?v }}"),
+    }
+    for nom, (c, q) in demandes.items():
+        l = [tuple(x) for x in demander(q, nom) if len(x) == len(c)]
+        if l:
+            con.register("t", pa.table({k: [x[i] for x in l] for i, k in enumerate(c)}))
+            con.execute(f"copy (select distinct * from t) to '{SORTIE}/histoire_{nom}.parquet' (format parquet, compression zstd)")
+            con.unregister("t")
+
+
+@source
 def verifier_naissances(j):
     """Cherche chaque date de naissance dans l'article de Wikipédia du pays : l'année doit s'y trouver, avec les mots autour."""
     import csv
