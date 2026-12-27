@@ -1264,6 +1264,31 @@ def verifier_naissances(j):
     j["lignes"], j["sans"] = len(lignes), [l[0] for l in lignes if not l[3]]
 
 
+@source
+def vie(j):
+    """La vie des gens : enfants par femme, durée de vie, école, ville, internet, partage des revenus. Banque mondiale (CC BY 4.0) et PNUD (CC BY 3.0 IGO)."""
+    import gzip
+    os.makedirs(f"{SORTIE}/vie", exist_ok=True)
+    verifier_licence("Banque mondiale, World Development Indicators", "CC BY-4.0", j)
+    for code in ("SP.DYN.TFRT.IN", "SP.DYN.LE00.IN", "SP.URB.TOTL.IN.ZS", "IT.NET.USER.ZS", "SI.POV.GINI"):
+        lignes, page = [], 1
+        while True:
+            entete, corps = lire_json(f"https://api.worldbank.org/v2/country/all/indicator/{code}?format=json&per_page=20000&page={page}")
+            lignes += [[x["countryiso3code"], x["country"]["value"], int(x["date"]), x["value"]] for x in corps if x["value"] is not None]
+            j[f"vie_{code}_maj"] = entete.get("lastupdated")
+            if page >= entete["pages"]:
+                break
+            page += 1
+        garder(f"vie/bm_{code}.json", json.dumps(lignes).encode(), j)
+        fiche = lire_json(f"https://api.worldbank.org/v2/indicator/{code}?format=json")
+        garder(f"vie/bm_{code}_fiche.json", json.dumps(fiche, ensure_ascii=False).encode(), j)
+    verifier_licence("Banque mondiale, Poverty and Inequality Platform", "CC BY 4.0", j)
+    garder("vie/bm_enquetes_revenus.csv", lire("https://api.worldbank.org/pip/v1/pip?country=all&year=all&fill_gaps=false&reporting_level=all&format=csv"), j)
+    verifier_licence("PNUD, Rapport sur le développement humain 2026", "CC BY 3.0 IGO", j)
+    garder("vie/pnud_series.csv.gz", gzip.compress(lire("https://hdr.undp.org/sites/default/files/2026_HDR/HDR26_Composite_indices_complete_time_series.csv")), j)
+    garder("vie/pnud_definitions.xlsx", lire("https://hdr.undp.org/sites/default/files/2026_HDR/HDR26_Composite_indices_metadata.xlsx"), j)
+
+
 if __name__ == "__main__":
     for nom in sys.argv[1:] or list(sources):
         t, j = time.time(), {}
