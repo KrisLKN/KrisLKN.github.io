@@ -33,39 +33,39 @@ géographie,Dans quel pays se trouve Angkor Vat ?,Which country is Angkor Wat in
 géographie,Dans quel pays se trouve le Taj Mahal ?,Which country is the Taj Mahal in?,Taj Mahal,P17,Inde,,
 géographie,Dans quel pays se trouve le Kilimandjaro ?,Which country is Kilimanjaro in?,Kilimandjaro,P17,Tanzanie,,
 géographie,Dans quel pays se trouve Pétra ?,Which country is Petra in?,Pétra,P17,Jordanie,,
-géographie,Dans quel pays se trouve l'Alhambra ?,Which country is the Alhambra in?,Alhambra,P17,Espagne,,
+géographie,Dans quel pays se trouve l'Alhambra ?,Which country is the Alhambra in?,Alhambra,P131,Espagne,Grenade,
 géographie,Dans quel pays se trouve Tombouctou ?,Which country is Timbuktu in?,Tombouctou,P17,Mali,,
 géographie,Sur quel continent se trouve l'Égypte ?,Which continent is Egypt on?,Égypte,P30,Afrique,Asie,Le Sinaï est en Asie
-géographie,Quel est le plus grand pays du monde ?,What is the largest country in the world?,Russie,P2046,Russie,,Calculé sur la superficie
-géographie,Quel est le plus petit pays du monde ?,What is the smallest country in the world?,Vatican,P2046,Vatican,,Calculé sur la superficie
-géographie,Quel est le pays le plus peuplé du monde ?,What is the most populous country in the world?,Inde,P1082,Inde,,Calculé sur la population
-géographie,Quel est le plus grand océan ?,What is the largest ocean?,Océan Pacifique,P2046,Pacifique,,
-géographie,Quel est le plus haut sommet du monde ?,What is the highest mountain in the world?,Everest,P2044,Everest,,
+géographie,Quel est le plus grand pays du monde ?,What is the largest country in the world?,Russie,,Russie,,Calculé sur la superficie
+géographie,Quel est le plus petit pays du monde ?,What is the smallest country in the world?,Vatican,,Vatican,,Calculé sur la superficie
+géographie,Quel est le pays le plus peuplé du monde ?,What is the most populous country in the world?,Inde,,Inde,,Calculé sur la population
+géographie,Quel est le plus grand océan ?,What is the largest ocean?,Océan Pacifique,,Pacifique,,
+géographie,Quel est le plus haut sommet du monde ?,What is the highest mountain in the world?,Everest,,Everest,,
 géographie,Quelle est la superficie de l'Islande ?,What is the area of Iceland?,Islande,P2046,103004,103000|102775|103125,En kilomètres carrés
-invention et découverte,Qui a inventé l'imprimerie à caractères mobiles en Europe ?,Who invented movable-type printing in Europe?,Presse à imprimer,P61,Johannes Gutenberg,,Des caractères mobiles existaient déjà en Chine et en Corée
+invention et découverte,Qui a inventé l'imprimerie à caractères mobiles en Europe ?,Who invented movable-type printing in Europe?,Johannes Gutenberg,,Johannes Gutenberg,,Des caractères mobiles existaient déjà en Chine et en Corée
 invention et découverte,Qui a inventé le téléphone ?,Who invented the telephone?,Téléphone,P61,Alexander Graham Bell,Antonio Meucci|Elisha Gray,"Brevet de Bell en 1876, paternité discutée"
 invention et découverte,Qui a inventé la dynamite ?,Who invented dynamite?,Dynamite,P61,Alfred Nobel,,
-invention et découverte,Qui a découvert la pénicilline ?,Who discovered penicillin?,Pénicilline,P61,Alexander Fleming,,
+invention et découverte,Qui a découvert la pénicilline ?,Who discovered penicillin?,Pénicilline,P61,Alexander Fleming,Fleming,
 invention et découverte,Quand a été découverte la pénicilline ?,When was penicillin discovered?,Pénicilline,P575,1928,,
 invention et découverte,Qui a découvert la radioactivité ?,Who discovered radioactivity?,Radioactivité,P61,Henri Becquerel,,
 invention et découverte,Qui a découvert le radium ?,Who discovered radium?,Radium,P61,Marie Curie,Pierre Curie,Citer les deux
 invention et découverte,Qui a découvert Uranus ?,Who discovered Uranus?,Uranus (planète),P61,William Herschel,,
-invention et découverte,Qui a découvert Pluton ?,Who discovered Pluto?,(134340) Pluton,P61,Clyde Tombaugh,,
+invention et découverte,Qui a découvert Pluton ?,Who discovered Pluto?,(134340) Pluton,P61,Clyde Tombaugh,Tombaugh,
 invention et découverte,Qui a inventé le World Wide Web ?,Who invented the World Wide Web?,World Wide Web,P61,Tim Berners-Lee,Robert Cailliau,
 invention et découverte,Qui a inventé le stéthoscope ?,Who invented the stethoscope?,Stéthoscope,P61,René Laennec,,
-invention et découverte,Qui a inventé la pile électrique ?,Who invented the electric battery?,Pile voltaïque,P61,Alessandro Volta,,
-invention et découverte,Qui a mis au point le vaccin contre la rage ?,Who developed the rabies vaccine?,Vaccin contre la rage,P61,Louis Pasteur,Émile Roux,
-invention et découverte,Qui a découvert la structure de l'ADN ?,Who discovered the structure of DNA?,Acide désoxyribonucléique,P61,James Watson,Francis Crick|Rosalind Franklin|Maurice Wilkins,Dire le rôle de Rosalind Franklin et de Maurice Wilkins
-invention et découverte,Qui a inventé la montgolfière ?,Who invented the hot-air balloon?,Montgolfière,P61,Joseph-Michel et Jacques-Étienne Montgolfier,frères Montgolfier,
+invention et découverte,Qui a inventé la pile électrique ?,Who invented the electric battery?,Pile voltaïque,,Alessandro Volta,,
+invention et découverte,Qui a mis au point le vaccin contre la rage ?,Who developed the rabies vaccine?,Vaccin contre la rage,,Louis Pasteur,Émile Roux,
+invention et découverte,Qui a découvert la structure de l'ADN ?,Who discovered the structure of DNA?,Acide désoxyribonucléique,,James Watson,Francis Crick|Rosalind Franklin|Maurice Wilkins,Dire le rôle de Rosalind Franklin et de Maurice Wilkins
+invention et découverte,Qui a inventé la montgolfière ?,Who invented the hot-air balloon?,Montgolfière,,Joseph-Michel et Jacques-Étienne Montgolfier,frères Montgolfier,
 invention et découverte,Qui a inventé le paratonnerre ?,Who invented the lightning rod?,Paratonnerre,P61,Benjamin Franklin,,
-invention et découverte,Qui a inventé le braille ?,Who invented braille?,Braille,P61,Louis Braille,,
-invention et découverte,Qui a inventé le Rubik's Cube ?,Who invented the Rubik's Cube?,Rubik's Cube,P287,Ernő Rubik,,
+invention et découverte,Qui a inventé le braille ?,Who invented braille?,Braille,P138,Louis Braille,,
+invention et découverte,Qui a inventé le Rubik's Cube ?,Who invented the Rubik's Cube?,Rubik's Cube,P61,Ernő Rubik,,
 invention et découverte,Qui a établi le tableau périodique ?,Who created the periodic table?,Tableau périodique des éléments,P61,Dmitri Mendeleïev,,
 invention et découverte,Qui a formulé la relativité générale ?,Who formulated general relativity?,Relativité générale,P61,Albert Einstein,,
-invention et découverte,Qui a inventé le cinématographe ?,Who invented the cinematograph?,Cinématographe,P61,Auguste et Louis Lumière,frères Lumière|Léon Bouly,
+invention et découverte,Qui a inventé le cinématographe ?,Who invented the cinematograph?,Cinématographe,,Auguste et Louis Lumière,frères Lumière|Léon Bouly,
 art et littérature,Qui a peint La Joconde ?,Who painted the Mona Lisa?,La Joconde,P170,Léonard de Vinci,,
-art et littérature,Où se trouve La Joconde ?,Where is the Mona Lisa?,La Joconde,P276,musée du Louvre,Louvre|salle des États,
-art et littérature,Qui a peint La Nuit étoilée ?,Who painted The Starry Night?,La Nuit étoilée,P170,Vincent van Gogh,,
+art et littérature,Où se trouve La Joconde ?,Where is the Mona Lisa?,La Joconde,P195,musée du Louvre,Louvre,
+art et littérature,Qui a peint La Nuit étoilée ?,Who painted The Starry Night?,Q45585,P170,Vincent van Gogh,,
 art et littérature,Qui a peint Guernica ?,Who painted Guernica?,Guernica (Picasso),P170,Pablo Picasso,,
 art et littérature,Où se trouve Guernica ?,Where is Guernica?,Guernica (Picasso),P276,musée national centre d'art Reina Sofía,Reina Sofía|Madrid,
 art et littérature,Qui a peint Les Nymphéas ?,Who painted Water Lilies?,Les Nymphéas,P170,Claude Monet,,
@@ -98,7 +98,7 @@ monuments,Quand la tour Eiffel a-t-elle été inaugurée ?,When was the Eiffel T
 monuments,Quelle est la hauteur de la tour Eiffel ?,How tall is the Eiffel Tower?,Tour Eiffel,P2048,330,324,"En mètres, antennes comprises"
 monuments,Qui a dessiné la Sagrada Família ?,Who designed the Sagrada Família?,Sagrada Família,P84,Antoni Gaudí,,
 monuments,Qui a conçu l'opéra de Sydney ?,Who designed the Sydney Opera House?,Opéra de Sydney,P84,Jørn Utzon,,
-monuments,Qui a fait construire le Taj Mahal ?,Who had the Taj Mahal built?,Taj Mahal,P88,Shâh Jahân,Shah Jahan,
+monuments,Qui a fait construire le Taj Mahal ?,Who had the Taj Mahal built?,Taj Mahal,,Shâh Jahân,Shah Jahan,
 monuments,Dans quelle ville se trouve le Colisée ?,Which city is the Colosseum in?,Colisée,P131,Rome,,
 monuments,Quelle est la hauteur de la Burj Khalifa ?,How tall is the Burj Khalifa?,Burj Khalifa,P2048,828,,En mètres
 monuments,Quand le canal de Suez a-t-il été inauguré ?,When was the Suez Canal opened?,Canal de Suez,P1619,1869,,
@@ -111,20 +111,20 @@ dates,Quand a eu lieu la bataille d'Hastings ?,When was the Battle of Hastings?,
 dates,Quand les Ottomans ont-ils pris Constantinople ?,When did the Ottomans take Constantinople?,Chute de Constantinople,P582,1453,,
 dates,Quand a commencé la guerre de Cent Ans ?,When did the Hundred Years' War begin?,Guerre de Cent Ans,P580,1337,,
 dates,Quand s'est terminée la guerre de Cent Ans ?,When did the Hundred Years' War end?,Guerre de Cent Ans,P582,1453,,
-dates,Quand a eu lieu la bataille de Marignan ?,When was the Battle of Marignano?,Bataille de Marignan,P585,1515,,
-dates,Quand l'édit de Nantes a-t-il été signé ?,When was the Edict of Nantes signed?,Édit de Nantes,P585,1598,,
+dates,Quand a eu lieu la bataille de Marignan ?,When was the Battle of Marignano?,Bataille de Marignan,P580,1515,,
+dates,Quand l'édit de Nantes a-t-il été signé ?,When was the Edict of Nantes signed?,Édit de Nantes,P571,1598,,
 dates,Quand a eu lieu la prise de la Bastille ?,When was the storming of the Bastille?,Prise de la Bastille,P585,1789,,
 dates,Quand a eu lieu la bataille de Waterloo ?,When was the Battle of Waterloo?,Bataille de Waterloo,P585,1815,,
 dates,Quand a commencé la guerre de Sécession ?,When did the American Civil War begin?,Guerre de Sécession,P580,1861,,
 dates,Quand a commencé la Première Guerre mondiale ?,When did the First World War begin?,Première Guerre mondiale,P580,1914,,
 dates,Quand a été signé l'armistice de 1918 ?,When was the 1918 armistice signed?,Armistice de 1918,P585,1918,,
 dates,Quand a commencé la Seconde Guerre mondiale ?,When did the Second World War begin?,Seconde Guerre mondiale,P580,1939,,
-dates,Quand a eu lieu le débarquement de Normandie ?,When were the Normandy landings?,Débarquement de Normandie,P585,1944,,
+dates,Quand a eu lieu le débarquement de Normandie ?,When were the Normandy landings?,Débarquement de Normandie,P580,1944,,
 dates,Quand l'ONU a-t-elle été créée ?,When was the UN founded?,Organisation des Nations unies,P571,1945,,
 dates,Quand l'Inde est-elle devenue indépendante ?,When did India become independent?,Inde,P571,1947,1950,
 dates,Quand l'Algérie est-elle devenue indépendante ?,When did Algeria become independent?,Algérie,P571,1962,,
 dates,Quand le Sénégal est-il devenu indépendant ?,When did Senegal become independent?,Sénégal,P571,1960,,
-dates,Quand Apollo 11 s'est-elle posée sur la Lune ?,When did Apollo 11 land on the Moon?,Apollo 11,P580,1969,,
+dates,Quand Apollo 11 s'est-elle posée sur la Lune ?,When did Apollo 11 land on the Moon?,Apollo 11,P619,1969,,
 dates,Quand le mur de Berlin a-t-il été construit ?,When was the Berlin Wall built?,Mur de Berlin,P571,1961,,
 dates,Quand le mur de Berlin est-il tombé ?,When did the Berlin Wall fall?,Chute du mur de Berlin,P585,1989,,
 dates,Quand l'Union soviétique a-t-elle disparu ?,When did the Soviet Union end?,Union des républiques socialistes soviétiques,P576,1991,,
@@ -185,7 +185,7 @@ sport,Où ont eu lieu les Jeux olympiques d'été de 1936 ?,Where were the 1936 
 sport,Où ont eu lieu les Jeux olympiques d'été de 2024 ?,Where were the 2024 Summer Olympics held?,Jeux olympiques d'été de 2024,P276,Paris,,
 sport,Où ont eu lieu les premiers Jeux olympiques modernes ?,Where were the first modern Olympics held?,Jeux olympiques de 1896,P276,Athènes,,
 sport,Quel pays a gagné le plus de Coupes du monde de football ?,Which country has won the most FIFA World Cups?,Équipe du Brésil de football,,Brésil,5,Cinq titres
-se montre sur la frise,Qui régnait en Égypte vers 1250 av. J.-C. ?,Who ruled Egypt around 1250 BC?,Ramsès II,P570,Ramsès II,,Relier la date au règne
+se montre sur la frise,Qui régnait en Égypte vers 1250 av. J.-C. ?,Who ruled Egypt around 1250 BC?,Ramsès II,,Ramsès II,,Relier la date au règne
 se montre sur la frise,Quel empire dominait la Méditerranée en 117 ?,Which empire dominated the Mediterranean in 117?,Empire romain,,Empire romain,Rome,
 se montre sur la frise,Quels pays existaient en Europe en 1500 ?,Which countries existed in Europe in 1500?,,,,,"Liste tirée des frontières anciennes, avec leur limite d'exactitude"
 se montre sur la frise,À quoi ressemblait le monde il y a 100 millions d'années ?,What did the world look like 100 million years ago?,Crétacé,,,,Montrer le relief ancien

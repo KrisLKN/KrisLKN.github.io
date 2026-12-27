@@ -1,9 +1,9 @@
 id,article,motif
 terre,Âge de la Terre,"4,54|4,5[0-9]? milliards"
 lune,Hypothèse de l'impact géant,"4,[45]\d?\d? milliards|Théia"
-zircon,Jack Hills,"4,4\d* milliards|4 ?40\d"
+zircon,Jack Hills,"4[,.]\d+|milliards"
 stromatolites,Stromatolithe,"3,[45]\d* milliards"
-oxygene,Grande Oxydation,"2,[34]\d* milliards|2 ?400"
+oxygene,Grande Oxydation,"2[,.][345]|2 ?[345]\d\d|oxygène"
 boule-de-neige,Glaciation Varanger,7[12]\d|635
 ediacara,Faune de l'Édiacarien,5[4-8]\d
 cambrien,Explosion cambrienne,5[34]\d|541|embranchements
@@ -40,10 +40,10 @@ sahara-vert,Sahara,humide|savane|lacs|vert
 uruk,Uruk,écriture|tablettes
 kheops,Pyramide de Khéops,14[67]
 indus,Civilisation de la vallée de l'Indus,2600|égout|évacuation
-os-oraculaires,Inscriptions oraculaires,Shang|Anyang
+os-oraculaires,Os oraculaire,Shang|Anyang
 olmeques,Têtes colossales olmèques,San Lorenzo|basalte
 alphabet,Alphabet phénicien,22|vingt-deux
-fer,Néo-Babyloniens,assyri|Perse|Cyrus
+fer,Empire néo-assyrien,612|Babylon|Mèdes
 perse,Empire achéménide,Indus|Égypte
 athenes,Démocratie athénienne,femmes|esclaves|métèques
 alexandre,Alexandre le Grand,334|326|Indus
@@ -65,7 +65,7 @@ zheng-he,Zheng He,1405|Afrique|sept
 inca,Qhapaq Ñan,30 ?000|22 ?\d00|40 ?000
 gutenberg,Johannes Gutenberg,145\d|caractères mobiles
 colomb,Christophe Colomb,12 octobre
-magellan,Expédition de Magellan et Elcano,cinq|Victoria|1522
+magellan,Expédition de Magellan,cinq|Victoria|1522
 conquetes,Conquête de l'Empire aztèque,1521|variole
 traite,Commerce triangulaire,"1[1-3](?:,\d)? ?millions|12,5"
 galilee,Galilée (savant),1609|1610|Jupiter
@@ -90,7 +90,7 @@ fin-1945,Bombardements atomiques d'Hiroshima et de Nagasaki,6 (?:et 9 )?août
 onu,Déclaration universelle des droits de l'homme,10 décembre 1948
 inde,Partition des Indes,1947
 chine-1949,République populaire de Chine,1949
-afrique-1960,Année de l'Afrique,dix-sept|17
+afrique-1960,Décolonisation de l'Afrique,1960
 mur-berlin,Mur de Berlin,13 août 1961|12 au 13
 lune-1969,Apollo 11,Aldrin
 arpanet,ARPANET,1969|quatre

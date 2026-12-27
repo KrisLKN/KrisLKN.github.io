@@ -492,7 +492,11 @@ def carbone(j):
     licence = lire(f"{depot}/LICENSE.md").decode()
     j["licence_lue"] = licence[:200]
     verifier_licence("p3k14c", "MIT" if "MIT License" in licence else licence[:80], j)
-    parquet("carbone_dates", brut("carbone.csv", lire(f"{depot}/inst/p3k14c_scrubbed_fuzzed.csv", attente=900)), j)
+    c = brut("carbone.csv", lire(f"{depot}/inst/p3k14c_scrubbed_fuzzed.csv", attente=900))
+    con = duckdb.connect()
+    con.execute(f"create table t as select * from read_csv('{c}', all_varchar = true, header = true, strict_mode = false, ignore_errors = true, null_padding = true, parallel = false)")
+    con.execute(f"copy t to '{SORTIE}/carbone_dates.parquet' (format parquet, compression zstd, compression_level 19)")
+    j["carbone_dates"] = {"lignes": con.execute("select count(*) from t").fetchone()[0], "lignes_du_fichier": sum(1 for _ in open(c, encoding="utf8", errors="replace")) - 1, "colonnes": [x[0] for x in con.execute("describe t").fetchall()]}
     garder("carbone_README.md", lire(f"{depot}/README.md"), j)
 
 
@@ -555,9 +559,12 @@ PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
         "pays": "SELECT ?x ?n ?fr ?en ?iso ?capitale ?point ?debut ?superficie ?population WHERE { ?x wdt:P31 wd:Q3624078 ; wikibase:sitelinks ?n ; wdt:P297 ?iso . OPTIONAL { ?x wdt:P36 ?capitale } OPTIONAL { ?x wdt:P625 ?point } OPTIONAL { ?x wdt:P571 ?debut } OPTIONAL { ?x wdt:P2046 ?superficie } OPTIONAL { ?x wdt:P1082 ?population }" + noms + " }",
     }
     for nom, q in demandes.items():
-        for adresse in ("https://qlever.cs.uni-freiburg.de/api/wikidata", "https://qlever.dev/api/wikidata"):
+        if os.path.exists(f"{SORTIE}/wd_{nom}.parquet"):
+            continue
+        time.sleep(75)
+        for adresse in ("https://qlever.dev/api/wikidata",):
             try:
-                c = lire(adresse, essais=2, attente=600, corps=urllib.parse.urlencode({"query": tete + q}).encode(), en_tete={"Accept": "text/csv", "Content-Type": "application/x-www-form-urlencoded", "User-Agent": "projet-etudiant-fresque/1.0 (https://krislkn.github.io)"})
+                c = lire(adresse, essais=1, attente=600, corps=urllib.parse.urlencode({"query": tete + q}).encode(), en_tete={"Accept": "text/csv", "Content-Type": "application/x-www-form-urlencoded", "User-Agent": "projet-etudiant-fresque/1.0 (https://krislkn.github.io)"})
                 if not c.startswith(b"x,"):
                     raise RuntimeError(c[:300].decode("utf8", "replace"))
                 parquet(f"wd_{nom}", brut(f"wd_{nom}.csv", c.replace(b"http://www.wikidata.org/entity/", b"")), j)
@@ -574,8 +581,8 @@ def questions(j):
     api = "https://www.wikidata.org/w/api.php?"
     en_tete = {"User-Agent": "projet-etudiant-fresque/1.0 (https://krislkn.github.io)"}
     lignes = list(csv.DictReader(open("questions.csv", encoding="utf8")))
-    titres = sorted({l["article"] for l in lignes if l["article"]})
-    fiches, redir = {}, {}
+    titres = sorted({l["article"] for l in lignes if l["article"] and not re.fullmatch(r"Q\d+", l["article"])})
+    fiches, redir = {}, {l["article"]: (l["article"], l["article"]) for l in lignes if re.fullmatch(r"Q\d+", l["article"])}
     for i in range(0, len(titres), 40):
         r = lire_json("https://fr.wikipedia.org/w/api.php?" + urllib.parse.urlencode({"action": "query", "format": "json", "redirects": 1, "prop": "pageprops", "ppprop": "wikibase_item", "titles": "|".join(titres[i:i + 40])}), en_tete=en_tete)["query"]
         vers = {t: t for t in titres[i:i + 40]}
