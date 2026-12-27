@@ -228,6 +228,28 @@ window.SITE = {
       github: "https://github.com/KrisLKN/monvoyage-s3"
     },
     {
+      id: "fresque",
+      perso: true,
+      line: { fr: "L'histoire du monde en 3D, de la naissance de la Terre à aujourd'hui", en: "World history in 3D, from the birth of the Earth to today" },
+      cat: ["web", "py"],
+      kicker: { fr: "Projet personnel · Histoire & 3D", en: "Personal project · History & 3D" },
+      title: "Depuis toujours",
+      text: { fr: "Un film de 16 minutes calculé en direct par le navigateur : 13 chapitres, de la naissance de la Terre à aujourd'hui. La planète change de matière à chaque époque, du magma à la nuit électrique. On peut l'arrêter et la faire tourner à tout moment. C'est une maquette : les textes sont encore en relecture.",
+              en: "A 16-minute film computed live by the browser: 13 chapters, from the birth of the Earth to today. The planet changes material with every era, from magma to electric night. You can stop it and spin it at any time. It is a mock-up: the texts are still being reviewed." },
+      metrics: [ { v: "99", l: { fr: "plans en 3D", en: "3D shots" } }, { v: "13", l: { fr: "matières, une par époque", en: "materials, one per era" } }, { v: "103", l: { fr: "repères avec leur source", en: "facts with their source" } } ],
+      img: "assets/img/projets/fresque/cover.jpg",
+      skills: ["JavaScript", "Three.js", "GLSL", "Python", "DuckDB", "GitHub Actions"],
+      demo: "depuis-toujours/",
+      parts: [
+        { t: { fr: "Le temps des dinosaures", en: "The age of dinosaurs" }, href: "depuis-toujours/#chapitre-3", img: "assets/img/projets/fresque/affiche-3.webp" },
+        { t: { fr: "Les empires", en: "Empires" }, href: "depuis-toujours/#chapitre-7", img: "assets/img/projets/fresque/affiche-7.webp" },
+        { t: { fr: "Un monde relié", en: "A connected world" }, href: "depuis-toujours/#chapitre-8", img: "assets/img/projets/fresque/affiche-8.webp" },
+        { t: { fr: "Les révolutions", en: "Revolutions" }, href: "depuis-toujours/#chapitre-10", img: "assets/img/projets/fresque/affiche-10.webp" },
+        { t: { fr: "Aujourd'hui", en: "Today" }, href: "depuis-toujours/#chapitre-13", img: "assets/img/projets/fresque/affiche-13.webp" }
+      ],
+      github: "https://github.com/KrisLKN/KrisLKN.github.io/tree/main/depuis-toujours"
+    },
+    {
       id: "france",
       perso: true,
       line: { fr: "Le climat, les prénoms, les âges, les voitures et le chômage en 3D", en: "Climate, first names, ages, cars and unemployment in 3D" },

@@ -26,6 +26,36 @@ window.CASES = {
     photo: {"src": "assets/img/lieux/hackathon.jpg", "cap": {"fr": "Un RER aux couleurs d'Île-de-France Mobilités, gare de Lyon", "en": "An Île-de-France Mobilités RER train, Gare de Lyon"}, "credit": {"auteur": "Remontees", "licence": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Z_20500_en_livr%C3%A9e_%C3%8Ele-de-France-Mobilit%C3%A9s_en_gare_souterraine_de_Paris-Gare-de-Lyon_%C3%A0_la_voie_1_(1).jpg"}},
     gallery: [["assets/img/projets/hackathon/cover.jpg", { fr: "Présentation de la démarche", en: "Approach presentation" }]]
   },
+  fresque: {
+    meta: {
+      fr: ["Projet personnel", "Décembre 2026", "Maquette, site statique sur GitHub Pages"],
+      en: ["Personal project", "December 2026", "Mock-up, static site on GitHub Pages"]
+    },
+    context: {
+      fr: "L'histoire s'apprend souvent par morceaux : un pays, un siècle, un thème. Le projet la raconte d'une traite, sur une seule Terre, en passant par tous les continents. La planète est à chaque fois faite de ce que l'époque a laissé : de la mosaïque pour Rome, de l'enluminure pour le Moyen Âge, des affiches pour le XIXᵉ siècle.",
+      en: "History is often learnt in pieces: a country, a century, a theme. This project tells it in one go, on a single Earth, passing through every continent. The planet is always made of what the era left behind: mosaic for Rome, illumination for the Middle Ages, posters for the 19th century."
+    },
+    goals: {
+      fr: ["Raconter 4,54 milliards d'années en 16 minutes", "Passer par tous les continents, pas seulement par l'Europe", "Appuyer chaque texte sur une source", "N'utiliser que des données à licence libre", "Tenir dans un navigateur de téléphone, sans serveur"],
+      en: ["Tell 4.54 billion years in 16 minutes", "Go through every continent, not only Europe", "Rest every line of text on a source", "Use only data with an open licence", "Fit in a phone browser, with no server"]
+    },
+    flow: ["Cliopatria · Scotese · NOAA · GeoNames", "Python", "Images de données", "Shaders GLSL", "Three.js"],
+    approach: {
+      fr: "Des programmes Python lisent les frontières anciennes, le relief des époques passées et les villes d'aujourd'hui, puis les rangent dans des images compactes. Le navigateur les relit et dessine la Terre avec 13 matières écrites en GLSL. Chaque plan est un fichier texte : caméra, durée, date, phrase. L'image ne dépend que de l'instant, donc on peut avancer, reculer ou s'arrêter. Un contrôle automatique photographie les 99 plans et mesure si les textes se lisent.",
+      en: "Python programs read ancient borders, the relief of past eras and today's towns, then store them in compact images. The browser reads them back and draws the Earth with 13 materials written in GLSL. Each shot is a text file: camera, length, date, sentence. The picture depends only on the moment, so you can go forward, go back or stop. An automatic check photographs the 99 shots and measures whether the texts can be read."
+    },
+    results: {
+      fr: "Une maquette en ligne, en français et en anglais : 99 plans, 45 vols d'un lieu à l'autre, 33 objets en 3D. Ses limites sont écrites : les frontières anciennes sont des reconstitutions, les glaces et les trajets sont dessinés à la main, les textes sont encore en relecture.",
+      en: "A live mock-up in French and English: 99 shots, 45 flights from place to place, 33 objects in 3D. Its limits are written down: ancient borders are reconstructions, ice and routes are drawn by hand, and the texts are still being reviewed."
+    },
+    gallery: [
+      ["assets/img/projets/fresque/mosaique.jpg", { fr: "Les empires : l'Empire romain en 117, en mosaïque", en: "Empires: the Roman Empire in 117, in mosaic" }],
+      ["assets/img/projets/fresque/enluminure.jpg", { fr: "Un monde relié : Angkor, en enluminure", en: "A connected world: Angkor, as an illuminated page" }],
+      ["assets/img/projets/fresque/lithographie.jpg", { fr: "Les révolutions : l'Afrique vers 1910, en affiche", en: "Revolutions: Africa around 1910, as a poster" }],
+      ["assets/img/projets/fresque/nuit.jpg", { fr: "Aujourd'hui : une lampe par ville d'au moins 4 000 habitants", en: "Today: one lamp for each town of at least 4,000 people" }],
+      ["assets/img/projets/fresque/telephone.jpg", { fr: "Sur téléphone : l'accueil, un plan et les chapitres", en: "On a phone: home, a shot and the chapters" }]
+    ]
+  },
   france: {
     meta: {
       fr: ["Projet personnel", "Décembre 2026", "Site statique sur GitHub Pages"],

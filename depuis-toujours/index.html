@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Depuis toujours : l'histoire du monde en 3D</title>
+<meta name="description" content="Une Terre en 3D qui change de matière à chaque époque : 13 chapitres et 99 plans, de la naissance de la planète à aujourd'hui.">
+<meta name="theme-color" content="#120604">
+<link rel="canonical" href="https://krislkn.github.io/depuis-toujours/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Depuis toujours">
+<meta property="og:description" content="L'histoire du monde en 3D : 13 chapitres, 99 plans, une Terre qui change de matière à chaque époque.">
+<meta property="og:url" content="https://krislkn.github.io/depuis-toujours/">
+<meta property="og:image" content="https://krislkn.github.io/depuis-toujours/images/partage.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="./images/icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="./images/icone-180.png">
+<link rel="modulepreload" href="./vendor/three.js">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<script>{ const rate = () => { if (!document.body.classList.contains('pret')) document.body.classList.add('rate'); }; addEventListener('error', rate, true); addEventListener('unhandledrejection', rate); }</script>
+<canvas id="terre" aria-label="La Terre en 3D"></canvas>
+<div id="noms" aria-hidden="true"></div>
+<header>
+  <button type="button" id="marque" aria-label="Chapitres et sources"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg><span>Depuis toujours</span><em id="attente" data-fr="chargement…" data-en="loading…"></em></button>
+  <div class="outils"><button type="button" id="vitesse" aria-label="Vitesse">× 1</button><button type="button" id="plein" aria-label="Plein écran" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button><button type="button" id="langue" aria-label="English">EN</button></div>
+</header>
+<div id="titre" aria-live="polite"><b id="numero"></b><span id="nom"></span></div>
+<section id="accueil">
+  <h1>Depuis toujours</h1>
+  <p data-fr="L'histoire de la Terre et de ses habitants, en 13 chapitres et 99 plans. La planète change de matière à chaque époque." data-en="The story of the Earth and its people, in 13 chapters and 99 shots. The planet changes material with every era.">L'histoire de la Terre et de ses habitants, en 13 chapitres et 99 plans. La planète change de matière à chaque époque.</p>
+  <p id="rate" data-fr="Le film n'a pas démarré. Il a besoin de la 3D (WebGL 2) et d'une connexion. Recharge la page, ou essaie avec un autre navigateur." data-en="The film did not start. It needs 3D (WebGL 2) and a connection. Reload the page, or try another browser.">Le film n'a pas démarré. Il a besoin de la 3D (WebGL 2) et d'une connexion. Recharge la page, ou essaie avec un autre navigateur.</p>
+  <div class="choix"><button type="button" id="demarrer" disabled><i></i><span>Chargement…</span></button><button type="button" id="depart" data-fr="Depuis le début" data-en="From the start" hidden></button></div>
+  <p class="note" data-fr="Maquette de travail, environ 16 minutes, sans son. Tu peux faire tourner la Terre à tout moment." data-en="Working mock-up, about 16 minutes, no sound. You can spin the Earth at any time.">Maquette de travail, environ 16 minutes, sans son. Tu peux faire tourner la Terre à tout moment.</p>
+  <nav><button type="button" id="voirChapitres" data-fr="Les 13 chapitres" data-en="The 13 chapters">Les 13 chapitres</button><button type="button" id="voirSources" data-fr="Les sources" data-en="Sources">Les sources</button><a href="https://krislkn.github.io/" data-fr="Mon portfolio" data-en="My portfolio">Mon portfolio</a></nav>
+  <noscript><p>Ce film a besoin de JavaScript.</p></noscript>
+</section>
+<footer>
+  <div id="legende"><p id="date"></p><p id="compteur" hidden><b></b> <span></span></p><p id="phrase" aria-live="polite"></p></div>
+  <div id="barre"><button type="button" id="avant" aria-label="Chapitre précédent"><svg viewBox="0 0 24 24"><path d="M7 5v14M19 5.5v13L9.5 12z"/></svg></button><button type="button" id="lire" aria-label="Lire"><svg viewBox="0 0 24 24"><path class="l" d="M8 5.2v13.6L19 12z"/><path class="p" d="M8 5v14M16 5v14"/></svg></button><button type="button" id="apres" aria-label="Chapitre suivant"><svg viewBox="0 0 24 24"><path d="M17 5v14M5 5.5v13l9.5-6.5z"/></svg></button><div id="frise" role="group" aria-label="Les 13 chapitres"></div></div>
+  <button type="button" id="reprendre" data-fr="Reprendre le film" data-en="Back to the film"></button>
+</footer>
+<dialog id="menu" aria-labelledby="titreMenu">
+  <div class="feuille">
+    <div class="tete"><h2 id="titreMenu" data-fr="Chapitres et sources" data-en="Chapters and sources">Chapitres et sources</h2><button type="button" id="fermer" aria-label="Fermer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <div id="chapitres"></div>
+    <section id="sources">
+      <h2 data-fr="Les sources" data-en="Sources">Les sources</h2>
+      <div lang="fr">
+        <p>Chaque fait du film a été retrouvé dans une source, listée dans le plan du projet. C'est une maquette : une relecture par une autre personne reste à faire.</p>
+        <p><b>Frontières.</b> <a href="https://zenodo.org/records/13363121">Cliopatria</a>, Seshat Global History Databank, <a href="https://creativecommons.org/licenses/by/4.0/deed.fr">CC BY 4.0</a>. Ce sont des reconstitutions, redessinées en images.</p>
+        <p><b>Relief ancien.</b> <a href="https://zenodo.org/records/5460860">Scotese et Wright, 2018</a>, et <a href="https://zenodo.org/records/10596610">PALEOMAP, Scotese, 2016</a>, <a href="https://creativecommons.org/licenses/by/4.0/deed.fr">CC BY 4.0</a>, convertis en images.</p>
+        <p><b>Relief d'aujourd'hui.</b> <a href="https://www.ncei.noaa.gov/products/etopo-global-relief-model">ETOPO 2022, NOAA</a>. Côtes : <a href="https://www.naturalearthdata.com">Natural Earth</a>.</p>
+        <p><b>Lumières.</b> 78 558 villes d'au moins 4 000 habitants, <a href="https://www.geonames.org">GeoNames</a>, <a href="https://creativecommons.org/licenses/by/4.0/deed.fr">CC BY 4.0</a>.</p>
+        <p><b>Satellites.</b> <a href="https://planet4589.org/space/gcat">GCAT, Jonathan McDowell</a>, 26 décembre 2026, <a href="https://creativecommons.org/licenses/by/4.0/deed.fr">CC BY 4.0</a>. La hauteur et l'inclinaison sont vraies, la place sur l'orbite est tirée au hasard.</p>
+        <p><b>Animaux.</b> Silhouettes de <a href="https://www.phylopic.org">PhyloPic</a>, gonflées en volume : Fred Wierum (tyrannosaure, <a href="https://creativecommons.org/licenses/by/4.0/deed.fr">CC BY 4.0</a>), Mathew Wedel (brachiosaure, <a href="https://creativecommons.org/licenses/by/3.0/deed.fr">CC BY 3.0</a>), Ivan Iofrida (herrerasaure, <a href="https://creativecommons.org/licenses/by/4.0/deed.fr">CC BY 4.0</a>).</p>
+        <p><b>Ce qui est approximatif.</b> La forme des continents avant 540 millions d'années est inventée. Les glaces, les champs et les trajets sont dessinés à la main.</p>
+        <p><a href="https://github.com/KrisLKN/KrisLKN.github.io/tree/depuis-toujours">Le plan complet du projet, les repères et leurs sources</a></p>
+      </div>
+      <div lang="en">
+        <p>Each fact in the film was found in a source, listed in the project plan. This is a mock-up: it still has to be reviewed by someone else.</p>
+        <p><b>Borders.</b> <a href="https://zenodo.org/records/13363121">Cliopatria</a>, Seshat Global History Databank, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. They are reconstructions, redrawn as images.</p>
+        <p><b>Ancient relief.</b> <a href="https://zenodo.org/records/5460860">Scotese and Wright, 2018</a>, and <a href="https://zenodo.org/records/10596610">PALEOMAP, Scotese, 2016</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, converted to images.</p>
+        <p><b>Present relief.</b> <a href="https://www.ncei.noaa.gov/products/etopo-global-relief-model">ETOPO 2022, NOAA</a>. Coasts: <a href="https://www.naturalearthdata.com">Natural Earth</a>.</p>
+        <p><b>Lights.</b> 78,558 towns of at least 4,000 people, <a href="https://www.geonames.org">GeoNames</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+        <p><b>Satellites.</b> <a href="https://planet4589.org/space/gcat">GCAT, Jonathan McDowell</a>, 26 December 2026, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Height and tilt are real, the position along the orbit is random.</p>
+        <p><b>Animals.</b> <a href="https://www.phylopic.org">PhyloPic</a> silhouettes, inflated into volumes: Fred Wierum (Tyrannosaurus, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>), Mathew Wedel (Brachiosaurus, <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>), Ivan Iofrida (Herrerasaurus, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>).</p>
+        <p><b>What is approximate.</b> The shape of the continents before 540 million years ago is invented. Ice, fields and routes are drawn by hand.</p>
+        <p><a href="https://github.com/KrisLKN/KrisLKN.github.io/tree/depuis-toujours">The full project plan, the facts and their sources (in French)</a></p>
+      </div>
+      <p class="sortie"><a href="https://krislkn.github.io/" data-fr="Mon portfolio" data-en="My portfolio">Mon portfolio</a></p>
+    </section>
+  </div>
+</dialog>
+<script type="module" src="./film.js"></script>
+</body>
+</html>
