@@ -934,17 +934,10 @@ def essai_questions(j):
     j["resultat"] = (r.stdout + r.stderr)[-900:]
 
 
-@source
-def noms_utiles(j):
-    """Nom, description et article, en français et en anglais, des seuls éléments montrés par le site : personnes, événements, monuments et leurs lieux (Wikidata, CC0)."""
+def nommer(ids, j, sortie):
+    """Nom, description et article, en français et en anglais, d'une liste d'éléments de Wikidata."""
     import gzip
     con = duckdb.connect()
-    t = lambda n: f"'{SORTIE}/{n}.parquet'"
-    ids = {r[0] for r in con.execute(f"""select x from {t('wd_personnes')} union select lieu from {t('wd_personnes')} where lieu is not null
-        union select x from {t('wd_evenements')} where coalesce(date, debut, fin) is not null union select x from {t('wd_oeuvres')} where point is not null and date is not null union select x from {t('faits_patrimoine')} where n::int >= 30""").fetchall()}
-    con.execute("create table i (x varchar)")
-    con.executemany("insert into i values (?)", [(x,) for x in ids])
-    ids |= {r[0] for r in con.execute(f"select v from {t('faits_liens')} where p in ('P276', 'P17', 'P131') and x in (select x from {t('wd_evenements')})").fetchall()}
     ids = sorted((x for x in ids if re.fullmatch(r"Q\d+", x or "")), key=lambda q: int(q[1:]))
     j["a_nommer"] = len(ids)
     lignes, rates = [], 0
@@ -974,9 +967,22 @@ def noms_utiles(j):
     import pyarrow as pa
     c = ["x", "fr", "en", "mul", "autres_fr", "autres_en", "description_fr", "description_en", "wp_fr", "wp_en"]
     con.register("n", pa.table({k: [l[i] for l in lignes] for i, k in enumerate(c)}))
-    con.execute(f"copy n to '{SORTIE}/faits_noms_sujets.parquet' (format parquet, compression zstd, compression_level 19)")
+    con.execute(f"copy n to '{SORTIE}/{sortie}.parquet' (format parquet, compression zstd, compression_level 19)")
     j["nommes"], j["lots_rates"] = len(lignes), rates
 
+
+
+@source
+def noms_utiles(j):
+    """Nom, description et article, en français et en anglais, des seuls éléments montrés par le site : personnes, événements, monuments et leurs lieux (Wikidata, CC0)."""
+    con = duckdb.connect()
+    t = lambda n: f"'{SORTIE}/{n}.parquet'"
+    ids = {r[0] for r in con.execute(f"""select x from {t('wd_personnes')} union select lieu from {t('wd_personnes')} where lieu is not null
+        union select x from {t('wd_evenements')} where coalesce(date, debut, fin) is not null union select x from {t('wd_oeuvres')} where point is not null and date is not null union select x from {t('faits_patrimoine')} where n::int >= 30""").fetchall()}
+    con.execute("create table i (x varchar)")
+    con.executemany("insert into i values (?)", [(x,) for x in ids])
+    ids |= {r[0] for r in con.execute(f"select v from {t('faits_liens')} where p in ('P276', 'P17', 'P131') and x in (select x from {t('wd_evenements')})").fetchall()}
+    nommer(ids, j, "faits_noms_sujets")
 
 @source
 def villes_europe(j):
@@ -1001,3 +1007,89 @@ if __name__ == "__main__":
         print(nom, j.get("erreur", "ok"), j["secondes"], "s", flush=True)
         with open(f"{SORTIE}/journal.json", "w") as f:
             json.dump(journal, f, ensure_ascii=False, indent=1, default=str)
+
+
+@source
+def histoire_pays(j):
+    """L'histoire propre à chaque pays : guerres, révolutions, traités, catastrophes, périodes et États disparus présents dans 6 langues ou plus, et tous ceux qui ont dirigé (Wikidata, CC0)."""
+    con = duckdb.connect()
+    import csv
+    tete = """PREFIX wd: <http://www.wikidata.org/entity/>
+PREFIX wdt: <http://www.wikidata.org/prop/direct/>
+PREFIX p: <http://www.wikidata.org/prop/>
+PREFIX ps: <http://www.wikidata.org/prop/statement/>
+PREFIX psv: <http://www.wikidata.org/prop/statement/value/>
+PREFIX pq: <http://www.wikidata.org/prop/qualifier/>
+PREFIX wikibase: <http://wikiba.se/ontology#>
+"""
+
+    def demander(q, nom, essais=3):
+        erreurs = []
+        for i in range(essais):
+            for service in ("https://qlever.dev/api/wikidata", "https://query.wikidata.org/sparql"):
+                time.sleep(4 + 20 * i if "qlever" in service else 10 + 20 * i)
+                try:
+                    r = urllib.request.Request(service, data=urllib.parse.urlencode({"query": tete + q}).encode(), headers={"Accept": "text/csv", "Content-Type": "application/x-www-form-urlencoded", "User-Agent": "projet-etudiant-fresque/1.1 (https://krislkn.github.io)"})
+                    c = urllib.request.urlopen(r, timeout=300).read().decode("utf8", "replace")
+                    if "Exception" in c[-4000:]:
+                        raise RuntimeError("réponse coupée")
+                    l = list(csv.reader(io.StringIO(c.replace("http://www.wikidata.org/entity/", "").replace("http://www.wikidata.org/prop/direct/", ""))))
+                    j.setdefault("demandes", {})[nom] = {"service": service.split("/")[2], "lignes": len(l) - 1}
+                    print(nom, service.split("/")[2], len(l) - 1, flush=True)
+                    return l[1:]
+                except Exception as e:
+                    corps = e.read().decode("utf8", "replace")[:300] if hasattr(e, "read") else ""
+                    erreurs.append(f"{service.split('/')[2]} : {str(e)[:120]} {corps}")
+        j.setdefault("demandes", {})[nom] = {"erreurs": erreurs[:4]}
+        print(nom, erreurs[:2], flush=True)
+        return []
+
+    def ranger(nom, colonnes, lignes):
+        import pyarrow as pa
+        lignes = [tuple(l) for l in lignes if len(l) == len(colonnes)]
+        if lignes:
+            con.register("t", pa.table({c: [l[i] for l in lignes] for i, c in enumerate(colonnes)}))
+            con.execute(f"copy (select distinct * from t) to '{SORTIE}/histoire_{nom}.parquet' (format parquet, compression zstd, compression_level 19)")
+            con.unregister("t")
+            j[f"histoire_{nom}"] = len(lignes)
+
+    # 1. Les éléments, par grande famille
+    familles = {"guerre": "Q198", "bataille": "Q178561", "siege": "Q188055", "conflit": "Q180684", "revolution": "Q10931", "rebellion": "Q124734", "coup": "Q45382", "traite": "Q131569", "massacre": "Q3199915", "genocide": "Q41397", "assassinat": "Q3882219", "attentat": "Q2223653", "seisme": "Q7944", "eruption": "Q7692360", "inondation": "Q8068", "famine": "Q168247", "epidemie": "Q44512", "catastrophe": "Q3839081", "naturelle": "Q8065", "independance": "Q1464916", "referendum": "Q43109", "constitution": "Q7755", "manifestation": "Q273120", "expedition": "Q2401485", "periode": "Q11514315", "historique": "Q13418847", "annexion": "Q194465", "exposition": "Q172754", "jeux": "Q5389", "etat": "Q3024240", "royaume": "Q417175", "empire": "Q48349", "dynastie": "Q164950", "colonie": "Q133156", "operation": "Q645883", "crise": "Q1140229", "ere": "Q6428674", "unification": "Q1229765", "incident": "Q18669875"}
+    elements = {}
+    for f, q in familles.items():
+        for x, n in demander(f"SELECT DISTINCT ?x ?n WHERE {{ ?x wdt:P31/wdt:P279* wd:{q} . ?x wikibase:sitelinks ?n . FILTER(?n >= 6) }}", f):
+            elements.setdefault(x, [n, set()])[1].add(f)
+    ranger("elements", ["x", "n", "familles"], [(x, n, " ".join(sorted(f))) for x, (n, f) in elements.items()])
+
+    # 2. Qui dirige : les postes de chef d'État ou de gouvernement, puis tous ceux qui les ont tenus
+    postes = demander("SELECT DISTINCT ?o ?v WHERE { VALUES ?r { wd:Q48352 wd:Q2285706 wd:Q116 } ?o wdt:P279* ?r . { ?o wdt:P1001 ?v } UNION { ?o wdt:P17 ?v } }", "postes")
+    postes += demander("SELECT DISTINCT ?o ?v WHERE { { ?v wdt:P1906 ?o } UNION { ?v wdt:P1313 ?o } ?v wdt:P31/wdt:P279* wd:Q7275 }", "postes_des_etats")
+    ranger("postes", ["poste", "etat"], postes)
+    ids = sorted({p[0] for p in postes if re.fullmatch(r"Q\d+", p[0])})
+    mandats = []
+    for i in range(0, len(ids), 400):
+        mandats += demander("SELECT ?x ?o ?d ?f ?n WHERE { VALUES ?o { " + " ".join("wd:" + x for x in ids[i : i + 400]) + " } ?s ps:P39 ?o . ?x p:P39 ?s . ?x wikibase:sitelinks ?n . FILTER(?n >= 3) OPTIONAL { ?s pq:P580 ?d } OPTIONAL { ?s pq:P582 ?f } }", f"mandats_{i}")
+    ranger("mandats", ["x", "poste", "debut", "fin", "n"], mandats)
+    chefs = []
+    for q in ("P35", "P6"):
+        chefs += [[a, q, *b] for a, *b in demander(f"SELECT ?v ?x ?d ?f ?n WHERE {{ ?v wdt:P31/wdt:P279* wd:Q7275 . ?v p:{q} ?s . ?s ps:{q} ?x . ?x wikibase:sitelinks ?n . OPTIONAL {{ ?s pq:P580 ?d }} OPTIONAL {{ ?s pq:P582 ?f }} }}", q)]
+    ranger("chefs", ["etat", "p", "x", "debut", "fin", "n"], chefs)
+    etats = {p[1] for p in postes} | {c[0] for c in chefs}
+
+    # 3. Dates, lieux et liens de tout cela
+    tous = sorted(x for x in set(elements) | etats if re.fullmatch(r"Q\d+", x))
+    dates, liens, points = [], [], []
+    for i in range(0, len(tous), 2500):
+        V = " ".join("wd:" + x for x in tous[i : i + 2500])
+        for q in ("P585", "P580", "P582", "P571", "P576"):
+            dates += [[a, q, *b] for a, *b in demander(f"SELECT ?x ?v ?pr WHERE {{ VALUES ?x {{ {V} }} ?x p:{q} ?s . ?s wikibase:rank ?r . FILTER(?r != wikibase:DeprecatedRank) ?s psv:{q} ?w . ?w wikibase:timeValue ?v ; wikibase:timePrecision ?pr }}", f"{q}_{i}")]
+        liens += demander(f"SELECT ?x ?p ?v WHERE {{ VALUES ?x {{ {V} }} VALUES ?p {{ wdt:P17 wdt:P276 wdt:P131 wdt:P36 wdt:P31 wdt:P710 wdt:P1366 wdt:P1365 wdt:P361 }} ?x ?p ?v }}", f"liens_{i}")
+        ranger("dates", ["x", "p", "date", "precision"], dates)
+        ranger("liens", ["x", "p", "v"], liens)
+    lieux = sorted({x for x in set(tous) | {l[2] for l in liens if l[1] in ("P276", "P131", "P36", "P17")} if re.fullmatch(r"Q\d+", x)})
+    for i in range(0, len(lieux), 4000):
+        points += demander("SELECT ?x ?v WHERE { VALUES ?x { " + " ".join("wd:" + x for x in lieux[i : i + 4000]) + " } ?x wdt:P625 ?v }", f"points_{i}")
+    ranger("points", ["x", "point"], points)
+
+    # 4. Les noms
+    nommer(set(tous) | {m[0] for m in mandats} | {m[1] for m in mandats} | {c[2] for c in chefs} | {l[2] for l in liens if l[1] in ("P276", "P36")}, j, "histoire_noms")
