@@ -994,10 +994,8 @@ def villes_europe(j):
     garder("villes_europe.tab", lire(f"{base}/api/access/datafile/{f['dataFile']['id']}", attente=600), j)
 
 
-@source
-def histoire_pays(j):
-    """L'histoire propre à chaque pays : guerres, révolutions, traités, catastrophes, périodes et États disparus présents dans 6 langues ou plus, et tous ceux qui ont dirigé (Wikidata, CC0)."""
-    con = duckdb.connect()
+def interroger(j):
+    """Une fonction qui pose une question à Wikidata : QLever d'abord, puis le service officiel, sans se presser."""
     import csv
     tete = """PREFIX wd: <http://www.wikidata.org/entity/>
 PREFIX wdt: <http://www.wikidata.org/prop/direct/>
@@ -1028,6 +1026,16 @@ PREFIX wikibase: <http://wikiba.se/ontology#>
         j.setdefault("demandes", {})[nom] = {"erreurs": erreurs[:4]}
         print(nom, erreurs[:2], flush=True)
         return []
+
+    return demander
+
+
+@source
+def histoire_pays(j):
+    """L'histoire propre à chaque pays : guerres, révolutions, traités, catastrophes, périodes et États disparus présents dans 6 langues ou plus, et tous ceux qui ont dirigé (Wikidata, CC0)."""
+    con = duckdb.connect()
+    import csv
+    demander = interroger(j)
 
     def ranger(nom, colonnes, lignes):
         import pyarrow as pa
@@ -1078,6 +1086,67 @@ PREFIX wikibase: <http://wikiba.se/ontology#>
 
     # 4. Les noms
     nommer(set(tous) | {m[0] for m in mandats} | {m[1] for m in mandats} | {c[2] for c in chefs} | {l[2] for l in liens if l[1] in ("P276", "P36")}, j, "histoire_noms")
+
+
+@source
+def dirigeants(j):
+    """Ce qui manquait à histoire_pays : tous les postes de chef d'État, de monarque et de chef de gouvernement, et ceux qui les ont tenus (Wikidata, CC0)."""
+    import pyarrow as pa
+    con = duckdb.connect()
+    demander = interroger(j)
+    t = lambda n: f"'{SORTIE}/histoire_{n}.parquet'"
+    lu = lambda q: [r[0] for r in con.execute(q).fetchall()]
+
+    def ranger(nom, colonnes, lignes):
+        lignes = [tuple(l) for l in lignes if len(l) == len(colonnes)]
+        if lignes:
+            con.register("t", pa.table({c: [l[i] for l in lignes] for i, c in enumerate(colonnes)}))
+            con.execute(f"copy (select distinct * from t) to '{SORTIE}/histoire_{nom}.parquet' (format parquet, compression zstd, compression_level 19)")
+            con.unregister("t")
+            j[nom] = len(lignes)
+
+    genres = {}
+    for n, q in {"etat": "Q48352", "gouvernement": "Q2285706", "monarque": "Q116"}.items():
+        for l in demander(f"SELECT DISTINCT ?o WHERE {{ ?o wdt:P279+ wd:{q} }}", n) or demander(f"SELECT DISTINCT ?o WHERE {{ {{ ?o wdt:P279 wd:{q} }} UNION {{ ?o wdt:P279/wdt:P279 wd:{q} }} UNION {{ ?o wdt:P279/wdt:P279/wdt:P279 wd:{q} }} }}", n + "_proche"):
+            genres.setdefault(l[0], set()).add(n)
+    ranger("genres", ["poste", "genres"], [(o, " ".join(sorted(g))) for o, g in genres.items()])
+    ids = sorted((o for o in genres if re.fullmatch(r"Q\d+", o)), key=lambda q: int(q[1:]))
+    j["postes"] = len(ids)
+    postes, mandats = [], []
+    deja = set(lu(f"select distinct poste from {t('postes')}"))
+    for i in range(0, len(ids), 700):
+        V = " ".join("wd:" + x for x in ids[i : i + 700])
+        postes += demander(f"SELECT ?o ?p ?v WHERE {{ VALUES ?o {{ {V} }} VALUES ?p {{ wdt:P1001 wdt:P17 wdt:P2389 }} ?o ?p ?v }}", f"etats_{i}")
+        postes += [[o, "de", v] for o, v in demander(f"SELECT ?o ?v WHERE {{ VALUES ?o {{ {V} }} {{ ?v wdt:P1906 ?o }} UNION {{ ?v wdt:P1313 ?o }} }}", f"inverse_{i}")]
+        ranger("postes2", ["poste", "p", "etat"], postes)
+        N = [x for x in ids[i : i + 700] if x not in deja]
+        if N:
+            mandats += demander("SELECT ?x ?o ?d ?f ?n WHERE { VALUES ?o { " + " ".join("wd:" + x for x in N) + " } ?s ps:P39 ?o . ?x p:P39 ?s . ?x wikibase:sitelinks ?n . FILTER(?n >= 3) OPTIONAL { ?s pq:P580 ?d } OPTIONAL { ?s pq:P582 ?f } }", f"mandats_{i}")
+            ranger("mandats2", ["x", "poste", "debut", "fin", "n"], mandats)
+    # Ceux notés seulement « roi » ou « président », avec le pays à côté
+    precis = []
+    for o in ("Q12097", "Q116", "Q39018", "Q30461", "Q43292", "Q166382", "Q181888", "Q37110", "Q14212", "Q48352", "Q2285706", "Q1097498", "Q2304859", "Q16511993", "Q2472587"):
+        precis += demander(f"SELECT ?x ?o ?v ?d ?f ?n WHERE {{ VALUES ?o {{ wd:{o} }} ?s ps:P39 ?o . ?x p:P39 ?s . VALUES ?q {{ pq:P642 pq:P1001 pq:P17 pq:P2389 }} ?s ?q ?v . ?x wikibase:sitelinks ?n . FILTER(?n >= 3) OPTIONAL {{ ?s pq:P580 ?d }} OPTIONAL {{ ?s pq:P582 ?f }} }}", f"precis_{o}")
+        ranger("precis", ["x", "poste", "etat", "debut", "fin", "n"], precis)
+
+    etats = {p[2] for p in postes} | {p[2] for p in precis}
+    connus = set(lu(f"select distinct x from {t('dates')} union select distinct x from {t('liens')}"))
+    tous = sorted(x for x in etats - connus if re.fullmatch(r"Q\d+", x))
+    j["etats_nouveaux"] = len(tous)
+    dates, liens, points = [], [], []
+    for i in range(0, len(tous), 2500):
+        V = " ".join("wd:" + x for x in tous[i : i + 2500])
+        for q in ("P571", "P576"):
+            dates += [[a, q, *b] for a, *b in demander(f"SELECT ?x ?v ?pr WHERE {{ VALUES ?x {{ {V} }} ?x p:{q} ?s . ?s wikibase:rank ?r . FILTER(?r != wikibase:DeprecatedRank) ?s psv:{q} ?w . ?w wikibase:timeValue ?v ; wikibase:timePrecision ?pr }}", f"{q}_{i}")]
+        liens += demander(f"SELECT ?x ?p ?v WHERE {{ VALUES ?x {{ {V} }} VALUES ?p {{ wdt:P17 wdt:P276 wdt:P131 wdt:P36 wdt:P31 }} ?x ?p ?v }}", f"liens_{i}")
+        ranger("dates2", ["x", "p", "date", "precision"], dates)
+        ranger("liens2", ["x", "p", "v"], liens)
+    lieux = sorted({x for x in set(tous) | {l[2] for l in liens if l[1] in ("P276", "P131", "P36", "P17")} if re.fullmatch(r"Q\d+", x)} - set(lu(f"select distinct x from {t('points')}")))
+    for i in range(0, len(lieux), 4000):
+        points += demander("SELECT ?x ?v WHERE { VALUES ?x { " + " ".join("wd:" + x for x in lieux[i : i + 4000]) + " } ?x wdt:P625 ?v }", f"points_{i}")
+    ranger("points2", ["x", "point"], points)
+    noms = set(lu(f"select x from {t('noms')}"))
+    nommer((set(tous) | {m[0] for m in mandats} | {m[1] for m in mandats} | {m[0] for m in precis} | {m[1] for m in precis} | {p[0] for p in postes}) - noms, j, "histoire_noms2")
 
 
 @source
