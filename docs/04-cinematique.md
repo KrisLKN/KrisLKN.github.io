@@ -4,7 +4,7 @@ Ce document dit comment la caméra bouge, comment le texte arrive et comment une
 
 - Les plans eux-mêmes sont dans `cinematique/01-*.json` à `13-*.json`, au format décrit par `cinematique/schema.json`.
 - `docs/03-chapitres.md` les montre sous forme de tableau. Ce fichier est fabriqué : on change le JSON, jamais le tableau.
-- `apercu/` les joue pour de vrai. **C'est la référence visuelle.** Quand un texte de ce document et la maquette ne disent pas la même chose, la maquette a raison.
+- Le site les joue pour de vrai. Quand ce document et le site ne disent pas la même chose, le site a raison.
 
 ## Trois règles avant toutes les autres
 
@@ -88,7 +88,7 @@ Le texte ne décrit pas ce que l'on voit. Il dit ce que l'image ne peut pas dire
 
 La Terre ne disparaît jamais entre deux chapitres. Sa matière se transforme. Chaque passage dure 3,4 secondes. La caméra rejoint le départ du chapitre suivant pendant ce temps, et le titre du chapitre s'affiche en bas, dans les lettres de la nouvelle époque.
 
-La maquette fait gagner la nouvelle matière par taches, de la même façon à chaque fois. Le tableau dit ce que chaque passage doit devenir dans le site final.
+Aujourd'hui, la nouvelle matière gagne par taches, de la même façon à chaque fois. Le tableau dit ce que chaque passage pourrait devenir.
 
 | De → vers | Ce que l'on voit | Comment le faire |
 |---|---|---|
@@ -139,4 +139,4 @@ La machine contrôle déjà, sur chaque image et dans les deux langues :
 
 La durée des plans et des chapitres est contrôlée par `outils/verifier_plan.py`.
 
-L'outil existe déjà : `node outils/planche.mjs`. Il joue la maquette, prend les images et sort en erreur si un contrôle échoue.
+L'outil : `node outils/planche.mjs`. Il joue le film, prend les images et sort en erreur si un contrôle échoue.

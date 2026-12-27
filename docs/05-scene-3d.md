@@ -1,17 +1,17 @@
 # 5. La scène en 3D
 
-La maquette `apercu/` montre déjà tout ce qui suit. Ce document dit comment c'est fait, ce qui est bon à garder et ce qui reste à faire mieux.
+Ce document dit comment la Terre est faite, et ce qui reste approximatif.
 
 ## La Terre
 
 | Élément | Comment il est fait | Fichier |
 |---|---|---|
-| Sphère | 360 × 180 mailles, rayon 1. Le relief soulève les sommets. | `film.js` |
+| Sphère | 360 × 180 mailles, rayon 1. Le relief soulève les sommets. | `moteur.js` |
 | Altitude | Image en niveaux de gris. 128 = niveau de la mer. Racine carrée de l'altitude, 8 000 m au plus. | `donnees/alt_*.webp` |
 | Pente | Deux images l'une sous l'autre : vers l'est, vers le nord. Elles donnent les ombres. | `donnees/pente_*.webp` |
 | Côte | Distance à la côte, en degrés, signée. Elle sert à tous les traits et à toutes les vagues. | `donnees/cote_*.webp` |
 | Gros plans | 45 images de détail, quatre bandes chacune : altitude, deux pentes, côte. Un point vaut 2,4 à 5 km. | `donnees/gros_*.webp` |
-| États | Une image par date, en numéros de teinte. Deux voisins n'ont jamais la même. | `donnees/etats_*.png` |
+| États | Une image par date : chaque point porte le rang de son État, du plus grand au plus petit. 507 dates. | `donnees/etats/` |
 
 **Pourquoi l'altitude en racine carrée.** Une image n'a que 256 valeurs. La racine carrée en met beaucoup près de la mer, là où se jouent les côtes, et peu en haut des montagnes.
 
@@ -23,7 +23,7 @@ La maquette `apercu/` montre déjà tout ce qui suit. Ce document dit comment c'
 
 ![Les 13 matières de la Terre](images/matieres.jpg)
 
-Chaque matière est une fonction courte dans `apercu/matieres.js`. Elle reçoit un point de la Terre (altitude, pente, distance à la côte, État) et rend une couleur.
+Chaque matière est une fonction courte dans `js/matieres.js`. Elle reçoit un point de la Terre (altitude, pente, distance à la côte, État) et rend une couleur.
 
 | # | Matière | Mer | Terre | Ce qui la rend vraie | Lettres |
 |---|---|---|---|---|---|
@@ -56,47 +56,38 @@ Fond, halo, étoiles et ornements sont un seul triangle plein écran, dessiné a
 
 ## Les objets
 
-33 objets sont fabriqués par le code, dans `apercu/objets.js`. Aucun modèle n'est téléchargé.
+47 objets sont fabriqués par le code, dans `js/objets.js`. Aucun modèle n'est téléchargé.
 
 - Trois animaux viennent de silhouettes libres (PhyloPic), **gonflées en volume** par `outils/animaux.py` : on résout une équation de Poisson dans la silhouette et on prend la racine carrée. Une patte devient un cylindre, un ventre un ovoïde.
 - Un objet par plan, posé au premier lieu du plan, ou le long du trajet si c'est un bateau, un train ou une caravane.
 - Dans les époques dessinées, l'objet reçoit un contour d'encre.
 - Un objet plat (tablette, os gravé, main) penche vers le regard.
 
-**À faire mieux dans le site final** : les têtes de soldats, les chameaux et la presse sont simples. Le Smithsonian donne plus de 2 000 modèles 3D en licence CC0, à utiliser quand l'objet exact existe.
+**À faire mieux** : les têtes de soldats, les chameaux et la presse sont simples. Le Smithsonian donne plus de 2 000 modèles 3D en licence CC0, à utiliser quand l'objet exact existe.
 
-## Les autres calques
+## Les points
 
-| Calque | Dans la maquette | À faire |
+| Couche | Combien | D'où |
 |---|---|---|
-| Fossiles | Rien | 27 014 découvertes, à leur place ancienne, en petits points |
-| Glaces | **Dessin approximatif**, quelques dômes | PaleoMIST : épaisseur tous les 2 500 ans sur 80 000 ans |
-| Traces humaines | Rien | 173 946 dates au carbone 14 : la lumière des feux |
-| Personnes | Rien | 19 252 personnes avec date et lieu de naissance |
-| Événements | Rien | 1 820 événements datés et situés |
-| Satellites | 17 240 points du catalogue GCAT : hauteur et inclinaison vraies, place sur l'orbite tirée au hasard | Garder GCAT et le dire. La vraie place demande les éléments d'orbite de CelesTrak, dont le droit de rediffusion n'est écrit nulle part |
-| Lumières | 78 558 villes de plus de 4 000 habitants | Suffisant |
+| Personnes | 19 139 | Wikidata, 40 langues ou plus, au lieu de naissance |
+| Événements | 1 369 | Wikidata, 30 langues ou plus |
+| Monuments | 1 137 | Wikidata, depuis leur construction |
+| Villes d'Europe | 2 078, de 700 à 2000 | Buringh |
+| Fossiles | Un point par genre et par lieu de fouille, à sa place d'alors | Paleobiology Database |
+| Traces humaines | Une par lieu et par siècle | p3k14c |
+| Lumières | 78 558 villes d'aujourd'hui | GeoNames |
+| Satellites | 17 240 : hauteur et inclinaison vraies, place sur l'orbite tirée au hasard | GCAT |
 
-## Ce qui est approximatif dans la maquette, et qu'il faut dire
+Chaque point a une date de début, une date de fin et un poids. La carte graphique cache ceux qui ne sont pas de la date, et ceux qui sont trop peu connus pour la distance où l'on est.
+
+## Ce qui est approximatif, et qu'il faut dire
 
 1. Avant 540 millions d'années, **la forme des continents est inventée** : personne ne la connaît.
 2. Les glaces sont dessinées à la main.
 3. Les zones cultivées du chapitre 5 sont des cercles autour des foyers connus.
 4. Les trajets (Alexandre, Magellan, route de la soie) passent par les bonnes étapes, mais leur courbe est lissée.
-5. Entre deux reliefs anciens, l'image fond de l'un à l'autre. Dans le site final, les plaques doivent tourner.
+5. Entre deux reliefs anciens, l'image fond de l'un à l'autre. Les plaques ne tournent pas encore, sauf le bloc d'un pays.
 
 ## Le poids et la vitesse
 
-Budgets choisis, à mesurer sur un vrai téléphone.
-
-| Quoi | Limite |
-|---|---|
-| Premier affichage | 2,5 Mo |
-| Un plan | 600 Ko de plus |
-| Triangles | 300 000 |
-| Images par seconde, téléphone de milieu de gamme | 30 |
-| Mémoire des images | 160 Mo |
-
-La maquette pèse 20 Mo en tout, 130 000 triangles, et baisse la définition d'elle-même quand le téléphone ralentit. **Elle n'a été essayée que sur ordinateur.**
-
-Pistes, dans l'ordre : compiler les matières à l'avance (déjà fait), réduire `cellules()` à 8 voisins au lieu de 27, cuire les motifs qui ne bougent pas dans une texture, baisser la définition pendant les mouvements.
+Le site pèse 39 Mo en tout, mais on n'en charge qu'une petite partie : chaque fichier vient quand on en a besoin. La définition baisse d'elle-même quand le téléphone ralentit. **La vitesse n'a été mesurée que sur ordinateur.**

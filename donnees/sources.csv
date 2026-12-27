@@ -1,27 +1,27 @@
 id,nom,contenu,licence,mention,adresse,etat,taille en Mo,verifie le
-relief-ancien,"PaleoDEM (Scotese et Wright, 2018)","Relief de la Terre tous les 5 millions d'années, de 540 millions d'années à aujourd'hui : 109 cartes",CC BY 4.0,"Scotese et Wright, 2018",https://zenodo.org/records/5460860,dans la maquette,207,2026-12-27
+relief-ancien,"PaleoDEM (Scotese et Wright, 2018)","Relief de la Terre tous les 5 millions d'années, de 540 millions d'années à aujourd'hui : 109 cartes",CC BY 4.0,"Scotese et Wright, 2018",https://zenodo.org/records/5460860,dans le site,207,2026-12-27
 plaques,"PALEOMAP (Scotese, 2016)","Mouvement des plaques, pour replacer un lieu d'aujourd'hui dans le passé",CC BY 4.0,"Scotese, 2016",https://zenodo.org/records/10596610,"calculé tous les 5 millions d'années, de 0 à 540, un point par degré",10,2026-12-27
-relief-actuel,"ETOPO 2022, 60 secondes (NOAA)",Altitudes et fonds marins : 21 600 × 10 800 points,CC0 1.0,"NOAA NCEI, 2022",https://www.ncei.noaa.gov/products/etopo-global-relief-model,dans la maquette,470,2026-12-27
-cotes,Natural Earth 1:10m,Terres et mers,Domaine public,Natural Earth,https://www.naturalearthdata.com/about/terms-of-use/,dans la maquette (paquet world-atlas 2.0.2),3,2026-12-27
+relief-actuel,"ETOPO 2022, 60 secondes (NOAA)",Altitudes et fonds marins : 21 600 × 10 800 points,CC0 1.0,"NOAA NCEI, 2022",https://www.ncei.noaa.gov/products/etopo-global-relief-model,dans le site,470,2026-12-27
+cotes,Natural Earth 1:10m,Terres et mers,Domaine public,Natural Earth,https://www.naturalearthdata.com/about/terms-of-use/,dans le site (paquet world-atlas 2.0.2),3,2026-12-27
 fossiles,Paleobiology Database,"27 014 découvertes de dinosaures et de reptiles, 2 310 genres, 131 pays",CC BY 4.0,The Paleobiology Database,https://paleobiodb.org,reçu,2,2026-12-27
-silhouettes,PhyloPic,69 silhouettes d'animaux sous licence libre,"CC0, CC BY 3.0 ou CC BY 4.0 selon l'image",L'auteur de chaque image,https://www.phylopic.org,3 dans la maquette,1,2026-12-27
+silhouettes,PhyloPic,69 silhouettes d'animaux sous licence libre,"CC0, CC BY 3.0 ou CC BY 4.0 selon l'image",L'auteur de chaque image,https://www.phylopic.org,3 dans le site,1,2026-12-27
 carbone,p3k14c,"173 946 dates au carbone 14, dont 170 150 situées, pour 12 853 lieux",MIT,p3k14c authors,https://github.com/people3k/p3k14c,reçu,26,2026-12-27
 glaces,PaleoMIST 1.0,"Épaisseur des glaces et relief tous les 2 500 ans, sur 80 000 ans",CC BY 4.0,"Gowan et al., 2021",https://doi.pangaea.de/10.1594/PANGAEA.905800,à télécharger,3500,2026-12-27
-frontieres,Cliopatria (Seshat),"14 108 formes d'États, de 3400 av. J.-C. à 2024, 1 613 noms",CC BY 4.0,Seshat Global History Databank,https://zenodo.org/records/13363121,dans la maquette,49,2026-12-27
+frontieres,Cliopatria (Seshat),"14 108 formes d'États, de 3400 av. J.-C. à 2024, 1 613 noms",CC BY 4.0,Seshat Global History Databank,https://zenodo.org/records/13363121,dans le site,49,2026-12-27
 personnes,"Wikidata, personnes","19 751 personnes présentes dans 40 langues ou plus, dont 19 252 avec date et lieu de naissance",CC0 1.0,Wikidata,https://www.wikidata.org,reçu,1,2026-12-27
 evenements,"Wikidata, événements","4 580 événements datés, dont 1 820 situés, présents dans 30 langues ou plus",CC0 1.0,Wikidata,https://www.wikidata.org,"reçu, à trier",1,2026-12-27
 oeuvres,"Wikidata, œuvres et inventions","16 496 œuvres et inventions avec leur auteur, présentes dans 30 langues ou plus",CC0 1.0,Wikidata,https://www.wikidata.org,"reçu, à trier",1,2026-12-27
 etats-anciens,"Wikidata, États disparus","1 768 États, dont 1 658 avec leurs deux dates",CC0 1.0,Wikidata,https://www.wikidata.org,reçu,1,2026-12-27
-villes,GeoNames,172 548 villes avec leur population,CC BY 4.0,GeoNames,https://www.geonames.org,78 558 dans la maquette,8,2026-12-27
+villes,GeoNames,172 548 villes avec leur population,CC BY 4.0,GeoNames,https://www.geonames.org,78 558 dans le site,8,2026-12-27
 revenu,Maddison Project Database 2023,"169 pays, de l'an 1 à 2022 : 21 366 revenus par habitant et 17 875 populations",CC BY 4.0,"Bolt et van Zanden, 2024",https://doi.org/10.34894/INZBF2,reçu,5,2026-12-27
 pays,Gapminder,"Espérance de vie, population, revenu, enfants par femme, depuis 1800",CC BY 4.0,Gapminder,https://www.gapminder.org/data/,reçu,10,2026-12-27
 langues,Glottolog,"8 623 langues, leurs familles et leurs lieux",CC BY 4.0,Glottolog,https://glottolog.org,reçu,3,2026-12-27
-satellites,GCAT (Jonathan McDowell),"17 314 satellites notés actifs et en orbite autour de la Terre, fichier du 26 décembre 2026. L'état actif est parfois une estimation de l'auteur",CC BY 4.0,"J. McDowell, planet4589.org/space/gcat",https://planet4589.org/space/gcat,dans la maquette : 17 240 dont l'orbite est écrite,8,2026-12-27
+satellites,GCAT (Jonathan McDowell),"17 314 satellites notés actifs et en orbite autour de la Terre, fichier du 26 décembre 2026. L'état actif est parfois une estimation de l'auteur",CC BY 4.0,"J. McDowell, planet4589.org/space/gcat",https://planet4589.org/space/gcat,dans le site : 17 240 dont l'orbite est écrite,8,2026-12-27
 lieux-antiques,Pleiades,42 573 lieux de l'Antiquité,CC BY 3.0,Pleiades,https://pleiades.stoa.org,à télécharger,3,2026-12-27
 oeuvres-images,The Met Open Access,"Plus de 470 000 œuvres, dont les photos du domaine public",CC0 1.0,The Metropolitan Museum of Art,https://github.com/metmuseum/openaccess,à télécharger,,2026-12-27
 modeles-3d,Smithsonian Open Access,Plus de 2 000 objets en 3D,CC0 1.0,Smithsonian Institution,https://3d.si.edu,à télécharger,,2026-12-27
 textes,Wikipédia,Passages courts pour répondre aux questions,CC BY-SA 4.0,"Titre et lien de l'article, à chaque réponse",https://fr.wikipedia.org,lu en direct,,2026-12-27
-polices,14 polices de Google Fonts,"Lettres des 13 époques, et Figtree pour le texte","OFL 1.1, sauf Special Elite en Apache 2.0",Le nom de chaque police,https://fonts.google.com,dans la maquette,1,2026-12-27
+polices,14 polices de Google Fonts,"Lettres des 13 époques, et Figtree pour le texte","OFL 1.1, sauf Special Elite en Apache 2.0",Le nom de chaque police,https://fonts.google.com,dans le site,1,2026-12-27
 personnes-bis,A Brief History of Human Time,"2,29 millions de personnes",À LIRE sur la page,"Laouenan et al., 2022",https://data.sciencespo.fr/dataset.xhtml?persistentId=doi:10.21410/7E4/RDAG3O,"le site refuse les programmes : à télécharger à la main, après avoir lu la licence",,2026-12-27
 population-ancienne,HYDE 3.3,Population et cultures depuis 10 000 av. J.-C.,NON TROUVÉE,,https://doi.org/10.24416/UU01-67UHB4,ne pas utiliser tant que la licence est inconnue,,2026-12-27
 villes-anciennes,"Reba, Reitsma et Seto, 2016",1 741 villes depuis 3700 av. J.-C.,NON TROUVÉE pour les fichiers,,https://www.nature.com/articles/sdata201634,ne pas utiliser tant que la licence est inconnue,1,2026-12-27

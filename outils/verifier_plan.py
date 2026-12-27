@@ -35,7 +35,7 @@ def cinematique() -> None:
     schema = json.load(open(f"{ICI}/cinematique/schema.json", encoding="utf8"))
     champs = schema["$defs"]["plan"]["properties"]
     reperes = {r["id"] for r in lignes("donnees/reperes.csv")}
-    objets = open(f"{ICI}/apercu/objets.js", encoding="utf8").read()
+    objets = open(f"{ICI}/site/js/objets.js", encoding="utf8").read()
     fichiers, vus, total, regions = sorted(glob.glob(f"{ICI}/cinematique/[01][0-9]-*.json")), set(), 0, {}
     if len(fichiers) != 13:
         dire(f"il faut 13 chapitres, il y en a {len(fichiers)}")
@@ -73,7 +73,7 @@ def cinematique() -> None:
             if not p.get("reperes"):
                 dire(f"{n} : aucun repère ne justifie ce texte")
             if p.get("objet") and not re.search(rf"['\s]{re.escape(p['objet'])}'?\s*[:\]]", objets):
-                dire(f"{n} : objet « {p['objet']} » absent de apercu/objets.js")
+                dire(f"{n} : objet « {p['objet']} » absent de site/js/objets.js")
             if c["id"] != "01":
                 for r in {region(x["lat"], x["lon"]) for x in p.get("lieux", [p["a"]])}:
                     regions[r] = regions.get(r, 0) + 1
@@ -102,24 +102,24 @@ def entiere(chemin: str) -> bool:
 
 def images() -> None:
     """Chaque image demandée par le film est là, et entière."""
-    film, voulues = json.load(open(f"{ICI}/apercu/donnees/film.json", encoding="utf8")), {"lumieres.webp"}
+    film, voulues = json.load(open(f"{ICI}/site/donnees/film.json", encoding="utf8")), {"lumieres.webp"}
     for c in film["chapitres"]:
         voulues.add(f"bande_{c['id']}.webp")
         for p in c["plans"]:
             for r in p["relief"]:
                 n = 0 if r == "glace" else r
                 voulues |= {f"alt_{n}.webp", f"pente_{n}.webp", f"cote_{r}.webp"}
-            voulues |= {f"{g[0]}.webp" for g in p.get("gros", []) if g} | {f"etats_{e}.png" for e in p.get("etats", [])}
+            voulues |= {f"{g[0]}.webp" for g in p.get("gros", []) if g} | {f"etats/e_{e}.webp" for e in p.get("etats", [])}
     for v in sorted(voulues):
-        if not entiere(f"{ICI}/apercu/donnees/{v}"):
-            dire(f"image absente ou coupée : apercu/donnees/{v}")
+        if not entiere(f"{ICI}/site/donnees/{v}"):
+            dire(f"image absente ou coupée : site/donnees/{v}")
     print(len(voulues), "images demandées par le film")
 
 
 def donnees() -> None:
     sources = lignes("donnees/sources.csv")
     for s in sources:
-        if not LIBRES.search(s["licence"]) and not re.search(r"ne pas utiliser|à la main|en direct|comparer|dans la maquette", s["etat"]):
+        if not LIBRES.search(s["licence"]) and not re.search(r"ne pas utiliser|à la main|en direct|comparer|dans le site", s["etat"]):
             dire(f"source {s['id']} : licence « {s['licence']} » non libre, et rien ne dit de ne pas l'utiliser")
     r = lignes("donnees/reperes.csv")
     for x in r:
@@ -150,7 +150,7 @@ def liens() -> None:
             dire(f"document absent : {os.path.relpath(f, ICI)}")
             continue
         texte = open(f, encoding="utf8").read()
-        for c in set(re.findall(r"`((?:docs|outils|donnees|questions|cinematique|apercu)/[\w./-]+\.\w+)`", texte)):
+        for c in set(re.findall(r"`((?:docs|outils|donnees|questions|cinematique|site)/[\w./-]+\.\w+)`", texte)):
             n += 1
             if not os.path.exists(f"{ICI}/{c}") and "à écrire" not in texte.split(c, 1)[1][:60]:
                 dire(f"{os.path.relpath(f, ICI)} cite un fichier absent : {c}")

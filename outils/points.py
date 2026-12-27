@@ -18,7 +18,7 @@ import numpy as np
 
 ICI = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 RECU = sys.argv[1] if len(sys.argv) > 1 else f"{ICI}/donnees/recu"
-SORTIE = f"{ICI}/apercu/donnees"
+SORTIE = f"{ICI}/site/donnees"
 HABITANTS = 4000      # choix : une lampe à partir de 4 000 habitants
 ECLAT = 0.36          # choix : une ville dix fois plus peuplée brille 2,3 fois plus
 RAYON = 6371.0

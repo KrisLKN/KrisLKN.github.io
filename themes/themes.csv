@@ -1,0 +1,2 @@
+id,nom_fr,nom_en,resume_fr,resume_en,mesure_fr,mesure_en,unite,note_fr,note_en
+se-deplacer,Se déplacer,Getting around,De la marche à la fusée,From walking to the rocket,"Vitesse, en km/h","Speed, in km/h",km/h,Chaque trait vaut dix fois le précédent. Un point sans vitesse : je n'ai pas trouvé de mesure sûre.,Each line is ten times the one below. A step with no speed: I found no reliable figure.

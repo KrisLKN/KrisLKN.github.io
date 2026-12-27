@@ -4,7 +4,7 @@
 import { chromium } from 'playwright';
 import http from 'node:http'; import fs from 'node:fs'; import path from 'node:path'; import { fileURLToPath } from 'node:url';
 
-const ici = path.dirname(fileURLToPath(import.meta.url)), racine = process.env.APERCU || path.join(ici, '..', 'apercu');
+const ici = path.dirname(fileURLToPath(import.meta.url)), racine = process.env.APERCU || path.join(ici, '..', 'site');
 const lire = (nom, defaut) => { const i = process.argv.indexOf('--' + nom); return i > 0 ? process.argv[i + 1] : defaut; };
 const [L, H] = lire('taille', '390x844').split('x').map(Number), instants = lire('instants', '.35,.6,.95').split(',').map(Number), sortie = lire('sortie', 'planche'), choix = lire('plans', '');
 const TYPES = { '.js': 'text/javascript', '.css': 'text/css', '.html': 'text/html', '.json': 'application/json', '.woff2': 'font/woff2', '.webp': 'image/webp', '.png': 'image/png' };
@@ -13,18 +13,18 @@ await new Promise((ok) => serveur.listen(0, ok)); const port = serveur.address()
 const nav = await chromium.launch({ executablePath: process.env.CHROME || undefined, args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
 const page = await (await nav.newContext({ viewport: { width: L, height: H }, locale: 'fr-FR' })).newPage(), soucis = [];
 page.on('pageerror', (e) => soucis.push('erreur : ' + e.message)); page.on('response', (r) => { if (r.status() >= 400 && !r.url().endsWith('favicon.ico')) soucis.push('fichier absent : ' + r.url()); });
-await page.goto(`http://localhost:${port}/`); await page.waitForFunction(() => globalThis.film, null, { timeout: 120000 });
-await page.evaluate(() => { film.etat.fige = true; document.body.classList.add('parti', 'pret'); });
+await page.goto(`http://localhost:${port}/`); await page.waitForFunction(() => globalThis.film && document.body.classList.contains('pret'), null, { timeout: 120000 });
+await page.evaluate(async () => { await film.aller('film'); film.etat.fige = true; film.lire(false); for (let i = 0; i < 80; i++) film.Explorer.viseCadre(film.M.W > 900 ? .16 : 0, 0, .1); });
 const plans = await page.evaluate(() => film.plans.map((p) => p.id)), voulus = choix ? choix.split(',') : plans; fs.mkdirSync(sortie, { recursive: true });
 const vus = [];
 for (const id of voulus) {
   const noms = new Set(); let attendus = 0;
   for (const part of instants) for (const langue of part === instants[1] ? ['fr', 'en'] : ['fr']) {
     const m = await page.evaluate(async ([id, part, langue]) => {
-      const p = film.plans.find((x) => x.id === id), i = film.plans.indexOf(p); if (film.etat.langue !== langue) document.querySelector('#langue').click(); film.etat.t = p.debut + p.duree * part; await film.precharger(i); film.U.uT.value = film.etat.t; film.dessiner(); await document.fonts.ready; film.dessiner();
+      const p = film.plans.find((x) => x.id === id), i = film.plans.indexOf(p); if (film.etat.langue !== langue) document.querySelector('#langue').click(); film.etat.t = p.debut + p.duree * part; await film.precharger(i); film.M.U.uT.value = film.etat.t; film.dessiner(); await document.fonts.ready; film.dessiner();
       const boite = (s) => { const r = document.querySelector(s).getBoundingClientRect(); return [r.left, r.top, r.right, r.bottom].map(Math.round); };
       const lieux = [...document.querySelectorAll('.lieu')].filter((x) => !x.hidden && +x.style.opacity > .85).map((x) => { const r = x.lastChild.getBoundingClientRect(); return { nom: x.lastChild.textContent, r: [r.left, r.top, r.right, r.bottom].map(Math.round) }; });
-      return { rates: [...film.cache].filter(([, e]) => e.rate).map(([n]) => n), phrase: boite('#phrase'), date: boite('#date'), barre: boite('#barre'), large: document.querySelector('#phrase').scrollWidth > document.querySelector('#phrase').clientWidth + 1, lieux, attendus: p.lieux?.length || 0, encre: getComputedStyle(document.body).color };
+      return { rates: [...film.M.cache].filter(([, e]) => e.rate).map(([n]) => n), phrase: boite('#phrase'), date: boite('#date'), barre: boite('#barre'), large: document.querySelector('#phrase').scrollWidth > document.querySelector('#phrase').clientWidth + 1, lieux, attendus: p.lieux?.length || 0, encre: getComputedStyle(document.body).color };
     }, [id, part, langue]);
     attendus = m.attendus; const ou = `${id} à ${part} (${langue})`; m.rates.forEach((n) => soucis.push(`${ou} : image illisible, ${n}`));
     if (m.phrase[2] > L || m.phrase[0] < 0 || m.large) soucis.push(`${ou} : la phrase sort de l'écran`); if (m.phrase[3] > m.barre[1] + 1) soucis.push(`${ou} : la phrase touche la frise`); if (m.date[2] > L) soucis.push(`${ou} : la date sort de l'écran`);

@@ -248,7 +248,7 @@
     },
     "objet": {
      "type": "string",
-     "description": "Un modèle de apercu/objets.js. Il se pose au premier lieu, ou suit le trajet."
+     "description": "Un modèle de js/objets.js. Il se pose au premier lieu, ou suit le trajet."
     },
     "compteur": {
      "type": "object",

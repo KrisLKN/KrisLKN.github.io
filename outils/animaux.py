@@ -66,6 +66,6 @@ def gonfler(contour: list, epaisseur: float = 1.0, points: int = 430, pas: float
 
 
 def volume(contour: list, epaisseur: float = 1.0) -> dict:
-    """Le format lu par apercu/objets.js : sommets à plat, triangles à plat."""
+    """Le format lu par js/objets.js : sommets à plat, triangles à plat."""
     v, t = gonfler(contour, epaisseur)
     return {"s": [round(float(x), 4) for x in v.ravel()], "t": [int(x) for x in t.ravel()]}

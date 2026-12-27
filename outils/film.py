@@ -1,4 +1,4 @@
-"""Prépare apercu/donnees/film.json à partir des plans de cinematique/*.json.
+"""Prépare site/donnees/film.json à partir des plans de cinematique/*.json.
 
     python outils/film.py
 
@@ -9,8 +9,10 @@ import json
 import os
 
 ICI = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-IMAGES = f"{ICI}/apercu/donnees/"
+IMAGES = f"{ICI}/site/donnees/"
 GROS = json.load(open(f"{ICI}/donnees/gros-plans.json", encoding="utf8"))
+ETATS = json.load(open(f"{ICI}/donnees/etats_brut.json", encoding="utf8"))
+DATES = ETATS["dates"]
 AGES = sorted(int(f[4:-5]) for f in os.listdir(IMAGES) if f.startswith("alt_") and f != "alt_0.webp")
 # Zones cultivées : [latitude, longitude, rayon au début, rayon à la fin], en degrés. Dessin approximatif autour des foyers connus.
 FOYERS = {
@@ -22,6 +24,7 @@ FOYERS = {
 }
 # Quantité de glace, de 0 (aujourd'hui) à 1 (maximum). À remplacer par PaleoMIST.
 GLACE = {"04-5": [0.55, 0.6], "04-6": [0.7, 0.9], "04-7": [0.9, 1], "04-8": [1, 0.45], "05-1": [0.35, 0.15], "05-2": [0.12, 0.10], "05-3": [0.08, 0.05]}
+depuis = lambda an: max((d for d in DATES if d <= an), default=DATES[0])  # la carte valable cette année-là
 proche = lambda liste, x: min(liste, key=lambda v: abs(v - x))
 
 
@@ -35,6 +38,12 @@ def gros_plan(o: dict) -> list | None:
         return None
     g = min(c, key=lambda g: abs(g["lat"] - o["lat"]) + abs(g["lon"] - o["lon"]) + abs(g["taille"] - voulu) * 0.12)
     return [g["nom"], g["ouest"], g["sud"], g["largeur"], g["hauteur"]]
+
+
+def teintes(date: int) -> list:
+    """La teinte de chaque État à cette date, dans l'ordre des numéros de l'image."""
+    actifs = sorted((i for i, p in enumerate(ETATS["phases"]) if p[1] <= date <= p[2]), key=lambda i: (-ETATS["phases"][i][3], i))
+    return [ETATS["noms"][ETATS["phases"][i][0]][1] for i in actifs]
 
 
 def main() -> None:
@@ -54,7 +63,7 @@ def main() -> None:
                     p["gros"] = g
             if "frontieres" in p.get("calques", []):
                 a, b = (max(x, -3300) for x in p["annee"])
-                p["etats"] = [a, b] if p["mouvement"] in ("arret", "orbite", "recul") else [b, b]
+                p["etats"] = [depuis(a), depuis(b)] if p["mouvement"] in ("arret", "orbite", "recul") else [depuis(b)] * 2
             if p["id"] in GLACE:
                 p["glace"] = GLACE[p["id"]]
             if p["id"] in FOYERS:
@@ -62,16 +71,14 @@ def main() -> None:
             for r in p["relief"]:
                 n = 0 if r == "glace" else r
                 utiles |= {f"alt_{n}.webp", f"pente_{n}.webp", f"cote_{r}.webp"}
-            utiles |= {f"{g[0]}.webp" for g in p.get("gros", []) if g} | {f"etats_{e}.png" for e in p.get("etats", [])}
+            utiles |= {f"{g[0]}.webp" for g in p.get("gros", []) if g} | {f"etats/e_{e}.webp" for e in p.get("etats", [])}
         chapitres.append(c)
-    json.dump({"chapitres": chapitres}, open(IMAGES + "film.json", "w", encoding="utf8"), ensure_ascii=False, separators=(",", ":"))
+    vues = sorted({e for c in chapitres for p in c["plans"] for e in p.get("etats", [])})
+    json.dump({"chapitres": chapitres, "teintes": {d: teintes(d) for d in vues}, "ages": AGES, "gros": [[g["nom"], g["lat"], g["lon"], g["taille"], g["ouest"], g["sud"], g["largeur"], g["hauteur"]] for g in GROS]}, open(IMAGES + "film.json", "w", encoding="utf8"), ensure_ascii=False, separators=(",", ":"))
     manque = sorted(f for f in utiles if not os.path.exists(IMAGES + f))
     print(sum(len(c["plans"]) for c in chapitres), "plans,", len(utiles), "images utiles")
     if manque:
-        dates = " ".join(f[6:-4] for f in manque if f.startswith("etats_"))
         print("Il manque :", ", ".join(manque))
-        if dates:
-            print(f"Pour les frontières : python outils/frontieres.py {dates}")
         raise SystemExit(1)
 
 

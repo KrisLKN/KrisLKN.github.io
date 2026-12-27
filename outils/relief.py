@@ -1,7 +1,7 @@
 """Prépare les images de relief de l'animatique.
 
     python outils/recuperer.py relief_fin          télécharge ETOPO 2022 et PaleoDEM, écrit donnees/sortie/fresque/
-    python outils/relief.py                        écrit apercu/donnees/alt_*, pente_*, cote_* et gros_*
+    python outils/relief.py                        écrit site/donnees/alt_*, pente_*, cote_* et gros_*
     python outils/relief.py gros_25_34             refait seulement ce gros plan
 
 Les terres et les mers d'aujourd'hui viennent de Natural Earth (paquet npm world-atlas, land-10m.json) :
@@ -17,7 +17,7 @@ from scipy.ndimage import distance_transform_edt, gaussian_filter
 from scipy.spatial import cKDTree
 
 ICI = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-ENTREE, SORTIE = f"{ICI}/donnees/sortie/fresque/", f"{ICI}/apercu/donnees/"
+ENTREE, SORTIE = f"{ICI}/donnees/sortie/fresque/", f"{ICI}/site/donnees/"
 
 
 def coder(h: np.ndarray) -> np.ndarray:

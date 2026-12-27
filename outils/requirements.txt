@@ -9,3 +9,4 @@ netCDF4
 rasterio
 pygplates
 plate-model-manager
+pycountry
