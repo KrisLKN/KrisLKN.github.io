@@ -193,6 +193,19 @@ window.SITE = {
       github: "https://github.com/tourbiriad26-hub/hakathon_mobilite"
     },
     {
+      id: "france",
+      cat: ["web", "sql", "py"],
+      kicker: { fr: "Projet personnel · Données ouvertes & 3D", en: "Personal project · Open data & 3D" },
+      title: "La France en relief",
+      text: { fr: "Cinq sujets de données publiques, chacun avec sa forme en 3D : les prénoms en galaxie, le climat en spirale, les âges en vase, les voitures en parking, le chômage en montagnes. On tape sa ville, son département ou son prénom, et la forme répond.",
+              en: "Five open-data topics, each with its own 3D shape: first names as a galaxy, climate as a spiral, ages as a vase, cars as a car park, unemployment as mountains. Type a town, a department or a first name, and the shape answers." },
+      metrics: [ { v: "9,2 M", l: { fr: "lignes lues", en: "rows read" } }, { v: "19", l: { fr: "contrôles bloquants", en: "blocking checks" } }, { v: "5", l: { fr: "formes en 3D", en: "3D shapes" } } ],
+      img: "assets/img/projets/france/cover.jpg",
+      skills: ["Python", "DuckDB", "SQL", "JavaScript", "Three.js", "GitHub Actions"],
+      demo: "france/",
+      github: "https://github.com/KrisLKN/KrisLKN.github.io/tree/main/france"
+    },
+    {
       id: "streaming",
       cat: ["web"],
       kicker: { fr: "Projet personnel · Tableau de bord web", en: "Personal project · Web dashboard" },

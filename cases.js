@@ -26,6 +26,36 @@ window.CASES = {
     photo: {"src": "assets/img/lieux/hackathon.jpg", "cap": {"fr": "Un RER aux couleurs d'Île-de-France Mobilités, gare de Lyon", "en": "An Île-de-France Mobilités RER train, Gare de Lyon"}, "credit": {"auteur": "Remontees", "licence": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Z_20500_en_livr%C3%A9e_%C3%8Ele-de-France-Mobilit%C3%A9s_en_gare_souterraine_de_Paris-Gare-de-Lyon_%C3%A0_la_voie_1_(1).jpg"}},
     gallery: [["assets/img/projets/hackathon/cover.jpg", { fr: "Présentation de la démarche", en: "Approach presentation" }]]
   },
+  france: {
+    meta: {
+      fr: ["Projet personnel", "Décembre 2026", "Site statique sur GitHub Pages"],
+      en: ["Personal project", "December 2026", "Static site on GitHub Pages"]
+    },
+    context: {
+      fr: "Les données publiques françaises sont riches, mais elles arrivent en gros fichiers : Parquet, Excel, XML, archives. Le projet en tire cinq sujets que chacun peut explorer sur un téléphone, sans rien installer et sans perdre le lien avec la source.",
+      en: "French open data is rich, but it comes as large files: Parquet, Excel, XML, archives. This project turns it into five topics anyone can explore on a phone, with nothing to install and without losing the link to the source."
+    },
+    goals: {
+      fr: ["Télécharger les fichiers de l'Insee, de Météo-France et du ministère de la Transition écologique sans changer un chiffre", "Réunir 9,2 millions de lignes dans une seule base", "Ne rien publier si un seul contrôle échoue", "Donner à chaque sujet une forme en 3D qui suit ses données", "Retrouver sa ville, son département ou son prénom"],
+      en: ["Download the files of Insee, Météo-France and the Ministry for Ecological Transition without changing a figure", "Gather 9.2 million rows in a single database", "Publish nothing if a single check fails", "Give each topic a 3D shape that follows its data", "Find your town, your department or your first name"]
+    },
+    flow: ["Insee · Météo-France · SDES", "Python", "DuckDB + SQL", "19 contrôles", "Three.js"],
+    approach: {
+      fr: "Un script Python télécharge les sources avec GitHub Actions. DuckDB les charge, des requêtes SQL les transforment, puis 19 contrôles vérifient les totaux, les trous et les raccords : les âges additionnés redonnent par exemple la population publiée, partout et chaque année. Les pages reçoivent des fichiers compacts, lus directement par le navigateur. Les cinq sujets partagent le même moteur 3D : caméra, gestes, étiquettes, recherche.",
+      en: "A Python script downloads the sources with GitHub Actions. DuckDB loads them, SQL queries transform them, then 19 checks verify totals, gaps and joins: for instance, ages added up give back the published population, everywhere and every year. The pages receive compact files, read directly by the browser. The five topics share the same 3D engine: camera, gestures, labels, search."
+    },
+    results: {
+      fr: "Cinq pages en français et en anglais, sans serveur. Chacune explique ses choix et ses limites : prénoms rares regroupés par l'Insee, année 2026 provisoire pour le climat, aucun taux de chômage publié pour Mayotte.",
+      en: "Five pages in French and English, with no server. Each explains its choices and limits: rare first names grouped by Insee, a provisional 2026 for climate, no unemployment rate published for Mayotte."
+    },
+    gallery: [
+      ["assets/img/projets/france/prenoms.jpg", { fr: "La galaxie des prénoms, une étoile par prénom", en: "The galaxy of first names, one star per name" }],
+      ["assets/img/projets/france/climat.jpg", { fr: "La spirale du climat, une marche par année", en: "The climate spiral, one step per year" }],
+      ["assets/img/projets/france/ages.jpg", { fr: "Le vase des âges, la population tournée comme une poterie", en: "The vase of ages, the population thrown like pottery" }],
+      ["assets/img/projets/france/voitures.jpg", { fr: "La vague électrique, cent voitures par commune", en: "The electric wave, one hundred cars per town" }],
+      ["assets/img/projets/france/chomage.jpg", { fr: "Le relief du chômage, une ligne par département", en: "The unemployment range, one ridge per department" }]
+    ]
+  },
   streaming: {
     meta: {
       fr: ["Projet personnel", "Décembre 2026", "Site statique sur GitHub Pages"],
