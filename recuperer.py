@@ -994,21 +994,6 @@ def villes_europe(j):
     garder("villes_europe.tab", lire(f"{base}/api/access/datafile/{f['dataFile']['id']}", attente=600), j)
 
 
-if __name__ == "__main__":
-    for nom in sys.argv[1:] or list(sources):
-        t, j = time.time(), {}
-        try:
-            sources[nom](j)
-        except Exception as e:
-            j["erreur"] = f"{type(e).__name__}: {e}"[:900]
-            j["trace"] = traceback.format_exc()[-900:]
-        j["secondes"] = round(time.time() - t)
-        journal[nom] = j
-        print(nom, j.get("erreur", "ok"), j["secondes"], "s", flush=True)
-        with open(f"{SORTIE}/journal.json", "w") as f:
-            json.dump(journal, f, ensure_ascii=False, indent=1, default=str)
-
-
 @source
 def histoire_pays(j):
     """L'histoire propre à chaque pays : guerres, révolutions, traités, catastrophes, périodes et États disparus présents dans 6 langues ou plus, et tous ceux qui ont dirigé (Wikidata, CC0)."""
@@ -1093,3 +1078,18 @@ PREFIX wikibase: <http://wikiba.se/ontology#>
 
     # 4. Les noms
     nommer(set(tous) | {m[0] for m in mandats} | {m[1] for m in mandats} | {c[2] for c in chefs} | {l[2] for l in liens if l[1] in ("P276", "P36")}, j, "histoire_noms")
+
+
+if __name__ == "__main__":
+    for nom in sys.argv[1:] or list(sources):
+        t, j = time.time(), {}
+        try:
+            sources[nom](j)
+        except Exception as e:
+            j["erreur"] = f"{type(e).__name__}: {e}"[:900]
+            j["trace"] = traceback.format_exc()[-900:]
+        j["secondes"] = round(time.time() - t)
+        journal[nom] = j
+        print(nom, j.get("erreur", "ok"), j["secondes"], "s", flush=True)
+        with open(f"{SORTIE}/journal.json", "w") as f:
+            json.dump(journal, f, ensure_ascii=False, indent=1, default=str)
