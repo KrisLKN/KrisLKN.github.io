@@ -225,7 +225,7 @@ def main():
         if o in N and N[o][0]:
             par_poste[N[o][0]].append((x, (en_francais(N[o][0]), N[o][1]), d, f, n))
     # Dans ces empires, bien des titres sont ceux d'une partie du pays : un prince-électeur, le bey d'Adana. Seul compte le souverain
-    seuls_noms = {"Saint-Empire romain germanique": "empereur|roi des romains", "Empire ottoman": "sultan de l.empire ottoman", "Empire allemand": "empereur", "Raj britannique": "empereur des indes|monarque", "grand-duché de Lituanie": "lituanie", "Chine impériale": "empereur", "Empire russe": "empereur", "union ibérique": "^$", "Monarchie de Habsbourg": "^$"}
+    seuls_noms = {"Saint-Empire romain germanique": "empereur|roi des romains", "Empire ottoman": "sultan de l.empire ottoman", "Empire allemand": "empereur", "Raj britannique": "empereur des indes|monarque", "grand-duché de Lituanie": "lituanie", "sultanat mamelouk d'Égypte": "sultan", "Chine impériale": "empereur", "Empire russe": "empereur", "union ibérique": "^$", "Monarchie de Habsbourg": "^$"}
     SEULS = {x: seuls_noms[n[0]] for x, n in N.items() if n[0] in seuls_noms}
     tous = [(x, o, e, d, f, n) for x, o, d, f, n in lignes("histoire_mandats") if not vague(o) for e in postes[o] if e in connus]
     if os.path.exists(f"{MONDE}/histoire_precis.parquet"):
@@ -283,7 +283,7 @@ def main():
     naissances = {x["code"]: x for x in csv.DictReader(open(f"{ICI}/donnees/naissance-des-pays.csv", encoding="utf8"))}
     deux = lambda a, b: [a, 0 if a == b else b]
     maj = lambda t: t[:1].upper() + t[1:] if t else ""
-    sans_note = lambda t: re.sub(r" \([^)]*\)$", "", t or "")  # « Rodolphe II (empereur du Saint Empire) »
+    sans_note = lambda t: re.sub(r" \([^)]*\)$|, dit .*$", "", t or "")  # « Rodolphe II (empereur du Saint Empire) »
     chef = lambda c: [*deux(maj(sans_note(N[c["x"]][0])), maj(sans_note(N[c["x"]][1]))), *c["titre"], c["de"], c["a"], int(c["x"][1:]), int(c["g"]), c["n"]]
     sortie = {"pays": {}, "etats": {}}
     # Un titre lié à un État qui n'existait pas encore : Étienne Ier, roi de Hongrie en 1000, n'a pas dirigé l'Autriche-Hongrie
@@ -339,7 +339,7 @@ def main():
         l = a_la_main.get(n[0], []) + [c for e in dict.fromkeys([qid_de.get(i), *par_nom.get(plat(n[0]), [])]) for c in par_etat.get(e, []) if not c["g"]] + ailleurs.get(n[0], [])
         vus = []
         for c in l:
-            if not any(meme_regne(c, d) for d in vus) and (N[c["x"]][0], n[0]) not in ecartes:
+            if not any(meme_regne(c, d) for d in vus) and ((N[c["x"]][0], n[0]) not in ecartes or c in a_la_main.get(n[0], [])):
                 vus.append(c)
         if vus:
             sortie["etats"][i] = [chef(c) for c in sorted(vus, key=lambda c: (c["de"], c["a"] or 9999))]

@@ -304,7 +304,7 @@ def main() -> None:
         for i in range(0, len(t), 3):
             d, e, q = t[i : i + 3]
             fin = (t[i + 3] if i + 3 < len(t) else 2027) - 1
-            for x in histoire["etats"].get(str(e), []) if q >= 15 else []:
+            for x in histoire["etats"].get(str(e), []):
                 if x[4] <= fin and (x[5] or 2026) >= d:
                     k = next((k for k, y in enumerate(l) if y[6] == x[6] and not y[7] and (y[4] == x[4] or (y[4] < (x[5] or 2027) and (y[5] or 2027) > x[4]))), None)
                     if k is None:
@@ -327,13 +327,13 @@ def main() -> None:
                     e = t[i + 1]
             return e
 
-        # Qui montrer à chaque date : le chef de l'État qui tient ce sol, sinon celui du pays
+        # Qui montrer à chaque date : le chef de l'État qui tient ce sol, sinon celui du pays. S'ils sont plusieurs, celui qui reste, puis le plus connu
         def tete(a):
             e, m, r = tenant(a), None, 0
             for k, x in enumerate(l):
                 if x[4] <= a <= (x[5] or 2026):
                     q = (4 if e in ou[k] and e >= 0 else 2 if x[9] == -1 else -9) + (0 if x[7] else 1)
-                    if q > 0 and (m is None or (q, x[4], x[8]) > (r, l[m][4], l[m][8])):
+                    if q > 0 and (m is None or (q, (x[5] or 9999) > a, x[8], x[4]) > (r, (l[m][5] or 9999) > a, l[m][8], l[m][4])):
                         m, r = k, q
             return m
 

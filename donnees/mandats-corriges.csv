@@ -11,8 +11,6 @@ titre,Catherine II de Russie,,,,,impératrice de Russie,empress of Russia,
 titre,Élisabeth Ire de Russie,,,,,impératrice de Russie,empress of Russia,
 titre,Anne Ire de Russie,,,,,impératrice de Russie,empress of Russia,
 titre,Catherine Ire de Russie,,,,,impératrice de Russie,empress of Russia,
-ajouter,Vladimir Ilitch Lénine,Vladimir Lenin,Union soviétique,1922,1924,président du Conseil des commissaires du peuple,chairman of the Council of People's Commissars,
-ajouter,Joseph Staline,Joseph Stalin,Union soviétique,1922,1953,secrétaire général du Parti communiste,general secretary of the Communist Party,"La source s'arrête en 1934"
 ajouter,Méhémet Ali,Muhammad Ali of Egypt,Égypte de Méhémet Ali,1805,1848,vice-roi d'Égypte,viceroy of Egypt,
 ajouter,Abbas Ier Hilmi,Abbas I of Egypt,Égypte de Méhémet Ali,1848,1854,vice-roi d'Égypte,viceroy of Egypt,
 ajouter,Saïd Pacha,Sa'id of Egypt,Égypte de Méhémet Ali,1854,1863,vice-roi d'Égypte,viceroy of Egypt,
@@ -32,3 +30,28 @@ ecarter,Zhu Youlang,,Dynastie Qing,,,,,"Prétendant Ming, contre les Qing"
 ecarter,Zhu Yousong,,Dynastie Qing,,,,,"Prétendant Ming, contre les Qing"
 ecarter,Zhu Yujian,,Dynastie Qing,,,,,"Prétendant Ming, contre les Qing"
 ecarter,Wang Jingwei,,République de Chine,,,,,"Chef du gouvernement mis en place par le Japon"
+ecarter,Hong Xiuquan,,Dynastie Qing,,,,,"Chef de la révolte des Taiping"
+ecarter,Li Zicheng,,Dynastie Qing,,,,,"Chef de révolte"
+ecarter,Li Zicheng,,Dynastie Ming,,,,,"Chef de révolte"
+ecarter,Wu Sangui,,Dynastie Qing,,,,,"Général révolté"
+ecarter,Zhang Xianzhong,,Dynastie Ming,,,,,"Chef de révolte"
+ecarter,An Lushan,,Dynastie Tang,,,,,"Général révolté"
+ecarter,An Qingxu,,Dynastie Tang,,,,,"Général révolté"
+ecarter,Shi Siming,,Dynastie Tang,,,,,"Général révolté"
+ecarter,Shi Chaoyi,,Dynastie Tang,,,,,"Général révolté"
+ecarter,Huang Chao,,Dynastie Tang,,,,,"Chef de révolte"
+ecarter,Zhu Ci,,Dynastie Tang,,,,,"Général révolté"
+ecarter,Puyi,,République de Chine,,,,,"Restauration de douze jours en 1917"
+ajouter,Charles X,Charles X of France,Restauration (France),1824,1830,roi de France,king of France,Absent de la source
+ajouter,Khéops,Khufu,Premières dynasties d'Égypte,-2604,-2581,pharaon,pharaoh,Dates approchées
+ajouter,Charles de Gaulle,Charles de Gaulle,France libre,1940,1944,chef de la France libre,leader of Free France,
+ecarter,Philippe Pétain,,Afrique française,,,,,"L'Afrique du Nord et de l'Ouest quitte Vichy fin 1942"
+ajouter,Philippe Pétain,Philippe Pétain,Afrique française,1940,1942,chef de l'État français,Chief of the French State,"L'Afrique du Nord et de l'Ouest quitte Vichy fin 1942"
+ajouter,Charles de Gaulle,Charles de Gaulle,Afrique française,1944,1946,président du Gouvernement provisoire,president of the Provisional Government,
+ecarter,Alexandre Koltchak,,RU,,,,,"Chef des armées blanches, jamais à la tête du pays"
+ecarter,Joseph Staline,,RU,,,,,"Repris à la main : la source s'arrête en 1934"
+ecarter,Joseph Staline,,Union soviétique,,,,,"Repris à la main : la source s'arrête en 1934"
+ajouter,Joseph Staline,Joseph Stalin,Union soviétique,1924,1953,secrétaire général du Parti communiste,general secretary of the Communist Party,"Secrétaire général dès 1922, seul maître après la mort de Lénine"
+ajouter,Vladimir Ilitch Lénine,Vladimir Lenin,Union soviétique,1922,1924,président du Conseil des commissaires du peuple,chairman of the Council of People's Commissars,
+ajouter,Vladimir Ilitch Lénine,Vladimir Lenin,Subdivisions territoriales de l'Union soviétique,1917,1922,président du Conseil des commissaires du peuple,chairman of the Council of People's Commissars,
+ajouter,Vladimir Ilitch Lénine,Vladimir Lenin,République russe,1918,1922,président du Conseil des commissaires du peuple,chairman of the Council of People's Commissars,"Au pouvoir depuis novembre 1917"

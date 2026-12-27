@@ -61,7 +61,7 @@ La question du film est simple : **qui était à la tête de l'État qui tenait 
 4. Un poste trop vague (« roi », « président ») ne compte pas, sauf si le pays est écrit à côté. Un maire, un évêque ou une région d'aujourd'hui ne dirigent pas le pays.
 5. Un mandat sans date de fin n'est gardé que s'il est le dernier.
 
-Depuis l'an 1, quelqu'un est nommé pour 61 % des dates où un État est dessiné. Ailleurs, la ligne reste vide : la source n'a personne, on n'invente pas.
+Depuis l'an 1, quelqu'un est nommé pour 63 % des dates où un État est dessiné. Ailleurs, la ligne reste vide : la source n'a personne, on n'invente pas.
 
 ## Contrôles
 
