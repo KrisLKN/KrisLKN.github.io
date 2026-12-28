@@ -1,0 +1,44 @@
+name: Les dossiers complets
+on:
+  push: {branches: [monde-atelier], paths: ["dossiers/**"]}
+permissions: {contents: write}
+concurrency: {group: dossiers, cancel-in-progress: true}
+jobs:
+  pays:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix: {pays: ["GH", "CI", "SN", "ML", "BF", "NE", "NG", "DZ", "TN", "LY", "EG", "MR", "SD", "SS", "TD", "CM", "GA", "CG", "CD", "CF", "GQ", "ST", "AO", "CV", "KE", "TZ", "UG", "RW", "BI", "ET", "ER", "DJ", "SO", "GN", "GW", "GM", "SL", "LR", "MU", "SC", "KM", "MG", "MZ", "MW", "ZM", "ZW", "LS", "SZ", "BW", "NA", "ZA", "BJ", "MA", "TG"]}
+    env: {P: "${{ matrix.pays }}", BASE: "https://raw.githubusercontent.com/${{ github.repository }}/monde-data/dossiers"}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -q pillow
+      - name: Chercher, puis ranger sur monde-data
+        run: |
+          curl -sfI "$BASE/$P/dossiers.json.gz" >/dev/null && { echo "$P : déjà fait"; exit 0; }
+          timeout 130m python dossiers/dossiers.py $P "$RUNNER_TEMP/dossiers" || echo "$P arrêté avant la fin"
+          [ -s "$RUNNER_TEMP/dossiers/$P/dossiers.json.gz" ] || exit 1
+          URL=$(git remote get-url origin); AUTH=$(git config --get http.https://github.com/.extraheader || true)
+          for i in 1 2 3 4 5 6 7 8 9 10; do
+            D=$(mktemp -d); git -c http.https://github.com/.extraheader="$AUTH" clone -q --depth 1 --filter=blob:none --no-checkout --branch monde-data "$URL" "$D"
+            cd "$D"; git config http.https://github.com/.extraheader "$AUTH"; git sparse-checkout set "dossiers/$P"; git checkout -q
+            mkdir -p "dossiers/$P"; cp -r "$RUNNER_TEMP/dossiers/$P/." "dossiers/$P/"; git add "dossiers/$P"
+            git -c user.name=robot-monde -c user.email=robot@users.noreply.github.com commit -q -m "Dossiers : $P, $(date -u +%F)" || exit 0
+            git push -q "$URL" HEAD:monde-data && exit 0; cd "$GITHUB_WORKSPACE"; sleep $((RANDOM % 15 + 3))
+          done; exit 1
+  index:
+    needs: pays
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Les liens entre les personnes
+        run: |
+          URL=$(git remote get-url origin); AUTH=$(git config --get http.https://github.com/.extraheader || true); D=$(mktemp -d)
+          git -c http.https://github.com/.extraheader="$AUTH" clone -q --depth 1 --branch monde-data "$URL" "$D"
+          pip install -q pillow; python dossiers/dossiers.py liens "$D/dossiers"; cd "$D"; git config http.https://github.com/.extraheader "$AUTH"; git add dossiers
+          git -c user.name=robot-monde -c user.email=robot@users.noreply.github.com commit -q -m "Dossiers : les liens entre les personnes" && git push -q "$URL" HEAD:monde-data
