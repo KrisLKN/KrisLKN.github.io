@@ -4,7 +4,7 @@
 
 Pour chaque pays : <PAYS>/savoir.json et des photos .webp de 640 pixels.
 """
-import json, re, sys, tempfile, time, urllib.parse
+import collections, gzip, json, re, sys, tempfile, time, urllib.parse
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "theme"))
@@ -80,7 +80,39 @@ def sparql(q):
         print("    question sans réponse :", type(e).__name__, flush=True); return []
 
 
-def sujets(c, dossier):
+def liens(titres):
+    """page anglaise -> les pages qu'elle cite (les mots surlignés de Wikipédia)."""
+    R = {}
+    for lot in W.par_lots(list(dict.fromkeys(titres)), 20):
+        for t, p in W.api("en", titles="|".join(lot), redirects=1, prop="links", plnamespace=0, pllimit=500).get("pages", {}).items():
+            R[t] = [x["title"] for x in p.get("links", [])]
+        time.sleep(.5)
+    return R
+
+
+def lies(c, T, tous, wd, val):
+    """Les sujets les plus cités par les articles du pays, si Wikidata dit bien qu'ils sont de ce pays."""
+    p = W.demander("en", {"action": "query", "titles": NOMS[c], "redirects": 1, "prop": "pageprops", "formatversion": 2})["query"]["pages"][0]; pays = p["pageprops"]["wikibase_item"]
+    L = liens([t["en"][0] for t in T.values()] + [p["title"]]); n = collections.Counter(x for l in L.values() for x in set(l) if not re.match(r"(Lists? of|Index of|Outline of|\d)", x)); l, Q = [t for t, k in n.most_common(900) if k > 1], {}
+    for lot in W.par_lots(l, 50):
+        r = W.demander("en", {"action": "query", "titles": "|".join(lot), "redirects": 1, "prop": "pageprops", "ppprop": "wikibase_item", "formatversion": 2})["query"]; vers = {x["from"]: x["to"] for x in r.get("redirects", [])}; ou = {x["title"]: x.get("pageprops", {}).get("wikibase_item") for x in r.get("pages", [])}
+        for t in lot:
+            q = ou.get(vers.get(t, t))
+            if q and q != pays:
+                Q[q] = Q.get(q, 0) + n[t]
+        time.sleep(.5)
+    garde = []
+    for lot in W.par_lots(sorted(Q, key=lambda q: -Q[q]), 50):
+        for q, e in wd(lot, "claims").items():
+            if q not in tous and any(pays in val(e, k) for k in ("P17", "P495", "P27", "P1001", "P183", "P131", "P276")):
+                garde.append(q); tous[q] = {"n": Q[q], "img": None, "ou": None}
+        time.sleep(.6)
+        if len(garde) >= 160:
+            break
+    return garde[:160], L
+
+
+def sujets(c, dossier, T):
     R, tous = {}, {}
     for s, (lien, classes, n, nph) in SUJETS.items():
         genre = "?x wdt:P1435 wd:Q9259 ." if classes == "patrimoine" else f"VALUES ?k {{ {' '.join('wd:' + k for k in classes.split())} }} ?x wdt:P31/wdt:P279* ?k ."
@@ -94,22 +126,31 @@ def sujets(c, dossier):
     qs, noms = list(tous), {}
     wd = lambda ids, props: json.loads(W.lire("https://www.wikidata.org/w/api.php?" + urllib.parse.urlencode({"action": "wbgetentities", "format": "json", "ids": "|".join(ids), "props": props, "languages": "fr|en", "sitefilter": "frwiki|enwiki"}))[0]).get("entities", {})
     val = lambda e, p: [x["mainsnak"]["datavalue"]["value"]["id"] for x in e.get("claims", {}).get(p, []) if x["mainsnak"].get("datavalue", {}).get("type") == "wikibase-entityid"]
+    try:
+        R["lies"], L = lies(c, T, tous, wd, val)
+    except Exception as e:
+        print("    liens arrêtés :", type(e).__name__, e, flush=True); L = {}
+    qs = list(tous)
     for lot in W.par_lots(qs, 50):
         for q, e in wd(lot, "labels|descriptions|sitelinks|claims").items():
             t = tous[q]; t["nom"] = [e.get("labels", {}).get(k, {}).get("value") for k in ("fr", "en")]; t["dit"] = [e.get("descriptions", {}).get(k, {}).get("value") for k in ("fr", "en")]
-            t["page"] = [e.get("sitelinks", {}).get(k, {}).get("title") for k in ("frwiki", "enwiki")]; t["sorte"] = val(e, "P279") + val(e, "P31"); t["pays"] = val(e, "P495"); t["avec"] = val(e, "P527") + val(e, "P186")
+            t["page"] = [e.get("sitelinks", {}).get(k, {}).get("title") for k in ("frwiki", "enwiki")]; t["sorte"] = val(e, "P279") + val(e, "P31"); t["pays"] = val(e, "P495"); t["avec"] = val(e, "P527") + val(e, "P186"); brut = lambda p: [x["mainsnak"]["datavalue"]["value"] for x in e.get("claims", {}).get(p, []) if "datavalue" in x["mainsnak"]]
+            t["personne"] = "Q5" in t["sorte"]; t["img"] = None if t["personne"] else t["img"] or (brut("P18") or [None])[0]; t["ou"] = t["ou"] or next(([round(g["latitude"], 3), round(g["longitude"], 3)] for g in brut("P625")), None)
         time.sleep(.6)
     autres = {i for t in tous.values() for k in ("sorte", "pays", "avec") for i in t.get(k, [])}
     for lot in W.par_lots(sorted(autres), 50):
         for q, e in wd(lot, "labels").items():
             noms[q] = [e.get("labels", {}).get(k, {}).get("value") for k in ("fr", "en")]
         time.sleep(.6)
+    L.update(liens([t["page"][1] for t in tous.values() if t.get("page") and t["page"][1]]))
+    with gzip.open(dossier / "liens.json.gz", "wt", encoding="utf8") as f:
+        json.dump(L, f, ensure_ascii=False, separators=(",", ":"))
     for i, langue in enumerate(("fr", "en")):
         titres = {t["page"][i]: t for t in tous.values() if t.get("page") and t["page"][i]}
         for ti, p in W.pages(langue, list(titres)).items():
             titres[ti].setdefault("texte", [None, None])[i] = [x for _, l in points(p["debut"], 6) for x in l][:6]
     # Les photos : seulement des plats, des lieux et des objets, sous licence libre
-    veut = [q for s, l in R.items() for q in [q for q in l if tous[q]["img"] and not W.PAS_UNE_PHOTO.search(tous[q]["img"])][:SUJETS[s][3]]]
+    veut = [q for s, l in R.items() for q in [q for q in l if tous[q]["img"] and not W.PAS_UNE_PHOTO.search(tous[q]["img"])][:SUJETS[s][3] if s in SUJETS else 14]][:48]
     F = {f["image"]: f for f in W.fiches("commons", [tous[q]["img"] for q in veut], 960)}
     from PIL import Image
     for q in dict.fromkeys(veut):
@@ -129,7 +170,7 @@ if __name__ == "__main__":
         T = textes(c); print(c, "textes :", len(T), "dont en français :", sum("fr" in t for t in T.values()), flush=True)
         json.dump({"textes": T}, open(d / "savoir.json", "w", encoding="utf8"), ensure_ascii=False, separators=(",", ":"))
         try:
-            S = sujets(c, d)
+            S = sujets(c, d, T)
         except (W.Coupure, W.Encombre) as e:
             print(c, "sujets arrêtés :", e, flush=True); S = {}
         json.dump({"textes": T, **S}, open(d / "savoir.json", "w", encoding="utf8"), ensure_ascii=False, separators=(",", ":"))
