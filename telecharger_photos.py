@@ -25,7 +25,7 @@ LISTE = ICI / "liste.txt"
 COMBIEN = 5       # photos par sujet, au plus
 LARGEUR = 960     # en pixels (Wikimedia accepte 250, 330, 500, 960, 1280, 1920)
 PAUSE = 1.0       # secondes entre deux téléchargements, pour rester poli avec Wikimedia
-AGENT = "TelechargerPhotosLibres/1.0 (https://github.com/KrisLKN; projet etudiant) Python-urllib"
+AGENT = "TelechargerPhotosLibres/1.0 (https://github.com/KrisLKN; projet etudiant)"
 
 LIBRE = re.compile(r"^(cc0|cc[ -]by|public domain|pdm|pd\b|gfdl|fal\b|attribution|no restrictions|ogl|open government|licence ouverte|etalab)", re.I)
 PAS_LIBRE = re.compile(r"\b(nc|nd)\b|fair use|non-free", re.I)
@@ -67,6 +67,10 @@ class Coupure(Exception):
     """Wikimedia ou la connexion ne répond plus, même après plusieurs essais."""
 
 
+class Encombre(Exception):
+    """La recherche est trop demandée en ce moment : on passe par un autre chemin."""
+
+
 def patienter(s, mot):
     if BARRE:
         BARRE.montrer(f"{mot}, j'attends {s} s…")
@@ -94,13 +98,15 @@ def lire(url, essais=6):
 def demander(site, q):
     """Une question à l'API de Wikipédia (fr, en) ou de Commons."""
     hote = "commons.wikimedia.org" if site == "commons" else f"{site}.wikipedia.org"
-    for k in range(7):
+    for k in range(6):
         r = json.loads(lire(f"https://{hote}/w/api.php?" + urllib.parse.urlencode({"format": "json", "formatversion": 2, "maxlag": 5, **q}))[0])
         c = r.get("error", {}).get("code", "")
+        if "too-busy" in c and k >= 2:  # rien ne sert d'insister : il y a d'autres chemins que la recherche
+            raise Encombre()
         if c == "maxlag" or "too-busy" in c or c == "ratelimited":
-            patienter(min(60, 5 * 2 ** k), "La recherche est encombrée"); continue
+            patienter(min(60, 4 * 2 ** k), "Wikimedia est encombré"); continue
         return r
-    raise Coupure("La recherche de Wikimedia est trop encombrée")
+    raise Coupure("Wikimedia est trop encombré")
 
 
 def api(site, **q):
@@ -176,6 +182,20 @@ def chercher_photos(mots, largeur):
     return sorted((fiche(p) for p in r.get("pages", {}).values() if p.get("imageinfo")), key=lambda f: f["rang"])
 
 
+def photos_de_categorie(nom, largeur):
+    """Les photos rangées dans la catégorie de ce nom sur Commons (sans passer par la recherche)."""
+    r = api("commons", generator="categorymembers", gcmtitle="Category:" + nom, gcmtype="file", gcmlimit=40, iiurlwidth=largeur, **INFOS)
+    return [fiche(p) for p in r.get("pages", {}).values() if p.get("imageinfo")]
+
+
+def essayer(s, chemin):
+    """Suit un chemin ; s'il est encombré, le note et laisse la place au suivant."""
+    try:
+        return chemin()
+    except Encombre:
+        s["incomplet"] = True; return []
+
+
 def bonne(f, petit=False):
     w, h = f["taille"]
     return bool(LIBRE.match(f["licence"])) and not PAS_LIBRE.search(f["licence"]) and not PAS_UNE_PHOTO.search(f["image"]) and f["genre"] in ("image/jpeg", "image/png", "image/webp") and (petit or w >= 800 and .6 < w / max(1, h) < 3.2)
@@ -228,19 +248,22 @@ def demander_sujets():
 
 def candidates(s):
     """L'image principale de la page Wikipédia, puis Wikimedia Commons, puis les autres images de la page."""
-    P = pages("fr", [s["mots"]]); x = P.get(s["mots"])
+    x = pages("fr", [s["mots"]]).get(s["mots"])
     if not x:
-        r = api("fr", list="search", srsearch=s["mots"], srlimit=1).get("search", [])
+        r = essayer(s, lambda: api("fr", list="search", srsearch=s["mots"], srlimit=1).get("search", []))
         x = pages("fr", [r[0]["title"]]).get(r[0]["title"]) if r and any(m in simple(r[0]["title"]) for m in re.split(r"[^a-z0-9]+", simple(s["mots"])) if len(m) > 3) else None
     if x:
         s["lien"] = "https://fr.wikipedia.org/wiki/" + urllib.parse.quote(x["titre"].replace(" ", "_"))
         if x["image"] and not PAS_UNE_PHOTO.search(x["image"]):
             yield from (f for f in fiches("fr", [x["image"]], LARGEUR) if bonne(f, True))
-    yield from (f for f in chercher_photos(s["mots"], LARGEUR) if bonne(f))
-    if x and x["autre"]:  # le nom anglais trouve souvent plus de photos
-        yield from (f for f in chercher_photos(x["autre"], LARGEUR) if bonne(f))
+    yield from (f for f in essayer(s, lambda: chercher_photos(s["mots"], LARGEUR)) if bonne(f))
+    if x and x["autre"]:  # le nom anglais : une catégorie de Commons, puis une recherche
+        yield from (f for f in essayer(s, lambda: photos_de_categorie(x["autre"], LARGEUR)) if bonne(f))
+        yield from (f for f in essayer(s, lambda: chercher_photos(x["autre"], LARGEUR)) if bonne(f))
     if x:
-        yield from (f for f in fiches("fr", images_de("fr", x["titre"])[:40], LARGEUR) if bonne(f))
+        yield from (f for f in essayer(s, lambda: fiches("fr", images_de("fr", x["titre"])[:40], LARGEUR)) if bonne(f))
+    if x and x["autre"]:
+        yield from (f for f in essayer(s, lambda: fiches("en", images_de("en", x["autre"])[:40], LARGEUR)) if bonne(f))
 
 
 def main():
@@ -279,7 +302,9 @@ def main():
             absents.pop((s["dossier"], s["sujet"]), None)
             if not n:
                 absents[(s["dossier"], s["sujet"])] = {"dossier": s["dossier"], "sujet": s["sujet"], "page_wikipedia": s.get("lien", "")}
-            faits[cle(s)] = s["combien"]; BARRE.avancer(s["sujet"], s["combien"] - (BARRE.fait - avant)); noter()
+            if n >= s["combien"] or not s.get("incomplet"):
+                faits[cle(s)] = s["combien"]
+            BARRE.avancer(s["sujet"], s["combien"] - (BARRE.fait - avant)); noter()
         BARRE.finir()
     except KeyboardInterrupt:
         print("\n\nArrêté. Relance le script pour continuer.")
@@ -288,6 +313,9 @@ def main():
     finally:
         noter()
     print(f"\n{len(credits)} photos dans {DOSSIER}")
+    k = sum(1 for s in reste if s.get("incomplet") and cle(s) not in faits)
+    if k:
+        print(f"   {k} sujets n'ont pas toutes leurs photos, car Wikimedia était encombré. Relance dans un moment pour compléter.")
     for x in absents.values():
         print(f"   rien trouvé pour : {x['sujet']}")
 

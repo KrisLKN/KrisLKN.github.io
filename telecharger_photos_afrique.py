@@ -28,7 +28,7 @@ DOSSIER = Path(__file__).resolve().parent / "photos afrique"
 COMBIEN = {"personnes": 3, "pays": 8, "etapes": 3, "royaumes": 4, "moments": 5}            # photos par sujet, au plus
 LARGEUR = {"personnes": 500, "pays": 960, "etapes": 960, "royaumes": 960, "moments": 960}  # en pixels (Wikimedia accepte 250, 330, 500, 960, 1280)
 PAUSE = 1.0     # secondes entre deux téléchargements, pour rester poli avec Wikimedia
-AGENT = "AfriqueDepuisToujours/1.0 (https://github.com/KrisLKN; projet etudiant) Python-urllib"
+AGENT = "AfriqueDepuisToujours/1.0 (https://github.com/KrisLKN; projet etudiant)"
 
 # Des mots qui doivent apparaître au début de la page : sinon, c'est peut-être un homonyme
 PAYS = {
@@ -1096,6 +1096,10 @@ class Coupure(Exception):
     """Wikimedia ou la connexion ne répond plus, même après plusieurs essais."""
 
 
+class Encombre(Exception):
+    """La recherche est trop demandée en ce moment : on passe par un autre chemin."""
+
+
 def patienter(s, mot):
     if BARRE:
         BARRE.montrer(f"{mot}, j'attends {s} s…")
@@ -1123,13 +1127,15 @@ def lire(url, essais=6):
 def demander(site, q):
     """Une question à l'API de Wikipédia (fr, en) ou de Commons."""
     hote = "commons.wikimedia.org" if site == "commons" else f"{site}.wikipedia.org"
-    for k in range(7):
+    for k in range(6):
         r = json.loads(lire(f"https://{hote}/w/api.php?" + urllib.parse.urlencode({"format": "json", "formatversion": 2, "maxlag": 5, **q}))[0])
         c = r.get("error", {}).get("code", "")
+        if "too-busy" in c and k >= 2:  # rien ne sert d'insister : il y a d'autres chemins que la recherche
+            raise Encombre()
         if c == "maxlag" or "too-busy" in c or c == "ratelimited":
-            patienter(min(60, 5 * 2 ** k), "La recherche est encombrée"); continue
+            patienter(min(60, 4 * 2 ** k), "Wikimedia est encombré"); continue
         return r
-    raise Coupure("La recherche de Wikimedia est trop encombrée")
+    raise Coupure("Wikimedia est trop encombré")
 
 
 def api(site, **q):
@@ -1214,6 +1220,20 @@ def chercher_photos(mots, largeur):
     return sorted((fiche(p) for p in r.get("pages", {}).values() if p.get("imageinfo")), key=lambda f: f["rang"])
 
 
+def photos_de_categorie(nom, largeur):
+    """Les photos rangées dans la catégorie de ce nom sur Commons (sans passer par la recherche)."""
+    r = api("commons", generator="categorymembers", gcmtitle="Category:" + nom, gcmtype="file", gcmlimit=40, iiurlwidth=largeur, **INFOS)
+    return [fiche(p) for p in r.get("pages", {}).values() if p.get("imageinfo")]
+
+
+def essayer(s, chemin):
+    """Suit un chemin ; s'il est encombré, le note et laisse la place au suivant."""
+    try:
+        return chemin()
+    except Encombre:
+        s["incomplet"] = True; return []
+
+
 def bonne(f, petit=False):
     w, h = f["taille"]
     return bool(LIBRE.match(f["licence"])) and not PAS_LIBRE.search(f["licence"]) and not PAS_UNE_PHOTO.search(f["image"]) and f["genre"] in ("image/jpeg", "image/png", "image/webp") and (petit or w >= 800 and .6 < w / max(1, h) < 3.2)
@@ -1266,7 +1286,7 @@ def preparer_personnes(l):
     if manque:
         BARRE = Barre("Recherche  ", len(manque)); autres = {}
         for s in manque:
-            t = chercher_page(s["sujet"], s["pays"]); BARRE.avancer(s["sujet"]); time.sleep(.2)
+            t = essayer(s, lambda: chercher_page(s["sujet"], s["pays"])); BARRE.avancer(s["sujet"]); time.sleep(.2)
             if t:
                 autres[s["sujet"]] = t
         BARRE.finir(); Q = pages("fr", list(autres.values()))
@@ -1297,14 +1317,19 @@ def candidates(s):
         return R
     R = []
     if s["genre"] == "royaumes" and s.get("page"):
-        R = [f for f in fiches("fr", images_de("fr", s["page"])[:40], g) if bonne(f)]
+        R = [f for f in essayer(s, lambda: fiches("fr", images_de("fr", s["page"])[:40], g)) if bonne(f)]
     for mots in s["recherches"]:
         if len(R) >= n and not s.get("partage"):
             break
-        l = [f for f in chercher_photos(mots, g) if bonne(f)]; time.sleep(.3)
+        l = [f for f in essayer(s, lambda: chercher_photos(mots, g)) if bonne(f)]; time.sleep(.3)
         R += l[:2] if s.get("partage") else l
     if s["genre"] == "moments" and s.get("page") and len(R) < n:
-        R += [f for f in fiches("fr", images_de("fr", s["page"])[:40], g) if bonne(f)]
+        R += [f for f in essayer(s, lambda: fiches("fr", images_de("fr", s["page"])[:40], g)) if bonne(f)]
+    if s.get("incomplet") and len(R) < n and s["genre"] in ("pays", "etapes"):  # la recherche est encombrée : les catégories de Commons
+        for mots in s["recherches"]:
+            R += [f for f in essayer(s, lambda: photos_de_categorie(mots, g)) if bonne(f)]
+            if len(R) >= n:
+                break
     return R
 
 
@@ -1361,17 +1386,19 @@ def main():
             preparer_personnes(l)
         BARRE = Barre("Les photos ", len(reste))
         for k, s in enumerate(reste, 1):
-            BARRE.montrer(s["sujet"]); vues, n = set(), 0; dossier = DOSSIER / ("a_verifier" if s.get("doute") else s["genre"])
+            BARRE.montrer(s["sujet"]); deja = [c for c in credits if (c["genre"], c["sujet"]) == (s["genre"], s["sujet"])]; vues, n = {c["page_photo"] for c in deja}, len(deja); dossier = DOSSIER / ("a_verifier" if s.get("doute") else s["genre"])
             for f in candidates(s):
-                if f["image"] in vues or n >= COMBIEN[s["genre"]]:
+                if f["page_photo"] in vues or n >= COMBIEN[s["genre"]]:
                     continue
-                vues.add(f["image"]); suffixe = f" {n + 1}" if n or s["genre"] != "personnes" else ""; e = telecharger(f["adresses"], dossier / (nom_de_fichier(s["sujet"]) + suffixe)); time.sleep(PAUSE)
+                vues.add(f["page_photo"]); suffixe = f" {n + 1}" if n or s["genre"] != "personnes" else ""; e = telecharger(f["adresses"], dossier / (nom_de_fichier(s["sujet"]) + suffixe)); time.sleep(PAUSE)
                 if e:
                     n += 1; chemin = e.relative_to(DOSSIER).as_posix(); credits[:] = [c for c in credits if c["fichier"] != chemin]; credits.append({**f, "genre": s["genre"], "sujet": s["sujet"], "fichier": chemin, "page_wikipedia": s.get("lien", "")})
             absents.pop((s["genre"], s["sujet"]), None)
             if not n:
                 absents[(s["genre"], s["sujet"])] = {"genre": s["genre"], "sujet": s["sujet"], "raison": "pas de page Wikipédia" if s["genre"] == "personnes" and not s.get("trouvee") else "pas de photo libre trouvée", "page_wikipedia": s.get("lien", "")}
-            faits.add(cle(s)); BARRE.avancer(s["sujet"])
+            if n >= COMBIEN[s["genre"]] or not s.get("incomplet"):
+                faits.add(cle(s))
+            BARRE.avancer(s["sujet"])
             if k % 5 == 0:
                 noter()
         BARRE.finir(); fini = True
@@ -1384,6 +1411,9 @@ def main():
     if fini:
         print("\nJe prépare les zip…"); empaqueter()
     print(f"\n{len(credits)} photos dans {DOSSIER}")
+    k = sum(1 for s in reste if s.get("incomplet") and cle(s) not in faits)
+    if k:
+        print(f"   {k} sujets n'ont pas toutes leurs photos, car Wikimedia était encombré. Relance dans un moment pour compléter.")
     for g in COMBIEN:
         print(f"   {g} : {sum(1 for c in credits if c['genre'] == g)}")
     print(f"   à vérifier : {sum(1 for c in credits if c['fichier'].startswith('a_verifier'))}\n{len(absents)} sujets sans photo : voir sans_photo.csv")

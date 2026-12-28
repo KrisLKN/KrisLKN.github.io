@@ -1421,7 +1421,7 @@ def personnes_afrique(j):
 def essai_scripts(j):
     """Fait tourner pour de vrai les scripts de téléchargement, sur des lieux, et garde ce qu'ils écrivent."""
     import subprocess, shutil
-    for nom, args in (("telecharger_photos.py", ["Tour Eiffel, Mont Fuji, Lac Tchad"]), ("telecharger_photos_afrique.py", ["pays", "essai"]), ("telecharger_photos_afrique.py", ["royaumes", "essai"]), ("telecharger_photos_afrique.py", ["etapes", "essai"])):
+    for nom, args in (("telecharger_photos.py", ["Tour Eiffel, Mont Fuji, Lac Tchad, Grand Canyon, Taj Mahal, Machu Picchu"]), ("telecharger_photos_afrique.py", ["pays", "royaumes", "essai"]), ("telecharger_photos_afrique.py", ["etapes", "essai"]), ("telecharger_photos_afrique.py", ["pays", "royaumes", "etapes", "essai"])):
         p = subprocess.run([sys.executable, nom, *args], capture_output=True, text=True, timeout=900)
         j[nom + " " + " ".join(args)] = [p.stdout[-2500:], p.stderr[-2500:]]
     for d in ("photos", "photos afrique"):
