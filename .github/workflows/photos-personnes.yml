@@ -1,0 +1,28 @@
+name: Photos des personnes (à lancer à la main)
+on:
+  workflow_dispatch:
+    inputs:
+      combien:
+        description: Photos par personne
+        type: choice
+        options: ["1", "2", "3"]
+        default: "1"
+permissions: {contents: read}
+concurrency: photos-personnes
+jobs:
+  photos:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+        with: {sparse-checkout: afrique/outils}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - name: Télécharger
+        run: |
+          python afrique/outils/telecharger_photos_afrique.py personnes ${{ inputs.combien }}
+          rm -rf "afrique/outils/photos afrique/envoi"
+      - name: Ranger dans un zip
+        if: always()
+        uses: actions/upload-artifact@v4
+        with: {name: photos-personnes, path: afrique/outils/photos afrique, retention-days: 30, compression-level: 0}
