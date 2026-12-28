@@ -28,7 +28,8 @@ Le continent africain en 3D dans le navigateur, de sa naissance à aujourd'hui. 
 | Guerres | 144 |
 | Thèmes suivis année par année | 17 |
 | Matchs des équipes nationales | tous, jusqu'à novembre 2026 |
-| Photos de lieux et d'objets | 496 |
+| Photos de lieux et d'objets | 511 |
+| Fiches de dirigeants | 381 |
 | Portraits | 408 |
 
 ## Comment ça marche
