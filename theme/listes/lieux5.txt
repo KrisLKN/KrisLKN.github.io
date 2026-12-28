@@ -1,0 +1,26 @@
+# lieux5
+DZ Tamanrasset = Tamanrasset Algeria | 2
+BW Francistown = Francistown Botswana | 2
+BI Ngozi = Ngozi Burundi | 2
+CF Berbérati = Berbérati Central African Republic | 2
+KM Domoni = Domoni Comoros | 2
+CD Bukavu = Bukavu DR Congo | 2
+DJ Ali Sabieh = Ali Sabieh Djibouti | 2
+ER Assab = Assab Eritrea | 2
+ET Dire Dawa = Dire Dawa Ethiopia | 2
+GH Kumasi = Kumasi Ghana | 2
+GW Bafatá = Bafatá Guinea-Bissau | 2
+KE Lamu = Lamu old town | 2
+LY Benghazi = Benghazi Libya | 2
+MG Mahajanga = Mahajanga Madagascar | 2
+ML Mopti = Mopti Mali | 2
+MU Mahébourg = Mahébourg Mauritius | 2
+NA Walvis Bay = Walvis Bay Namibia | 2
+NG Ibadan = Ibadan Nigeria | 2
+ST Santo António = Santo António Príncipe | 2
+SL Kenema = Kenema Sierra Leone | 2
+ZA Durban = Durban beachfront | 2
+SD Omdourman = Omdurman Sudan | 2
+TZ Kigoma = Kigoma Tanzania | 2
+UG Entebbe = Entebbe Uganda | 2
+ZM Kabwe = Kabwe Zambia | 2

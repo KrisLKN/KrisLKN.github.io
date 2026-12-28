@@ -1,0 +1,26 @@
+# lieux7
+AO Lobito = Lobito Angola | 2
+BW Serowe = Serowe Botswana | 2
+CV Praia = Praia Cape Verde | 2
+CF Bambari = Bambari Central African Republic | 2
+CG Dolisie = Dolisie Republic of Congo | 2
+CI Bouaké = Bouaké Côte d'Ivoire | 2
+EG Louxor = Luxor Egypt | 2
+SZ Manzini = Manzini Eswatini | 2
+GA Lambaréné = Lambaréné Gabon | 2
+GH Cape Coast = Cape Coast Ghana | 2
+GW Bolama = Bolama Guinea-Bissau | 2
+LS Teyateyaneng = Teyateyaneng Lesotho | 2
+LY Syrte = Sirte Libya | 2
+MG Antsiranana = Antsiranana Madagascar | 2
+MR Nouakchott = Nouakchott Mauritania | 2
+MA Tanger = Tangier Morocco | 2
+NA Lüderitz = Lüderitz Namibia | 2
+NG Port Harcourt = Port Harcourt Nigeria | 2
+SN Thiès = Thiès Senegal | 2
+SL Makeni = Makeni Sierra Leone | 2
+ZA Bloemfontein = Bloemfontein South Africa | 2
+SD El Fasher = El Fasher Sudan | 2
+TG Sokodé = Sokodé Togo | 2
+UG Gulu = Gulu Uganda | 2
+ZW Victoria Falls = Victoria Falls town Zimbabwe | 2

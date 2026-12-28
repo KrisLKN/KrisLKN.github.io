@@ -1,0 +1,26 @@
+# lieux3
+DZ Annaba = Annaba Algeria | 2
+BJ Natitingou = Natitingou Benin | 2
+BF Banfora = Banfora Burkina Faso | 2
+CM Douala = Douala Cameroon | 2
+TD Sarh = Sarh Chad | 2
+CD Mbuji-Mayi = Mbuji-Mayi DR Congo | 2
+DJ Tadjourah = Tadjoura Djibouti | 2
+GQ Ebebiyín = Ebebiyín Equatorial Guinea | 2
+ET Harar = Harar Jugol | 2
+GM Brikama = Brikama The Gambia | 2
+GN Nzérékoré = Nzérékoré Guinea | 2
+KE Nakuru = Nakuru Kenya | 2
+LR Gbarnga = Gbarnga Liberia | 2
+MG Toamasina = Toamasina Madagascar | 2
+ML Gao = Gao Mali | 2
+MR Kaédi = Kaédi Mauritania | 2
+MZ Tete = Tete Mozambique bridge | 2
+NE Diffa = Diffa Niger | 2
+RW Rubavu = Gisenyi Lake Kivu | 2
+SC Baie Sainte Anne = Baie Sainte Anne Seychelles | 2
+SO Kismayo = Kismayo Somalia | 2
+SS Bor = Bor Jonglei South Sudan | 2
+TZ Arusha = Arusha Tanzania | 2
+TN Sidi Bouzid = Sidi Bouzid Tunisia | 2
+ZM Livingstone = Livingstone Zambia town | 2

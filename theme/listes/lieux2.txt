@@ -1,0 +1,26 @@
+# lieux2
+DZ Constantine = Constantine Algeria bridge | 2
+BJ Parakou = Parakou Benin | 2
+BF Ouahigouya = Ouahigouya Burkina Faso | 2
+CM Yaoundé = Yaoundé Cameroon | 2
+TD Abéché = Abéché Chad | 2
+CD Kisangani = Kisangani DR Congo | 2
+CI Grand-Bassam = Grand-Bassam Côte d'Ivoire | 2
+GQ Ciudad de la Paz = Ciudad de la Paz Oyala | 2
+ET Aksoum = Aksum obelisk | 2
+GM Serekunda = Serekunda The Gambia | 2
+GN Labé = Labé Guinea | 2
+KE Kisumu = Kisumu Kenya | 2
+LR Buchanan = Buchanan Liberia port | 2
+MG Antananarivo = Antananarivo Madagascar | 2
+ML Bamako = Bamako Mali | 2
+MR Atar = Atar Mauritania | 2
+MZ Nampula = Nampula Mozambique | 2
+NE Maradi = Maradi Niger | 2
+RW Musanze = Musanze Rwanda | 2
+SN Ziguinchor = Ziguinchor Senegal | 2
+SO Bosaso = Bosaso Somalia | 2
+SS Wau = Wau South Sudan cathedral | 2
+TZ Zanzibar = Zanzibar Tanzania | 2
+TN Sfax = Sfax Tunisia | 2
+ZM Lusaka = Lusaka Zambia | 2

@@ -1,0 +1,26 @@
+# lieux8
+AO Lubango = Lubango Angola | 2
+BW Kasane = Kasane Botswana | 2
+CV São Filipe = São Filipe Cape Verde | 2
+CF Bangassou = Bangassou Central African Republic | 2
+CG Ouesso = Ouésso Republic of Congo | 2
+CI Korhogo = Korhogo Côte d'Ivoire | 2
+EG Assouan = Aswan Egypt | 2
+SZ Siteki = Siteki Eswatini | 2
+GA Franceville = Franceville Gabon | 2
+GH Takoradi = Takoradi Ghana | 2
+GW Cacheu = Cacheu Guinea-Bissau | 2
+LS Mokhotlong = Mokhotlong Lesotho | 2
+LY Derna = Derna Libya | 2
+MW Zomba = Zomba Malawi | 2
+MR Nouadhibou = Nouadhibou Mauritania | 2
+MA Agadir = Agadir Morocco | 2
+NA Rundu = Rundu Namibia | 2
+NG Maiduguri = Maiduguri Nigeria | 2
+SN Touba = Touba mosque Senegal | 2
+SO Hargeisa = Hargeisa Somalia | 2
+ZA Kimberley = Kimberley Big Hole | 2
+SD Kassala = Kassala Sudan | 2
+TG Kpalimé = Kpalimé Togo | 2
+UG Mbarara = Mbarara Uganda | 2
+ZW Masvingo = Masvingo Zimbabwe | 2

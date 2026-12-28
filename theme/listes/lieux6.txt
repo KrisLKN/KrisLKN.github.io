@@ -1,0 +1,26 @@
+# lieux6
+AO Huambo = Huambo Angola | 2
+BW Maun = Maun Botswana | 2
+BI Rumonge = Rumonge Burundi | 2
+CF Bouar = Bouar Central African Republic | 2
+CG Pointe-Noire = Pointe-Noire Republic of Congo | 2
+CD Matadi = Matadi DR Congo | 2
+EG Alexandrie = Alexandria Egypt | 2
+SZ Mbabane = Mbabane Eswatini | 2
+GA Port-Gentil = Port-Gentil Gabon | 2
+GH Tamale = Tamale Ghana | 2
+GW Gabú = Gabú Guinea-Bissau | 2
+LS Maseru = Maseru Lesotho | 2
+LY Misrata = Misrata Libya | 2
+MG Toliara = Toliara Madagascar | 2
+ML Kidal = Kidal Mali | 2
+MA Rabat = Rabat Morocco Hassan tower | 2
+NA Swakopmund = Swakopmund Namibia | 2
+NG Benin City = Benin City Nigeria | 2
+ST Neves = Neves São Tomé | 2
+SL Koidu = Koidu Sierra Leone | 2
+ZA Soweto = Soweto Orlando towers | 2
+SD Port-Soudan = Port Sudan Sudan | 2
+TG Kara = Kara Togo | 2
+UG Jinja = Jinja Uganda | 2
+ZW Bulawayo = Bulawayo Zimbabwe | 2

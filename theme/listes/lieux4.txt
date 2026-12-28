@@ -1,0 +1,26 @@
+# lieux4
+DZ Ghardaïa = Ghardaia Algeria | 2
+BW Gaborone = Gaborone Botswana | 2
+BI Gitega = Gitega Burundi | 2
+CM Garoua = Garoua Cameroon | 2
+TD Faya = Faya-Largeau | 2
+CD Goma = Goma DR Congo | 2
+DJ Obock = Obock Djibouti | 2
+GQ Mongomo = Mongomo Equatorial Guinea | 2
+ET Mekele = Mekelle Ethiopia | 2
+GM Janjanbureh = Janjanbureh Georgetown Gambia | 2
+GN Kindia = Kindia Guinea | 2
+KE Eldoret = Eldoret Kenya | 2
+LR Harper = Harper Liberia Cape Palmas | 2
+MG Antsirabe = Antsirabe Madagascar | 2
+ML Ségou = Ségou Mali | 2
+MU Curepipe = Curepipe Mauritius | 2
+MZ Pemba = Pemba Mozambique | 2
+NG Abuja = Abuja city | 2
+RW Nyanza = Nyanza Rwanda King palace | 2
+SL Bo = Bo Sierra Leone city | 2
+ZA Pretoria = Union Buildings Pretoria | 2
+SD Khartoum = Khartoum Sudan | 2
+TZ Mwanza = Mwanza Tanzania | 2
+TN Bizerte = Bizerte Tunisia | 2
+ZM Kitwe = Kitwe Zambia | 2

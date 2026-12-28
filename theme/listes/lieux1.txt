@@ -1,0 +1,27 @@
+# lieux1
+DZ Oran = Oran Algeria | 2
+AO Mbanza-Kongo = Mbanza Kongo Angola | 2
+BF Koudougou = Koudougou Burkina Faso | 2
+CV Espargos = Espargos Cape Verde | 2
+TD Moundou = Moundou Chad | 2
+CD Lubumbashi = Lubumbashi DR Congo | 2
+CI San-Pédro = San-Pédro Côte d'Ivoire | 2
+EG Port-Saïd = Port Said Egypt | 2
+ET Gondar = Fasil Ghebbi Gondar | 2
+GA Oyem = Oyem Gabon | 2
+GN Kankan = Kankan Guinea | 2
+KE Mombasa = Mombasa Kenya | 2
+LS Mafeteng = Mafeteng Lesotho | 2
+LY Sebha = Sabha Libya | 2
+MW Mzuzu = Mzuzu Malawi | 2
+MR Zouérat = Zouérat Mauritania | 2
+MZ Beira = Beira Mozambique | 2
+NE Niamey = Niamey Niger | 2
+RW Huye = Butare Rwanda | 2
+SN Kaolack = Kaolack Senegal | 2
+SO Berbera = Berbera Somalia | 2
+SS Malakal = Malakal South Sudan | 2
+TZ Dodoma = Dodoma Tanzania | 2
+TG Aného = Aného Togo | 2
+UG Fort Portal = Fort Portal Uganda | 2
+ZW Mutare = Mutare Zimbabwe | 2
