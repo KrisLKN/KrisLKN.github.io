@@ -1,0 +1,22 @@
+# animaux2
+Le lion = Panthera leo in Kenya | 3
+L'éléphant = Loxodonta africana in Chobe | 3
+Le guépard = Acinonyx jubatus in Tanzania | 3
+La grue royale = Balearica regulorum | 3
+Le cobe à oreilles blanches = Kobus leucotis | 3
+Le requin-baleine = Rhincodon typus | 3
+Les crocodiles de Kachikally = Kachikally | 3
+Les vaches inyambo = Ankole Watusi | 3
+Le chimpanzé = Pan troglodytes | 3
+L'hippopotame pygmée = Choeropsis liberiensis | 3
+Les chimpanzés de Tacugama = Tacugama | 3
+Les oiseaux du banc d'Arguin = Banc d'Arguin | 3
+Les gnous = Connochaetes taurinus migration | 3
+Le bonobo = Pan paniscus | 3
+Le fennec = Vulpes zerda | 3
+Le lycaon = Lycaon pictus | 3
+L'oryx = Oryx gazella Namibia | 3
+Le buffle = Syncerus caffer | 3
+Le crocodile du Nil = Crocodylus niloticus | 3
+L'autruche = Struthio camelus | 3
+L'aye-aye = Daubentonia madagascariensis | 3

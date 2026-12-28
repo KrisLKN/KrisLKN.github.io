@@ -3,15 +3,15 @@ name: Photos par thème
 on:
   push: {branches: [monde-atelier], paths: ["theme/listes/**"]}
 permissions: {contents: write}
-concurrency: photos-themes
 jobs:
   listes:
     runs-on: ubuntu-latest
     outputs: {noms: "${{ steps.l.outputs.noms }}"}
     steps:
       - uses: actions/checkout@v4
+        with: {fetch-depth: 2}
       - id: l
-        run: echo "noms=$(cd theme/listes && ls *.txt | sed 's/.txt$//' | python3 -c 'import sys,json; print(json.dumps(sys.stdin.read().split()))')" >> "$GITHUB_OUTPUT"
+        run: echo "noms=$(git diff --name-only --diff-filter=AM HEAD~1 -- theme/listes | sed 's#.*/##; s/.txt$//' | python3 -c 'import sys,json; print(json.dumps(sys.stdin.read().split()))')" >> "$GITHUB_OUTPUT"
   photos:
     needs: listes
     runs-on: ubuntu-latest

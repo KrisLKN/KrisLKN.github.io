@@ -20,3 +20,7 @@ La cachupa = Cachupa | 3
 Le chambo = Chambo fish Malawi | 3
 Le rolex = Rolex Uganda food | 3
 Le nshima = Nshima | 3
+Le zébu grillé = Suya food | 3
+Les beignets = Mandazi | 3
+Le bissap = Bissap | 3
+Le bobotie = Bobotie | 3
