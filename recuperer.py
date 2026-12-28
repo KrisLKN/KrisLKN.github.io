@@ -1341,7 +1341,7 @@ def photos_afrique(j):
     libre = re.compile(r"^(cc0|public domain|pdm|cc by(-sa)? \d(\.\d)?( [a-z]{2})?|cc-by(-sa)?-\d.*)", re.I)
     fiches, vides = {}, []
     for cle, q in json.load(open("afrique.json"))["photos"]:
-        u = "https://commons.wikimedia.org/w/api.php?" + urllib.parse.urlencode({"action": "query", "format": "json", "generator": "search", "gsrnamespace": 6, "gsrsearch": q + " filetype:bitmap", "gsrlimit": 14, "prop": "imageinfo", "iiprop": "url|extmetadata|size|mime", "iiurlwidth": 640})
+        u = "https://commons.wikimedia.org/w/api.php?" + urllib.parse.urlencode({"action": "query", "format": "json", "generator": "search", "gsrnamespace": 6, "gsrsearch": q + " filetype:bitmap", "gsrlimit": 14, "prop": "imageinfo", "iiprop": "url|extmetadata|size|mime", "iiurlwidth": 960})
         try:
             pages = json.loads(lire(u, en_tete=ua)).get("query", {}).get("pages", {})
         except Exception as e:
@@ -1352,7 +1352,7 @@ def photos_afrique(j):
             if i["mime"] != "image/jpeg" and i["mime"] != "image/png" or i["width"] < 1000 or not libre.match(lic) or re.search(r"\bn[cd]\b", lic, re.I) or i["width"] < i["height"] * .62:
                 continue
             img = None
-            for attente in (0, 8, 25, 60):  # Commons limite le rythme : on ralentit au lieu d'insister
+            for attente in (0, 20, 60, 120):  # Commons limite le rythme : on ralentit au lieu d'insister
                 time.sleep(attente)
                 try:
                     with urllib.request.urlopen(urllib.request.Request(i["thumburl"], headers=ua), timeout=60) as r:
@@ -1365,8 +1365,8 @@ def photos_afrique(j):
             n += 1
             open(f"{SORTIE}/photos/{cle}_{n}.jpg", "wb").write(img)
             fiches[f"{cle}_{n}"] = {"titre": p["title"][5:], "auteur": propre(m.get("Artist", {}).get("value")), "licence": lic, "lien_licence": m.get("LicenseUrl", {}).get("value", ""), "page": i["descriptionurl"], "taille": [i["width"], i["height"]], "description": propre(m.get("ImageDescription", {}).get("value")), "url": i["url"]}
-            time.sleep(1.5)
-            if n >= (5 if cle.startswith("m_") else 3):
+            time.sleep(4)
+            if n >= 3:
                 break
         if not n:
             vides.append([cle, "rien de libre"])
