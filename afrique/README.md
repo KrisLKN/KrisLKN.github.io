@@ -30,7 +30,7 @@ Le continent africain en 3D dans le navigateur, de sa naissance à aujourd'hui. 
 | Matchs des équipes nationales | tous, jusqu'à novembre 2026 |
 | Photos de lieux et d'objets | 511 |
 | Fiches de dirigeants | 381 |
-| Stars : sport, musique, cinéma, livres, sciences | 1 541 |
+| Stars : sport, musique, cinéma, livres, sciences | 1 544 |
 | Portraits | 408 |
 
 ## Comment ça marche

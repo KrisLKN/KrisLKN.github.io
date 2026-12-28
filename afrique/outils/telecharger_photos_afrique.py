@@ -521,6 +521,884 @@ Njinga|Njinga du Ndongo et du Matamba|
 Ousmane dan Fodio||
 Ménélik II||
 Taytu Betul||
+Riyad Mahrez||
+Samir Nasri||
+Sofiane Feghouli||
+Islam Slimani||
+Luca Zidane||
+Miriam Makeba||
+Khaled|Khaled (chanteur)|
+DJ Snake||
+Rachid Taha||
+Souad Massi||
+Warda El-Djazairia|Warda al-Jazairia|
+Imane Khelif||
+Isack Hadjar||
+Noureddine Morceli||
+Taoufik Makhloufi||
+Sofia Boutella||
+Rachid Bouchareb||
+Lyna Khoudri||
+Assia Djebar||
+Yasmina Khadra||
+Boualem Sansal||
+Eduardo Camavinga||
+Blaise Matuidi||
+João Mário Eduardo|João Mário|
+William Carvalho||
+Manucho Gonçalves||
+Bonga Kuenda|Bonga (musicien)|
+Anselmo Ralph||
+Titica||
+Deolinda Kinzimba||
+Neide Van-Dúnem||
+João N'Tyamba||
+Bruno Fernando||
+Ricardo Teixeira|Ricardo Teixeira (pilote)|
+Albertina Kassoma||
+Pocas Pascoal||
+Helena Morena|Helena Moreno|
+José Eduardo Agualusa||
+Pepetela||
+Ana Paula Ribeiro Tavares||
+Leila Lopes|Leila Lopes (Miss Univers)|
+Maria Borges||
+Stéphane Sessègnon||
+Razak Omotoyossi||
+Colin Dagba||
+Rudy Gestede||
+Steve Mounié||
+Angélique Kidjo||
+Ciara|Ciara (chanteuse)|
+Ayra Starr||
+Zeynab Habib||
+Wally Badarou||
+Lionel Loueke||
+Isabelle Yacoubou||
+Valériane Ayayi||
+Odile Ahouanwanou||
+Noélie Yarigo||
+Djimon Hounsou||
+Françoise Ellong||
+Bella Agossou||
+Florent Couao-Zotti||
+Adélaïde Fassinou||
+Agnès Agboton||
+Romuald Hazoumè||
+Georges Adéagbo||
+Mylène Flicka||
+Lionel Zinsou||
+Mompati Thuma||
+Katlego Kai Kolanyane-Kesupile||
+Letsile Tebogo||
+Amantle Montsho||
+Nijel Amos||
+Collen Kebinatshipi||
+Connie Ferguson||
+Marang Molosiwa||
+Shona Ferguson||
+Siyanda Mohutsiwa||
+Mpule Kwelagobe||
+Cg'ose Ntcox'o||
+Malebogo Molefhe||
+Elizabeth Mataka||
+Alice Mogwe||
+Linah Mohohlo||
+Opha Pauline Dube||
+Wilfried Sanou||
+Bertrand Traoré||
+Edmond Tapsoba||
+Bakary Koné||
+Charles Kaboré||
+Marthe Koala||
+Billy Yakuba Ouattara|Yakuba Ouattara|
+Fulgence Ouedraogo||
+Idrissa Ouédraogo|Idrissa Ouedraogo|
+Gaston Kaboré||
+Apolline Traoré||
+Bernadette Sanou Dao||
+Norbert Zongo||
+Diébédo Francis Kéré||
+Antoinette Ouédraogo||
+Marie Françoise Ouedraogo||
+Jesé Rodríguez Ruiz|Jesé|
+Saido Berahino||
+Hipólito Rincón|Poli Rincón|
+Largie Ramazani||
+Mohammed Tchité||
+Jeanine Rema|Khadja Nin|
+Francine Niyonsaba||
+Diane Nukuri||
+Arthémon Hatungimana||
+Antoine Gakeme||
+Esther Kamatari||
+Ketty Nivyabandi||
+Marguerite Barankitse||
+Pierre Claver Mbonimpa||
+Jeanne Gapiya-Niyonzima||
+Vozinha||
+Gelson Martins||
+Ryan Mendes da Graça|Ryan Mendes|
+Garry Mendes Rodrigues|Garry Rodrigues|
+Ró-Ró|Pedro Miguel (football)|
+Cesária Évora||
+Mayra Andrade||
+Tito Paris||
+Karin Mensah||
+Nancy Vieira||
+Walter Tavares||
+Nely Carla Alberto||
+Ryan Gomes||
+Stomy Bugsy||
+Germano Almeida||
+Arménio Vieira||
+Baltasar Lopes da Silva||
+Bela Duarte||
+Maria Helena Semedo||
+Samuel Eto'o||
+Samuel Umtiti||
+Roger Milla||
+Vincent Aboubakar||
+Eric-Maxim Choupo-Moting|Eric Maxim Choupo-Moting|
+Manu Dibango||
+Richard Bona||
+Yannick Noah||
+Joel Embiid||
+Francis Ngannou||
+Pascal Siakam||
+Andy Allo||
+Werewere Liking|Werewere-Liking|
+Mason Ewing||
+Mongo Beti||
+Achille Mbembe||
+Djaïli Amadou Amal||
+Alice Nkom||
+Geoffrey Kondogbia||
+Mapou Yanga-Mbiwa||
+Oumar Solet||
+Foxi Kethevoama|Foxi Kéthévoama|
+Habib Habibou||
+Romain Sato||
+Patrick O'Bryant||
+Emmanuel Dongala||
+Ézéchiel Ndouassel||
+Casimir Ninga||
+Marius Mouandilmadji||
+Loum Tchaouna||
+Leger Djime|Léger Djimrangar|
+MC Solaar||
+Mounira Mitchala||
+Bibiro Ali Taher||
+Rosalie Gangué|Rosalie Baguepeng Gangué|
+Khalifa Koumadje|Christ Koumadje|
+Mahamat Saleh Haroun||
+Issa Serge Coelo||
+Aché Coelo|Aché Ahmat Moustapha|
+Salma Khalil Alio|Salma Khalil|
+Koulsy Lamko||
+Hindou Oumarou Ibrahim||
+Delphine Djiraïbé||
+Ali Ahamada||
+Kassim Abdallah||
+El Fardou Ben Nabouhane||
+Rafidine Abdullah||
+Chaker Alhadhur||
+Nawal||
+Feta Ahamada||
+Hachim Maaroufou||
+Wew|Laetitia Colombani|
+Yann M'Vila||
+Christopher Samba||
+Delvin Ndinga||
+Chrislain Matsima||
+Prince Oniangué||
+Gaitana||
+Abd al Malik|Abd al Malik (artiste)|
+Kamini||
+Jo-Wilfried Tsonga||
+Serge Ibaka||
+Cyréna Samba-Mayela||
+Emmanuel Mudiay||
+Alain Mabanckou||
+Rhode Bath-Schéba Makoumbou||
+Claude Makelélé|Claude Makélélé|
+Steve Mandanda||
+Gaël Kakuta||
+Aaron Wan-Bissaka||
+Cédric Bakambu||
+Jessy Matador||
+Gims||
+Papa Wemba||
+Mohombi||
+Koffi Olomidé||
+Franco Luambo||
+Dikembe Mutombo||
+Bismack Biyombo||
+Guerschon Yabusele||
+Clint Ndumba-Capela|Clint Capela|
+Rachel Mwanza||
+Julienne Lusenge||
+Kama Sywor Kamanda||
+Denis Mukwege||
+Caddy Adzuba||
+Didier Drogba||
+Yaya Touré||
+Kolo Touré||
+Serge Gnabry||
+Désiré Doué||
+Alpha Blondy||
+Tiken Jah Fakoly||
+Marie-Josée Ta Lou-Smith||
+Murielle Ahouré|Murielle Ahouré-Demps|
+Isaac de Bankolé|Isaach de Bankolé|
+Marguerite Abouet||
+Claudia Tagbo||
+Ahmadou Kourouma||
+Véronique Tadjo||
+Tanella Boni||
+Warsama Hassan||
+Ayanleh Souleiman||
+Mumin Gala||
+Abdi Waiss Mouhyadin||
+Abdourahman A. Waberi|Abdourahman Waberi|
+Malika Louback||
+Mohamed Salah||
+Stephan El Shaarawy||
+Mohamed El Nenny|Mohamed Elneny|
+Omar Marmoush||
+Essam el-Hadary|Essam el-Hadari|
+Oum Kalthoum||
+Dalida||
+Amr Diab||
+Samira Saïd||
+Natacha Atlas||
+Sabah|Sabah (chanteuse)|
+Ahmed Chafik||
+Jaroslav Drobný||
+Omar Sharif||
+Rami Malek||
+Faten Hamama||
+Naguib Mahfoud|Naguib Mahfouz|
+Constantin Cavafy||
+Taha Hussein||
+Gohar Gasparyan||
+Hassan Fathy||
+Inji Aflatoun|Inji Efflatoun|
+Maryana Iskander||
+Sarah Hegazi||
+Ahmed Zewail||
+Zahi Hawass||
+Samir Amin||
+Lauren Étamé Mayer||
+Emilio Nsue||
+Pedro Obiang||
+Omar Mascarell||
+Jesús Owono||
+Concha Buika||
+Salma Paralluelo||
+David Davis|David Davis (handball)|
+Reïna-Flor Okori||
+María Nsué Angüe||
+Melibea Obono||
+Juan Tomás Ávila Laurel||
+Ramón Esono|Ramón Esono Ebalé|
+Henok Goitom||
+Helen Meles||
+Bruno Lauzi||
+Lara Saint Paul||
+Nura|Nura (rappeuse)|
+Zersenay Tadesse||
+Daniel Teklehaimanot||
+Biniam Girmay||
+Ghirmay Ghebreslassie||
+Tiffany Haddish||
+Zeudi Araya||
+Ines Pellegrini||
+Dawit Isaak||
+Vanessa Tsehaye||
+Uncle Waffles||
+Sibusiso Matsenjwa||
+Richard E. Grant||
+Tiffany Simelane||
+Patricia McFadden||
+Getaneh Kebede||
+Abubeker Nassir||
+Klawi lhadje el khchine|Bamlak Tessema Weyesa|
+Walid Atta||
+Yared Bayeh||
+Mulatu Astatke||
+Saba|Saba (chanteuse danoise)|
+Hachalu Hundessa||
+Aster Aweke||
+Emahoy Tsegué-Maryam Guèbrou||
+Mahmoud Ahmed||
+Haile Gebrselassie||
+Abebe Bikila||
+Kenenisa Bekele||
+Tirunesh Dibaba||
+Ruth Negga||
+Hailé Gerima|Haïlé Gerima|
+Maaza Mengiste||
+Tsegaye Gabre-Medhin||
+Liya Kebede||
+Yityish Titi Aynaw||
+Alexander Boghossian||
+Bogaletch Gebre||
+Yetnebersh Nigussie||
+Meaza Ashenafi||
+Segenet Kelemu||
+Bethlehem Tilahun Alemu||
+Rediet Abebe||
+Pierre-Emerick Aubameyang||
+Mario Lemina||
+Frédéric Bulot||
+Bruno Ecuele Manga||
+Aaron Boupendza||
+Ludacris||
+Patience Dabany||
+Pierre-Claver Akendengué|Pierre Akendengué|
+Stéphane Lasme||
+Ruddy Zang-Milama||
+Chris Silva||
+Géraldine Robert||
+Samuel L. Jackson||
+Pauline Mvélé|Pauline Mvélé Nambané|
+Henri-Joseph Koumba Bididi||
+Angèle Rawiri||
+Charline Effah||
+Owanto||
+Marc Ona||
+Mathias Jørgensen||
+Joshua King|Joshua King (football)|
+Musa Barrow||
+Yankuba Minteh||
+Bakary Gassama||
+Sona Jobarteh||
+Foday Musa Suso||
+Jaysuma Saidy Ndure||
+Satou Sabally||
+Mouhammadou Jaiteh||
+Jaha Dukureh||
+Fatima Denton||
+Mario Balotelli||
+Memphis Depay||
+Michael Essien||
+Kevin-Prince Boateng||
+Marcel Desailly||
+Kofi Kingston||
+Ignisious Gaisah||
+Peter Mensah||
+Akosua Busia||
+Lydia Forson||
+W. E. B. Du Bois||
+Yaa Gyasi||
+Kwame Anthony Appiah||
+Eric Adjetey Anang||
+El Anatsui||
+David Adjaye||
+Naby Keita|Naby Keïta|
+Serhou Guirassy||
+Bouna Sarr||
+Ilaix Moriba||
+Ibrahima Traoré||
+Mory Kanté||
+Black M||
+Sekou Doumbouya||
+Mamadi Diakité||
+Alpha Kaba||
+Alpha Diallo|Alpha Diallo (basket-ball)|
+Maimouna N'Diaye||
+Solomana Kanté||
+Tierno Monénembo||
+Rainatou Sow||
+Hadja Idrissa Bah||
+Diaryatou Bah||
+Ansu Fati||
+Éderzito António Macedo Lopes|Éder (football, 1987)|
+Bruma||
+Mama Samba Baldé|Mama Baldé|
+Toni Silva||
+Eneida Marta||
+Nathan Jawai||
+Mike James|Mike James (basket-ball, 1990)|
+K.C. Rivers|K. C. Rivers|
+Colton Iverson||
+Flora Gomes||
+Sana Na N'Hada||
+Fátima Djarra Sani||
+Victor Wanyama||
+McDonald Mariga||
+Dennis Oliech||
+Stella Mwangi||
+Christopher Froome||
+Eliud Kipchoge||
+Kelvin Kiptum||
+David Rudisha||
+Lupita Nyong'o||
+Edi Gathegi||
+Deep Roy||
+Ngugi wa Thiong'o||
+Binyavanga Wainaina||
+Margaret Ogola||
+Wanjira Mathai||
+Elizabeth Wathuti||
+Ory Okolloh||
+Louis Leakey||
+Barack Obama, Sr.||
+Tsepo Mathibelle||
+Mamorallo Tjoka||
+Thomas Mofolo||
+Alphonso Davies||
+Sekou Oliseh||
+Alex Nimely||
+Darlington Nagbe||
+Dulee Johnson||
+Othello Hunter||
+Matee Ajavon||
+Joe Ragland||
+Joseph Fahnbulleh||
+Juliet Ibrahim||
+Michael Blackson||
+Almoatasembellah Mohamed|Al-Musrati|
+Ahmed Saad Osman||
+Mohamed El Monir||
+Ismael Shradi-Tajouri|Ismael Tajouri-Shradi|
+Ihaab Boussefi||
+Randy Holcomb||
+Ibrahim Al-Koni||
+Suleyman Al Baruni||
+Hana Elhebshi||
+Arwa Abouon||
+Salwa Bugaighis||
+Jérémy Morel||
+Anicet Andrianantenaina|Anicet Abel|
+Paulin Voavy||
+Faneva Andriatsima||
+Romain Métanire||
+Eusèbe Jaojoby||
+D'Gary||
+Poopy||
+Anyah||
+Éliane Saholinirina||
+Sidonie Fiadanantsoa||
+Raymond Rajaonarivelo||
+Marie-Clémence Paes||
+Jean-Luc Raharimanana||
+Michèle Rakotoson||
+Esther Razanadrasoa||
+Marie Christina Kolo||
+Tabitha Chawinga||
+Temwa Chawinga||
+Esau Kanyenda|Essau Kanyenda|
+Billie Zangewa||
+Gloria Majiga–Kamoto|Gloria Majiga-Kamoto|
+Memory Banda||
+William Kamkwamba||
+Rachel Sibande||
+N'Golo Kanté||
+Seydou Keita|Seydou Keita (football)|
+Mohamed Sissoko||
+Frédéric Kanouté||
+Mahamadou Diarra||
+Salif Keita|Salif Keita (football, 1946)|
+Aya Nakamura||
+Ali Farka Touré||
+Fatoumata Diawara||
+Toumani Diabaté||
+Rokia Traoré|Rokia Traoré (chanteuse)|
+Ladji Doucouré||
+Cheick Diallo|Cheick Diallo (basket-ball)|
+Abderrahmane Sissako||
+Souleymane Cissé||
+Fatoumata Coulibaly||
+Alex Haley||
+Yambo Ouologuem||
+Malick Sidibé||
+Youma Diakite|Youma Diakité|
+Aboubakar Kamara||
+El-Hadji Ba|El Hadji Ba|
+Beida Dahane|Dahane Beida|
+Aboubakary Koita||
+Abdoul Ba||
+Maalouma Mint Mokhtar Ould Meidah|Malouma|
+Noura Mint Seymali||
+Med Hondo||
+Mohamedou Ould Slahi||
+Mohamed El Hassan Ould Dedew||
+Mohamed Mahmoud Ould Mohamedou||
+Fatimata M'Baye|Fatimata Mbaye|
+Aminetou Mint El-Moctar||
+Vikash Dhorasoo||
+Patrick Kisnorbo||
+Lindsay Rose||
+Wesley Saïd||
+Jonathan Bru||
+Chad le Clos||
+Kim Le Court|Kim Le Court-Pienaar|
+Aurélie Halbwachs||
+Stéphane Buckland||
+J. M. G. Le Clézio||
+Nathacha Appanah||
+Ananda Devi||
+Pramila Patten||
+Achraf Hakimi||
+Hakim Ziyech||
+Adil Rami||
+Yassine Bounou||
+Brahim Abdelkader Díaz|Brahim Díaz|
+RedOne||
+Frida Boccara||
+French Montana||
+Hindi Zahra||
+Faouzia|Faouzia (chanteuse)|
+Hicham El Guerrouj||
+Nawal El Moutawakel||
+Saïd Aouita||
+Soufiane el-Bakkali||
+Peter Brook||
+Nora Fatehi||
+Jamel Debbouze||
+Fatema Mernissi|Fatima Mernissi|
+Tahar Ben Jelloun||
+Leïla Slimani||
+Amina Bouayach||
+Reinildo Mandava||
+Simão Mate Junior||
+Mexer||
+Armando Sá||
+Alfons Amade||
+Afric Simone||
+Gito Baloi||
+Maria Mutola||
+Leia Dongue||
+Edmilsa Governo||
+Lucrécia Paco||
+Mia Couto||
+Paulina Chiziane||
+Malangatana Ngwenya||
+Bertina Lopes||
+Alice Mabota||
+Collin Benjamin||
+Pyry Soiri||
+Oliver Risser||
+Frank Fredericks||
+Christine Mboma||
+Percy Montgomery||
+Helalia Johannes||
+Behati Prinsloo||
+Michelle McLean||
+John Muafangejo||
+Bience Gawanas||
+Moussa Maazou||
+Amadou Moutari||
+William N'Gounou||
+Daouda Kamilou||
+Boubacar Talatou||
+Mdou Moctar||
+Bombino|Bombino (musicien)|
+Yacouba Moumouni||
+Abdoulrazak Issoufou Alfaga||
+Mano Dayak||
+Aminatou Seyni||
+Ali Badjo Gamatié||
+Magaajyia Silberfeld||
+Rahmatou Keïta||
+Adamou Idé||
+Hawad||
+Mariam Kamara||
+Hadizatou Mani||
+Fatou Djibo||
+Fadji Maina||
+Aïssata Issoufou||
+John Obi Mikel||
+Victor Osimhen||
+Ahmed Musa||
+Yakubu Aiyegbeni||
+Victor Moses||
+Fela Kuti||
+Burna Boy||
+Dr. Alban||
+Wizkid||
+Yemi Alade||
+Rema|Rema (chanteur)|
+Hakeem Olajuwon||
+Giánnis Antetokoúnmpo||
+Francis Obikwelu||
+Oluwatobiloba Amusan|Tobi Amusan|
+Chiwetel Ejiofor||
+John Boyega||
+Adewale Akinnuoye-Agbaje||
+Chinua Achebe||
+Chimamanda Ngozi Adichie||
+Nnamdi Azikiwe||
+Agbani Darego||
+Hauwa Ibrahim||
+Adenike Oladosu||
+Aliko Dangote||
+Salima Mukansanga||
+Olivier Karekezi||
+Bi Goua Gohou|Gérard Gohou|
+Djihad Bizimana||
+Hakim Sahabo||
+Dorothée Munyaneza||
+Butera Jane Knowless||
+Corneille|Corneille (chanteur)|
+Frank Ntilikina||
+Adrien Niyonshuti||
+Claudette Mukasakindi||
+Joseph Areruya||
+Ncuti Gatwa||
+Sonia Rolland||
+Carole Karemera||
+Scholastique Mukasonga||
+Immaculée Ilibagiza||
+Yolande Mukagasana||
+Paul Rusesabagina||
+Godeliève Mukasarasi||
+Monique Mujawamariya||
+Agnes Kalibata|Agnes Matilda Kalibata|
+Monique Nsanzabaganwa||
+Naide Gomes||
+Agate de Sousa||
+Conceição Lima||
+Olinda Beja||
+Sadio Mané||
+Patrice Évra||
+Leroy Sané||
+Kalidou Koulibaly||
+Idrissa Gueye|Idrissa Gueye (football, 1989)|
+Akon||
+Youssou N'Dour||
+Ismaël Lô||
+Baaba Maal||
+Amy Mbacke Thiam|Amy Mbacké Thiam|
+Gorgui Dieng||
+Tacko Fall||
+Habib Thiam||
+Ousmane Sembène||
+Khaby Lame||
+Richard Bohringer||
+Mariama Bâ||
+Fatou Diome||
+Aminata Sow Fall||
+Michael Mancienne||
+Kevin Betsy||
+Roland Raforme||
+Lissa Labiche||
+Caroline Abel||
+Antonio Rüdiger||
+Nathaniel Chalobah||
+Kei Kamara||
+Umaru Bangura||
+Ola Kamara||
+Michaela DePrince||
+Will Claye||
+Eunice Barber||
+Solomon Bockarie||
+Bunturabie Jalloh||
+Idris Elba||
+Isaiah Washington||
+Adetokumboh M’Cormack|Adetokumboh M'Cormack|
+Ishmael Beah||
+Asmaa James||
+Namina Forna||
+Nemata Majeks-Walker||
+Kelvin Doe||
+Omar Abdulkadir Artan||
+Liban Abdi||
+K'Naan||
+Saado Ali Warsame||
+Saba Anglana||
+Abdi Bile||
+Bashir Abdi||
+Ramla Ali||
+Mustafa Mohamed||
+Iman|Iman (mannequin)|
+Barkhad Abdi||
+Soraya Miré||
+Nuruddin Farah||
+Nadifa Mohamed||
+Cristina Ali Farah||
+Waris Dirie||
+Yasmin Warsame||
+Hawa Abdi||
+Ilwad Elman||
+Nimco Ali||
+Fartuun Adan||
+Jamila Gordon||
+Steven Pienaar||
+Benedict McCarthy||
+Siphiwe Tshabalala||
+Aaron Mokoena||
+Itumeleng Khune||
+Tyla||
+Hugh Masekela||
+Lucky Dube||
+Dave Matthews||
+Abdullah Ibrahim||
+Trevor Rabin||
+Charlene Wittstock||
+Steve Nash||
+Caster Semenya||
+Jody Scheckter||
+Charlize Theron||
+Troye Sivan||
+Arnold Vosloo||
+Nadine Gordimer||
+J. M. Coetzee||
+Wilbur Smith||
+Candice Swanepoel||
+Kevin Carter||
+Zozibini Tunzi||
+Steve Biko||
+Sydney Brenner||
+Mark Shuttleworth||
+Christiaan Barnard||
+Garang Kuol||
+James Joseph|James Joseph Moga|
+Machop Chol||
+Victor Loturi||
+Emmanuel Jal||
+Mary Boyoi||
+Luol Deng||
+Athing Mu||
+Grace Bullen||
+Guor Marial||
+Alek Wek||
+Akuol De Mabior||
+Anok Yai||
+Adut Akech||
+Duckie Thot||
+Pione Sisto||
+Hany Mukhtar||
+Taleb Twatiha||
+Haitham Mustafa||
+Alsarah||
+Aïcha Musa Ahmad||
+Manute Bol||
+Abubaker Kaki||
+Bol Bol||
+Abdullah the Butcher||
+Alexander Siddig||
+Amjad Abu Alala|Amjad Abou Alala|
+Tayeb Salih||
+Leila Aboulela||
+Zeinab Badawi||
+Rachid Diab|Rashid Diab|
+Nisreen Elsaim||
+Hawa Abdallah Mohammed Salih||
+Awadeya Mahmoud||
+Khalida Zahir||
+Yussuf Poulsen||
+Mbwana Samata|Mbwana Ally Samatta|
+Nizar Khalfan||
+Amahl Pellegrino||
+Novatus Dismas|Novatus Miroshi|
+Bi Kidude||
+Diamond Platnumz||
+Siti binti Saad||
+Ali Kiba||
+Hasheem Thabeet||
+Filbert Bayi||
+Alphonce Simbu||
+Suleiman Nyambui||
+Abdulrazak Gurnah||
+Vicky Ntetema||
+Elieshi Lema||
+Lubaina Himid||
+George Lilanga||
+Anna Aloys Henga||
+Rebeca Gyumi||
+Julie Makani||
+Irene Tarimo||
+Emmanuel Adebayor||
+Kossi Agassa||
+Moustapha Salifou||
+Alaixys Romao||
+Mohamed Kader||
+Bella Bellow||
+Clarisse Agbegnenou||
+Kossi Efoui||
+Sami Tchak||
+Farida Nabourema||
+Sami Khedira||
+Hatem Ben Arfa||
+Lassad Nouioui||
+Wahbi Khazri||
+Yasin Ayari||
+Dhafer Youssef||
+Emel Mathlouthi||
+Ons Jabeur||
+Habiba Ghribi||
+Mohammed Gammoudi||
+Oussama Mellouli||
+Abdellatif Kechiche||
+Marwan Kenzari||
+Kaouther Ben Hania||
+Albert Memmi||
+Abou el Kacem Chebbi||
+Moungi Bawendi|Moungi G. Bawendi|
+Tawhida Ben Cheikh||
+Martin Kayongo-Mutumba||
+Denis Onyango||
+Ibrahim Sekagya||
+Michael Azira|Micheal Azira|
+Melvyn Lorenzen||
+Bobi Wine||
+Geoffrey Oryema||
+Juliana Kanyomozi||
+Joshua Cheptegei||
+Stephen Kiprotich||
+Peruth Chemutai||
+John Akii-Bua||
+Nana Kagga Macpherson|Nana Kagga|
+Sheila Atim||
+Irshad Manji||
+Monica Arac de Nyeko||
+Doreen Baingana||
+Vanessa Nakate||
+Kasha Jacqueline Nabagesera||
+Gladys Kalema-Zikusoka||
+Mahmood Mamdani||
+Patson Daka||
+Emmanuel Mayuka||
+Barbra Banda||
+Godfrey Chitalu||
+Enock Mwepu||
+Muzala Samukonga||
+Henry Olonga||
+Namwali Serpell||
+Mulenga Kapwepwe||
+Henry Tayali||
+Dambisa Moyo||
+Monica Musonda||
+Bruce Grobbelaar||
+Benjani||
+Tino Kadewere||
+Marvelous Nakamba||
+Brendon Galloway|Brendan Galloway|
+Oliver Mtukudzi||
+Chiwoniso Maraire||
+Stella Chiweshe||
+Thomas Mapfumo||
+Hope Masike||
+Kirsty Coventry||
+Cara Black||
+Kevin Ullyett||
+John Love|John Love (pilote automobile)|
+Danai Gurira||
+Regé-Jean Page||
+Chipo Chung||
+Tsitsi Dangarembga||
+NoViolet Bulawayo||
+Yvonne Vera||
+Kudzanai Chiurai||
+Colleen Madamombe||
+Fanizani Akuda||
+Jenni Williams||
+Beatrice Mtetwa||
+Magodonga Mahlangu||
+Linda-Gail Bekker||
 """
 
 # code | nom | recherches sur Wikimedia Commons, séparées par « ; »
