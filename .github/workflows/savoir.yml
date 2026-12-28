@@ -6,29 +6,68 @@ concurrency: {group: savoir, cancel-in-progress: true}
 jobs:
   pays:
     runs-on: ubuntu-latest
-    timeout-minutes: 350
+    timeout-minutes: 150
     strategy:
       fail-fast: false
-      max-parallel: 2
-      matrix:
-        lot: ["BJ TG GH CI SN ML BF NE NG", "MA DZ TN LY EG MR SD SS TD", "CM GA CG CD CF GQ ST AO CV", "KE TZ UG RW BI ET ER DJ SO", "GN GW GM SL LR MU SC KM MG", "ZA NA BW ZW ZM MW MZ LS SZ"]
+      max-parallel: 4
+      matrix: {pays: ["GH", "CI", "SN", "ML", "BF", "NE", "NG", "DZ", "TN", "LY", "EG", "MR", "SD", "SS", "TD", "CM", "GA", "CG", "CD", "CF", "GQ", "ST", "AO", "CV", "KE", "TZ", "UG", "RW", "BI", "ET", "ER", "DJ", "SO", "GN", "GW", "GM", "SL", "LR", "MU", "SC", "KM", "MG", "MZ", "MW", "ZM", "ZW", "LS", "SZ", "BW", "NA", "ZA", "BJ", "MA", "TG"]}
+    env: {P: "${{ matrix.pays }}", BASE: "https://raw.githubusercontent.com/${{ github.repository }}/monde-data/savoir"}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: {python-version: "3.12"}
       - run: pip install -q pillow
-      - name: Un pays après l'autre, chacun rangé dès qu'il est prêt
+      - name: Chercher, puis ranger sur monde-data
         run: |
+          curl -sfI "$BASE/$P/liens.json.gz" >/dev/null && { echo "$P : déjà fait"; exit 0; }
+          timeout 100m python savoir/savoir.py $P "$RUNNER_TEMP/savoir" || echo "$P arrêté avant la fin"
+          [ -s "$RUNNER_TEMP/savoir/$P/savoir.json" ] || exit 1
           URL=$(git remote get-url origin); AUTH=$(git config --get http.https://github.com/.extraheader || true)
-          for P in ${{ matrix.lot }}; do
-            timeout 60m python savoir/savoir.py $P "$RUNNER_TEMP/savoir" || echo "$P arrêté"
-            [ -s "$RUNNER_TEMP/savoir/$P/savoir.json" ] || continue
-            for i in 1 2 3 4 5 6 7 8; do
-              D=$(mktemp -d); git -c http.https://github.com/.extraheader="$AUTH" clone -q --depth 1 --filter=blob:none --no-checkout --branch monde-data "$URL" "$D"
-              cd "$D"; git config http.https://github.com/.extraheader "$AUTH"; git sparse-checkout set "savoir/$P"; git checkout -q
-              mkdir -p "savoir/$P"; cp -r "$RUNNER_TEMP/savoir/$P/." "savoir/$P/"; git add "savoir/$P"
-              git -c user.name=robot-monde -c user.email=robot@users.noreply.github.com commit -q -m "Savoir : $P, $(date -u +%F)" || { cd "$GITHUB_WORKSPACE"; break; }
-              git push -q "$URL" HEAD:monde-data && { cd "$GITHUB_WORKSPACE"; break; }
-              cd "$GITHUB_WORKSPACE"; sleep $((RANDOM % 12 + 3))
-            done
-          done
+          for i in 1 2 3 4 5 6 7 8 9 10; do
+            D=$(mktemp -d); git -c http.https://github.com/.extraheader="$AUTH" clone -q --depth 1 --filter=blob:none --no-checkout --branch monde-data "$URL" "$D"
+            cd "$D"; git config http.https://github.com/.extraheader "$AUTH"; git sparse-checkout set "savoir/$P"; git checkout -q
+            mkdir -p "savoir/$P"; cp -r "$RUNNER_TEMP/savoir/$P/." "savoir/$P/"; git add "savoir/$P"
+            git -c user.name=robot-monde -c user.email=robot@users.noreply.github.com commit -q -m "Savoir : $P, $(date -u +%F)" || exit 0
+            git push -q "$URL" HEAD:monde-data && exit 0; cd "$GITHUB_WORKSPACE"; sleep $((RANDOM % 15 + 3))
+          done; exit 1
+  plus:
+    needs: pays
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix: {pays: ["GH", "CI", "SN", "ML", "BF", "NE", "NG", "DZ", "TN", "LY", "EG", "MR", "SD", "SS", "TD", "CM", "GA", "CG", "CD", "CF", "GQ", "ST", "AO", "CV", "KE", "TZ", "UG", "RW", "BI", "ET", "ER", "DJ", "SO", "GN", "GW", "GM", "SL", "LR", "MU", "SC", "KM", "MG", "MZ", "MW", "ZM", "ZW", "LS", "SZ", "BW", "NA", "ZA", "BJ", "MA", "TG"]}
+    env: {P: "${{ matrix.pays }}", BASE: "https://raw.githubusercontent.com/${{ github.repository }}/monde-data/savoir"}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -q pillow
+      - name: Chercher, puis ranger sur monde-data
+        run: |
+          curl -sfI "$BASE/$P/plus/liens.json.gz" >/dev/null && { echo "$P : déjà fait"; exit 0; }
+          curl -sf "$BASE/$P/savoir.json" -o "$RUNNER_TEMP/avant.json" || { echo "$P : première vague absente"; exit 0; }
+          timeout 100m python savoir/plus.py $P "$RUNNER_TEMP/savoir" "$RUNNER_TEMP/avant.json" || echo "$P arrêté avant la fin"
+          [ -s "$RUNNER_TEMP/savoir/$P/plus/savoir.json" ] || exit 1
+          URL=$(git remote get-url origin); AUTH=$(git config --get http.https://github.com/.extraheader || true)
+          for i in 1 2 3 4 5 6 7 8 9 10; do
+            D=$(mktemp -d); git -c http.https://github.com/.extraheader="$AUTH" clone -q --depth 1 --filter=blob:none --no-checkout --branch monde-data "$URL" "$D"
+            cd "$D"; git config http.https://github.com/.extraheader "$AUTH"; git sparse-checkout set "savoir/$P"; git checkout -q
+            mkdir -p "savoir/$P"; cp -r "$RUNNER_TEMP/savoir/$P/." "savoir/$P/"; git add "savoir/$P"
+            git -c user.name=robot-monde -c user.email=robot@users.noreply.github.com commit -q -m "Savoir : $P, $(date -u +%F)" || exit 0
+            git push -q "$URL" HEAD:monde-data && exit 0; cd "$GITHUB_WORKSPACE"; sleep $((RANDOM % 15 + 3))
+          done; exit 1
+  index:
+    needs: plus
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Index, partages et bilan
+        run: |
+          URL=$(git remote get-url origin); AUTH=$(git config --get http.https://github.com/.extraheader || true); D=$(mktemp -d)
+          git -c http.https://github.com/.extraheader="$AUTH" clone -q --depth 1 --branch monde-data "$URL" "$D"
+          python savoir/ranger.py "$D/savoir"; cd "$D"; git config http.https://github.com/.extraheader "$AUTH"; git add savoir
+          git -c user.name=robot-monde -c user.email=robot@users.noreply.github.com commit -q -m "Savoir : index et bilan" && git push -q "$URL" HEAD:monde-data

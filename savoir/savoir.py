@@ -17,6 +17,7 @@ THEMES = {"cuisine": ["Cuisine of X", "Culture of X#Cuisine"], "culture": ["Cult
 # sujet : lien avec le pays, classes de Wikidata, nombre gardé, nombre de photos
 SUJETS = {"plats": ("P495", "Q746549 Q2095 Q40050", 24, 12), "patrimoine": ("P17", "patrimoine", 8, 2), "parcs": ("P17", "Q46169", 5, 1), "montagnes": ("P17", "Q8502", 4, 1), "eaux": ("P17", "Q23397 Q4022 Q34038", 6, 1), "iles": ("P17", "Q23442", 4, 0), "musees": ("P17", "Q33506", 4, 1), "lieux-de-foi": ("P17", "Q32815 Q16970", 4, 1), "stades": ("P17", "Q483110", 2, 0), "universites": ("P17", "Q3918", 3, 0), "fetes": ("P17", "Q132241 Q1445650", 6, 1), "musiques": ("P495", "Q188451 Q34379 Q11639", 6, 1), "films": ("P495", "Q11424", 6, 0), "livres": ("P495", "Q7725634 Q8261", 6, 0),
           "animaux": ("P183", "Q16521", 8, 3), "sites-anciens": ("P17", "Q839954", 6, 2), "palais-forts": ("P17", "Q16560 Q1785071 Q57831", 5, 2), "monuments": ("P17", "Q4989906", 5, 1), "barrages": ("P17", "Q12323", 2, 1), "volcans-deserts": ("P17", "Q8072 Q8514", 3, 1), "forets": ("P17", "Q4421", 2, 1), "plages": ("P17", "Q40080", 2, 1), "marches": ("P17", "Q330284", 3, 1), "ponts": ("P17", "Q12280", 2, 0), "aeroports": ("P17", "Q1248784", 2, 0), "trains": ("P17", "Q728937", 3, 0), "entreprises": ("P17", "Q4830453", 6, 0), "journaux": ("P17", "Q11032 Q1616075 Q14350", 5, 0), "partis": ("P17", "Q7278", 5, 0), "clubs": ("P17", "Q476028", 4, 0), "langues": ("P17", "Q34770", 6, 0), "peuples": ("P17", "Q41710", 6, 0), "royaumes": ("P17", "Q3024240", 6, 1), "vetements": ("P495", "Q11460", 3, 2), "jeux": ("P495", "Q11410", 3, 1), "revoltes": ("P17", "Q273120 Q124734 Q10931", 6, 0), "catastrophes": ("P17", "Q3839081 Q8065", 5, 0), "massacres": ("P17", "Q3199915", 4, 0), "traites": ("P17", "Q131569", 3, 0), "ecoles": ("P17", "Q9842 Q159334", 2, 0), "hopitaux": ("P17", "Q16917", 2, 0), "theatres": ("P17", "Q24354", 2, 0), "arbres-plantes": ("P495", "Q756", 3, 1)}
+DEJA, PLUS = set(), 0  # pour la deuxième vague : les pages déjà prises, et combien de pages liées en plus
 FIN = re.compile(r"^(références|notes|voir aussi|liens? externes?|bibliographie|annexes?|sources|articles? connexes?|see also|references|external links|further reading|bibliography|notes and references|galerie|gallery|footnotes|citations)\b", re.I)
 
 
@@ -93,7 +94,7 @@ def liens(titres):
 def lies(c, T, tous, wd, val):
     """Les sujets les plus cités par les articles du pays, si Wikidata dit bien qu'ils sont de ce pays."""
     p = W.demander("en", {"action": "query", "titles": NOMS[c], "redirects": 1, "prop": "pageprops", "formatversion": 2})["query"]["pages"][0]; pays = p["pageprops"]["wikibase_item"]
-    L = liens([t["en"][0] for t in T.values()] + [p["title"]]); n = collections.Counter(x for l in L.values() for x in set(l) if not re.match(r"(Lists? of|Index of|Outline of|\d)", x)); l, Q = [t for t, k in n.most_common(900) if k > 1], {}
+    L = liens([t["en"][0] for t in T.values()] + [p["title"]]); n = collections.Counter(x for l in L.values() for x in set(l) if not re.match(r"(Lists? of|Index of|Outline of|\d)", x)); l, Q = [t for t, k in n.most_common(3000 if PLUS else 900) if k > 1], {}
     for lot in W.par_lots(l, 50):
         r = W.demander("en", {"action": "query", "titles": "|".join(lot), "redirects": 1, "prop": "pageprops", "ppprop": "wikibase_item", "formatversion": 2})["query"]; vers = {x["from"]: x["to"] for x in r.get("redirects", [])}; ou = {x["title"]: x.get("pageprops", {}).get("wikibase_item") for x in r.get("pages", [])}
         for t in lot:
@@ -104,18 +105,20 @@ def lies(c, T, tous, wd, val):
     garde = []
     for lot in W.par_lots(sorted(Q, key=lambda q: -Q[q]), 50):
         for q, e in wd(lot, "claims").items():
-            if q not in tous and any(pays in val(e, k) for k in ("P17", "P495", "P27", "P1001", "P183", "P131", "P276")):
+            if q not in tous and q not in DEJA and any(pays in val(e, k) for k in ("P17", "P495", "P27", "P1001", "P183", "P131", "P276")):
                 garde.append(q); tous[q] = {"n": Q[q], "img": None, "ou": None}
         time.sleep(.6)
-        if len(garde) >= 160:
+        if len(garde) >= (PLUS or 160):
             break
-    return garde[:160], L
+    return garde[:PLUS or 160], L
 
 
 def sujets(c, dossier, T):
     R, tous = {}, {}
     for s, (lien, classes, n, nph) in SUJETS.items():
         genre = "?x wdt:P1435 wd:Q9259 ." if classes == "patrimoine" else f"VALUES ?k {{ {' '.join('wd:' + k for k in classes.split())} }} ?x wdt:P31/wdt:P279* ?k ."
+        if classes.startswith("metier"):
+            genre = f"VALUES ?k {{ {' '.join('wd:' + k for k in classes.split()[1:])} }} ?x wdt:P106/wdt:P279* ?k ."
         if s == "plats":  # beaucoup de plats sont rangés comme des classes
             genre = genre.replace("?x wdt:P31/wdt:P279* ?k", "?x (wdt:P31|wdt:P279)/wdt:P279* ?k")
         l = sparql(f'SELECT ?x ?n (SAMPLE(?i) AS ?img) (SAMPLE(?g) AS ?ou) WHERE {{ ?p wdt:P297 "{c}" . ?x wdt:{lien} ?p . {genre} ?x wikibase:sitelinks ?n . OPTIONAL {{ ?x wdt:P18 ?i }} OPTIONAL {{ ?x wdt:P625 ?g }} FILTER(?n > 0) }} GROUP BY ?x ?n ORDER BY DESC(?n) LIMIT {n}'); time.sleep(1)
