@@ -7,17 +7,23 @@ on:
         type: choice
         options: ["1", "2", "3"]
         default: "1"
-permissions: {contents: read}
+permissions: {contents: read, actions: read}
 concurrency: photos-personnes
 jobs:
   photos:
     runs-on: ubuntu-latest
-    timeout-minutes: 180
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
         with: {sparse-checkout: afrique/outils}
       - uses: actions/setup-python@v5
         with: {python-version: "3.12"}
+      - name: Reprendre ce qui est déjà téléchargé
+        continue-on-error: true
+        env: {GH_TOKEN: "${{ github.token }}"}
+        run: |
+          id=$(gh api "repos/$GITHUB_REPOSITORY/actions/artifacts?name=personnes&per_page=1" --jq '.artifacts[0].workflow_run.id // empty')
+          if [ -n "$id" ]; then gh run download "$id" -n personnes -D "afrique/outils/photos afrique"; fi
       - name: Télécharger
         run: |
           python afrique/outils/telecharger_photos_afrique.py personnes ${{ inputs.combien }}
@@ -25,4 +31,4 @@ jobs:
       - name: Ranger dans un zip
         if: always()
         uses: actions/upload-artifact@v4
-        with: {name: photos-personnes, path: afrique/outils/photos afrique, retention-days: 30, compression-level: 0}
+        with: {name: personnes, path: afrique/outils/photos afrique, retention-days: 30, compression-level: 0}

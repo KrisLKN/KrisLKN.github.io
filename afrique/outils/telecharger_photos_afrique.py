@@ -1102,8 +1102,10 @@ class Encombre(Exception):
 
 
 def patienter(s, mot):
-    if BARRE:
+    if BARRE and BARRE.vivante:
         BARRE.montrer(f"{mot}, j'attends {s} s…")
+    elif s >= 20:
+        print(f"      {mot}, j'attends {s} s", flush=True)
     time.sleep(s)
 
 
@@ -1117,7 +1119,7 @@ def lire(url, essais=6):
             if e.code not in (429, 500, 502, 503, 504):
                 raise
             demande = e.headers.get("Retry-After") or ""
-            attente, mot = (min(120, int(demande)) if demande.isdigit() else 10 * 2 ** k), "Wikimedia demande de ralentir"
+            attente, mot = (min(60, int(demande) + 1) if demande.isdigit() else 10 * 2 ** k), "Wikimedia demande de ralentir"
         except (urllib.error.URLError, TimeoutError, ConnectionError):
             attente, mot = 5 * 2 ** k, "Pas de réponse"
         if k < essais - 1:
@@ -1152,7 +1154,8 @@ def api(site, **q):
                     tout.setdefault("pages", {}).setdefault(p["title"], {}).update(p)
             elif isinstance(v, list):
                 tout.setdefault(cle, []).extend(v)
-        if "continue" not in r or q.get("generator"):
+        # « iistart » ne mène qu'aux anciennes versions d'une image : seule la dernière nous intéresse
+        if "continue" not in r or q.get("generator") or "iistart" in r["continue"] or r["continue"] == suite:
             return tout
         suite = r["continue"]
 
@@ -1240,13 +1243,21 @@ def bonne(f, petit=False):
     return bool(LIBRE.match(f["licence"])) and not PAS_LIBRE.search(f["licence"]) and not PAS_UNE_PHOTO.search(f["image"]) and f["genre"] in ("image/jpeg", "image/png", "image/webp") and (petit or w >= 800 and .6 < w / max(1, h) < 3.2)
 
 
+ECHECS = [0]  # photos refusées d'affilée
+
+
 def telecharger(adresses, chemin):
-    """Essaie la version réduite, puis l'original ; rend le fichier écrit."""
+    """Essaie la version réduite, puis l'original ; rend le fichier écrit. Une photo refusée n'arrête pas les autres."""
     for a in adresses:
         try:
-            octets, genre = lire(a)
+            octets, genre = lire(a, 3); ECHECS[0] = 0
         except urllib.error.HTTPError:
             continue
+        except Coupure:
+            ECHECS[0] += 1
+            if ECHECS[0] >= 8:
+                raise
+            return None
         ext = {"image/jpeg": ".jpg", "image/png": ".png", "image/webp": ".webp"}.get(genre.split(";")[0].strip())
         if ext and len(octets) > 1000:
             f = chemin.with_name(chemin.name + ext); f.write_bytes(octets); return f
