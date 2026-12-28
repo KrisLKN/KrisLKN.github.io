@@ -1418,6 +1418,19 @@ def personnes_afrique(j):
 
 
 @source
+def essai_scripts(j):
+    """Fait tourner pour de vrai les scripts de téléchargement, sur des lieux, et garde ce qu'ils écrivent."""
+    import subprocess, shutil
+    for nom, args in (("telecharger_photos.py", ["Tour Eiffel, Mont Fuji, Lac Tchad"]), ("telecharger_photos_afrique.py", ["pays", "essai"]), ("telecharger_photos_afrique.py", ["royaumes", "essai"]), ("telecharger_photos_afrique.py", ["etapes", "essai"])):
+        p = subprocess.run([sys.executable, nom, *args], capture_output=True, text=True, timeout=900)
+        j[nom + " " + " ".join(args)] = [p.stdout[-2500:], p.stderr[-2500:]]
+    for d in ("photos", "photos afrique"):
+        j["fichiers " + d] = sorted(f"{os.path.relpath(os.path.join(a, f), d)} {os.path.getsize(os.path.join(a, f)) // 1000} ko" for a, _, l in os.walk(d) for f in l)
+        c = os.path.join(d, "credits.csv"); j["credits " + d] = open(c, encoding="utf-8-sig").read()[:6000] if os.path.exists(c) else "rien"
+        shutil.rmtree(d, ignore_errors=True)
+
+
+@source
 def textes_afrique(j):
     """Débuts d'articles de Wikipédia, pour vérifier nos dates (ils ne sont pas publiés), et la liste des coups d'État."""
     ua = {"User-Agent": "AfriqueDepuisToujours/1.0 (https://github.com/KrisLKN; projet etudiant)"}
