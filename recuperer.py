@@ -1343,7 +1343,12 @@ def photos_afrique(j):
     for cle, q in json.load(open("afrique.json"))["photos"]:
         u = "https://commons.wikimedia.org/w/api.php?" + urllib.parse.urlencode({"action": "query", "format": "json", "generator": "search", "gsrnamespace": 6, "gsrsearch": q + " filetype:bitmap", "gsrlimit": 14, "prop": "imageinfo", "iiprop": "url|extmetadata|size|mime", "iiurlwidth": 960})
         try:
-            pages = json.loads(lire(u, en_tete=ua)).get("query", {}).get("pages", {})
+            for attente in (0, 20, 45, 90):
+                time.sleep(attente)
+                rep = json.loads(lire(u, en_tete=ua)); pages = rep.get("query", {}).get("pages", {})
+                if pages:
+                    break
+                j[f"vide {cle}"] = str(rep)[:160]
         except Exception as e:
             vides.append([cle, str(e)[:80]]); continue
         n = 0
@@ -1370,7 +1375,7 @@ def photos_afrique(j):
                 break
         if not n:
             vides.append([cle, "rien de libre"])
-        time.sleep(.3)
+        time.sleep(3)
     json.dump(fiches, open(f"{SORTIE}/photos/fiches.json", "w"), ensure_ascii=False, indent=0)
     j["photos"], j["sans photo"] = len(fiches), vides
 
