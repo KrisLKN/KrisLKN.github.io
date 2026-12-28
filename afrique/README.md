@@ -9,7 +9,7 @@ Le continent africain en 3D dans le navigateur, de sa naissance à aujourd'hui. 
 ## Ce qu'on peut faire
 
 - **Suivre l'histoire** : 54 moments, de la Pangée à 2026. Le globe montre les royaumes de l'époque et les liens avec le reste du monde.
-- **Découvrir un pays** : le film de son histoire, ses dirigeants, 17 thèmes qui bougent année par année, son équipe de foot, ses guerres.
+- **Découvrir un pays** : le film de son histoire, sa carte d'identité, ses dirigeants, ses stars, 17 thèmes qui bougent année par année, son équipe de foot, ses guerres.
 - **Voir les guerres** : 144 guerres, de l'Égypte ancienne à aujourd'hui, avec les armées sur le globe et les batailles une par une.
 - **Regarder l'album** : animaux, monuments, cuisine… Chaque photo est rattachée à son pays.
 - **Relever un défi** : cinq questions par pays. Quatre bonnes réponses, et son drapeau se plante sur le globe.
@@ -30,6 +30,7 @@ Le continent africain en 3D dans le navigateur, de sa naissance à aujourd'hui. 
 | Matchs des équipes nationales | tous, jusqu'à novembre 2026 |
 | Photos de lieux et d'objets | 511 |
 | Fiches de dirigeants | 381 |
+| Stars : sport, musique, cinéma, livres, sciences | 1 541 |
 | Portraits | 408 |
 
 ## Comment ça marche
