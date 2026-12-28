@@ -5,24 +5,25 @@ INDICATEURS = "SP.POP.TOTL SP.DYN.LE00.IN SP.DYN.TFRT.IN SH.DYN.MORT SP.URB.TOTL
 
 
 def lire(url):
-    for k in range(6):
+    for k in range(4):
         try:
-            with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "projet-etudiant-afrique/1.0"}), timeout=120) as r:
-                return json.loads(r.read())
+            with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (projet etudiant Afrique; https://github.com/KrisLKN)"}), timeout=60) as r:
+                return r.read()
         except Exception as e:
-            print("   nouvel essai :", e, flush=True); time.sleep(5 * 2 ** k)
+            print("   nouvel essai :", repr(e)[:150], flush=True); time.sleep(4 * 2 ** k)
     return None
 
 
-R = {}
+import csv, io, zipfile
+ISO3 = dict(p.split() for p in "DZA DZ,AGO AO,BEN BJ,BWA BW,BFA BF,BDI BI,CPV CV,CMR CM,CAF CF,TCD TD,COM KM,COG CG,COD CD,CIV CI,DJI DJ,EGY EG,GNQ GQ,ERI ER,SWZ SZ,ETH ET,GAB GA,GMB GM,GHA GH,GIN GN,GNB GW,KEN KE,LSO LS,LBR LR,LBY LY,MDG MG,MWI MW,MLI ML,MRT MR,MUS MU,MAR MA,MOZ MZ,NAM NA,NER NE,NGA NG,RWA RW,STP ST,SEN SN,SYC SC,SLE SL,SOM SO,ZAF ZA,SSD SS,SDN SD,TZA TZ,TGO TG,TUN TN,UGA UG,ZMB ZM,ZWE ZW".split(","))
+R = {}; os.makedirs(sys.argv[1], exist_ok=True)
 for i in INDICATEURS:
-    j = lire(f"https://api.worldbank.org/v2/country/{';'.join(PAYS)}/indicator/{i}?format=json&per_page=20000&date=1950:2026")
-    if not j or len(j) < 2 or not j[1]:
-        print("rien pour", i, str(j)[:200]); continue
-    v = {}
-    for x in j[1]:
-        if x["value"] is not None:
-            v.setdefault(x["country"]["id"], []).append([int(x["date"]), x["value"]])
-    R[i] = {"nom": j[1][0]["indicator"]["value"], "mis_a_jour": j[0].get("lastupdated"), "v": {c: sorted(l) for c, l in v.items()}}
-    print(i, R[i]["nom"], len(v), "pays", sum(map(len, v.values())), "valeurs", flush=True); time.sleep(1)
-os.makedirs(sys.argv[1], exist_ok=True); json.dump(R, open(sys.argv[1] + "/indicateurs.json", "w"), separators=(",", ":"))
+    b = lire(f"https://api.worldbank.org/v2/en/indicator/{i}?downloadformat=csv")
+    if not b or b[:2] != b"PK":
+        print("rien pour", i, (b or b"")[:120], flush=True); continue
+    z = zipfile.ZipFile(io.BytesIO(b)); f = next(n for n in z.namelist() if n.startswith("API_")); l = list(csv.reader(io.TextIOWrapper(z.open(f), encoding="utf-8-sig"))); k = next(n for n, x in enumerate(l) if x and x[0] == "Country Name"); t = l[k]; v = {}
+    for x in l[k + 1:]:
+        if len(x) > 4 and x[1] in ISO3:
+            v[ISO3[x[1]]] = [[int(a), float(y)] for a, y in zip(t[4:], x[4:]) if a.isdigit() and y]
+    R[i] = {"nom": l[k + 1][2], "mis_a_jour": next((x[1] for x in l[:k] if x and "Updated" in x[0]), ""), "v": {c: w for c, w in v.items() if w}}
+    print(i, R[i]["nom"], len(R[i]["v"]), "pays", sum(map(len, v.values())), "valeurs", flush=True); json.dump(R, open(sys.argv[1] + "/indicateurs.json", "w"), separators=(",", ":")); time.sleep(.5)
