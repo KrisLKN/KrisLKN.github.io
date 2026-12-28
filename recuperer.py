@@ -1457,6 +1457,26 @@ def photos_du_site(j):
 
 
 @source
+def alleger_photos_du_site(j):
+    """Reprend le zip du gros téléchargement et range une version légère de chaque photo sur monde-data."""
+    import csv, shutil, subprocess
+    from PIL import Image, ImageOps, PngImagePlugin
+    PngImagePlugin.MAX_TEXT_CHUNK = 64 * 1024 * 1024; PngImagePlugin.MAX_TEXT_MEMORY = 256 * 1024 * 1024
+    d = "gros-lot"; shutil.rmtree(d, ignore_errors=True)
+    subprocess.run(["gh", "run", "download", "52271704200", "-n", "photos-afrique", "-D", d], check=True)
+    V = f"{SORTIE}/photos-afrique"; shutil.rmtree(V, ignore_errors=True); C = list(csv.DictReader(open(f"{d}/credits.csv", encoding="utf-8-sig"), delimiter=";")); rate = []
+    for c in C:
+        f = f"{V}/{os.path.splitext(c['fichier'])[0]}.webp"; os.makedirs(os.path.dirname(f), exist_ok=True)
+        try:
+            im = ImageOps.exif_transpose(Image.open(f"{d}/{c['fichier']}")).convert("RGB"); im.thumbnail((900, 700)); im.save(f, quality=78)
+        except Exception as e:
+            rate.append([c["fichier"], str(e)[:80]])
+    for t in ("credits.csv", "sans_photo.csv"):
+        shutil.copy(f"{d}/{t}", f"{V}/{t}")
+    j["photos"], j["ratées"] = len(C) - len(rate), rate
+
+
+@source
 def textes_afrique(j):
     """Débuts d'articles de Wikipédia, pour vérifier nos dates (ils ne sont pas publiés), et la liste des coups d'État."""
     ua = {"User-Agent": "AfriqueDepuisToujours/1.0 (https://github.com/KrisLKN; projet etudiant)"}

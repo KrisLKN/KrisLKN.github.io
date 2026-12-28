@@ -2,7 +2,7 @@ name: Monde, récupération des données publiques
 on:
   push: {branches: [monde-atelier], paths-ignore: ["theme/**", ".github/**"]}
   workflow_dispatch:
-permissions: {contents: write}
+permissions: {contents: write, actions: read}
 concurrency: monde-atelier
 jobs:
   donnees:
@@ -16,6 +16,7 @@ jobs:
       - name: Reprendre les fichiers déjà récupérés
         run: git clone -q --depth 1 --branch monde-data "$(git remote get-url origin)" sortie && rm -rf sortie/.git || mkdir -p sortie
       - run: python3 recuperer.py $(cat sources.txt)
+        env: {GH_TOKEN: "${{ github.token }}"}
       - name: Garder les photos entières dans un zip à télécharger
         if: always() && hashFiles('photos afrique/credits.csv') != ''
         uses: actions/upload-artifact@v4
