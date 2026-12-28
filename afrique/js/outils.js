@@ -22,7 +22,7 @@ export const MOTIFS = [(a) => `<path d="M0-22L${a} -14H${-a}Z"/>`, (a) => `<path
 export const marque = (n) => { let h = 7; for (const x of n) h = (h * 31 + x.charCodeAt(0)) >>> 0; return h; }, PETITS = /^(el-|al-|de$|des$|da$|do$|dos$|du$|ben$|ould$|le$|la$|ibn$|dan$|bin$)/i;
 export const initiales = (n) => { const l = n.replace(/,.*/, '').split(' ').filter((x) => !PETITS.test(x) && !/^(Ier|I|II|III|IV|V|VI)$/.test(x)).map((x) => x.replace(/^[^\p{L}]+/u, '')[0]); return l.length > 1 ? l[0] + l.at(-1) : l[0]; };
 export function medaillon(n, c, taille = 44) {
-  const g = A.gens[n], s = el('span', { class: 'med', style: `width:${taille}px;height:${taille}px`, 'aria-hidden': 'true' }); if (g?.[2]) { s.classList.add('photo'); s.append(el('img', { src: `./portraits/${g[2]}.webp`, alt: '', loading: 'lazy', width: taille, height: taille })); return s; }
+  const g = A.gens[n], s = el('span', { class: 'med', style: `width:${taille}px;height:${taille}px`, 'aria-hidden': 'true' }); const ps = g?.[2] || A.portraitsS[n]; if (ps) { s.classList.add('photo'); s.append(el('img', { src: `./portraits/${ps}.webp`, alt: '', loading: 'lazy', width: taille, height: taille })); return s; }
   const h = marque(n), k = 10 + (h >> 3) % 6, a = 17.5 * Math.PI / k, [x, y] = (A.pays[c]?.coul || ['#15181b', '#f2b83b']).slice()[(h >> 7) % 2 ? 'reverse' : 'slice'](), m = MOTIFS[h % MOTIFS.length](a); let d = ''; for (let i = 0; i < k; i++) d += `<g transform="rotate(${360 / k * i})">${m}</g>`;
   s.innerHTML = `<svg viewBox="-23 -23 46 46"><circle r="22.5" fill="${x}"/><g fill="${y}">${d}</g><circle r="22.5" fill="none" stroke="#15181b" stroke-opacity=".18"/><circle r="13.4" fill="#fff"/><text y="4.7" text-anchor="middle">${initiales(n)}</text></svg>`; return s;
 }

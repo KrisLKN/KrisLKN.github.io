@@ -35,7 +35,7 @@ Le continent africain en 3D dans le navigateur, de sa naissance à aujourd'hui. 
 | Peuples | 202 |
 | Langues, avec leur famille | 2 125 |
 | Stars : sport, musique, cinéma, livres, sciences | 1 544 |
-| Portraits | 408 |
+| Portraits | 1 115 |
 
 ## Comment ça marche
 
