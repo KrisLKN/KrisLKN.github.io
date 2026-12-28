@@ -1,4 +1,4 @@
-name: x
+name: Cultures, peuples, langues et divisions
 on:
   push: {branches: [monde-atelier], paths: ["cultures/**"]}
 permissions: {contents: write}
