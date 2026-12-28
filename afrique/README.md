@@ -9,7 +9,9 @@ Le continent africain en 3D dans le navigateur, de sa naissance à aujourd'hui. 
 ## Ce qu'on peut faire
 
 - **Suivre l'histoire** : 54 moments, de la Pangée à 2026. Le globe montre les royaumes de l'époque et les liens avec le reste du monde.
-- **Maîtriser un pays** : chacun des 54 pays, dans l'ordre. Avant, colonisé, libre, ses dirigeants, ses coups d'État, ses tournants.
+- **Découvrir un pays** : le film de son histoire, ses dirigeants, 17 thèmes qui bougent année par année, son équipe de foot, ses guerres.
+- **Voir les guerres** : 144 guerres, de l'Égypte ancienne à aujourd'hui, avec les armées sur le globe et les batailles une par une.
+- **Regarder l'album** : animaux, monuments, cuisine… Chaque photo est rattachée à son pays.
 - **Relever un défi** : cinq questions par pays. Quatre bonnes réponses, et son drapeau se plante sur le globe.
 - **Placer les pays** : un jeu de carte.
 
@@ -23,14 +25,20 @@ Le continent africain en 3D dans le navigateur, de sa naissance à aujourd'hui. 
 | Étapes de pays | 333 |
 | Passages au pouvoir | 416 |
 | Coups d'État, réussis ou ratés | 184 |
-| Photos de lieux et d'objets | 383 |
+| Guerres | 144 |
+| Thèmes suivis année par année | 17 |
+| Matchs des équipes nationales | tous, jusqu'à novembre 2026 |
+| Photos de lieux et d'objets | 496 |
 | Portraits | 408 |
 
 ## Comment ça marche
 
 - `js/globe.js` : le globe et l'Afrique en relief (Three.js et GLSL). Le continent bouge avec la dérive des plaques.
 - `js/carte.js` : ce que montre la carte à une date, royaumes, colonies, drapeaux, liens.
-- `js/app.js` : les écrans, les pays, les défis, le jeu.
+- `js/app.js` : les écrans du continent, les défis, le jeu, l'album.
+- `js/pays.js` : l'accueil d'un pays, son film, ses thèmes, son équipe de foot.
+- `js/gens.js` : les dirigeants et les stars. `js/guerres.js` et `js/fleches.js` : les guerres.
+- `js/oeil.js` : la caméra, les gestes, les noms. `js/outils.js` : ce que tous partagent.
 - `donnees/` : le relief, les frontières et les textes, préparés avec Python.
 
 ## Ce qu'il faut savoir
@@ -41,4 +49,4 @@ Le continent africain en 3D dans le navigateur, de sa naissance à aujourd'hui. 
 
 ## Sources
 
-Wikidata (CC0), Wikipédia pour la vérification, Natural Earth, ETOPO 2022 (NOAA), PALEOMAP PaleoDEMs (Scotese et Wright, 2018, CC BY 4.0), Blue Marble (NASA), SlaveVoyages, flag-icons (MIT), Three.js (MIT), Ojuju et Instrument Sans (SIL OFL). Les photos viennent de Wikimedia Commons : l'auteur et la licence de chacune sont écrits dans le site, page « Sources et photos ».
+Wikidata (CC0), Wikipédia (CC BY-SA 4.0), Banque mondiale (CC BY 4.0), International football results (CC0), Natural Earth, ETOPO 2022 (NOAA), PALEOMAP PaleoDEMs (Scotese et Wright, 2018, CC BY 4.0), Blue Marble (NASA), SlaveVoyages, flag-icons (MIT), Three.js (MIT), Ojuju et Instrument Sans (SIL OFL). Les photos viennent de Wikimedia Commons : l'auteur et la licence de chacune sont écrits dans le site, page « Sources et photos ».
