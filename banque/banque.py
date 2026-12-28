@@ -26,14 +26,16 @@ def mots(s, fr):
 
 
 if __name__ == "__main__":
-    lg, S = sys.argv[1], Path(sys.argv[2]) / sys.argv[1]; S.mkdir(parents=True, exist_ok=True); M = mots(FR if lg == "fr" else EN, lg == "fr"); vite = re.compile("|".join(m.pattern for m in M.values()))
-    est = re.compile(r"\b(?:est|était|sont|désigne|fut) ((?:un|une|le|la|l'|les|des)\b.{3,90}?)(?=[,.;(]|$)" if lg == "fr" else r"\b(?:is|was|are|were) ((?:an?|the|one of)\b.{3,90}?)(?=[,.;(]|$)")
+    lg, S = sys.argv[1], Path(sys.argv[2]) / sys.argv[1]; S.mkdir(parents=True, exist_ok=True); M = mots(FR if lg.endswith("fr") else EN, lg.endswith("fr")); vite = re.compile("|".join(m.pattern for m in M.values()))
+    est = re.compile(r"\b(?:est|était|sont|désigne|fut) ((?:un|une|le|la|l'|les|des)\b.{3,90}?)(?=[,.;(]|$)" if lg.endswith("fr") else r"\b(?:is|was|are|were) ((?:an?|the|one of)\b.{3,90}?)(?=[,.;(]|$)")
     F = {c: gzip.open(S / f"{c}.jsonl.gz", "wt", encoding="utf8") for c in M}; I = gzip.open(S / "index.jsonl.gz", "wt", encoding="utf8"); n = collections.Counter(); vus = 0; B = "https://huggingface.co"
-    L = [x["path"] for x in json.load(urllib.request.urlopen(f"{B}/api/datasets/wikimedia/wikipedia/tree/main/20231101.{lg}")) if x["path"].endswith(".parquet")]; print(len(L), "fichiers", flush=True)
+    # fr, en, simple : Wikipédia ; livres-fr, livres-en : Wikisource, les livres libres de droits
+    jeu, dossier = ("wikisource", f"20231201.{lg[7:]}") if lg.startswith("livres-") else ("wikipedia", f"20231101.{lg}")
+    L = [x["path"] for x in json.load(urllib.request.urlopen(f"{B}/api/datasets/wikimedia/{jeu}/tree/main/{dossier}")) if x["path"].endswith(".parquet")]; print(len(L), "fichiers", flush=True)
     for k, f in enumerate(L):
         for essai in range(5):
             try:
-                urllib.request.urlretrieve(f"{B}/datasets/wikimedia/wikipedia/resolve/main/{f}", "/tmp/x.parquet"); break
+                urllib.request.urlretrieve(f"{B}/datasets/wikimedia/{jeu}/resolve/main/{f}", "/tmp/x.parquet"); break
             except Exception as e:
                 print("encore", type(e).__name__, flush=True)
         for b in pq.ParquetFile("/tmp/x.parquet").iter_batches(2000, columns=["title", "text"]):

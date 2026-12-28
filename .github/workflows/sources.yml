@@ -1,0 +1,27 @@
+name: D'autres sources libres
+on:
+  push: {branches: [monde-atelier], paths: ["sources/**"]}
+permissions: {contents: write}
+concurrency: {group: sources, cancel-in-progress: true}
+jobs:
+  source:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy: {fail-fast: false, matrix: {nom: [contes, chiffres, musees, unesco, conflits, presse, vikidia, citations]}}
+    env: {LG: "${{ matrix.nom }}"}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -q pyarrow pillow
+      - run: python sources/sources.py $LG "$RUNNER_TEMP/banque"
+      - name: Ranger sur monde-data
+        run: |
+          URL=$(git remote get-url origin); AUTH=$(git config --get http.https://github.com/.extraheader || true)
+          for i in 1 2 3 4 5 6 7 8 9 10; do
+            D=$(mktemp -d); git -c http.https://github.com/.extraheader="$AUTH" clone -q --depth 1 --filter=blob:none --no-checkout --branch monde-data "$URL" "$D"
+            cd "$D"; git config http.https://github.com/.extraheader "$AUTH"; git sparse-checkout set "sources/$LG"; git checkout -q
+            mkdir -p "sources/$LG"; cp -r "$RUNNER_TEMP/banque/$LG/." "sources/$LG/"; git add "sources/$LG"
+            git -c user.name=robot-monde -c user.email=robot@users.noreply.github.com commit -q -m "Sources : $LG" || exit 0
+            git push -q "$URL" HEAD:monde-data && exit 0; cd "$GITHUB_WORKSPACE"; sleep $((RANDOM % 15 + 3))
+          done; exit 1

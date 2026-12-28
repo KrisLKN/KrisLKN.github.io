@@ -2,12 +2,12 @@ name: La grande banque de textes
 on:
   push: {branches: [monde-atelier], paths: ["banque/**"]}
 permissions: {contents: write}
-concurrency: {group: banque, cancel-in-progress: true}
+concurrency: {group: banque, cancel-in-progress: false}
 jobs:
   banque:
     runs-on: ubuntu-latest
     timeout-minutes: 350
-    strategy: {fail-fast: false, matrix: {lg: [fr, en]}}
+    strategy: {fail-fast: false, matrix: {lg: [simple, livres-fr, livres-en]}}
     env: {LG: "${{ matrix.lg }}"}
     steps:
       - uses: actions/checkout@v4
