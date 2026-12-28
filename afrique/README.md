@@ -32,6 +32,7 @@ Le continent africain en 3D dans le navigateur, de sa naissance à aujourd'hui. 
 | Photos de lieux et d'objets | 681 |
 | Fiches de dirigeants | 381 |
 | Villes placées sur le globe | 279 |
+| Pages de détail en français : guerres, royaumes, villes, peuples | 667 |
 | Peuples | 202 |
 | Langues, avec leur famille | 2 125 |
 | Stars : sport, musique, cinéma, livres, sciences | 1 544 |

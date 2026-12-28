@@ -4,6 +4,7 @@ import * as C from './carte.js';
 import { montrerGuerre } from './fleches.js';
 import { nommer, viser } from './oeil.js';
 import { borne, bouton, drap, el, feuille, L, lg, nf, nomP, ouvrir, t, X } from './outils.js';
+import { enDetail } from './detail.js';
 import { cadrerPays, charger, decouvrir } from './pays.js';
 import { garder, montrerPoint, pointSous, semer } from './semis.js';
 
@@ -25,7 +26,7 @@ const nom = (p) => p[L()], poser = (c, k = -1) => nommer([...peuplesDe(c).filter
 export async function peuples(c) {
   quitterPeuples(); const moi = (ici = { c, l: [] }); C.dater(2026, { royaumes: false, colonies: false, drapeaux: [] }); G.U.uFront.value = 1; C.choisir(c); C.montrerLiens([]); montrerGuerre(null); cadrerPays(c, 1.2); poser(c); decouvrir(c, 'peuples');
   const dit = el('p', { class: 'touchee', 'aria-live': 'polite' }, t('Chaque point est une langue. Touche-les.', 'Each dot is a language. Tap them.')), corps = el('div', { class: 'pays peuplesP' }), chiffre = el('div', { class: 'langues' }); ici.dit = dit;
-  corps.append(chiffre, el('h3', {}, t('Ses peuples', 'Its peoples')), el('div', { class: 'starsG' }, peuplesDe(c).map((p, i) => { const b = el('button', { type: 'button', 'aria-pressed': 'false', onclick: () => { for (const x of b.parentNode.children) x.setAttribute('aria-pressed', x === b); poser(c, i); const g = G.GLOBE.bornes_pays[c]; viser(p[2], p[3], borne((g[3] - g[1]) * 60, 420, 1500), 26); } }, el('span', {}, el('b', {}, nom(p)), el('small', {}, p[4 + L()]))); return b; })), el('p', { class: 'signe' }, t("Un pays compte souvent bien plus de peuples. Voici ceux qu'on rencontre le plus dans son histoire.", 'A country often has many more peoples. These are the ones you meet most in its history.')));
+  corps.append(chiffre, el('h3', {}, t('Ses peuples', 'Its peoples')), el('div', { class: 'starsG' }, peuplesDe(c).map((p, i) => { const b = el('button', { type: 'button', 'aria-pressed': 'false', onclick: () => { for (const x of b.parentNode.children) x.setAttribute('aria-pressed', x === b); poser(c, i); for (const d of b.parentNode.parentNode.querySelectorAll('.detail')) d.remove(); b.after(enDetail(`p-${c}-${i}`, c)); const g = G.GLOBE.bornes_pays[c]; viser(p[2], p[3], borne((g[3] - g[1]) * 60, 420, 1500), 26); } }, el('span', {}, el('b', {}, nom(p)), el('small', {}, p[4 + L()]))); b.dataset.i = i; return b; })), el('p', { class: 'signe' }, t("Un pays compte souvent bien plus de peuples. Voici ceux qu'on rencontre le plus dans son histoire.", 'A country often has many more peoples. These are the ones you meet most in its history.')));
   feuille.replaceChildren(el('div', { class: 'tete' }, drap(c), el('h2', {}, t('Ses peuples', 'Its peoples')), bouton(X, t(`Revenir : ${nomP(c)}`, `Back to ${nomP(c)}`), () => ouvrir(`#/pays/${c}`))), dit, corps);
   const D = await charger('langues.json').catch(() => null); if (ici !== moi || !D) return; const l = D.langues.filter((x) => x[7].split(' ').includes(c)), sur = l.filter((x) => G.lirePays(x[2], x[3]) > 0), cap = C.A.pays[c].cap, loin = Math.max(.1, ...sur.map((x) => Math.hypot(x[2] - cap[2], x[3] - cap[3])));
   Object.assign(moi, { l: sur, D }); semer(sur.map((x) => [x[2], x[3], FAMILLES[x[4]][1], x[4], Math.hypot(x[2] - cap[2], x[3] - cap[3]) / loin]), l.length > 200 ? 6 : l.length > 60 ? 8 : l.length > 20 ? 10 : 12);

@@ -4,6 +4,7 @@ import * as C from './carte.js';
 import { montrerGuerre } from './fleches.js';
 import { nommer, viser } from './oeil.js';
 import { A, AP, AV, borne, bouton, drap, el, feuille, figure, L, lg, nf, nomP, ouvrir, t, X } from './outils.js';
+import { enDetail } from './detail.js';
 import { cadrerPays, charger, decouvrir, quand, scenes } from './pays.js';
 
 // [nom, en anglais, latitude, longitude, à savoir, en anglais, photo, est-ce la capitale, les étapes du pays qui en parlent, les guerres passées par là]
@@ -25,7 +26,7 @@ export function villes(c, i) {
 }
 async function une(c, i) {
   const l = A.villes[c], v = l[i], va = (d) => ouvrir(`#/pays/${c}/grandes-villes/${i + d + 1}`), av = bouton(AV, t('Ville précédente', 'Previous city'), () => va(-1)), ap = bouton(AP, t('Ville suivante', 'Next city'), () => va(1)); av.disabled = !i; ap.disabled = i === l.length - 1; poser(c, i); viser(v[2], v[3], borne(grand(c) * .5, 330, 1300), 32); const passe = el('div', { class: 'passe' });
-  feuille.replaceChildren(tete(c, nomV(v), t('Revenir aux villes', 'Back to the cities'), `#/pays/${c}/grandes-villes`, { class: 'titreG' }), el('div', { class: 'pays ficheP villeP' }, v[6] ? figure(v[6], nomV(v)) : null, v[7] ? el('p', { class: 'genre' }, t('Capitale', 'Capital')) : null, el('p', { class: 'dit' }, v[4 + L()]), passe), el('div', { class: 'temps' }, el('div', { class: 'manettes' }, av, ap, el('small', {}, `${i + 1} / ${l.length}`))));
+  feuille.replaceChildren(tete(c, nomV(v), t('Revenir aux villes', 'Back to the cities'), `#/pays/${c}/grandes-villes`, { class: 'titreG' }), el('div', { class: 'pays ficheP villeP' }, v[6] ? figure(v[6], nomV(v)) : null, v[7] ? el('p', { class: 'genre' }, t('Capitale', 'Capital')) : null, el('p', { class: 'dit' }, v[4 + L()]), passe, enDetail(`v-${c}-${i}`, c)), el('div', { class: 'temps' }, el('div', { class: 'manettes' }, av, ap, el('small', {}, `${i + 1} / ${l.length}`))));
   const S = scenes(c), iL = S.findIndex((s) => s.genre === 'libre'), GU = v[9].length ? await charger('guerres.json').catch(() => []) : [], faits = [...v[8].map((k) => { const e = A.pays[c].etapes[k], n = S.findIndex((s) => s.d === e[1] && s.titre === e[2 + L()]); return [+e[1].slice(0, e[1][0] === '-' ? 9 : 4), quand(e[1]), e[2 + L()], `#/pays/${c}/film/${n + (iL > 0 && n >= iL ? 1 : 0)}`]; }), ...GU.filter((g) => v[9].includes(g[0])).map((g) => [g[1], quand(String(g[1])), g[3 + L()], `#/guerres/${g[0]}`])].sort((a, b) => a[0] - b[0]);
   if (faits.length) passe.append(el('h3', {}, t("Ce qui s'est passé ici", 'What happened here')), ...faits.map((f) => el('button', { type: 'button', onclick: () => ouvrir(f[3]) }, el('b', {}, f[1]), el('span', {}, f[2]))));
 }
