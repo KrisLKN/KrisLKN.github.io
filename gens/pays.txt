@@ -1,0 +1,54 @@
+DZ|Q262|Algérie
+AO|Q916|Angola
+BJ|Q962|Bénin
+BW|Q963|Botswana
+BF|Q965|Burkina Faso
+BI|Q967|Burundi
+CV|Q1011|Cap-Vert
+CM|Q1009|Cameroun
+CF|Q929|République centrafricaine
+TD|Q657|Tchad
+KM|Q970|Comores
+CG|Q971|République du Congo
+CD|Q974|République démocratique du Congo
+CI|Q1008|Côte d'Ivoire
+DJ|Q977|Djibouti
+EG|Q79|Égypte
+GQ|Q983|Guinée équatoriale
+ER|Q986|Érythrée
+SZ|Q1050|Eswatini
+ET|Q115|Éthiopie
+GA|Q1000|Gabon
+GM|Q1005|Gambie
+GH|Q117|Ghana
+GN|Q1006|Guinée
+GW|Q1007|Guinée-Bissau
+KE|Q114|Kenya
+LS|Q1013|Lesotho
+LR|Q1014|Liberia
+LY|Q1016|Libye
+MG|Q1019|Madagascar
+MW|Q1020|Malawi
+ML|Q912|Mali
+MR|Q1025|Mauritanie
+MU|Q1027|Maurice
+MA|Q1028|Maroc
+MZ|Q1029|Mozambique
+NA|Q1030|Namibie
+NE|Q1032|Niger
+NG|Q1033|Nigeria
+RW|Q1037|Rwanda
+ST|Q1039|São Tomé-et-Principe
+SN|Q1041|Sénégal
+SC|Q1042|Seychelles
+SL|Q1044|Sierra Leone
+SO|Q1045|Somalie
+ZA|Q258|Afrique du Sud
+SS|Q958|Soudan du Sud
+SD|Q1049|Soudan
+TZ|Q924|Tanzanie
+TG|Q945|Togo
+TN|Q948|Tunisie
+UG|Q1036|Ouganda
+ZM|Q953|Zambie
+ZW|Q954|Zimbabwe
