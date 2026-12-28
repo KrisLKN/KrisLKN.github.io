@@ -25,7 +25,7 @@ jobs:
       - uses: actions/setup-python@v5
         with: {python-version: "3.12"}
       - run: pip install -q pillow
-      - run: cp "theme/listes/${{ matrix.nom }}.txt" theme/liste.txt && python theme/telecharger_photos.py
+      - run: cp "theme/listes/${{ matrix.nom }}.txt" theme/liste.txt && (timeout 105m python theme/telecharger_photos.py || echo "arrêté à 105 minutes : on range ce qui est là")
       - name: Ranger sur la branche monde-data (jamais sur main)
         env: {NOM: "${{ matrix.nom }}"}
         run: |
