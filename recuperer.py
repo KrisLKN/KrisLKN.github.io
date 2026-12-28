@@ -1431,6 +1431,32 @@ def essai_scripts(j):
 
 
 @source
+def photos_du_site(j):
+    """Les photos des pays, des étapes, des royaumes et des moments. Pas celles des personnes : les recherches et les fichiers à leur nom sont écartés."""
+    import importlib.util, glob, shutil
+    from PIL import Image, ImageOps
+    sp = importlib.util.spec_from_file_location("s", "telecharger_photos_afrique.py"); S = importlib.util.module_from_spec(sp); sp.loader.exec_module(S)
+    noms = [S.simple(l.split("|")[0]) for l in S.PERSONNES.strip().splitlines()]
+    pas_un_nom = {"afrique", "michel", "banda", "conte", "camara", "smith", "scott", "barclay", "santos", "costa", "nations", "victoria", "congo", "johnson", "roberts", "howard", "taylor", "warner", "russell", "coleman", "gibson", "gardiner", "benson", "payne", "momoh", "jaffar", "ghazouani", "mansour"}
+    morceaux = {m for n in noms for m in n.replace("'", " ").replace("-", " ").split()[-1:] if len(m) >= 5 and m not in pas_un_nom}
+    nomme = lambda t: (lambda q: any(n in q for n in noms) or any(m in morceaux for m in __import__("re").split(r"[^a-z]+", q)))(S.simple(t))
+    S.ETAPES = "\n".join(f"{a}|{';'.join(q for q in b.split(';') if not nomme(q))}" for a, b in (l.split("|") for l in S.ETAPES.strip().splitlines()))
+    S.MOMENTS = "\n".join(f"{a}|{b}|{c}" for a, b, c in (l.split("|") for l in S.MOMENTS.strip().splitlines()))
+    vieille = S.bonne; S.bonne = lambda f, petit=False: vieille(f, petit) and not nomme(f["image"])
+    sys.argv = ["x", "pays", "etapes", "royaumes", "moments"]; d = str(S.DOSSIER)
+    for essai in range(3):  # si la recherche est encombrée, on repasse sur ce qui manque
+        S.main(); faits = len(json.loads((S.DOSSIER / "avancement.json").read_text("utf-8"))); j[f"passage {essai + 1}"] = faits
+        if faits >= sum(1 for s in S.sujets() if s["genre"] != "personnes"):
+            break
+        time.sleep(240)
+    shutil.rmtree(f"{d}/envoi", ignore_errors=True); shutil.rmtree(f"{SORTIE}/photos-afrique", ignore_errors=True)
+    C = S.lire_table(S.DOSSIER / "credits.csv"); j["photos"] = len(C); j["par genre"] = {g: sum(1 for c in C if c["genre"] == g) for g in S.COMBIEN}
+    for c in C:  # une version légère pour le site ; les photos entières restent dans le zip
+        im = ImageOps.exif_transpose(Image.open(f"{d}/{c['fichier']}")).convert("RGB"); im.thumbnail((900, 700)); f = f"{SORTIE}/photos-afrique/{os.path.splitext(c['fichier'])[0]}.webp"; os.makedirs(os.path.dirname(f), exist_ok=True); im.save(f, quality=78)
+    shutil.copy(f"{d}/credits.csv", f"{SORTIE}/photos-afrique/credits.csv"); shutil.copy(f"{d}/sans_photo.csv", f"{SORTIE}/photos-afrique/sans_photo.csv")
+
+
+@source
 def textes_afrique(j):
     """Débuts d'articles de Wikipédia, pour vérifier nos dates (ils ne sont pas publiés), et la liste des coups d'État."""
     ua = {"User-Agent": "AfriqueDepuisToujours/1.0 (https://github.com/KrisLKN; projet etudiant)"}

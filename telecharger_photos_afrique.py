@@ -3,6 +3,7 @@
 Lancer tout :       double-clic sur le fichier, ou   python telecharger_photos_afrique.py
 Une partie :        python telecharger_photos_afrique.py personnes
                     (au choix : personnes, pays, etapes, royaumes, moments)
+Moins de photos :   python telecharger_photos_afrique.py personnes 1    (une seule par sujet)
 Un petit essai :    python telecharger_photos_afrique.py essai        (3 sujets de chaque)
 
 Rien à installer : le script n'utilise que Python (3.8 ou plus).
@@ -1356,9 +1357,12 @@ def main():
         sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     except AttributeError:
         pass
-    choix = [simple(a) for a in sys.argv[1:]]; inconnus = [c for c in choix if c not in COMBIEN and c != "essai"]
+    choix = [simple(a) for a in sys.argv[1:]]; inconnus = [c for c in choix if c not in COMBIEN and c != "essai" and not c.isdigit()]
     if inconnus:
         print(f"Je ne connais pas « {inconnus[0]} ». Au choix : {', '.join(COMBIEN)}, essai."); return
+    for c in choix:
+        if c.isdigit():
+            COMBIEN.update({g: max(1, int(c)) for g in COMBIEN})
     genres = [c for c in choix if c in COMBIEN] or list(COMBIEN); S = [s for s in sujets() if s["genre"] in genres]
     if "essai" in choix:
         S = [s for g in genres for s in [x for x in S if x["genre"] == g][:3]]
