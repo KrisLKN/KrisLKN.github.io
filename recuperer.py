@@ -1351,15 +1351,22 @@ def photos_afrique(j):
             i = p["imageinfo"][0]; m = i.get("extmetadata", {}); lic = m.get("LicenseShortName", {}).get("value", "")
             if i["mime"] != "image/jpeg" and i["mime"] != "image/png" or i["width"] < 1000 or not libre.match(lic) or re.search(r"\bn[cd]\b", lic, re.I) or i["width"] < i["height"] * .62:
                 continue
-            try:
-                img = lire(i["thumburl"], en_tete=ua)
-            except Exception:
+            img = None
+            for attente in (0, 8, 25, 60):  # Commons limite le rythme : on ralentit au lieu d'insister
+                time.sleep(attente)
+                try:
+                    with urllib.request.urlopen(urllib.request.Request(i["thumburl"], headers=ua), timeout=60) as r:
+                        img = r.read()
+                    break
+                except Exception as e:
+                    j["dernier refus"] = str(e)[:100]
+            if not img:
                 continue
             n += 1
             open(f"{SORTIE}/photos/{cle}_{n}.jpg", "wb").write(img)
             fiches[f"{cle}_{n}"] = {"titre": p["title"][5:], "auteur": propre(m.get("Artist", {}).get("value")), "licence": lic, "lien_licence": m.get("LicenseUrl", {}).get("value", ""), "page": i["descriptionurl"], "taille": [i["width"], i["height"]], "description": propre(m.get("ImageDescription", {}).get("value")), "url": i["url"]}
-            time.sleep(.25)
-            if n >= (6 if cle.startswith("m_") else 4):
+            time.sleep(1.5)
+            if n >= (5 if cle.startswith("m_") else 3):
                 break
         if not n:
             vides.append([cle, "rien de libre"])
