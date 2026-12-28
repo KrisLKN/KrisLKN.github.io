@@ -1,1 +1,4 @@
 sol_afrique
+chefs_afrique
+textes_afrique
+photos_afrique

@@ -1320,7 +1320,7 @@ def sol_afrique(j):
     import io
     from PIL import Image
     Image.MAX_IMAGE_PIXELS = None
-    verifier_licence("NASA Blue Marble Next Generation", "domaine public", j)
+    verifier_licence("NASA Blue Marble Next Generation", "public domain (NASA)", j)
     os.makedirs(f"{SORTIE}/sol", exist_ok=True)
     for mois, dossier in (("01", 73580), ("04", 73655), ("07", 73751), ("10", 73826)):
         im = Image.open(io.BytesIO(lire(f"https://eoimages.gsfc.nasa.gov/images/imagerecords/73000/{dossier}/world.2004{mois}.3x5400x2700.jpg"))).convert("RGB")
@@ -1329,6 +1329,95 @@ def sol_afrique(j):
         j[f"taille_{mois}"] = [l, h]
         im.crop((round((-30 + 180) * k), round((90 - 42) * k), round((64 + 180) * k), round((90 + 42) * k))).save(f"{SORTIE}/sol/afrique_{mois}.jpg", quality=93)
         im.resize((2048, 1024), Image.LANCZOS).save(f"{SORTIE}/sol/terre_{mois}.jpg", quality=88)
+
+
+@source
+def photos_afrique(j):
+    """Photos libres de Wikimedia Commons, avec leur auteur et leur licence : quatre à six essais par sujet, à choisir ensuite à la main."""
+    import html
+    os.makedirs(f"{SORTIE}/photos", exist_ok=True)
+    ua = {"User-Agent": "AfriqueDepuisToujours/1.0 (https://github.com/KrisLKN; projet etudiant)"}
+    propre = lambda t: html.unescape(re.sub(r"<[^>]+>", "", t or "")).strip()[:200]
+    libre = re.compile(r"^(cc0|public domain|pdm|cc by(-sa)? \d(\.\d)?( [a-z]{2})?|cc-by(-sa)?-\d.*)", re.I)
+    fiches, vides = {}, []
+    for cle, q in json.load(open("afrique.json"))["photos"]:
+        u = "https://commons.wikimedia.org/w/api.php?" + urllib.parse.urlencode({"action": "query", "format": "json", "generator": "search", "gsrnamespace": 6, "gsrsearch": q + " filetype:bitmap", "gsrlimit": 14, "prop": "imageinfo", "iiprop": "url|extmetadata|size|mime", "iiurlwidth": 640})
+        try:
+            pages = json.loads(lire(u, en_tete=ua)).get("query", {}).get("pages", {})
+        except Exception as e:
+            vides.append([cle, str(e)[:80]]); continue
+        n = 0
+        for p in sorted(pages.values(), key=lambda p: p.get("index", 99)):
+            i = p["imageinfo"][0]; m = i.get("extmetadata", {}); lic = m.get("LicenseShortName", {}).get("value", "")
+            if i["mime"] != "image/jpeg" and i["mime"] != "image/png" or i["width"] < 1000 or not libre.match(lic) or re.search(r"\bn[cd]\b", lic, re.I) or i["width"] < i["height"] * .62:
+                continue
+            try:
+                img = lire(i["thumburl"], en_tete=ua)
+            except Exception:
+                continue
+            n += 1
+            open(f"{SORTIE}/photos/{cle}_{n}.jpg", "wb").write(img)
+            fiches[f"{cle}_{n}"] = {"titre": p["title"][5:], "auteur": propre(m.get("Artist", {}).get("value")), "licence": lic, "lien_licence": m.get("LicenseUrl", {}).get("value", ""), "page": i["descriptionurl"], "taille": [i["width"], i["height"]], "description": propre(m.get("ImageDescription", {}).get("value")), "url": i["url"]}
+            time.sleep(.25)
+            if n >= (6 if cle.startswith("m_") else 4):
+                break
+        if not n:
+            vides.append([cle, "rien de libre"])
+        time.sleep(.3)
+    json.dump(fiches, open(f"{SORTIE}/photos/fiches.json", "w"), ensure_ascii=False, indent=0)
+    j["photos"], j["sans photo"] = len(fiches), vides
+
+
+@source
+def textes_afrique(j):
+    """Débuts d'articles de Wikipédia, pour vérifier nos dates (ils ne sont pas publiés), et la liste des coups d'État."""
+    ua = {"User-Agent": "AfriqueDepuisToujours/1.0 (https://github.com/KrisLKN; projet etudiant)"}
+    verifier_licence("Wikipédia", "CC BY-SA 4.0", j)
+    os.makedirs(f"{SORTIE}/textes", exist_ok=True)
+    a = json.load(open("afrique.json")); textes, manque = {}, []
+    for t in a["articles"] + list(a["histoires"].values()):
+        entier = t in a["histoires"].values()
+        q = {"action": "query", "format": "json", "prop": "extracts|pageprops", "ppprop": "wikibase_item", "explaintext": 1, "redirects": 1, "titles": t}
+        if not entier:
+            q["exintro"] = 1
+        try:
+            p = next(iter(json.loads(lire("https://fr.wikipedia.org/w/api.php?" + urllib.parse.urlencode(q), en_tete=ua))["query"]["pages"].values()))
+        except Exception as e:
+            manque.append([t, str(e)[:60]]); continue
+        if p.get("extract"):
+            textes[t] = [p["title"], p.get("pageprops", {}).get("wikibase_item"), p["extract"][: 60000 if entier else 3500]]
+        else:
+            manque.append(t)
+        time.sleep(.15)
+    json.dump(textes, open(f"{SORTIE}/textes/articles.json", "w"), ensure_ascii=False)
+    j["articles"], j["manquants"] = len(textes), manque
+    for t in ("List of coups and coup attempts by country", "List of coups and coup attempts", "List of coups and coup attempts since 2010", "Coup Belt"):
+        try:
+            p = next(iter(json.loads(lire("https://en.wikipedia.org/w/api.php?" + urllib.parse.urlencode({"action": "query", "format": "json", "prop": "revisions", "rvprop": "content", "rvslots": "main", "redirects": 1, "titles": t}), en_tete=ua))["query"]["pages"].values()))
+            open(f"{SORTIE}/textes/{t.replace(' ', '_')}.txt", "w").write(p["revisions"][0]["slots"]["main"]["*"])
+        except Exception as e:
+            j[t] = str(e)[:100]
+
+
+@source
+def chefs_afrique(j):
+    """Chefs d'État et de gouvernement, coups d'État et élections des 54 pays (Wikidata, CC0)."""
+    verifier_licence("Wikidata", "CC0", j)
+    pays = json.load(open("afrique.json"))["pays"]; val = " ".join("wd:" + q for q in pays.values())
+    demandes = {
+        "chefs": "SELECT ?pays ?prop ?p ?fr ?en ?de ?a ?ordre ?fin WHERE { VALUES ?pays { %s } { ?pays p:P35 ?s . ?s ps:P35 ?p . BIND('etat' AS ?prop) } UNION { ?pays p:P6 ?s . ?s ps:P6 ?p . BIND('gouvernement' AS ?prop) } OPTIONAL { ?s pq:P580 ?de } OPTIONAL { ?s pq:P582 ?a } OPTIONAL { ?s pq:P1545 ?ordre } OPTIONAL { ?s pq:P1534 ?fin } OPTIONAL { ?p rdfs:label ?fr FILTER(LANG(?fr) = 'fr') } OPTIONAL { ?p rdfs:label ?en FILTER(LANG(?en) = 'en') } }" % val,
+        "mandats": "SELECT ?pays ?poste ?pfr ?pen ?p ?fr ?en ?de ?a WHERE { VALUES ?pays { %s } { ?pays wdt:P1906 ?poste } UNION { ?pays wdt:P1313 ?poste } ?p p:P39 ?s . ?s ps:P39 ?poste . OPTIONAL { ?s pq:P580 ?de } OPTIONAL { ?s pq:P582 ?a } OPTIONAL { ?poste rdfs:label ?pfr FILTER(LANG(?pfr) = 'fr') } OPTIONAL { ?poste rdfs:label ?pen FILTER(LANG(?pen) = 'en') } OPTIONAL { ?p rdfs:label ?fr FILTER(LANG(?fr) = 'fr') } OPTIONAL { ?p rdfs:label ?en FILTER(LANG(?en) = 'en') } }" % val,
+        "coups": "SELECT ?pays ?x ?fr ?en ?d ?deb ?type ?tfr WHERE { VALUES ?pays { %s } VALUES ?type { wd:Q45382 wd:Q25906438 wd:Q1329158 wd:Q63442071 wd:Q5176750 } ?x wdt:P31 ?type ; wdt:P17 ?pays . OPTIONAL { ?x wdt:P585 ?d } OPTIONAL { ?x wdt:P580 ?deb } OPTIONAL { ?x rdfs:label ?fr FILTER(LANG(?fr) = 'fr') } OPTIONAL { ?x rdfs:label ?en FILTER(LANG(?en) = 'en') } OPTIONAL { ?type rdfs:label ?tfr FILTER(LANG(?tfr) = 'fr') } }" % val}
+    os.makedirs(f"{SORTIE}/textes", exist_ok=True)
+    for nom, q in demandes.items():
+        for u in ("https://query.wikidata.org/sparql?format=json&query=",):
+            try:
+                r = json.loads(lire(u + urllib.parse.quote(q), en_tete={"User-Agent": "AfriqueDepuisToujours/1.0 (https://github.com/KrisLKN; projet etudiant)", "Accept": "application/sparql-results+json"}))
+                l = [{k: v["value"].replace("http://www.wikidata.org/entity/", "") for k, v in b.items()} for b in r["results"]["bindings"]]
+                json.dump(l, open(f"{SORTIE}/textes/wd_{nom}.json", "w"), ensure_ascii=False); j[nom] = len(l)
+            except Exception as e:
+                j[nom] = str(e)[:200]
+        time.sleep(3)
 
 
 if __name__ == "__main__":
