@@ -9,11 +9,12 @@ Le continent africain en 3D dans le navigateur, de sa naissance à aujourd'hui. 
 ## Ce qu'on peut faire
 
 - **Suivre l'histoire** : 54 moments, de la Pangée à 2026. Le globe montre les royaumes de l'époque et les liens avec le reste du monde.
-- **Découvrir un pays** : le film de son histoire, sa carte d'identité, ses dirigeants, ses stars, ses villes, 17 thèmes qui bougent année par année, son équipe de foot, ses guerres.
+- **Découvrir un pays** : le film de son histoire, sa carte d'identité, ses dirigeants, ses stars, ses villes, ses peuples et ses langues, 17 thèmes qui bougent année par année, son équipe de foot, ses guerres.
 - **Voir les guerres** : 144 guerres, de l'Égypte ancienne à aujourd'hui, avec les armées sur le globe et les batailles une par une.
 - **Regarder l'album** : animaux, monuments, cuisine… Chaque photo est rattachée à son pays.
 - **Relever un défi** : cinq questions par pays. Quatre bonnes réponses, et son drapeau se plante sur le globe.
-- **Placer les pays** : un jeu de carte.
+- **Comparer deux pays** : 17 thèmes face à face, de 1960 à 2024, leurs matchs de foot et leurs guerres communes.
+- **Jouer avec la carte** : placer les 54 pays, puis les villes de chaque pays.
 
 ## Ce qu'il y a dedans
 
@@ -28,9 +29,11 @@ Le continent africain en 3D dans le navigateur, de sa naissance à aujourd'hui. 
 | Guerres | 144 |
 | Thèmes suivis année par année | 17 |
 | Matchs des équipes nationales | tous, jusqu'à novembre 2026 |
-| Photos de lieux et d'objets | 511 |
+| Photos de lieux et d'objets | 596 |
 | Fiches de dirigeants | 381 |
 | Villes placées sur le globe | 279 |
+| Peuples | 202 |
+| Langues, avec leur famille | 2 125 |
 | Stars : sport, musique, cinéma, livres, sciences | 1 544 |
 | Portraits | 408 |
 
@@ -41,15 +44,17 @@ Le continent africain en 3D dans le navigateur, de sa naissance à aujourd'hui. 
 - `js/app.js` : les écrans du continent, les défis, le jeu, l'album.
 - `js/pays.js` : l'accueil d'un pays, son film, ses thèmes, son équipe de foot.
 - `js/gens.js` : les dirigeants et les stars. `js/guerres.js` et `js/fleches.js` : les guerres.
+- `js/villes.js`, `js/peuples.js`, `js/semis.js` : les villes, les peuples, et un point par langue. `js/face.js` : deux pays face à face.
 - `js/oeil.js` : la caméra, les gestes, les noms. `js/outils.js` : ce que tous partagent.
 - `donnees/` : le relief, les frontières et les textes, préparés avec Python.
 
 ## Ce qu'il faut savoir
 
 - Les frontières des royaumes n'étaient pas des lignes. Les taches de couleur montrent leur cœur, pas une limite exacte.
+- Le Sahara occidental est montré à part, comme sur les cartes de l'ONU.
 - Les dates rondes des royaumes anciens sont des repères.
 - Dans la liste des dirigeants, on trouve celui qui gouvernait vraiment : le président, ou le Premier ministre quand le chef de l'État n'a qu'un rôle d'honneur.
 
 ## Sources
 
-Wikidata (CC0), Wikipédia (CC BY-SA 4.0), Banque mondiale (CC BY 4.0), International football results (CC0), Natural Earth, ETOPO 2022 (NOAA), PALEOMAP PaleoDEMs (Scotese et Wright, 2018, CC BY 4.0), Blue Marble (NASA), SlaveVoyages, flag-icons (MIT), Three.js (MIT), Ojuju et Instrument Sans (SIL OFL). Les photos viennent de Wikimedia Commons : l'auteur et la licence de chacune sont écrits dans le site, page « Sources et photos ».
+Wikidata (CC0), Wikipédia (CC BY-SA 4.0), Banque mondiale (CC BY 4.0), GeoNames (CC BY 4.0), Glottolog 5.4 (CC BY 4.0), International football results (CC0), Natural Earth, ETOPO 2022 (NOAA), PALEOMAP PaleoDEMs (Scotese et Wright, 2018, CC BY 4.0), Blue Marble (NASA), SlaveVoyages, flag-icons (MIT), Three.js (MIT), Ojuju et Instrument Sans (SIL OFL). Les photos viennent de Wikimedia Commons : l'auteur et la licence de chacune sont écrits dans le site, page « Sources et photos ».
