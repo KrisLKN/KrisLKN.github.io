@@ -1,0 +1,34 @@
+name: Tout savoir sur chaque pays
+on:
+  push: {branches: [monde-atelier], paths: ["savoir/**"]}
+permissions: {contents: write}
+concurrency: savoir
+jobs:
+  pays:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        lot: ["BJ TG GH CI SN ML BF NE NG", "MA DZ TN LY EG MR SD SS TD", "CM GA CG CD CF GQ ST AO CV", "KE TZ UG RW BI ET ER DJ SO", "GN GW GM SL LR MU SC KM MG", "ZA NA BW ZW ZM MW MZ LS SZ"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -q pillow
+      - name: Un pays après l'autre, chacun rangé dès qu'il est prêt
+        run: |
+          URL=$(git remote get-url origin); AUTH=$(git config --get http.https://github.com/.extraheader || true)
+          for P in ${{ matrix.lot }}; do
+            timeout 60m python savoir/savoir.py $P "$RUNNER_TEMP/savoir" || echo "$P arrêté"
+            [ -s "$RUNNER_TEMP/savoir/$P/savoir.json" ] || continue
+            for i in 1 2 3 4 5 6 7 8; do
+              D=$(mktemp -d); git -c http.https://github.com/.extraheader="$AUTH" clone -q --depth 1 --filter=blob:none --no-checkout --branch monde-data "$URL" "$D"
+              cd "$D"; git config http.https://github.com/.extraheader "$AUTH"; git sparse-checkout set "savoir/$P"; git checkout -q
+              mkdir -p "savoir/$P"; cp -r "$RUNNER_TEMP/savoir/$P/." "savoir/$P/"; git add "savoir/$P"
+              git -c user.name=robot-monde -c user.email=robot@users.noreply.github.com commit -q -m "Savoir : $P, $(date -u +%F)" || { cd "$GITHUB_WORKSPACE"; break; }
+              git push -q "$URL" HEAD:monde-data && { cd "$GITHUB_WORKSPACE"; break; }
+              cd "$GITHUB_WORKSPACE"; sleep $((RANDOM % 12 + 3))
+            done
+          done
