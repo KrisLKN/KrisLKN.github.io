@@ -6,7 +6,7 @@ jobs:
   gens:
     runs-on: ubuntu-latest
     timeout-minutes: 90
-    strategy: {fail-fast: false, matrix: {partie: [textes_fr, textes_en]}}
+    strategy: {fail-fast: false, matrix: {partie: [symboles, stars]}}
     steps:
       - uses: actions/checkout@v4
       - run: python3 gens/recuperer.py "$RUNNER_TEMP/sortie" ${{ matrix.partie }}

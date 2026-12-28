@@ -74,28 +74,43 @@ val = lambda e, p: [s["mainsnak"]["datavalue"]["value"] for s in e.get("claims",
 lab = lambda e, l: (e.get("labels", {}).get(l) or e.get("labels", {}).get("mul") or e.get("labels", {}).get("en") or {}).get("value", "")
 
 
+DOMAINES = [("foot", r"football(?!eur am)|entraîneur de foot"), ("sport", r"athl|coureu|boxeu|basket|judo|nageu|cyclist|tennis|rugby|lutteu|handball|marathon|arts martiaux|sporti|escrim|haltéro|volley|karaté|taekwondo|surfeu|pilote|golf|cricket|gymnast|catch"), ("musique", r"chant|music|compos|rappeu|guitar|disc.jockey|interprète|griot|danseu|chorégraph|percussion|saxo|pianist|batteu"), ("ecran", r"act(eu|ri)|réalisat|cinéast|producteur de cin|scénarist|humorist|animat|présentat|youtub|vidéast"), ("arts", r"peintre|sculpt|photograph|architect|stylist|mode|mannequin|artiste|plasticien|dessinat|illustrat|caricatur"), ("livres", r"écriv|poèt|romanci|journalist|philosoph|dramaturg|essayist|historien|autobiogr|traduct|linguist"), ("causes", r"militant|activist|féminist|avocat|écolog|sage-femme|défenseu|syndical|travailleu.* social"), ("sciences", r"physicien|chimist|mathématic|médecin|ingénieu|informatic|entrepreneu|affaires|économist|biolog|scientif|astronaut|chercheu|professeu|gynécolog|chirurgien|archéolog|anthropolog|géolog|agronom|botanist|inventeu")]
+NON = r"terroris|criminel|tueur|trafiquant|génocid|actrice porno|acteur porno"
+
+
 def stars():
+    import re
     PAYS = [l.rstrip("\n").split("|") for l in open(f"{ICI}/pays.txt", encoding="utf8")]; T, R = {}, {}
     for c, q, n in PAYS:
-        for k in range(3):
-            l = sparql(f"SELECT ?x ?n WHERE {{ ?x wdt:P27 wd:{q} ; wikibase:sitelinks ?n . FILTER(?n > 7) }} ORDER BY DESC(?n) LIMIT 160")
+        l = []
+        for lim in (150, 150, 90):
+            l = sparql(f"SELECT ?x ?n WHERE {{ ?x wdt:P27 wd:{q} ; wikibase:sitelinks ?n . FILTER(?n > 7) }} ORDER BY DESC(?n) LIMIT {lim}")
             if l:
                 break
-            time.sleep(20)
-        T[c] = [(x["x"], int(x["n"])) for x in l]; print(c, n, len(l), flush=True); time.sleep(1.5)
-    E = entites(sorted({x for l in T.values() for x, _ in l})); metiers = entites(sorted({v["id"] for e in E.values() for v in val(e, "P106")}), "labels")
-    annee = lambda e, p: next((int(v["time"][:5]) for v in val(e, p) if v.get("precision", 0) >= 9), None)
+            time.sleep(15)
+        T[c] = [(x["x"], int(x["n"])) for x in l]; print(c, n, len(l), time.strftime("%H:%M:%S"), flush=True); time.sleep(1)
+    E = entites(sorted({x for l in T.values() for x, _ in l})); print("personnes", len(E), time.strftime("%H:%M:%S"), flush=True)
+    metiers = entites(sorted({v["id"] for e in E.values() for v in val(e, "P106")}), "labels"); annee = lambda e, p: next((int(v["time"][:5]) for v in val(e, p) if v.get("precision", 0) >= 9), None)
     for c, l in T.items():
-        R[c] = [{"x": x, "n": n, "fr": lab(E.get(x, {}), "fr"), "en": lab(E.get(x, {}), "en"), "dfr": E.get(x, {}).get("descriptions", {}).get("fr", {}).get("value", ""), "den": E.get(x, {}).get("descriptions", {}).get("en", {}).get("value", ""), "ne": annee(E.get(x, {}), "P569"), "mo": annee(E.get(x, {}), "P570"), "me": [[v["id"], lab(metiers.get(v["id"], {}), "fr")] for v in val(E.get(x, {}), "P106")], "wfr": E.get(x, {}).get("sitelinks", {}).get("frwiki", {}).get("title"), "wen": E.get(x, {}).get("sitelinks", {}).get("enwiki", {}).get("title"), "img": bool(val(E.get(x, {}), "P18"))} for x, n in l]
+        R[c], nb = [], {}
+        for x, n in l:
+            e = E.get(x, {}); m = [[v["id"], lab(metiers.get(v["id"], {}), "fr")] for v in val(e, "P106")]; tous = " ; ".join(a for _, a in m); d = next((k for _, a in m for k, r in DOMAINES if re.search(r, a, re.I)), None); ne = annee(e, "P569")
+            if re.search(NON, tous, re.I) or (ne and ne > 2006):
+                d = None
+            if d and nb.get(d, 0) < (12 if d in ("foot", "musique") else 8):
+                nb[d] = nb.get(d, 0) + 1
+            else:
+                d = None if not d else d + "+"
+            R[c].append({"x": x, "n": n, "d": d, "fr": lab(e, "fr"), "en": lab(e, "en"), "dfr": e.get("descriptions", {}).get("fr", {}).get("value", ""), "den": e.get("descriptions", {}).get("en", {}).get("value", ""), "ne": ne, "mo": annee(e, "P570"), "me": m, "wfr": e.get("sitelinks", {}).get("frwiki", {}).get("title"), "wen": e.get("sitelinks", {}).get("enwiki", {}).get("title"), "img": bool(val(e, "P18"))})
     garder("stars", R)
-    for lg in ("fr", "en"):  # le début de l'article de chacun
-        t = sorted({p["w" + lg] for l in R.values() for p in l if p["w" + lg]}); D = {}
+    for lg in ("fr", "en"):  # l'article de ceux qu'on garde
+        t = sorted({p["w" + lg] for l in R.values() for p in l if p["w" + lg] and p["d"] and p["d"][-1] != "+"}); D = {}; print(lg, len(t), "articles à lire", flush=True)
         for lot in lots(t, 20):
             j = api(f"{lg}.wikipedia.org", action="query", titles="|".join(lot), prop="extracts", exintro=1, explaintext=1, exlimit=20)
             for x in j.get("query", {}).get("pages", []):
                 if x.get("extract"):
-                    D[x["title"]] = x["extract"][:2500]
-            time.sleep(.3)
+                    D[x["title"]] = x["extract"][:4000]
+            time.sleep(.2)
         garder(f"stars_debut_{lg}", D)
 
 
