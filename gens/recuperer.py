@@ -20,7 +20,7 @@ def lire(url, corps=None, entete={}):
 
 
 def api(hote, **q):
-    return lire(f"https://{hote}/w/api.php?" + urllib.parse.urlencode({"format": "json", "formatversion": 2, "maxlag": 5, **q}))
+    return lire(f"https://{hote}/w/api.php?" + urllib.parse.urlencode({"format": "json", "formatversion": 2, **({} if "wikidata" in hote else {"maxlag": 5}), **q}))
 
 
 def garder(nom, o):
@@ -66,6 +66,8 @@ def entites(ids, props="labels|descriptions|claims|sitelinks"):
             if "error" not in j:
                 break
             time.sleep(6)
+        if "entities" not in j:
+            print("  rien :", str(j)[:200], flush=True)
         R.update(j.get("entities", {})); time.sleep(.3)
     return R
 
