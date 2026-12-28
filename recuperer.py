@@ -1314,6 +1314,23 @@ def relief_afrique(j):
         j["taille"] = list(a.shape)
 
 
+@source
+def sol_afrique(j):
+    """Couleurs du sol vues de l'espace, quatre saisons (NASA Blue Marble Next Generation, domaine public), recadrées sur l'Afrique, et toute la Terre en petit."""
+    import io
+    from PIL import Image
+    Image.MAX_IMAGE_PIXELS = None
+    verifier_licence("NASA Blue Marble Next Generation", "domaine public", j)
+    os.makedirs(f"{SORTIE}/sol", exist_ok=True)
+    for mois, dossier in (("01", 73580), ("04", 73655), ("07", 73751), ("10", 73826)):
+        im = Image.open(io.BytesIO(lire(f"https://eoimages.gsfc.nasa.gov/images/imagerecords/73000/{dossier}/world.2004{mois}.3x5400x2700.jpg"))).convert("RGB")
+        l, h = im.size
+        k = l / 360
+        j[f"taille_{mois}"] = [l, h]
+        im.crop((round((-30 + 180) * k), round((90 - 42) * k), round((64 + 180) * k), round((90 + 42) * k))).save(f"{SORTIE}/sol/afrique_{mois}.jpg", quality=93)
+        im.resize((2048, 1024), Image.LANCZOS).save(f"{SORTIE}/sol/terre_{mois}.jpg", quality=88)
+
+
 if __name__ == "__main__":
     for nom in sys.argv[1:] or list(sources):
         t, j = time.time(), {}
