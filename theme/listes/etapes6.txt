@@ -1,0 +1,21 @@
+# etapes6
+SD 2011-07-09 = South Sudan independence referendum 2011 | 2
+SD 2023-04-15 = Khartoum war 2023 | 2
+TZ 1000 = Stone Town | 2
+TZ 1919 = Dar es Salaam Tanganyika | 2
+TZ 1961-12-09 = Uhuru Monument Dar es Salaam | 2
+TZ 1964-04-26 = House of Wonders Zanzibar | 2
+TG 1916-12-27 = Togoland campaign | 2
+TG 2024-05-06 = Palais de la Présidence Lomé | 2
+TN 1956-08-13 = Tunis 1950s | 2
+TN 2011-01-14 = Tunisian Revolution | 2
+TN 2021-07-25 = Palais du Bardo parlement | 2
+UG 1894-06-18 = Lubiri Palace Mengo | 2
+UG 1972-08-04 = Ugandan Asians 1972 | 2
+UG 1979-04-11 = Uganda–Tanzania War | 2
+ZM 1665 = Kuomboka | 2
+ZM 1890 = Victoria Falls Bridge | 2
+ZM 1975-10-24 = TAZARA Railway | 2
+ZM 1991-10-31 = National Assembly Lusaka | 2
+ZW 1965-11-11 = Rhodesian Bush War | 2
+ZW 1980-04-18 = Rufaro Stadium | 2
