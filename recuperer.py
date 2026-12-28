@@ -1289,6 +1289,31 @@ def vie(j):
     garder("vie/pnud_definitions.xlsx", lire("https://hdr.undp.org/sites/default/files/2026_HDR/HDR26_Composite_indices_metadata.xlsx"), j)
 
 
+@source
+def relief_afrique(j):
+    """Relief de l'Afrique au pas de deux minutes d'arc, soit 3,7 km (ETOPO 2022, NOAA, CC0)."""
+    import numpy as np
+    import rasterio
+    from rasterio.windows import from_bounds
+    verifier_licence("etopo2022", "CC0-1.0, fiche gov.noaa.ngdc.mgg.dem:etopo_2022", j)
+    chemin = f"{BRUT}/etopo.tif"
+    for u in ("https://www.ngdc.noaa.gov/mgg/global/relief/ETOPO2022/data/60s/60s_surface_elev_gtif/ETOPO_2022_v1_60s_N90W180_surface.tif", "https://www.ngdc.noaa.gov/thredds/fileServer/global/ETOPO2022/60s/60s_surface_elev_gtif/ETOPO_2022_v1_60s_N90W180_surface.tif"):
+        try:
+            with urllib.request.urlopen(urllib.request.Request(u, headers=EN_TETE), timeout=1800) as r, open(chemin, "wb") as f:
+                while b := r.read(1 << 22):
+                    f.write(b)
+            break
+        except Exception as e:
+            j["adresse refusée"] = f"{u} : {e}"[:200]
+    o, s, e, n = -30, -42, 64, 42
+    with rasterio.open(chemin) as d:
+        a = d.read(1, window=from_bounds(o, s, e, n, d.transform)).astype("float32")
+        h, l = a.shape
+        a = a[: h // 2 * 2, : l // 2 * 2].reshape(h // 2, 2, l // 2, 2).mean((1, 3))
+        np.savez_compressed(f"{SORTIE}/relief_afrique.npz", altitude=np.round(a).astype("int16"), bornes=np.array([o, s, e, n]))
+        j["taille"] = list(a.shape)
+
+
 if __name__ == "__main__":
     for nom in sys.argv[1:] or list(sources):
         t, j = time.time(), {}
