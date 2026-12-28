@@ -2,7 +2,7 @@ name: Tout savoir sur chaque pays
 on:
   push: {branches: [monde-atelier], paths: ["savoir/**"]}
 permissions: {contents: write}
-concurrency: savoir
+concurrency: {group: savoir, cancel-in-progress: true}
 jobs:
   pays:
     runs-on: ubuntu-latest
