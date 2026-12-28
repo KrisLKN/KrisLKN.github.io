@@ -150,7 +150,7 @@ def pages(langue, titres, barre=None):
                 R[t] = {"titre": p["title"], "image": p.get("pageimage"), "debut": p.get("extract", ""), "autre": (p.get("langlinks") or [{}])[0].get("title")}
         if barre:
             barre.avancer(n=len(lot))
-        time.sleep(.2)
+        time.sleep(1)
     return R
 
 
