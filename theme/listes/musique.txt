@@ -1,0 +1,19 @@
+# musique
+La kora = Kora instrument | 3
+Le balafon = Balafon | 3
+Le djembé = Djembé | 3
+La mbira = Mbira | 3
+Les tambours du Burundi = Tambours royaux du Burundi | 3
+L'oud = Oud | 3
+Le krar = Krar | 3
+La valiha = Valiha | 3
+La timbila = Timbila | 3
+Les Gnaouas = Gnawa musicians | 3
+La danse zaouli = Zaouli | 3
+Le tambour parlant = Talking drum | 3
+La danse des Massaïs = Adumu Maasai jumping | 3
+La danse intore = Intore dance | 3
+La danse sibhaca = Sibhaca | 3
+La harpe ngombi = Ngombi harp | 3
+Le Gule Wamkulu = Gule Wamkulu | 3
+Le séga = Sega dance Mauritius | 3

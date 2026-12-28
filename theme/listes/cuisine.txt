@@ -1,0 +1,22 @@
+# cuisine
+Le couscous = Couscous algérien | 3
+L'injera = Injera | 3
+Le thiéboudienne = Thieboudienne | 3
+Le tajine = Tajine | 3
+L'attiéké = Attiéké | 3
+Le riz jollof = Jollof rice | 3
+Le kochari = Koshary | 3
+Le bunny chow = Bunny chow | 3
+L'ougali = Ugali | 3
+Le poulet yassa = Yassa | 3
+Le ndolé = Ndolé | 3
+Le foufou = Fufu | 3
+Le thé à la menthe = Moroccan mint tea | 3
+La brik = Brik food | 3
+Le poulet à la moambé = Moambe | 3
+Le gari et l'akassa = Gari cassava | 3
+Le funje = Funge Angola | 3
+La cachupa = Cachupa | 3
+Le chambo = Chambo fish Malawi | 3
+Le rolex = Rolex Uganda food | 3
+Le nshima = Nshima | 3

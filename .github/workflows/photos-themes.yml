@@ -1,0 +1,40 @@
+# Télécharge plusieurs listes de sujets, une liste par tâche, et range chacune dès qu'elle est prête (branche monde-data)
+name: Photos par thème
+on:
+  push: {branches: [monde-atelier], paths: ["theme/listes/**"]}
+permissions: {contents: write}
+concurrency: photos-themes
+jobs:
+  listes:
+    runs-on: ubuntu-latest
+    outputs: {noms: "${{ steps.l.outputs.noms }}"}
+    steps:
+      - uses: actions/checkout@v4
+      - id: l
+        run: echo "noms=$(cd theme/listes && ls *.txt | sed 's/.txt$//' | python3 -c 'import sys,json; print(json.dumps(sys.stdin.read().split()))')" >> "$GITHUB_OUTPUT"
+  photos:
+    needs: listes
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix: {nom: "${{ fromJson(needs.listes.outputs.noms) }}"}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -q pillow
+      - run: cp "theme/listes/${{ matrix.nom }}.txt" theme/liste.txt && python theme/telecharger_photos.py
+      - name: Ranger sur la branche monde-data (jamais sur main)
+        env: {NOM: "${{ matrix.nom }}"}
+        run: |
+          python theme/alleger.py "$RUNNER_TEMP/legeres"
+          URL=$(git remote get-url origin); AUTH=$(git config --get http.https://github.com/.extraheader || true)
+          for i in 1 2 3 4 5 6 7 8; do
+            D=$(mktemp -d); git -c http.https://github.com/.extraheader="$AUTH" clone -q --depth 1 --filter=blob:none --no-checkout --branch monde-data "$URL" "$D"
+            cd "$D"; git config http.https://github.com/.extraheader "$AUTH"; git sparse-checkout set "themes/$NOM"; git checkout -q
+            mkdir -p "themes/$NOM"; cp -r "$RUNNER_TEMP/legeres/." "themes/$NOM/"; git add "themes/$NOM"
+            git -c user.name=robot-monde -c user.email=robot@users.noreply.github.com commit -q -m "Photos : $NOM, $(date -u +%F)" || exit 0
+            git push -q "$URL" HEAD:monde-data && exit 0; cd "$GITHUB_WORKSPACE"; sleep $((RANDOM % 12 + 3))
+          done; exit 1

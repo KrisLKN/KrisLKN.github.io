@@ -19,7 +19,7 @@ jobs:
           URL=$(git remote get-url origin); AUTH=$(git config --get http.https://github.com/.extraheader || true)
           for i in 1 2 3; do
             rm -rf d; git -c http.https://github.com/.extraheader="$AUTH" clone -q --depth 1 --branch monde-data "$URL" d
-            rm -rf d/theme; cp -r legeres d/theme; cd d; git add -A
+            cp -r legeres/. d/theme-divers; cd d; git add -A
             git -c user.name=robot-monde -c user.email=robot@users.noreply.github.com commit -q -m "Photos d'un sujet, $(date -u +%F)" || exit 0
             git -c http.https://github.com/.extraheader="$AUTH" push -q "$URL" HEAD:monde-data && exit 0; cd ..; sleep 5
           done; exit 1
