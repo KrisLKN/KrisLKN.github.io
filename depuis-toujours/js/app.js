@@ -6,6 +6,7 @@ import * as Explorer from './explorer.js';
 import * as Frise from './frise.js';
 import * as Pays from './pays.js';
 import * as Recit from './recit.js';
+import * as Vie from './vie.js';
 import * as Jeu from './jeu.js';
 import * as Theme from './theme.js';
 import * as Questions from './questions.js';
@@ -44,7 +45,7 @@ export async function aller(mode, quoi = {}) {
 export function lireAdresse() {
   const h = decodeURIComponent(location.hash); let m;
   if ((m = h.match(/^#\/an\/(-?\d+)$/))) { const plus = suite2; suite2 = null; return aller('explorer', { an: borne(+m[1] || 1, -4540e6, 2026), ...plus }); }
-  if ((m = h.match(/^#\/(pays|frise|jeu|theme)(?:\/([\w-]+))?(?:\/(\d+|film))?/)) && ECRANS[m[1]]) return aller(m[1], { quoi: m[2], suite: m[3] });
+  if ((m = h.match(/^#\/(pays|frise|jeu|theme)(?:\/([\w-]+))?(?:\/(\d+|film|vie(?:-[a-z0-9]+)?))?/)) && ECRANS[m[1]]) return aller(m[1], { quoi: m[2], suite: m[3] });
   if ((m = h.match(/^#chapitre-(\d+)/)) && F.chapitres[m[1] - 1]) { Film.aller(F.chapitres[m[1] - 1].debut); return partirFilm(); }
   if ((m = h.match(/^#plan-(\d\d-\d+)/))) { const p = Film.plans.find((x) => x.id === m[1]); if (p) { Film.aller(p.debut); return partirFilm(); } }
   return aller('accueil');
@@ -89,7 +90,7 @@ export function image1(dt) {
 function boucle(h) { if (etat.fige) { avantH = h; return requestAnimationFrame(boucle); } const dt = Math.min(.1, (h - avantH) / 1000); avantH = h; if (dt > 0) { image1(dt); M.surveiller(dt); } requestAnimationFrame(boucle); }
 const auxDimensions = () => { M.taille(); Noms.tailleNoms(); }; addEventListener('resize', auxDimensions); auxDimensions();
 
-globalThis.film = { etat, F, ...Film, M, Monde, Explorer, Frise, Pays, Recit, Jeu, Theme, Questions, Son, Noms, aller, ouvrir, ouvrirAn, image1, get derniere() { return derniere; }, get total() { return Film.total; } };
+globalThis.film = { etat, F, ...Film, M, Monde, Explorer, Frise, Pays, Recit, Vie, Jeu, Theme, Questions, Son, Noms, aller, ouvrir, ouvrirAn, image1, get derniere() { return derniere; }, get total() { return Film.total; } };
 document.fonts.addEventListener('loadingdone', () => ecran.habiller?.()); document.body.dataset.mode = 'accueil'; Monde.remettre('magma'); ecrireLangue();
 await Promise.all([M.image('alt_540.webp').p, M.image('pente_540.webp').p, M.image('cote_540.webp').p, document.fonts.load('20px magma')]);
 if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('./hors-ligne.js').catch(() => {});

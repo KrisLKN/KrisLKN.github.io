@@ -5,12 +5,14 @@ import * as Noms from './noms.js';
 import * as Fiche from './fiche.js';
 import { fabriquer, N } from './bloc.js';
 import * as Recit from './recit.js';
+import * as Vie from './vie.js';
 import { glisse, tenue } from './gestes.js';
 import { $, RAYON, borne, lerp, doux, etat, dit, nombre, dateEcrite, dateCourte, entreDeux, el, donnees, adresseDonnee } from './outils.js';
 const { T } = M, EP = Monde.EPOQUES, rangEp = (i) => N - 1 - i; // carte 0 = aujourd'hui
 
 const boite = $('#pays'), ici = el('div', { id: 'pays-ici' }, el('p', { id: 'pays-nom' }), el('p', { id: 'pays-date' }), el('p', { id: 'pays-note' })), defile = el('div', { id: 'pays-couches', tabindex: '0' }), choix = el('div', { id: 'pays-choix' }); boite.append(ici, defile, choix);
-let P = null, fiche = null, bloc = null, code = null, montee = 0, tourne = 0, op = 0, position = 0, an = 2026; const oeil = { lat: 20, lon: 10, altitude: 15000, inclinaison: 0, azimut: 0 }, main = { azimut: 0, inclinaison: 0, zoom: 1 };
+let P = null, chiffres = null, fiche = null, bloc = null, code = null, montee = 0, tourne = 0, op = 0, position = 0, an = 2026; const oeil = { lat: 20, lon: 10, altitude: 15000, inclinaison: 0, azimut: 0 }, main = { azimut: 0, inclinaison: 0, zoom: 1 };
+const recit = () => (Recit.actif() ? Recit : Vie.actif() ? Vie : null); // ce qui se raconte par-dessus la fiche
 export const nomPays = (c) => { if (c === 'XK') return 'Kosovo'; try { return new Intl.DisplayNames([etat.langue], { type: 'region' }).of(c); } catch { return c; } };
 export const chargerPays = () => donnees('pays.json').then((x) => (P ??= x));
 
@@ -43,9 +45,10 @@ function carte(i, f) {
   const k = rangEp(i), ep = EP[k], [a, b] = ep.periode, l = etat.langue === 'fr' ? 0 : 1, d = M.DECOR[ep.matiere], corps = [], aller = (x, plus) => () => globalThis.film.Explorer.depuisPays(x, plus);
   if (i === 0) {
     const s = Math.round(Recit.duree(f) / 10) * 10, mn = `${Math.floor(s / 60)} min${s % 60 ? ` ${s % 60}` : ''}`; corps.push(el('button', { type: 'button', class: 'porte grande film-pays', onclick: () => globalThis.film.ouvrir(`#/pays/${f.code}/film`) }, el('b', {}, dit(['Regarder son histoire', 'Watch its history'])), el('small', {}, dit([`De sa première trace à aujourd'hui, en ${mn}`, `From its first trace to today, in ${mn}`]))));
+    if (Vie.themes(chiffres?.[0]).length) corps.push(el('button', { type: 'button', class: 'porte grande film-pays vie-pays', onclick: () => globalThis.film.ouvrir(`#/pays/${f.code}/vie`) }, el('b', {}, dit(['La vie des gens', "People's lives"])), el('small', {}, dit(['Enfants, école, villes, internet, CO₂, revenus', 'Children, school, cities, internet, CO₂, incomes']))));
     if (f.naissance) corps.push(el('h3', {}, dit(['Naissance du pays', 'The country is born'])), el('p', { class: 'gros' }, f.naissance[1 + l]));
   }
-  if (f.chefs) corps.push(plusieurs(dit(['À sa tête', 'In charge']), f.chefs.filter((c) => (c[4] ?? 2026) >= a && c[3] < b && (i === 0 || c[3] >= a || (c[4] ?? 2026) > a)).sort((x, y) => (i === 0 ? (x[4] == null ? 0 : 1) - (y[4] == null ? 0 : 1) || (x[4] == null ? x[6] - y[6] : 0) || y[3] - x[3] || (y[4] ?? 9999) - (x[4] ?? 9999) : x[3] - y[3])).map((c) => [dateCourte(c[3]), l ? c[1] || c[0] : c[0], maj(f.postes[c[2]][l]) + (c[4] == null ? dit([', en poste', ', in office']) : c[4] === c[3] ? '' : dit([`, jusqu'en ${dateCourte(c[4])}`, `, until ${dateCourte(c[4])}`])), aller(borne(c[3], -3400, 2026), { lat: f.centre[0], lon: f.centre[1], altitude: 5000 })]), 5));
+  if (f.chefs) corps.push(plusieurs(dit(['À sa tête', 'In charge']), f.chefs.filter((c) => (c[7] < 0 || Recit.suite(f).some((x) => x[0] === c[7] && x[1] <= Math.min(c[4] ?? 2026, b) && x[2] >= Math.max(c[3], a))) && (c[4] ?? 2026) >= a && c[3] < b && (i === 0 || c[3] >= a || (c[4] ?? 2026) > a)).sort((x, y) => (i === 0 ? (x[4] == null ? 0 : 1) - (y[4] == null ? 0 : 1) || (x[4] == null ? x[6] - y[6] : 0) || y[3] - x[3] || (y[4] ?? 9999) - (x[4] ?? 9999) : x[3] - y[3])).map((c) => [dateCourte(c[3]), l ? c[1] || c[0] : c[0], maj(f.postes[c[2]][l]) + (c[4] == null ? dit([', en poste', ', in office']) : c[4] === c[3] ? '' : dit([`, jusqu'en ${dateCourte(c[4])}`, `, until ${dateCourte(c[4])}`])), aller(borne(c[3], -3400, 2026), { lat: f.centre[0], lon: f.centre[1], altitude: 5000 })]), 5));
   if (i === 0) { for (const [cle, titre, dire] of [['pop', ['Population', 'Population'], (v) => dit([`${grand(v)}${v >= 1e6 ? " d'habitants" : ' habitants'}`, `${grand(v)} people`])], ['vie', ['Espérance de vie', 'Life expectancy'], (v) => dit([`${nombre(v, 1)} ans`, `${nombre(v, 1)} years`])], ['pib', ['PIB par habitant', 'GDP per person'], (v) => dit([`${nombre(+v.toPrecision(3))} dollars internationaux de 2021`, `${nombre(+v.toPrecision(3))} international dollars (2021)`])], ['mortalite', ['Enfants morts avant 5 ans, sur 1 000', 'Children who die before age 5, per 1,000'], (v) => nombre(v, 1)]]) { const s = serie(f, cle); if (s.length > 20) corps.push(petite(s, dit(titre), `${s[0][0]} : ${dire(s[0][1])}. ${s.at(-1)[0]} : ${dire(s.at(-1)[1])}.`.replace(/ :/g, etat.langue === 'fr' ? ' :' : ':'))); } }
   // Qui gouvernait : lu sur les cartes, avec la part du territoire d'aujourd'hui
   if (b > -3400 && Monde.E) { const s = etats(f, a, Math.min(b, 2024)), garde = [...s].sort((x, y) => y.poids - x.poids).slice(0, 12).sort((x, y) => x.de - y.de); corps.push(plusieurs(dit(["États sur ce territoire", 'States on this land']), garde.map((x) => [null, Monde.E.noms[x.e][l], `${entreDeux(x.de, x.a >= 2024 ? 2026 : x.a)} · ${dit(["jusqu'à ", 'up to '])}${pc(x.p)}`, aller(borne(Math.round((Math.max(x.de, a) + Math.min(x.a, b)) / 2), -3400, 2026), { etat: x.e })]), 6) || (a >= -3300 ? el('p', {}, dit(["Aucun État n'est dessiné ici dans la source à cette époque. Cela ne veut pas dire que personne n'y vivait.", 'No state is drawn here in the source for this period. That does not mean nobody lived here.'])) : null)); }
@@ -67,19 +70,20 @@ new ResizeObserver(mesurer).observe(defile);
 
 /* ---------- Entrer ---------- */
 export async function entrer({ quoi, suite }) {
-  await Promise.all([chargerPays(), Monde.chargerEtats()]); Recit.arreter(true); const c = quoi?.toUpperCase(); if (!c || !P.codes.includes(c)) { code = null; retirer(); choix.hidden = false; defile.hidden = ici.hidden = true; an = 2026; ecrireChoix(); return; }
-  choix.hidden = true; defile.hidden = ici.hidden = false; for (const ep of EP) document.fonts.load(`24px ${ep.matiere}`).catch(() => {}); if (code !== c) { retirer(); code = c; const lue = await donnees(`pays/${c}.json`); if (code !== c) return; fiche = lue; bloc = fabriquer(fiche); montee = 0; op = 0; main.azimut = 0; main.inclinaison = 0; main.zoom = 1; } $('#pays-nom').textContent = nomPays(c); ecrire(); defile.scrollTop = 0; position = 0; an = 2026; if (suite === 'film') Recit.commencer(fiche, nomPays(c), oeil, () => { if (location.hash.endsWith('/film')) globalThis.film.ouvrir(`#/pays/${c}`); });
+  await Promise.all([chargerPays(), Monde.chargerEtats()]); Recit.arreter(true); Vie.arreter(true); const c = quoi?.toUpperCase(); if (!c || !P.codes.includes(c)) { code = null; retirer(); choix.hidden = false; defile.hidden = ici.hidden = true; an = 2026; ecrireChoix(); return; }
+  choix.hidden = true; defile.hidden = ici.hidden = false; for (const ep of EP) document.fonts.load(`24px ${ep.matiere}`).catch(() => {}); if (code !== c) { retirer(); code = c; const [lue, ch] = await Promise.all([donnees(`pays/${c}.json`), Vie.charger(c).catch(() => null)]); if (code !== c) return; fiche = lue; chiffres = ch; bloc = fabriquer(fiche); montee = 0; op = 0; main.azimut = 0; main.inclinaison = 0; main.zoom = 1; } $('#pays-nom').textContent = nomPays(c); ecrire(); defile.scrollTop = 0; position = 0; an = 2026; if (suite === 'film') Recit.commencer(fiche, nomPays(c), oeil, () => { if (location.hash.endsWith('/film')) globalThis.film.ouvrir(`#/pays/${c}`); }); else if (suite?.startsWith('vie') && Vie.themes(chiffres?.[0]).length) Vie.commencer(fiche, chiffres, nomPays(c), suite.slice(4), () => { if (location.hash.includes('/vie')) globalThis.film.ouvrir(`#/pays/${c}`); });
 }
 function retirer() { bloc?.retirer(); bloc = null; }
-export function sortir() { Recit.arreter(true); retirer(); code = null; Noms.effacer(); }
+export function sortir() { Recit.arreter(true); Vie.arreter(true); retirer(); code = null; Noms.effacer(); }
 
 /* ---------- À chaque image ---------- */
-const prendreOeil = {}; export const prendre = () => { if (Recit.actif()) return Recit.prendre(); if (!code) return oeil; tourne = -6; return (prendreOeil.o = proxy); };
+const prendreOeil = {}; export const prendre = () => { if (recit()) return recit().prendre(); if (!code) return oeil; tourne = -6; return (prendreOeil.o = proxy); };
 // Quand le bloc est là, le doigt tourne autour de lui au lieu de déplacer la Terre
 const proxy = { get altitude() { return 9000; }, set altitude(v) { main.zoom = borne(main.zoom * v / 9000, .45, 2.4); }, azimut: 0, get inclinaison() { return 58 + main.inclinaison; }, set inclinaison(v) { main.inclinaison = borne(v - 58, -50, 20); }, get lon() { return 0; }, set lon(v) { main.azimut += v * 1.6; }, get lat() { return 0; }, set lat(v) { main.inclinaison = borne(main.inclinaison + v * 1.1, -50, 20); } };
 const large = () => M.W > 900; let avantX = null;
 export function avancer(dt) {
   if (!P) return null; const X = globalThis.film.Explorer; if (!code || !bloc) { if (!glisse(oeil, dt) && !tenue()) oeil.lon += dt * 2.4; const p = !large(); X.viseCadre(p ? 0 : -.17, p ? .27 : 0, dt); oeil.altitude = lerp(oeil.altitude, p ? 19000 : 12500, Math.min(1, dt * 3)); oeil.inclinaison = lerp(oeil.inclinaison, 0, Math.min(1, dt * 3)); return Monde.terreDe(an, oeil, dt); }
+  if (Vie.actif()) { position = 0; montee = 0; return Vie.avancer(dt, bloc); }
   if (Recit.actif()) return Recit.avancer(dt, bloc, (x) => ouEtait(fiche, x));
   // Où en est-on dans la liste : la carte sous le premier tiers de la fenêtre
   const y = defile.scrollTop + defile.clientHeight * .34; let i = hauts.findIndex(([t, h]) => y < t + h); if (i < 0 || i > N - 1) i = N - 1; const [t0, h0] = hauts[i] || [0, 1], u = borne((y - t0) / h0, 0, 1), u0 = i === 0 ? borne((y - defile.clientHeight * .34) / Math.max(1, h0 - defile.clientHeight * .34), 0, 1) : u; const ep = EP[rangEp(i)], [a, b] = ep.periode;
@@ -95,7 +99,7 @@ function dater(lieu, i) {
   const cle = t + n; if (cle === ecrit) return; ecrit = cle; champD().textContent = t; $('#pays-note').textContent = n;
 }
 const maj = (s) => s[0].toUpperCase() + s.slice(1);
-export function apres(e, dt) { if (Recit.actif()) Recit.apres(e, dt); }
-export async function toucher(x, y) { if (Recit.actif()) return Recit.toucher(); if (code) return; const p = M.sousLeDoigt(x, y); if (!p) return; const c = await paysEn(p.lat, p.lon); if (c) globalThis.film.ouvrir(`#/pays/${c}`); }
-export const langue = () => { ecrit = ''; if (etat.mode !== 'pays') return; if (code && fiche) { $('#pays-nom').textContent = nomPays(code); Recit.langue(nomPays(code)); const s = defile.scrollTop; ecrire(); defile.scrollTop = s; } else if (P) ecrireChoix(); };
-export function touche(e) { if (Recit.actif()) return Recit.touche(e); const p = { ArrowDown: 120, ArrowUp: -120, PageDown: defile.clientHeight * .8, PageUp: -defile.clientHeight * .8 }[e.key]; if (p && code) { e.preventDefault(); defile.scrollBy({ top: p, behavior: 'smooth' }); } }
+export function apres(e, dt) { recit()?.apres(e, dt); }
+export async function toucher(x, y) { if (recit()) return recit().toucher(); if (code) return; const p = M.sousLeDoigt(x, y); if (!p) return; const c = await paysEn(p.lat, p.lon); if (c) globalThis.film.ouvrir(`#/pays/${c}`); }
+export const langue = () => { ecrit = ''; if (etat.mode !== 'pays') return; if (code && fiche) { $('#pays-nom').textContent = nomPays(code); Recit.langue(nomPays(code)); Vie.langue(nomPays(code)); const s = defile.scrollTop; ecrire(); defile.scrollTop = s; } else if (P) ecrireChoix(); };
+export function touche(e) { if (recit()) return recit().touche(e); const p = { ArrowDown: 120, ArrowUp: -120, PageDown: defile.clientHeight * .8, PageUp: -defile.clientHeight * .8 }[e.key]; if (p && code) { e.preventDefault(); defile.scrollBy({ top: p, behavior: 'smooth' }); } }

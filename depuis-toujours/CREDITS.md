@@ -11,6 +11,11 @@
 | Traces humaines | [p3k14c](https://www.p3k14c.org), dates au carbone 14 | MIT | Calibrées avec IntCal20 et SHCal20, une par lieu et par siècle |
 | Villes d'Europe, 700 à 2000 | [Eltjo Buringh, European urban population](https://doi.org/10.17026/DANS-XZY-U62Q) | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/deed.fr) | Villes d'au moins 10 000 habitants ; 35 coordonnées fausses corrigées |
 | Population, richesse, espérance de vie | [Gapminder](https://www.gapminder.org/data/) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.fr) | Sans les projections |
+| Enfants par femme | [Gapminder, version 15](https://www.gapminder.org/data/documentation/gd008/) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.fr) | Estimations avant 1950, puis ONU ; arrêté en 2023 |
+| Années d'école | [PNUD, Rapport sur le développement humain 2026](https://hdr.undp.org/data-center/documentation-and-downloads) | [CC BY 3.0 IGO](https://creativecommons.org/licenses/by/3.0/igo/deed.fr) | Adultes de 25 ans et plus, depuis 1990 |
+| Villes, internet | [Banque mondiale](https://data.worldbank.org), d'après l'ONU et l'UIT | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.fr) | |
+| Partage des revenus | [Banque mondiale, Poverty and Inequality Platform](https://pip.worldbank.org/) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.fr) | Une seule sorte d'enquête par pays |
+| CO₂ par habitant | [Global Carbon Budget 2026](https://globalcarbonbudget.org), par [Our World in Data](https://github.com/owid/co2-data) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.fr) | Les zéros exacts sont retirés |
 | Population avant 1800 | [Maddison Project Database 2023](https://www.rug.nl/ggdc/historicaldevelopment/maddison/releases/maddison-project-database-2023) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.fr) | |
 | Relief ancien | [Scotese et Wright, 2018](https://zenodo.org/records/5460860) ; [PALEOMAP, Scotese, 2016](https://zenodo.org/records/10596610) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.fr) | Altitudes adoucies et converties en images |
 | Relief d'aujourd'hui | [ETOPO 2022](https://www.ncei.noaa.gov/products/etopo-global-relief-model), NOAA NCEI | CC0 1.0 | Converti en images |

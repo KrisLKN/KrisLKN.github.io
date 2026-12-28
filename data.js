@@ -234,8 +234,8 @@ window.SITE = {
       cat: ["web", "py"],
       kicker: { fr: "Projet personnel · Histoire & 3D", en: "Personal project · History & 3D" },
       title: "Depuis toujours",
-      text: { fr: "Tire une règle du temps et regarde la Terre changer : ses États, ses villes, les gens nés cette année-là, les dinosaures trouvés sous tes pieds. Chaque pays s'ouvre comme un bloc de sol, une couche par époque, et a son propre film de deux minutes : ses frontières, ses grands moments, ceux qui l'ont dirigé. Un film de 16 minutes raconte tout d'une traite. La planète change de matière à chaque époque, du magma à la nuit électrique.",
-              en: "Drag a ruler through time and watch the Earth change: its states, its cities, the people born that year, the dinosaurs found under your feet. Each country opens up like a block of ground, one layer per era, and has its own two-minute film: its borders, its great moments, the people who ruled it. A 16-minute film tells it all in one go. The planet changes material with every era, from magma to electric night." },
+      text: { fr: "Tire une règle du temps et regarde la Terre changer : ses États, ses villes, les gens nés cette année-là, les dinosaures trouvés sous tes pieds. Chaque pays s'ouvre comme un bloc de sol, une couche par époque, et a son propre film de deux minutes : ses frontières, ses grands moments, ceux qui l'ont dirigé. On peut aussi le voir comme s'il avait cent habitants : combien vivent en ville, ont internet, vont à l'école. Un film de 16 minutes raconte tout d'une traite. La planète change de matière à chaque époque, du magma à la nuit électrique.",
+              en: "Drag a ruler through time and watch the Earth change: its states, its cities, the people born that year, the dinosaurs found under your feet. Each country opens up like a block of ground, one layer per era, and has its own two-minute film: its borders, its great moments, the people who ruled it. You can also see it as if it had a hundred inhabitants: how many live in cities, use the internet, go to school. A 16-minute film tells it all in one go. The planet changes material with every era, from magma to electric night." },
       metrics: [ { v: "550", l: { fr: "cartes des États", en: "maps of states" } }, { v: "205", l: { fr: "pays, couche par couche", en: "countries, layer by layer" } }, { v: "19 139", l: { fr: "personnes placées sur la Terre", en: "people placed on the Earth" } } ],
       img: "assets/img/projets/fresque/cover.jpg",
       skills: ["JavaScript", "Three.js", "GLSL", "Python", "DuckDB", "Wikidata", "GitHub Actions"],
@@ -243,6 +243,7 @@ window.SITE = {
       parts: [
         { t: { fr: "Explorer une année", en: "Explore a year" }, href: "depuis-toujours/#/an/1500", img: "assets/img/projets/fresque/affiche-explorer.webp" },
         { t: { fr: "Un pays, couche par couche", en: "A country, layer by layer" }, href: "depuis-toujours/#/pays/FR", img: "assets/img/projets/fresque/affiche-pays.webp" },
+        { t: { fr: "La vie des gens : 100 habitants", en: "People's lives: 100 inhabitants" }, href: "depuis-toujours/#/pays/BD/vie-ville", img: "assets/img/projets/fresque/affiche-vie.webp" },
         { t: { fr: "Un thème : se déplacer", en: "A theme: getting around" }, href: "depuis-toujours/#/theme/se-deplacer/1", img: "assets/img/projets/fresque/affiche-theme.webp" },
         { t: { fr: "La frise des États", en: "The river of states" }, href: "depuis-toujours/#/frise", img: "assets/img/projets/fresque/affiche-frise.webp" },
         { t: { fr: "Le film", en: "The film" }, href: "depuis-toujours/#chapitre-7", img: "assets/img/projets/fresque/affiche-7.webp" }

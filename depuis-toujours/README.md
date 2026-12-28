@@ -42,6 +42,7 @@ flowchart LR
 | `js/moteur.js`, `js/matieres.js` | la Terre et ses 13 matières, en GLSL |
 | `js/explorer.js`, `js/points.js`, `js/temps.js` | l'exploration, les couches de points, la règle du temps |
 | `js/pays.js`, `js/bloc.js`, `js/recit.js` | le bloc de sol d'un pays, et son film |
+| `js/vie.js`, `js/cent.js` | la vie des gens : le panneau et sa courbe, la scène aux cent habitants |
 | `js/theme.js`, `js/objets.js` | les thèmes, et 47 objets construits par le code |
 | `js/repondre.js` | le moteur de questions ; il tourne aussi dans Node, pour les essais |
 | `donnees/` | tout ce que le site lit |
