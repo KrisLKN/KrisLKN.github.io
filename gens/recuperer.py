@@ -29,10 +29,12 @@ def garder(nom, o):
     print(nom, os.path.getsize(f"{S}/{nom}.json.gz") // 1000, "ko", flush=True)
 
 
-def textes():
+def textes(langues=("fr", "en")):
     """Le texte entier de chaque article, avec ses titres de parties."""
     P = [l.rstrip("\n").split("|") for l in open(f"{ICI}/pages.txt", encoding="utf8") if l.strip() and l[0] != "#"]
     for i, lg in ((1, "fr"), (2, "en")):
+        if lg not in langues:
+            continue
         R = {}
         for p in P:
             if len(p) <= i or not p[i]:
@@ -45,7 +47,9 @@ def textes():
             for x in j.get("query", {}).get("pages", []):
                 if x.get("extract"):
                     R[p[0]] = [x["title"], x["revisions"][0]["revid"], x["extract"]]
-            time.sleep(.25)
+            if len(R) % 50 == 0:
+                print("  ", lg, len(R), time.strftime("%H:%M:%S"), flush=True)
+            time.sleep(.15)
         print(lg, len(R), "articles"); garder(f"textes_{lg}", R)
 
 
@@ -113,8 +117,9 @@ def symboles():
         garder(f"drapeaux_{lg}", D)
 
 
-for f in (symboles, stars, textes):
+PARTIES = {"symboles": symboles, "stars": stars, "textes_fr": lambda: textes(("fr",)), "textes_en": lambda: textes(("en",))}
+for f in ([PARTIES[sys.argv[2]]] if len(sys.argv) > 2 else (symboles, stars, textes)):
     try:
         f()
     except Exception as e:
-        print("RATÉ", f.__name__, repr(e))
+        print("RATÉ", repr(e))
