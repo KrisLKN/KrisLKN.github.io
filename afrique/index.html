@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>L'Afrique depuis toujours</title>
+<meta name="description" content="Le continent africain en 3D, des premiers humains à aujourd'hui : ses royaumes, ses liens avec le monde, et ses 54 pays étape par étape.">
+<meta name="theme-color" content="#ffffff">
+<link rel="canonical" href="https://krislkn.github.io/afrique/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="L'Afrique depuis toujours">
+<meta property="og:description" content="Le continent africain en 3D, de sa naissance à aujourd'hui, et ses 54 pays étape par étape.">
+<meta property="og:url" content="https://krislkn.github.io/afrique/">
+<meta property="og:image" content="https://krislkn.github.io/afrique/images/partage.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="./icone.svg" type="image/svg+xml">
+<link rel="preload" href="./polices/ojuju-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body data-ecran="accueil">
+<canvas id="globe" aria-label="Globe : l'Afrique en couleur, le reste du monde en gris clair"></canvas>
+<div id="noms" aria-hidden="true"></div>
+<header>
+  <button type="button" id="marque">Afrique</button>
+  <nav id="nav"><button type="button" data-va="#/temps"></button><button type="button" data-va="#/pays"></button></nav>
+  <button type="button" id="langue"></button>
+</header>
+<section id="accueil"><h1></h1><p></p><div class="rangee"><button type="button" class="plein" data-va="#/temps/0"></button><button type="button" class="vide" data-va="#/pays"></button></div><button type="button" class="petit" data-va="#/sources"></button></section>
+<main id="feuille" hidden></main>
+<div id="attente" role="status"><i></i><span>Afrique</span></div>
+<script type="module" src="./js/app.js"></script>
+</body>
+</html>
