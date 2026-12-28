@@ -251,6 +251,26 @@ window.SITE = {
       github: "https://github.com/KrisLKN/KrisLKN.github.io/tree/main/depuis-toujours"
     },
     {
+      id: "afrique",
+      perso: true,
+      line: { fr: "Le continent en 3D depuis la Pangée, et ses 54 pays étape par étape", en: "The continent in 3D since Pangaea, and its 54 countries step by step" },
+      cat: ["web", "py"],
+      kicker: { fr: "Projet personnel · Histoire & 3D", en: "Personal project · History & 3D" },
+      title: "L'Afrique depuis toujours",
+      text: { fr: "Un globe blanc, l'Afrique en or et en relief. On suit le continent en 54 moments, avec ses royaumes et ses liens avec le reste du monde : la route de l'or, La Mecque, la traite, les capitales coloniales. Puis on apprend un pays dans l'ordre : avant, colonisé, libre, ses dirigeants, ses coups d'État, ses tournants. Cinq questions à la fin, et son drapeau se plante sur le globe.",
+              en: "A white globe, with Africa in gold and in relief. You follow the continent through 54 moments, with its kingdoms and its ties to the rest of the world: the gold road, Mecca, the slave trade, the colonial capitals. Then you learn a country in order: before, colonised, free, its leaders, its coups, its turning points. Five questions at the end, and its flag is planted on the globe." },
+      metrics: [ { v: "54", l: { fr: "pays à maîtriser", en: "countries to master" } }, { v: "416", l: { fr: "passages au pouvoir", en: "terms in power" } }, { v: "184", l: { fr: "coups d'État datés", en: "dated coups" } } ],
+      img: "assets/img/projets/afrique/cover.jpg",
+      skills: ["JavaScript", "Three.js", "GLSL", "Python", "Wikidata", "GitHub Actions"],
+      demo: "afrique/",
+      parts: [
+        { t: { fr: "Le continent : le voyage de Mansa Moussa", en: "The continent: Mansa Musa's journey" }, href: "afrique/#/temps/24", img: "assets/img/projets/afrique/affiche-continent.webp" },
+        { t: { fr: "Un pays : le Ghana, étape par étape", en: "A country: Ghana, step by step" }, href: "afrique/#/pays/GH", img: "assets/img/projets/afrique/affiche-pays.webp" },
+        { t: { fr: "Les 54 pays et leurs drapeaux", en: "The 54 countries and their flags" }, href: "afrique/#/pays", img: "assets/img/projets/afrique/affiche-liste.webp" }
+      ],
+      github: "https://github.com/KrisLKN/KrisLKN.github.io/tree/main/afrique"
+    },
+    {
       id: "france",
       perso: true,
       line: { fr: "Le climat, les prénoms, les âges, les voitures et le chômage en 3D", en: "Climate, first names, ages, cars and unemployment in 3D" },

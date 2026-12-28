@@ -61,6 +61,34 @@ window.CASES = {
       ["assets/img/projets/fresque/telephone.jpg", { fr: "Sur téléphone : l'accueil, une année, un pays, la frise", en: "On a phone: home, a year, a country, the timeline" }]
     ]
   },
+  afrique: {
+    meta: {
+      fr: ["Projet personnel", "Décembre 2026", "Site statique sur GitHub Pages"],
+      en: ["Personal project", "December 2026", "Static site on GitHub Pages"]
+    },
+    context: {
+      fr: "On connaît souvent l'histoire de l'Afrique par petits bouts : les pyramides, la traite, les indépendances. Ici, le continent a son propre globe. Les autres terres restent visibles, mais discrètes : elles servent à montrer les liens. Et chaque pays s'apprend de la même façon, dans le même ordre.",
+      en: "African history is often known in small pieces: the pyramids, the slave trade, independence. Here, the continent has its own globe. The other lands stay visible but quiet: they are there to show the ties. And every country is learnt the same way, in the same order."
+    },
+    goals: {
+      fr: ["Montrer tout le continent, de la Pangée à 2026", "Relier l'Afrique au reste du monde à chaque époque", "Apprendre chaque pays dans le même ordre, sans se perdre", "Dater chaque dirigeant et chaque coup d'État", "N'utiliser que des photos et des données libres", "Tenir dans un navigateur de téléphone, sans serveur"],
+      en: ["Show the whole continent, from Pangaea to 2026", "Tie Africa to the rest of the world in every era", "Learn each country in the same order, without getting lost", "Date every leader and every coup", "Use only free photos and data", "Fit in a phone browser, with no server"]
+    },
+    flow: ["Wikidata · Wikipédia · Natural Earth · NOAA", "GitHub Actions", "Tables relues à la main", "Python", "Three.js · GLSL"],
+    approach: {
+      fr: "Les royaumes, les étapes, les dirigeants et les coups d'État sont écrits dans des tables simples, puis comparés à Wikidata et à Wikipédia. Un programme Python réunit le tout dans un fichier de 226 ko. L'Afrique est une plaque à part, découpée sur ses côtes et soulevée par son relief : elle bouge avec la dérive des continents. La carte graphique colore chaque pays selon qui le tenait à la date affichée. Les liens avec le monde sont des arcs tracés au-dessus du globe. Les questions des défis sont tirées des mêmes tables, avec des règles pour éviter les pièges injustes : deux puissances ont parfois tenu le même pays.",
+      en: "Kingdoms, steps, leaders and coups are written in simple tables, then compared with Wikidata and Wikipedia. A Python program gathers everything into a 226 KB file. Africa is a separate plate, cut along its coasts and raised by its relief: it moves with continental drift. The graphics card colours each country by who held it on the date shown. The ties with the world are arcs drawn above the globe. The quiz questions come from the same tables, with rules to avoid unfair traps: two powers sometimes held the same country."
+    },
+    results: {
+      fr: "Un site en français et en anglais : 54 moments, 78 royaumes, 67 liens avec le monde, 333 étapes, 416 passages au pouvoir, 184 coups d'État et 108 photos libres de lieux et d'objets, avec leur auteur. Les défis des 54 pays ont été tirés 3 240 fois dans chaque langue pour vérifier qu'aucune question n'est vide ou en double. Les limites sont écrites dans le site : les royaumes n'avaient pas de frontières nettes, et les dates anciennes sont des repères.",
+      en: "A site in French and English: 54 moments, 78 kingdoms, 67 ties with the world, 333 steps, 416 terms in power, 184 coups and 108 free photos of places and objects, with their authors. The quizzes of the 54 countries were drawn 3,240 times in each language to check that no question is empty or repeated. The limits are written in the site: kingdoms had no sharp borders, and ancient dates are landmarks."
+    },
+    gallery: [
+      ["assets/img/projets/afrique/partage-1914.jpg", { fr: "1914 : chaque trait part de la capitale qui commande", en: "1914: each line leaves from the capital in charge" }],
+      ["assets/img/projets/afrique/traversee.jpg", { fr: "1780 : les routes de la traite, par l'Atlantique, le Sahara et l'océan Indien", en: "1780: the slave trade routes, across the Atlantic, the Sahara and the Indian Ocean" }],
+      ["assets/img/projets/afrique/coups.jpg", { fr: "Le Burkina Faso : ses coups d'État, qui est renversé et par qui", en: "Burkina Faso: its coups, who was overthrown and by whom" }]
+    ]
+  },
   france: {
     meta: {
       fr: ["Projet personnel", "Décembre 2026", "Site statique sur GitHub Pages"],
