@@ -19,6 +19,7 @@
 | Quand un pays et un voisin se partagent son sol, l'État du pays passe devant dès 15 % | La Grèce de 1834 tient moins de terres que l'Empire ottoman, mais c'est elle que l'on raconte | Le seuil est dans `outils/pays.py` |
 | La naissance d'un pays est une seule date, écrite à la main | Wikidata en donne plusieurs, qui se contredisent. 190 dates sur 193 sont citées par l'article de Wikipédia du pays | `donnees/naissance-des-pays.csv` |
 | Un lieu choisi à la main pour 170 événements | Une guerre se passe en beaucoup d'endroits | `donnees/lieux-des-evenements.csv` |
+| La vie des gens se montre avec cent habitants, pas avec des courbes seules | « 39 habitants sur 100 » se comprend d'un coup d'œil | La courbe reste dessous |
 | Les satellites sont à la bonne hauteur, mais placés au hasard sur leur orbite | Le catalogue GCAT est libre et ne donne pas leur place | CelesTrak la donne, mais n'écrit aucun droit de rediffusion |
 | Les lampes sont des villes, pas une photo de nuit | Une photo de nuit montre l'argent autant que les gens | La NASA donne ses images libres de droits |
 

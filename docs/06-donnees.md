@@ -27,6 +27,7 @@ git clone --depth 1 --branch monde-data https://github.com/KrisLKN/krislkn.githu
 | `wd_evenements.parquet`, `wd_oeuvres.parquet`, `wd_etats.parquet` | Événements, œuvres, États disparus |
 | `richesse_mpd2023_web.xlsx` | Revenu et population depuis l'an 1 |
 | `pays_*.csv` | Gapminder |
+| `vie/` | Banque mondiale, PNUD, Our World in Data : la vie des gens |
 | `langues_*.parquet`, `lieux_villes.parquet` | Langues, villes |
 | `gcat_*.tsv.gz` | Satellites et lancements, catalogue GCAT |
 | `questions_verifiees.csv`, `reperes_lus.csv` | Contrôles du jeu de test et des repères |
@@ -112,6 +113,13 @@ Chacun a été rencontré dans les vrais fichiers.
 ### Maddison
 - La population est en milliers.
 - Beaucoup de cases vides avant 1820. Ne jamais relier deux points séparés de plus de 100 ans par un trait plein.
+
+### La vie des gens
+- L'indice de Gini de Gapminder remonte à 1800, mais il est calculé par un modèle et va jusqu'à des prévisions. On prend les enquêtes de la Banque mondiale, une par une.
+- Certaines enquêtes mesurent ce que les gens gagnent, d'autres ce qu'ils dépensent. Les deux ne se comparent pas : un pays garde une seule sorte, celle de l'enquête la plus récente.
+- Deux enquêtes ne sont reliées par un trait que si la Banque mondiale les juge comparables.
+- Un CO₂ de zéro exact veut dire « pas de chiffre » : le Kosovo ne passe pas de rien à 2,7 tonnes en un an.
+- Koweït, 1991 : 365 tonnes par habitant. Ce n'est pas une erreur, la source compte les puits de pétrole en feu.
 
 ## Ce qu'il ne faut pas utiliser
 

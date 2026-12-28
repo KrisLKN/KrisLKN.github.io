@@ -16,6 +16,29 @@ Le bouton « Regarder son histoire » lance un film calculé en direct (`#/pays/
 
 On peut avancer moment par moment, tirer la règle, ou aller voir la même date sur la Terre entière.
 
+## La vie des gens
+
+Le bouton du même nom ouvre une scène à part (`#/pays/FR/vie-ville`) : **le pays comme s'il avait cent habitants**, debout sur un socle à sa forme. On tire l'année sur la courbe, la scène suit.
+
+| Mesure | Ce que l'on voit | Années | Pays |
+|---|---|---|---|
+| Enfants par femme | Une mère et ses enfants ; le dernier n'est rempli qu'en partie | 1800 – 2023 | 195 |
+| Années d'école | Deux piles de livres, femmes et hommes : un livre par an | 1990 – 2025 | 191 |
+| Villes | Un immeuble derrière chaque citadin, un arbre derrière les autres | 1960 – 2025 | 199 |
+| Internet | Les connectés s'allument et se relient | 1990 – 2025 | 199 |
+| CO₂ | Ce qu'une personne émet en un an, en boule de gaz à son échelle | 1750 – 2025 | 197 |
+| Revenus | Cent pièces partagées entre dix personnes | 1963 – 2025 | 171 |
+
+Règles :
+
+- Les chiffres sont ceux des sources, sans calcul. Une année sans chiffre est sautée.
+- Quand une source répète la même valeur depuis 1800, on coupe ce début : ce n'est pas une mesure. C'est un choix.
+- La teinte des têtes est tirée au hasard, et elle est la même pour tous dans la scène des revenus.
+- Un pays trop mince ou trop morcelé pour porter cent personnes a un socle un peu élargi (Chili, Maldives).
+- Une tonne de CO₂ à l'air libre et à 15 °C occupe 535 m³ : c'est la seule conversion du dessin.
+
+`outils/vie.py` écrit une fiche de chiffres par pays. `site/js/cent.js` dessine la scène, `site/js/vie.js` tient le panneau et la courbe.
+
 ## Ce que dit chaque carte
 
 | Époque | Contenu | Source |
