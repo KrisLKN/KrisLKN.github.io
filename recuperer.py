@@ -1381,6 +1381,43 @@ def photos_afrique(j):
 
 
 @source
+def personnes_afrique(j):
+    """La page Wikipédia de chaque personne nommée : son titre exact en français et en anglais, et sa description pour vérifier que c'est bien elle."""
+    ua = {"User-Agent": "AfriqueDepuisToujours/1.0 (https://github.com/KrisLKN; projet etudiant)"}
+    api = lambda q: json.loads(lire("https://fr.wikipedia.org/w/api.php?" + urllib.parse.urlencode({"action": "query", "format": "json", "formatversion": 2, **q}), en_tete=ua))["query"]
+    os.makedirs(f"{SORTIE}/textes", exist_ok=True)
+    gens, R = json.load(open("afrique.json"))["personnes"], {}
+
+    def pages(titres):
+        r = api({"titles": "|".join(titres), "redirects": 1, "prop": "pageprops|description|langlinks", "lllang": "en", "lllimit": 500, "ppprop": "wikibase_item|disambiguation"})
+        suite = {x["from"]: x["to"] for k in ("normalized", "redirects") for x in r.get(k, [])}
+        P = {p["title"]: p for p in r["pages"]}
+        for t in titres:
+            v = t
+            for _ in range(4):
+                v = suite.get(v, v)
+            p = P.get(v, {"missing": True})
+            yield t, None if p.get("missing") else [p["title"], p.get("description", ""), (p.get("langlinks") or [{}])[0].get("title", ""), p.get("pageprops", {}).get("wikibase_item", ""), "disambiguation" in p.get("pageprops", {})]
+
+    for i in range(0, len(gens), 40):
+        lot = gens[i:i + 40]
+        trouve = dict(pages([t for _, t, _ in lot]))
+        for n, t, _ in lot:
+            R[n] = {"direct": trouve.get(t)}
+        time.sleep(1)
+    for n, t, pays in gens:
+        if R[n]["direct"] and not R[n]["direct"][4]:
+            continue
+        try:
+            R[n]["cherche"] = [[s["title"], re.sub(r"<[^>]+>", "", s["snippet"])[:140]] for s in api({"list": "search", "srsearch": f"{n} {pays}", "srlimit": 4})["search"]]
+        except Exception as e:
+            R[n]["cherche"] = str(e)[:80]
+        time.sleep(1)
+    json.dump(R, open(f"{SORTIE}/textes/personnes.json", "w"), ensure_ascii=False, indent=0)
+    j["personnes"], j["sans page directe"] = len(R), sum(1 for x in R.values() if not x["direct"])
+
+
+@source
 def textes_afrique(j):
     """Débuts d'articles de Wikipédia, pour vérifier nos dates (ils ne sont pas publiés), et la liste des coups d'État."""
     ua = {"User-Agent": "AfriqueDepuisToujours/1.0 (https://github.com/KrisLKN; projet etudiant)"}
