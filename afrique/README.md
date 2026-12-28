@@ -23,7 +23,8 @@ Le continent africain en 3D dans le navigateur, de sa naissance à aujourd'hui. 
 | Étapes de pays | 333 |
 | Passages au pouvoir | 416 |
 | Coups d'État, réussis ou ratés | 184 |
-| Photos de lieux et d'objets | 108 |
+| Photos de lieux et d'objets | 383 |
+| Portraits | 408 |
 
 ## Comment ça marche
 
