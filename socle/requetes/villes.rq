@@ -1,0 +1,7 @@
+# Les villes les plus peuplées, avec leur place et une phrase
+SELECT ?v ?fr ?en ?ou ?pop ?dfr ?den ?wfr ?wen WHERE {
+  { SELECT ?v (SAMPLE(?o) AS ?ou) (MAX(?n) AS ?pop) WHERE { ?v wdt:P17 wd:{Q} ; wdt:P31/wdt:P279* wd:Q515 ; wdt:P625 ?o ; wdt:P1082 ?n . FILTER NOT EXISTS { ?v wdt:P576 ?fin } } GROUP BY ?v ORDER BY DESC(?pop) LIMIT 14 }
+  OPTIONAL { ?v rdfs:label ?fr FILTER(LANG(?fr) = "fr") } OPTIONAL { ?v rdfs:label ?en FILTER(LANG(?en) = "en") }
+  OPTIONAL { ?v schema:description ?dfr FILTER(LANG(?dfr) = "fr") } OPTIONAL { ?v schema:description ?den FILTER(LANG(?den) = "en") }
+  OPTIONAL { ?x schema:about ?v ; schema:isPartOf <https://fr.wikipedia.org/> ; schema:name ?wfr } OPTIONAL { ?y schema:about ?v ; schema:isPartOf <https://en.wikipedia.org/> ; schema:name ?wen }
+}

@@ -1,0 +1,6 @@
+# Les batailles livrées sur le sol du pays, avec leur place, leur date et leur guerre
+SELECT ?v ?n ?fr ?en ?ou ?le ?guerre WHERE {
+  { SELECT DISTINCT ?v ?n ?ou WHERE { ?v wdt:P17 wd:{Q} ; wdt:P31/wdt:P279* wd:Q178561 ; wdt:P625 ?ou ; wikibase:sitelinks ?n . FILTER(?n > 3) } ORDER BY DESC(?n) LIMIT 150 }
+  OPTIONAL { ?v wdt:P585|wdt:P580 ?le } OPTIONAL { ?v wdt:P361 ?guerre }
+  OPTIONAL { ?v rdfs:label ?fr FILTER(LANG(?fr) = "fr") } OPTIONAL { ?v rdfs:label ?en FILTER(LANG(?en) = "en") }
+}

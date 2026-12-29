@@ -1,0 +1,9 @@
+# Chefs d'État et de gouvernement : dates, raison du départ, date et façon de mourir, pages Wikipédia
+SELECT ?r ?p ?fr ?en ?de ?a ?fin ?mort ?facon ?wfr ?wen WHERE {
+  { wd:{Q} p:P35 ?s . ?s ps:P35 ?p . BIND("etat" AS ?r) } UNION { wd:{Q} p:P6 ?s . ?s ps:P6 ?p . BIND("gouvernement" AS ?r) }
+  UNION { wd:{Q} wdt:P1906 ?o . ?s ps:P39 ?o . ?p p:P39 ?s . BIND("etat" AS ?r) } UNION { wd:{Q} wdt:P1313 ?o . ?s ps:P39 ?o . ?p p:P39 ?s . BIND("gouvernement" AS ?r) }
+  OPTIONAL { ?s pq:P580 ?de } OPTIONAL { ?s pq:P582 ?a } OPTIONAL { ?s pq:P1534 ?f . ?f rdfs:label ?fin FILTER(LANG(?fin) = "en") }
+  OPTIONAL { ?p wdt:P570 ?mort } OPTIONAL { ?p wdt:P1196 ?m . ?m rdfs:label ?facon FILTER(LANG(?facon) = "en") }
+  OPTIONAL { ?p rdfs:label ?fr FILTER(LANG(?fr) = "fr") } OPTIONAL { ?p rdfs:label ?en FILTER(LANG(?en) = "en") }
+  OPTIONAL { ?x schema:about ?p ; schema:isPartOf <https://fr.wikipedia.org/> ; schema:name ?wfr } OPTIONAL { ?y schema:about ?p ; schema:isPartOf <https://en.wikipedia.org/> ; schema:name ?wen }
+}

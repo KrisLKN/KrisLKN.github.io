@@ -1,0 +1,8 @@
+# Carte d'identité d'un pays : capitale, surface, devise, hymne, monnaie, langues, sommet, indicatif, voisins, naissance, article d'histoire
+SELECT ?p ?v ?fr ?en ?ou ?alt ?code ?wfr ?wen WHERE {
+  VALUES ?p { wdt:P36 wdt:P2046 wdt:P1451 wdt:P85 wdt:P38 wdt:P37 wdt:P610 wdt:P474 wdt:P47 wdt:P571 wdt:P2184 wdt:P1082 }
+  wd:{Q} ?p ?v .
+  OPTIONAL { ?v rdfs:label ?fr FILTER(LANG(?fr) = "fr") } OPTIONAL { ?v rdfs:label ?en FILTER(LANG(?en) = "en") }
+  OPTIONAL { ?v wdt:P625 ?ou } OPTIONAL { ?v wdt:P2044 ?alt } OPTIONAL { ?v wdt:P297 ?code }
+  OPTIONAL { ?a schema:about ?v ; schema:isPartOf <https://fr.wikipedia.org/> ; schema:name ?wfr } OPTIONAL { ?b schema:about ?v ; schema:isPartOf <https://en.wikipedia.org/> ; schema:name ?wen }
+}

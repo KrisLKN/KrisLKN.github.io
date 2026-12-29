@@ -1,0 +1,9 @@
+# Les royaumes et États disparus dont la capitale est dans le pays d'aujourd'hui
+SELECT ?v ?n ?fr ?en ?dfr ?den ?de ?a ?aire ?capFr ?capEn ?ou ?wfr ?wen WHERE {
+  { SELECT DISTINCT ?v ?n ?c WHERE { ?c wdt:P17 wd:{Q} . ?v wdt:P36 ?c ; wdt:P31/wdt:P279* wd:Q3024240 ; wikibase:sitelinks ?n . FILTER(?n > 8) } ORDER BY DESC(?n) LIMIT 40 }
+  OPTIONAL { ?v wdt:P571 ?de } OPTIONAL { ?v wdt:P576 ?a } OPTIONAL { ?v wdt:P2046 ?aire } OPTIONAL { ?c wdt:P625 ?ou }
+  OPTIONAL { ?c rdfs:label ?capFr FILTER(LANG(?capFr) = "fr") } OPTIONAL { ?c rdfs:label ?capEn FILTER(LANG(?capEn) = "en") }
+  OPTIONAL { ?v rdfs:label ?fr FILTER(LANG(?fr) = "fr") } OPTIONAL { ?v rdfs:label ?en FILTER(LANG(?en) = "en") }
+  OPTIONAL { ?v schema:description ?dfr FILTER(LANG(?dfr) = "fr") } OPTIONAL { ?v schema:description ?den FILTER(LANG(?den) = "en") }
+  OPTIONAL { ?x schema:about ?v ; schema:isPartOf <https://fr.wikipedia.org/> ; schema:name ?wfr } OPTIONAL { ?y schema:about ?v ; schema:isPartOf <https://en.wikipedia.org/> ; schema:name ?wen }
+}

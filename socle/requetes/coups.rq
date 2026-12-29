@@ -1,0 +1,7 @@
+# Les coups d'État, réussis ou ratés
+SELECT ?v ?fr ?en ?le ?dfr ?den ?type ?wfr WHERE {
+  ?v wdt:P17 wd:{Q} ; wdt:P31 ?t . ?t wdt:P279* wd:Q45382 . OPTIONAL { ?t rdfs:label ?type FILTER(LANG(?type) = "en") }
+  OPTIONAL { ?v wdt:P585|wdt:P580 ?le } OPTIONAL { ?v rdfs:label ?fr FILTER(LANG(?fr) = "fr") } OPTIONAL { ?v rdfs:label ?en FILTER(LANG(?en) = "en") }
+  OPTIONAL { ?v schema:description ?dfr FILTER(LANG(?dfr) = "fr") } OPTIONAL { ?v schema:description ?den FILTER(LANG(?den) = "en") }
+  OPTIONAL { ?x schema:about ?v ; schema:isPartOf <https://fr.wikipedia.org/> ; schema:name ?wfr }
+}
