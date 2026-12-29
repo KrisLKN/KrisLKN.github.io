@@ -33,6 +33,8 @@ Le continent africain en 3D dans le navigateur, de sa naissance à aujourd'hui. 
 | Fiches de dirigeants | 381 |
 | Villes placées sur le globe | 279 |
 | Pages de détail en français : guerres, royaumes, villes, peuples | 667 |
+| Encyclopédie | 38 099 pages reliées, dont 25 700 en français |
+| Unesco, conflits, coutumes, langues, réfugiés | 5 bases de données |
 | Peuples | 202 |
 | Langues, avec leur famille | 2 125 |
 | Stars : sport, musique, cinéma, livres, sciences | 1 544 |
