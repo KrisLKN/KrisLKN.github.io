@@ -1,0 +1,39 @@
+name: Collecter un sujet
+on:
+  push: {branches: [monde-atelier], paths: ["sujets/**"]}
+permissions: {contents: write}
+concurrency: {group: sujets, cancel-in-progress: false}
+jobs:
+  liste:
+    runs-on: ubuntu-latest
+    outputs: {noms: "${{ steps.l.outputs.noms }}"}
+    steps:
+      - uses: actions/checkout@v4
+      - id: l
+        run: |
+          l=""; for d in sujets/*/fiche.json; do n=$(basename $(dirname "$d")); curl -sfI "https://raw.githubusercontent.com/${{ github.repository }}/monde-data/sujets/$n/fini.txt" >/dev/null || l="$l\"$n\","; done
+          echo "noms=[${l%,}]" >> "$GITHUB_OUTPUT"
+  sujet:
+    needs: liste
+    if: needs.liste.outputs.noms != '[]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy: {fail-fast: false, max-parallel: 2, matrix: {nom: "${{ fromJSON(needs.liste.outputs.noms) }}"}}
+    env: {N: "${{ matrix.nom }}"}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -q pillow
+      - run: timeout 320m python sujets/collecter.py "sujets/$N" || true
+      - name: Ranger sur la branche des données
+        run: |
+          date -u +%FT%TZ > "sujets/$N/fini.txt"; URL=$(git remote get-url origin); AUTH=$(git config --get http.https://github.com/.extraheader || true); SRC="$PWD/sujets/$N"
+          for i in 1 2 3 4 5 6; do
+            D=$(mktemp -d); H="http.https://github.com/.extraheader=$AUTH"
+            if git -c "$H" ls-remote --exit-code --heads "$URL" monde-data >/dev/null; then git -c "$H" clone -q --depth 1 --filter=blob:none --no-checkout --branch monde-data "$URL" "$D"; cd "$D"; git config http.https://github.com/.extraheader "$AUTH"; git sparse-checkout set "sujets/$N"; git checkout -q
+            else git init -q -b monde-data "$D"; cd "$D"; git config http.https://github.com/.extraheader "$AUTH"; fi
+            mkdir -p "sujets/$N"; cp -r "$SRC/." "sujets/$N/"; git add "sujets/$N"
+            git -c user.name=robot -c user.email=robot@users.noreply.github.com commit -q -m "Sujet : $N" || exit 0
+            git push -q "$URL" HEAD:monde-data && exit 0; cd /; sleep $((RANDOM % 15 + 3))
+          done; exit 1
