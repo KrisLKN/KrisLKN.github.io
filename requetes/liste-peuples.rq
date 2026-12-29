@@ -1,0 +1,5 @@
+# Ses peuples
+SELECT ?v ?n ?page ?wen WHERE {
+  { SELECT DISTINCT ?v ?n WHERE { { ?v wdt:P17 wd:{Q} } UNION { ?v wdt:P2341 wd:{Q} } UNION { wd:{Q} wdt:P172 ?v } ?v wdt:P31 ?t . VALUES ?t { wd:Q41710 wd:Q2472587 wd:Q133311 wd:Q4204501 } ?v wikibase:sitelinks ?n } ORDER BY DESC(?n) LIMIT 30 }
+  OPTIONAL { ?a schema:about ?v ; schema:isPartOf <https://{LG}.wikipedia.org/> ; schema:name ?page } OPTIONAL { ?b schema:about ?v ; schema:isPartOf <https://en.wikipedia.org/> ; schema:name ?wen }
+} ORDER BY DESC(?n)

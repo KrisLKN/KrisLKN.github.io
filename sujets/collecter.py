@@ -2,13 +2,13 @@
 """Collecte tout sur un sujet. python scripts/collecter.py <dossier du sujet> [étape …]
 
 Lit  <dossier>/fiche.json ; écrit <dossier>/brut/*.json.gz et <dossier>/images/*.webp.
-Étapes, dans l'ordre : graines voisins textes faits images oeuvres sources livres. Chacune reprend là où elle s'est arrêtée.
+Étapes, dans l'ordre : graines voisins textes faits lieux images oeuvres sources livres. Chacune reprend là où elle s'est arrêtée.
 Une demande à la fois, avec l'attente que le serveur demande. Bibliothèques : Pillow seulement.
 """
 import collections, gzip, html, io, json, os, re, sys, time, urllib.error, urllib.parse, urllib.request, urllib.robotparser
 from pathlib import Path
 
-D = Path(sys.argv[1]); F = json.load(open(D / "fiche.json", encoding="utf8")); B, IM = D / "brut", D / "images"; B.mkdir(exist_ok=True); IM.mkdir(exist_ok=True)
+ICI = Path(__file__).resolve().parent; D = Path(sys.argv[1]); F = json.load(open(D / "fiche.json", encoding="utf8")); B, IM = D / "brut", D / "images"; B.mkdir(exist_ok=True); IM.mkdir(exist_ok=True)
 LG = F.get("langue", "fr"); TAILLE = {"court": 120, "normal": 400, "grand": 1200}.get(F.get("taille", "normal"), 400)
 AGENT = {"User-Agent": f"PrepareUnSujet/1.0 ({F.get('contact') or 'https://github.com/'})"}
 lire_json = lambda f, v=None: json.load(gzip.open(B / f, "rt", encoding="utf8")) if (B / f).exists() else ({} if v is None else v)
@@ -70,17 +70,39 @@ def resoudre(titres, lg):
     return R
 
 
+def traduire(titres):
+    """Des titres anglais vers leur page dans la langue du site, quand elle existe."""
+    R = {}
+    for lot in lots(titres, 50):
+        for t, p in api("en", titles="|".join(lot), prop="langlinks", lllang=LG, lllimit=500).get("pages", {}).items():
+            if p.get("langlinks"):
+                R[t] = p["langlinks"][0].get("title") or p["langlinks"][0].get("*")
+    return R
+
+
+def groupe(nom):
+    """« @guerres », « @partis »… : une question de requetes/ remplit la liste toute seule. {Q} est l'identifiant Wikidata du sujet."""
+    f = next(f for f in (ICI.parent / "requetes" / f"{nom}.rq", ICI / "requetes" / f"{nom}.rq", ICI.parent.parent / "requetes" / f"{nom}.rq") if f.exists())
+    l = sparql(f.read_text(encoding="utf8").replace("{Q}", F["q"]).replace("{LG}", LG)); print("  ", nom, len(l)); R = []
+    for x in l:
+        t = x.get("page") or x.get("wen") and "en:" + x["wen"]
+        if t and t not in R:
+            R.append(t)
+    return R
+
+
 def graines():
-    """Les pages choisies dans la fiche, pilier par pilier."""
+    """Les pages choisies dans la fiche, pilier par pilier. « en:Titre » cherche d'abord en anglais, puis passe à la langue du site."""
     R, rates = {}, []
     for i, p in enumerate(F["piliers"]):
-        for t, x in resoudre(p["pages"], LG).items():
-            lg = LG
-            if not x and LG != "en":
-                x = resoudre([t], "en")[t]; lg = "en"
-            if x:
-                R.setdefault(x[0], {"q": x[1], "lg": lg, "pilier": i, "graine": 1})
-            else:
+        l = [y for t in p["pages"] for y in (groupe(t[1:]) if t[0] == "@" else [t])]; ici, ang = [t for t in l if not t.startswith("en:")], [t[3:] for t in l if t.startswith("en:")]
+        trouves = [(LG, t, x) for t, x in resoudre(ici, LG).items()]; perdus = [t for _, t, x in trouves if not x]
+        A = {t: x for t, x in resoudre(ang + (perdus if LG != "en" else []), "en").items()}; tr = traduire([x[0] for x in A.values() if x]) if LG != "en" else {}; ok = resoudre(list(tr.values()), LG) if tr else {}
+        trouves += [(LG, tr[x[0]], ok[tr[x[0]]]) if x and ok.get(tr.get(x[0])) else ("en", t, x) for t, x in A.items()]
+        for lg, t, x in trouves:
+            if x and x[0] not in R:
+                R[x[0]] = {"q": x[1], "lg": lg, "pilier": i, "graine": 1}
+            elif not x and lg == "en":
                 rates.append(t)
     ecrire("pages.json.gz", R); print(len(R), "pages de départ ; introuvables :", rates)
 
@@ -293,7 +315,19 @@ def livres():
     vus = set(); R = [x for x in sorted(R, key=lambda x: -x["n"]) if not (x["t"].lower() in vus or vus.add(x["t"].lower()))][:60]; ecrire("livres.json.gz", R); print(len(R), "livres")
 
 
-ETAPES = {"graines": graines, "voisins": voisins, "textes": textes, "faits": faits, "images": images, "oeuvres": oeuvres, "sources": sources, "livres": livres, "portraits": lambda: images(True)}
+def lieux():
+    """Où ça s'est passé : les coordonnées des villes de naissance, des musées, des lieux cités."""
+    X = lire_json("faits.json.gz")["faits"]; Q = sorted({v for x in X.values() for p in ("P19", "P20", "P276", "P195") for v in x["f"].get(p, []) if isinstance(v, str) and v[0] == "Q"}); R = {}
+    for lot in lots(Q, 180):
+        for x in sparql("SELECT ?v (SAMPLE(?o) AS ?ou) WHERE { VALUES ?v { " + " ".join("wd:" + q for q in lot) + " } ?v wdt:P625 ?o } GROUP BY ?v"):
+            m = re.match(r"Point\(([-\d.]+) ([-\d.]+)\)", x.get("ou", ""))
+            if m:
+                R[x["v"]] = [round(float(m[2]), 3), round(float(m[1]), 3)]
+        time.sleep(1.5)
+    ecrire("lieux.json.gz", R); print(len(R), "lieux")
+
+
+ETAPES = {"graines": graines, "voisins": voisins, "textes": textes, "faits": faits, "lieux": lieux, "images": images, "oeuvres": oeuvres, "sources": sources, "livres": livres, "portraits": lambda: images(True)}
 if __name__ == "__main__":
     for e in sys.argv[2:] or [k for k in ETAPES if k != "portraits"]:
         t = time.time(); print("==", e, flush=True)

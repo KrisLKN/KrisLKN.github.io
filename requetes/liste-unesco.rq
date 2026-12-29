@@ -1,0 +1,5 @@
+# Ses lieux au patrimoine mondial
+SELECT ?v ?n ?page ?wen WHERE {
+  { SELECT DISTINCT ?v ?n WHERE { ?v wdt:P17 wd:{Q} ; wdt:P1435 wd:Q9259 . ?v wikibase:sitelinks ?n } ORDER BY DESC(?n) LIMIT 30 }
+  OPTIONAL { ?a schema:about ?v ; schema:isPartOf <https://{LG}.wikipedia.org/> ; schema:name ?page } OPTIONAL { ?b schema:about ?v ; schema:isPartOf <https://en.wikipedia.org/> ; schema:name ?wen }
+} ORDER BY DESC(?n)

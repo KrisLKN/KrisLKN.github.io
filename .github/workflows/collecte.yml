@@ -11,7 +11,7 @@ jobs:
       - uses: actions/checkout@v4
       - id: l
         run: |
-          l=""; for d in sujets/*/fiche.json; do n=$(basename $(dirname "$d")); curl -sfI "https://raw.githubusercontent.com/${{ github.repository }}/monde-data/sujets/$n/fini.txt" >/dev/null || l="$l\"$n\","; done
+          l=""; for d in sujets/*/fiche.json; do n=$(basename $(dirname "$d")); v=$(python3 -c "import json;print(json.load(open('$d')).get('version',1))"); curl -sfI "https://raw.githubusercontent.com/${{ github.repository }}/monde-data/sujets/$n/fini-$v.txt" >/dev/null || l="$l\"$n\","; done
           echo "noms=[${l%,}]" >> "$GITHUB_OUTPUT"
   sujet:
     needs: liste
@@ -25,10 +25,13 @@ jobs:
       - uses: actions/setup-python@v5
         with: {python-version: "3.12"}
       - run: pip install -q pillow
+      - name: Reprendre ce qui est déjà collecté
+        run: |
+          git fetch -q --depth 1 origin monde-data && git checkout -q FETCH_HEAD -- "sujets/$N/brut" "sujets/$N/images" || true
       - run: timeout 320m python sujets/collecter.py "sujets/$N" || true
       - name: Ranger sur la branche des données
         run: |
-          date -u +%FT%TZ > "sujets/$N/fini.txt"; URL=$(git remote get-url origin); AUTH=$(git config --get http.https://github.com/.extraheader || true); SRC="$PWD/sujets/$N"
+          v=$(python3 -c "import json;print(json.load(open('sujets/$N/fiche.json')).get('version',1))"); date -u +%FT%TZ > "sujets/$N/fini-$v.txt"; URL=$(git remote get-url origin); AUTH=$(git config --get http.https://github.com/.extraheader || true); SRC="$PWD/sujets/$N"
           for i in 1 2 3 4 5 6; do
             D=$(mktemp -d); H="http.https://github.com/.extraheader=$AUTH"
             if git -c "$H" ls-remote --exit-code --heads "$URL" monde-data >/dev/null; then git -c "$H" clone -q --depth 1 --filter=blob:none --no-checkout --branch monde-data "$URL" "$D"; cd "$D"; git config http.https://github.com/.extraheader "$AUTH"; git sparse-checkout set "sujets/$N"; git checkout -q

@@ -1,0 +1,8 @@
+# Les peuples liés au pays, les plus connus d'abord
+SELECT ?v ?fr ?en ?dfr ?den ?n ?langue ?ou ?wfr ?wen WHERE {
+  { SELECT DISTINCT ?v ?n WHERE { { ?v wdt:P17 wd:{Q} } UNION { ?v wdt:P495 wd:{Q} } UNION { ?v wdt:P2341 wd:{Q} } UNION { ?v wdt:P276 wd:{Q} } UNION { wd:{Q} wdt:P172 ?v } ?v wdt:P31 ?t . VALUES ?t { wd:Q41710 wd:Q2472587 wd:Q133311 wd:Q4204501 } ?v wikibase:sitelinks ?n } ORDER BY DESC(?n) LIMIT 25 }
+  OPTIONAL { ?v wdt:P103|wdt:P2936|wdt:P37 ?l . ?l rdfs:label ?langue FILTER(LANG(?langue) = "en") OPTIONAL { ?l wdt:P625 ?ou } }
+  OPTIONAL { ?v rdfs:label ?fr FILTER(LANG(?fr) = "fr") } OPTIONAL { ?v rdfs:label ?en FILTER(LANG(?en) = "en") }
+  OPTIONAL { ?v schema:description ?dfr FILTER(LANG(?dfr) = "fr") } OPTIONAL { ?v schema:description ?den FILTER(LANG(?den) = "en") }
+  OPTIONAL { ?x schema:about ?v ; schema:isPartOf <https://fr.wikipedia.org/> ; schema:name ?wfr } OPTIONAL { ?y schema:about ?v ; schema:isPartOf <https://en.wikipedia.org/> ; schema:name ?wen }
+}

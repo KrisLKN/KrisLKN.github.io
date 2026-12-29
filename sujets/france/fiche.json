@@ -1,0 +1,15 @@
+{
+  "nom": "france", "mode": "pays", "sujet": "France", "titre": "France", "accroche": "Qui décide, qui vote, qui est l'ami de qui, et pourquoi.",
+  "q": "Q142", "code": "FR", "langue": "fr", "taille": "grand", "pages_web": 150, "couleur": "#1f5c99", "fond": "#eef1ee", "recherches": ["France histoire", "France politique", "France history"],
+  "piliers": [
+    {"nom": "Qui décide", "dit": "Les pouvoirs et leurs limites", "pages": ["en:Politics of France", "en:Government of France", "en:Constitution of France", "en:President of France", "en:Prime Minister of France", "en:Monarchy of France", "en:Parliament of France", "en:Judiciary of France", "en:Law of France", "en:Administrative divisions of France", "en:Local government in France", "en:Police of France", "en:Human rights in France", "en:Corruption in France", "@liste-chefs"]},
+    {"nom": "Comment on vote", "dit": "Les élections, les partis, les électeurs", "pages": ["en:Elections in France", "en:Electoral system of France", "en:List of political parties in France", "en:Women in France", "en:Trade unions in France", "@liste-elections", "@liste-partis"]},
+    {"nom": "Amis et ennemis", "dit": "Les alliances, les ruptures", "pages": ["en:Foreign relations of France", "en:France and the United Nations", "@liste-relations", "@liste-traites"]},
+    {"nom": "Les guerres", "dit": "Toutes, et ce qu'elles ont changé", "pages": ["en:Military history of France", "en:Armed forces of France", "en:Military of France", "@liste-guerres"]},
+    {"nom": "L'histoire", "dit": "Des premiers habitants à aujourd'hui", "pages": ["en:History of France", "en:Prehistory of France", "en:Independence of France", "en:Timeline of France history", "@liste-disparus"]},
+    {"nom": "Les gens", "dit": "Peuples, langues, croyances", "pages": ["en:Demographics of France", "en:Ethnic groups in France", "en:Languages of France", "en:Religion in France", "en:Immigration to France", "@liste-peuples", "@liste-langues"]},
+    {"nom": "La vie", "dit": "Comment elle s'organise", "pages": ["en:Education in France", "en:Health in France", "en:Healthcare in France", "en:Economy of France", "en:Agriculture in France", "en:Tourism in France", "en:Media of France", "en:Transport in France", "en:Social class in France", "en:Poverty in France", "en:Sport in France"]},
+    {"nom": "La culture", "dit": "Ce dont on parle à table", "pages": ["en:Culture of France", "en:Music of France", "en:Literature of France", "en:Cinema of France", "en:Architecture of France", "en:Public holidays in France", "@liste-plats", "@liste-unesco"]},
+    {"nom": "Les lieux", "dit": "Le pays sur la carte", "pages": ["en:Geography of France", "en:Climate of France", "@liste-villes"]}
+  ]
+}

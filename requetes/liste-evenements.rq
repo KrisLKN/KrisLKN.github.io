@@ -1,0 +1,5 @@
+# Ce à quoi la personne a pris part
+SELECT ?v ?n ?page ?wen WHERE {
+  { SELECT DISTINCT ?v ?n WHERE { { wd:{Q} wdt:P1344|wdt:P793|wdt:P607|wdt:P166 ?v } UNION { ?v wdt:P710 wd:{Q} } ?v wikibase:sitelinks ?n } ORDER BY DESC(?n) LIMIT 40 }
+  OPTIONAL { ?a schema:about ?v ; schema:isPartOf <https://{LG}.wikipedia.org/> ; schema:name ?page } OPTIONAL { ?b schema:about ?v ; schema:isPartOf <https://en.wikipedia.org/> ; schema:name ?wen }
+} ORDER BY DESC(?n)

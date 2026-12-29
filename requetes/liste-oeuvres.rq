@@ -1,0 +1,5 @@
+# Les œuvres d une personne
+SELECT ?v ?n ?page ?wen WHERE {
+  { SELECT DISTINCT ?v ?n WHERE { { ?v wdt:P170|wdt:P50|wdt:P57|wdt:P86|wdt:P175|wdt:P61|wdt:P112 wd:{Q} } UNION { wd:{Q} wdt:P800 ?v } ?v wikibase:sitelinks ?n } ORDER BY DESC(?n) LIMIT 60 }
+  OPTIONAL { ?a schema:about ?v ; schema:isPartOf <https://{LG}.wikipedia.org/> ; schema:name ?page } OPTIONAL { ?b schema:about ?v ; schema:isPartOf <https://en.wikipedia.org/> ; schema:name ?wen }
+} ORDER BY DESC(?n)
