@@ -1,6 +1,6 @@
 name: Monde, récupération des données publiques
 on:
-  push: {branches: [monde-atelier], paths-ignore: ["theme/**", "donnees-pays/**", "gens/**", "savoir/**", "banque/**", "dossiers/**", "sources/**", "cultures/**", "encore/**", "manques/**", "illustrer/**", "socle/**", "sujets/**", ".github/**"]}
+  push: {branches: [monde-atelier], paths-ignore: ["theme/**", "donnees-pays/**", "gens/**", "savoir/**", "banque/**", "dossiers/**", "sources/**", "cultures/**", "encore/**", "manques/**", "illustrer/**", "socle/**", "sujets/**", "requetes/**", ".github/**"]}
   workflow_dispatch:
 permissions: {contents: write, actions: read}
 concurrency: monde-atelier
