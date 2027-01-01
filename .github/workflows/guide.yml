@@ -1,0 +1,36 @@
+name: Le guide de la politique
+on:
+  push: {branches: [savoir-atelier], paths: ["guide/**"]}
+permissions: {contents: write}
+jobs:
+  lire:
+    runs-on: ubuntu-latest
+    outputs: {quoi: "${{ steps.l.outputs.quoi }}"}
+    steps:
+      - uses: actions/checkout@v4
+      - id: l
+        run: echo "quoi=$(cat guide/a-faire.json)" >> "$GITHUB_OUTPUT"
+  source:
+    needs: lire
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    strategy: {fail-fast: false, max-parallel: 5, matrix: {nom: "${{ fromJSON(needs.lire.outputs.quoi) }}"}}
+    concurrency: {group: "${{ matrix.nom == 'pages' && 'sujets' || format('guide-{0}', matrix.nom) }}", cancel-in-progress: false}
+    env: {N: "${{ matrix.nom }}"}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: python guide/guide.py "$RUNNER_TEMP/s/$N" $N 2>&1 | tee "$RUNNER_TEMP/journal.txt"
+        continue-on-error: true
+      - name: Ranger sur la branche des données
+        run: |
+          mkdir -p "$RUNNER_TEMP/s/$N"; tail -c 60000 "$RUNNER_TEMP/journal.txt" > "$RUNNER_TEMP/s/$N/journal.txt"; URL=$(git remote get-url origin); AUTH=$(git config --get http.https://github.com/.extraheader || true); H="http.https://github.com/.extraheader=$AUTH"
+          for i in 1 2 3 4 5 6 7 8 9 10; do
+            D=$(mktemp -d)
+            if git -c "$H" ls-remote --exit-code --heads "$URL" savoir-donnees >/dev/null; then git -c "$H" clone -q --depth 1 --filter=blob:none --no-checkout --branch savoir-donnees "$URL" "$D"; cd "$D"; git config http.https://github.com/.extraheader "$AUTH"; git sparse-checkout set "guide/$N"; git checkout -q
+            else git init -q -b savoir-donnees "$D"; cd "$D"; git config http.https://github.com/.extraheader "$AUTH"; fi
+            mkdir -p "guide/$N"; cp -r "$RUNNER_TEMP/s/$N/." "guide/$N/"; git add "guide/$N"
+            git -c user.name=robot -c user.email=robot@users.noreply.github.com commit -q -m "Guide : $N" || exit 0
+            git push -q "$URL" HEAD:savoir-donnees && exit 0; cd /; sleep $((RANDOM % 15 + 3))
+          done; exit 1

@@ -1,0 +1,176 @@
+"""Récolte pour le guide : votes, sénat, discours, argent, pages. python guide/guide.py SORTIE QUOI"""
+import collections, csv, gzip, io, json, os, re, sys, time, unicodedata, urllib.error, urllib.parse, urllib.request, zipfile
+from pathlib import Path
+S, quoi = Path(sys.argv[1]), sys.argv[2]; S.mkdir(parents=True, exist_ok=True); ICI = Path(__file__).resolve().parent
+UA = {"User-Agent": "GuidePolitique/1.0 (https://github.com/KrisLKN; projet personnel)"}
+def lire(u, essais=4, attente=300):
+    for k in range(essais):
+        try:
+            return urllib.request.urlopen(urllib.request.Request(u, headers=UA), timeout=attente).read()
+        except urllib.error.HTTPError as e:
+            print("  ", u[:160], e, flush=True)
+            if e.code in (404, 403, 410): return None
+            time.sleep(min(120, int(e.headers.get("Retry-After") or 0) or 8 * 2 ** k))
+        except Exception as e:
+            print("  ", u[:160], repr(e)[:120], flush=True); time.sleep(8 * (k + 1))
+def ranger(nom, x):
+    with gzip.open(S / f"{nom}.json.gz", "wt", encoding="utf8") as f: json.dump(x, f, ensure_ascii=False, separators=(",", ":"))
+    print("rangé", nom, (S / f"{nom}.json.gz").stat().st_size, flush=True)
+L = lambda x: x if isinstance(x, list) else [] if x is None else [x]
+liste = lambda f: list(dict.fromkeys(l.strip() for l in (ICI / "listes" / f).read_text(encoding="utf8").split("\n") if l.strip() and l[0] != "#"))
+AN = "https://data.assemblee-nationale.fr/static/openData/repository/"
+
+def votes():
+    sources = {14: ["14/loi/scrutins/Scrutins_XIV.json.zip"], 15: ["15/loi/scrutins/Scrutins_XV.json.zip"], 16: ["16/loi/scrutins/Scrutins.json.zip", "16/loi/scrutins/Scrutins_XVI.json.zip"], 17: ["17/loi/scrutins/Scrutins.json.zip"]}
+    R, NOM, EX = [], {}, {}
+    for leg, l in sources.items():
+        b = next((x for x in (lire(AN + u) for u in l) if x), None)
+        if not b: print("RIEN", leg); continue
+        z = zipfile.ZipFile(io.BytesIO(b)); n = 0
+        for f in z.namelist():
+            if not f.endswith(".json"): continue
+            try: j = json.loads(z.read(f))
+            except Exception as e: print(f, e); continue
+            for s in L(j.get("scrutin")) or L((j.get("scrutins") or {}).get("scrutin")):
+                try:
+                    if leg not in EX: EX[leg] = s
+                    d = s["syntheseVote"]["decompte"]; g = []; N = {}
+                    for o in L(s["ventilationVotes"]["organe"]):
+                        for q in L(o["groupes"]["groupe"]):
+                            v = q["vote"]; c = v.get("decompteVoix") or {}; k = lambda *a: next((int(c[x]) for x in a if c.get(x) not in (None, "")), 0)
+                            g.append([q["organeRef"], int(q.get("nombreMembresGroupe") or 0), k("pour", "pours"), k("contre", "contres"), k("abstentions", "abstention"), k("nonVotants", "nonVotant"), (v.get("positionMajoritaire") or "")[:1]])
+                            for cle, code in (("pours", "p"), ("contres", "c"), ("abstentions", "a"), ("nonVotants", "n"), ("pour", "p"), ("contre", "c")):
+                                y = (v.get("decompteNominatif") or {}).get(cle)
+                                for w in L(y.get("votant") if isinstance(y, dict) else None):
+                                    N[w["acteurRef"]] = code
+                    i = f"{leg}-{s['numero']}"; R.append([i, s["dateScrutin"][:10], s.get("titre") or (s.get("objet") or {}).get("libelle"), (s.get("sort") or {}).get("code"), (s.get("typeVote") or {}).get("codeTypeVote"), int(d.get("pour") or 0), int(d.get("contre") or 0), int(d.get("abstentions") or d.get("abstention") or 0), g, ((s.get("objet") or {}).get("dossierLegislatif") or {}).get("libelle") if isinstance((s.get("objet") or {}).get("dossierLegislatif"), dict) else None]); n += 1
+                    t = (R[-1][2] or "").lower()
+                    if R[-1][4] in ("SPS", "MOC", "SAT") or re.search(r"^l'ensemble|ensemble d|motion de censure|déclaration de|confiance|article unique", t): NOM[i] = N
+                except Exception as e:
+                    print(f, repr(e)[:160], json.dumps(s)[:300]) if n < 3 else None
+        print(leg, n, "scrutins", len(NOM), "nominatifs", flush=True)
+    ranger("scrutins", R); ranger("exemples", EX)
+    par = collections.defaultdict(dict)
+    for i, N in NOM.items(): par[i.split("-")[0]][i] = N
+    for k, x in par.items(): ranger(f"nominatif-{k}", x)
+    A, O, b = {}, {}, None
+    for u in ("17/amo/tous_acteurs_mandats_organes_xi_legislature/AMO30_tous_acteurs_tous_mandats_tous_organes_historique.json.zip", "17/amo/acteurs_mandats_organes_divises/AMO50_acteurs_mandats_organes_divises.json.zip"):
+        b = lire(AN + u)
+        if b: break
+    if not b: return print("RIEN acteurs")
+    z = zipfile.ZipFile(io.BytesIO(b)); print(len(z.namelist()), z.namelist()[:5]); ex = {}
+    for f in z.namelist():
+        if not f.endswith(".json"): continue
+        j = json.loads(z.read(f))
+        for x in L(j.get("organe")) + L(((j.get("export") or {}).get("organes") or {}).get("organe")):
+            ex.setdefault("organe", x); v = x.get("viMoDe") or {}; O[x["uid"]] = [x.get("codeType"), x.get("libelle"), x.get("libelleAbrev"), (v.get("dateDebut") or "")[:10], (v.get("dateFin") or "")[:10], x.get("legislature"), x.get("couleurAssociee")]
+        for x in L(j.get("acteur")) + L(((j.get("export") or {}).get("acteurs") or {}).get("acteur")):
+            ex.setdefault("acteur", x); u = x["uid"]; u = u.get("#text") if isinstance(u, dict) else u; e = x["etatCivil"]; n = e.get("infoNaissance") or {}; M = []
+            for m in L((x.get("mandats") or {}).get("mandat")):
+                if m.get("typeOrgane") in ("ASSEMBLEE", "GP", "PARPOL", "GOUVERNEMENT", "MINISTERE", "SENAT", "PRESREP", "CNPE", "CONSTITU"):
+                    lieu = ((m.get("election") or {}).get("lieu") or {}); q = m.get("infosQualite") or {}
+                    M.append([m["typeOrgane"], L((m.get("organes") or {}).get("organeRef")), (m.get("dateDebut") or "")[:10], (m.get("dateFin") or "")[:10], q.get("libQualite") or q.get("codeQualite"), m.get("legislature"), lieu.get("numDepartement"), lieu.get("departement"), lieu.get("numCirco")])
+            s = x.get("profession") or {}; A[u] = [e["ident"].get("civ"), e["ident"].get("prenom"), e["ident"].get("nom"), (n.get("dateNais") or "")[:10], n.get("villeNais"), (e.get("dateDeces") or "")[:10] if isinstance(e.get("dateDeces"), str) else "", s.get("libelleCourant") if isinstance(s.get("libelleCourant"), str) else None, x.get("uri_hatvp") if isinstance(x.get("uri_hatvp"), str) else None, M]
+    vus = {o for a in A.values() for m in a[8] for o in m[1]}; ranger("acteurs", A); ranger("organes", {k: v for k, v in O.items() if k in vus or v[0] in ("GP", "PARPOL", "GOUVERNEMENT")}); ranger("exemples-acteurs", ex)
+
+def senat():
+    b = lire("https://data.senat.fr/data/dosleg/dosleg.zip")
+    if not b: return
+    z = zipfile.ZipFile(io.BytesIO(b)); print([(i.filename, i.file_size) for i in z.infolist()]); T, tete = {}, {}
+    for i in z.infolist():
+        cur = None
+        for l in io.TextIOWrapper(z.open(i), encoding="utf8", errors="replace"):
+            if l.startswith("COPY "):
+                m = re.match(r"COPY (\S+) \((.*?)\) FROM", l); cur = m[1].split(".")[-1]; tete[cur] = [c.strip() for c in m[2].split(",")]; T[cur] = []; continue
+            if l.startswith("\\."): cur = None; continue
+            if cur: T[cur].append(l.rstrip("\n").split("\t"))
+    print({k: (len(v), tete[k]) for k, v in T.items()}); ranger("apercu", {k: [tete[k], len(v), v[:3]] for k, v in T.items()})
+    for k in T:
+        if re.search(r"scr|vot", k) or k in ("auteur", "sen", "qua", "stavot", "corscr", "posvot"):
+            v = T[k]; taille = len(v)
+            for c in range(0, max(1, taille), 900_000): ranger(f"t-{k}-{c // 900_000}", [tete[k], v[c:c + 900_000]])
+    b = lire("https://data.senat.fr/data/senateurs/ODSEN_GENERAL.csv"); b and (S / "ODSEN_GENERAL.csv.gz").write_bytes(gzip.compress(b))
+    b = lire("https://data.senat.fr/data/senateurs/ODSEN_HISTOGROUPES.csv"); b and (S / "ODSEN_HISTOGROUPES.csv.gz").write_bytes(gzip.compress(b))
+
+nu = lambda t: re.sub(r"[^a-z]+", " ", unicodedata.normalize("NFD", (t or "").lower()).encode("ascii", "ignore").decode()).strip()
+def discours():
+    b = lire("https://echanges.dila.gouv.fr/OPENDATA/DISCOURS_PUBLICS/vp_discours.json", attente=900); print(len(b or b""))
+    j = json.loads(b); j = j if isinstance(j, list) else next(v for v in j.values() if isinstance(v, list)); print(len(j), json.dumps(j[0], ensure_ascii=False)[:1500]); ranger("exemple", j[:3])
+    G = {nu(re.sub(r"\(.*?\)", "", g)): g for g in liste("gens.txt")}; R = collections.defaultdict(list); qui = collections.Counter(); themes = collections.Counter()
+    for x in j:
+        for i in L(x.get("intervenants")):
+            n = nu(i.get("nom")); qui[i.get("nom")] += 1; g = G.get(n) or G.get(" ".join(n.split()[1:] + n.split()[:1]))
+            if g:
+                R[g].append([x.get("prononciation"), x.get("titre"), x.get("url"), i.get("qualite"), x.get("thematiques"), (x.get("descripteurs") or [])[:8], x.get("type_document"), (x.get("circonstance") or "")[:120]])
+        for t in L(x.get("thematiques")): themes[t if isinstance(t, str) else json.dumps(t)] += 1
+    print({g: len(l) for g, l in R.items()}); ranger("discours", R); ranger("comptes", {"qui": qui.most_common(400), "themes": themes.most_common(300)})
+
+def argent():
+    (S / "bruts").mkdir(exist_ok=True); cat = []
+    for q in ("comptes des partis et groupements politiques", "aide publique partis politiques", "comptes de campagne présidentielle", "CNCCFP", "resultats election presidentielle 1965", "élections législatives résultats 1958 agrégées"):
+        j = json.loads(lire("https://www.data.gouv.fr/api/1/datasets/?" + urllib.parse.urlencode({"q": q, "page_size": 12})) or b'{"data":[]}')
+        for d in j["data"]: cat.append([d["slug"], d["title"], (d.get("organization") or {}).get("name"), d.get("license"), [[r["title"], r["format"], r.get("filesize"), r["url"]] for r in d["resources"]][:60]])
+    ranger("catalogue", cat)
+    d = json.loads(lire("https://www.data.gouv.fr/api/1/datasets/comptes-des-partis-et-groupements-politiques/") or b"{}"); total = 0
+    for k, r in enumerate(d.get("resources", [])):
+        print(r["title"], r["format"], r.get("filesize"), r["url"], flush=True)
+        if (r.get("filesize") or 0) > 25_000_000 or r["format"] in ("pdf",) or total > 90_000_000: continue
+        x = lire(r["url"]); time.sleep(.5)
+        if x: total += len(x); (S / "bruts" / (f"{k:02d}-" + re.sub(r"[^\w.-]+", "_", r["title"])[:80] + "." + r["format"] + ".gz")).write_bytes(gzip.compress(x))
+    ranger("jeu", d)
+
+def api(site, **q):
+    hote = {"wikidata": "www.wikidata.org", "commons": "commons.wikimedia.org"}.get(site, site + ".wikipedia.org"); q = {"format": "json", "formatversion": 2, "maxlag": 5, **q}
+    for _ in range(8):
+        j = json.loads(lire(f"https://{hote}/w/api.php?" + urllib.parse.urlencode(q)) or b"{}"); time.sleep(.6)
+        if (j.get("error") or {}).get("code") != "maxlag": return j
+        time.sleep(7)
+    return {}
+def suites(site, cle, **q):
+    R, c = [], {}
+    for _ in range(14):
+        j = api(site, action="query", **q, **c); p = (j.get("query", {}).get("pages") or [{}])[0]; R += p.get(cle, [])
+        if "continue" not in j: break
+        c = j["continue"]
+    return R
+LIBRE = re.compile(r"^(cc0|cc[- ]by([- ]sa)?\b|public domain|pd\b|domaine public|no restrictions|attribution)", re.I)
+def pages():
+    R, rates = {}, []
+    for genre in ("gens", "partis", "affaires", "autres"):
+        for t in liste(genre + ".txt"):
+            j = api("fr", action="query", titles=t, redirects=1, prop="extracts|pageprops|pageimages|info", explaintext=1, piprop="name", pilicense="free"); p = (j.get("query", {}).get("pages") or [{}])[0]
+            if not p.get("extract") or "disambiguation" in p.get("pageprops", {}):
+                s = api("fr", action="query", list="search", srsearch=t, srlimit=6).get("query", {}).get("search", []); rates.append([genre, t, [x["title"] for x in s]]); continue
+            R[p["title"]] = {"genre": genre, "dem": t, "q": p["pageprops"].get("wikibase_item"), "x": p["extract"], "img": p.get("pageimage"), "le": p.get("touched", "")[:10]}
+        print(genre, len(R), flush=True); ranger("pages", R)
+    for g in [t for t, x in R.items() if x["genre"] == "gens"]:
+        for m in ("Positions politiques de ", "Positions politiques d'"):
+            p = (api("fr", action="query", titles=m + g, redirects=1, prop="extracts", explaintext=1).get("query", {}).get("pages") or [{}])[0]
+            if p.get("extract") and p["title"] not in R: R[p["title"]] = {"genre": "positions", "dem": g, "x": p["extract"]}; print(p["title"], flush=True)
+    ranger("pages", R); ranger("rates", rates); print("introuvables", rates)
+    W = {}
+    for t, x in R.items():
+        if x["genre"] in ("partis", "affaires") or "lection" in t or "Gouvernement" in t or "Liste" in t: W[t] = api("fr", action="parse", page=t, prop="wikitext").get("parse", {}).get("wikitext", "")
+    ranger("wikitextes", W)
+    V = {}
+    for t in R: V[t] = [l["title"] for l in suites("fr", "links", titles=t, prop="links", plnamespace=0, pllimit=500)]
+    noms = set(R); ranger("liens", {t: [l for l in v if l in noms] for t, v in V.items()})
+    Q = {x["q"]: t for t, x in R.items() if x.get("q")}; F, dits = {}, set(); l = list(Q)
+    for k in range(0, len(l), 40):
+        for q, e in json.loads(lire("https://www.wikidata.org/w/api.php?" + urllib.parse.urlencode({"action": "wbgetentities", "format": "json", "ids": "|".join(l[k:k + 40]), "props": "claims|descriptions", "languages": "fr"}))).get("entities", {}).items():
+            f = {}
+            for p in "P39 P102 P69 P26 P22 P25 P3373 P106 P569 P570 P19 P20 P31 P571 P576 P155 P156 P1365 P1366 P112 P488 P1142 P1387 P462 P2124 P127 P749 P355 P463 P457 P108 P1399 P1344 P166 P159 P856 P1416 P2388 P6 P3320 P1830 P35 P710 P1552 P361 P527".split():
+                for s in e.get("claims", {}).get(p, []):
+                    if s.get("rank") == "deprecated": continue
+                    v = lambda y: (lambda d: d if isinstance(d, str) else d.get("id") or d.get("time") or d.get("amount") or d.get("text") if isinstance(d, dict) else None)((y.get("datavalue") or {}).get("value")); x = v(s["mainsnak"]); qs = {a: [v(y) for y in b][:4] for a, b in (s.get("qualifiers") or {}).items() if a in ("P580", "P582", "P585", "P1365", "P1366", "P2937", "P768", "P4100", "P642", "P5054", "P39", "P1114", "P2868", "P748", "P2715", "P1534")}
+                    f.setdefault(p, []).append([x, qs]); dits |= {y for y in [x, *sum(qs.values(), [])] if isinstance(y, str) and re.fullmatch(r"Q\d+", y)}
+            F[q] = {"t": Q.get(q), "d": e.get("descriptions", {}).get("fr", {}).get("value", ""), "f": f}
+        time.sleep(1)
+    N, l = {}, sorted(dits)
+    for k in range(0, len(l), 50):
+        for q, e in json.loads(lire("https://www.wikidata.org/w/api.php?" + urllib.parse.urlencode({"action": "wbgetentities", "format": "json", "ids": "|".join(l[k:k + 50]), "props": "labels", "languages": "fr|mul|en"}))).get("entities", {}).items():
+            b = e.get("labels", {}); N[q] = (b.get("fr") or b.get("mul") or b.get("en") or {}).get("value", "")
+        time.sleep(.8)
+    ranger("wikidata", {"f": F, "n": N})
+
+{"votes": votes, "senat": senat, "discours": discours, "argent": argent, "pages": pages}[quoi]()
