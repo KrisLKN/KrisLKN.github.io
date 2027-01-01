@@ -90,4 +90,21 @@ def sondage():
                         t = h[h[k].notna() & (h[k] != -1)]; s = t.groupby(k).w.sum()
                         if s.sum(): R[c][k][f"{st}:{v}" if st != "tous" else "tous"] = [len(t), {str(int(a) if float(a).is_integer() else a): round(100 * b / s.sum(), 1) for a, b in s.items()}]
         ranger(n, R); print(n, len(R), len(Q), flush=True); ranger(n + "-dates", {c: [str(y) for y in g[next(k for k in d.columns if k.upper() == "DATEINTR")].agg(["min", "max"])] for c, g in d.groupby(d[pays].map(lab(pays))) if any(k.upper() == "DATEINTR" for k in d.columns)})
+def verifier():
+    """Chaque événement écrit à la main : la phrase de la page source qui le dit."""
+    R, vu = {}, {}
+    for c, l in json.load(open("politique/averifier.json")).items():
+        R[c] = []
+        for an, pages, mot in l:
+            x = None
+            for t in pages.split("|"):
+                if t not in vu: vu[t] = texte("en", t)
+                if vu[t]: x = vu[t]; break
+            if not x:
+                h = wiki("en", action="query", list="search", srsearch=pages.split("|")[0], srlimit=1).get("query", {}).get("search") or []
+                if h: x = texte("en", h[0]["title"])
+            if not x: R[c].append(None); continue
+            P = [q.strip() for q in re.split(r"(?<=[.;])\s+|\n", x["x"]) if 30 < len(q) < 700]; N = [q for q in P if re.search(mot, q, re.I)]; B = [q for q in N if str(an) in q] or [q for q in P if str(an) in q]; R[c].append([x["t"], x["le"], B[:2], N[:2]])
+        print(c, [bool(y and y[2] and y[3]) for y in R[c]], flush=True)
+    ranger("phrases", R)
 globals()[quoi]()

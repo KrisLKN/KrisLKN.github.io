@@ -2,12 +2,12 @@ name: Comment on vote et avec qui
 on:
   push: {branches: [monde-atelier], paths: ["politique/**"]}
 permissions: {contents: write}
-concurrency: {group: politique, cancel-in-progress: false}
+concurrency: {group: politique-${{ github.sha }}, cancel-in-progress: false}
 jobs:
   source:
     runs-on: ubuntu-latest
     timeout-minutes: 350
-    strategy: {fail-fast: false, max-parallel: 3, matrix: {nom: [onu, sondage]}}
+    strategy: {fail-fast: false, max-parallel: 3, matrix: {nom: [verifier]}}
     env: {LG: "${{ matrix.nom }}"}
     steps:
       - uses: actions/checkout@v4
