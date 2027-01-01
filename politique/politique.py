@@ -43,30 +43,21 @@ def textes():
         R["etat"] = sparql(f"""SELECT ?p ?v ?en ?fr ?n WHERE {{ VALUES ?p {{wdt:P122 wdt:P194 wdt:P6 wdt:P35 wdt:P1313 wdt:P1906 wdt:P2997 wdt:P3000}} wd:{q} ?p ?v. OPTIONAL{{?v wdt:P1342 ?n}} OPTIONAL{{?v rdfs:label ?en. FILTER(LANG(?en)="en")}} OPTIONAL{{?v rdfs:label ?fr. FILTER(LANG(?fr)="fr")}} }}""")
         ranger(c, R); print(c, len(R["elections"]), sum(bool(y.get("en", {}).get("vote") or y.get("fr", {}).get("vote")) for y in R["elections"]), [k for k in R if isinstance(R[k], dict)], len(R["liens"]), len(R["clubs"]), flush=True)
 def onu():
-    """Chaque vote à l'Assemblée générale de l'ONU : part des votes identiques, année par année."""
+    """Chaque vote à l'Assemblée générale : part des votes identiques, année par année, d'après le fichier officiel de la bibliothèque numérique de l'ONU."""
     import pandas as pd
-    b = json.loads(lire("https://dataverse.harvard.edu/api/datasets/:persistentId/?persistentId=doi:10.7910/DVN/LEJUQZ"))["data"]["latestVersion"]; L = [(f["dataFile"]["id"], f["dataFile"]["filename"], f["dataFile"]["filesize"], f.get("description", "")) for f in b["files"]]; infos = {"licence": b.get("license"), "conditions": b.get("termsOfUse"), "version": [b.get("versionNumber"), b.get("releaseTime")], "fichiers": L}; ranger("infos", infos); print(json.dumps(infos)[:3000], flush=True)
-    G = [x for x in L if re.search(r"\.(csv|tab|zip)$", x[1], re.I)]
-    for i, n, t, _ in sorted(G, key=lambda x: -x[2]):
-        if re.search(r"ideal|agree|issue|descr|code", n, re.I) and not re.search(r"vote", n, re.I): continue
-        x = lire(f"https://dataverse.harvard.edu/api/access/datafile/{i}?format=original")
-        if x[:2] == b"PK": z = zipfile.ZipFile(io.BytesIO(x)); m = max(z.infolist(), key=lambda y: y.file_size); x = z.read(m); n = m.filename
-        print(n, len(x), x[:400], flush=True)
-        try: d = pd.read_csv(io.BytesIO(x), sep="\t" if x[:400].count(b"\t") > 5 else ",", low_memory=False, encoding="latin-1")
-        except Exception as e: print(e); continue
-        d.columns = [str(y).lower() for y in d.columns]; print(list(d.columns), len(d), flush=True)
-        col = lambda *k: next((y for y in k if y in d.columns), None); cc, v, r, an = col("ccode"), col("vote", "ms_vote"), col("rcid", "undl_id", "resid"), col("year", "session")
-        if not (cc and v and r): continue
-        if not an: continue
-        if an == "session": d["an"] = pd.to_numeric(d.session, errors="coerce") + 1945
-        else: d["an"] = pd.to_numeric(d.year, errors="coerce")
-        COW = dict(DZ=615,AO=540,BJ=434,BW=571,BF=439,BI=516,CM=471,CV=402,CF=482,TD=483,KM=581,CG=484,CD=490,CI=437,DJ=522,EG=651,GQ=411,ER=531,SZ=572,ET=530,GA=481,GM=420,GH=452,GN=438,GW=404,KE=501,LS=570,LR=450,LY=620,MG=580,MW=553,ML=432,MR=435,MU=590,MA=600,MZ=541,NA=565,NE=436,NG=475,RW=517,ST=403,SN=433,SC=591,SL=451,SO=520,ZA=560,SS=626,SD=625,TZ=510,TG=461,TN=616,UG=500,ZM=551,ZW=552,US=2,RU=365,CN=710,FR=220,GB=200,IN=750,TR=640,SA=670,AE=696,BR=140,IR=630,IL=666,PT=235,DE=255,JP=740,CU=40)
-        d["v"] = pd.to_numeric(d[v], errors="coerce"); d = d[d.v.isin([1, 2, 3])]; d = d[pd.to_numeric(d[cc], errors="coerce").isin(COW.values())]; W = d.pivot_table(index=[r], columns=cc, values="v", aggfunc="first"); W.columns = [int(float(y)) for y in W.columns]; A = d.groupby(r).an.first().reindex(W.index); inv = {b: a for a, b in COW.items()}; W.columns = [inv[y] for y in W.columns]; R = {}
-        for a in [y for y in COW if y in P and y in W]:
-            R[a] = {}
-            for b2 in [y for y in COW if y != a and y in W]:
-                k = W[a].notna() & W[b2].notna(); m = pd.DataFrame({"an": A[k], "ok": W[a][k] == W[b2][k]}).groupby("an").ok.agg(["sum", "count"]); R[a][b2] = {int(y): [int(s), int(t2)] for y, (s, t2) in m.iterrows() if t2 >= 5}
-        ranger("onu", R); print("onu", len(R), max(int(y) for y in A.dropna()), flush=True); return
+    for u in ("https://digitallibrary.un.org/record/4060887/files/2025_7_23_ga_voting.csv?ln=en", "https://digitallibrary.un.org/record/4060887/files/2025_7_23_ga_voting.csv"):
+        x = lire(u, 2)
+        if x and len(x) > 1e7: break
+        print(len(x or b""), (x or b"")[:200], flush=True)
+    else: sys.exit("pas de fichier")
+    d = pd.read_csv(io.BytesIO(x), low_memory=False); print(list(d.columns), len(d), d.head(2).to_dict("records"), flush=True)
+    d["an"] = d.date.astype(str).str[:4].astype(int); d["v"] = d.ms_vote.map({"Y": 1, "N": 2, "A": 3}); d = d[d.v.notna()]; W = d.pivot_table(index="undl_id", columns="ms_code", values="v", aggfunc="first"); A = d.groupby("undl_id").an.first().reindex(W.index); R = {}
+    for a in W.columns:
+        R[a] = {}
+        for c in W.columns:
+            if a < c:
+                k = W[a].notna() & W[c].notna(); m = pd.DataFrame({"an": A[k], "ok": W[a][k] == W[c][k]}).groupby("an").ok.agg(["sum", "count"]); R[a][c] = {int(y): [int(s), int(n)] for y, (s, n) in m.iterrows() if n >= 5}
+    ranger("onu", R); print("onu", len(R), int(A.max()), flush=True)
 def sondage():
     """Qui vote ? Part de chaque groupe, pondérée, par pays. Les réponses une par une ne sont pas copiées."""
     import pandas as pd, pyreadstat
@@ -83,6 +74,9 @@ def sondage():
         if ST["age"]: strates["age"] = pd.cut(d[ST["age"]].where(d[ST["age"]].between(18, 110)), [17, 25, 35, 50, 110], labels=["18-25", "26-35", "36-50", "51+"])
         for k in ("milieu", "sexe", "etudes"):
             if ST[k]: strates[k] = d[ST[k]].map(lab(ST[k]))
+        NIV = [(r"no formal|informal", "aucune"), (r"post-?secondary|universit|post-?graduate", "superieur"), (r"^(some )?primary", "primaire"), (r"secondary|high school|intermediate", "secondaire")]; niveau = lambda v: next((n2 for e, n2 in NIV if re.search(e, str(v), re.I)), None)
+        if ST["etudes"]: strates["etudes"] = strates["etudes"].map(niveau)
+        if ST["manque"]: print(lab(ST["manque"]), flush=True); strates["manque"] = d[ST["manque"]].map(lab(ST["manque"]))
         # toutes les questions à étiquettes sur la politique : on garde les parts de chaque réponse
         MOTS = re.compile(r"\bvot|elect|democra|trust|president|parliament|\bmp\b|party|military rule|army rule|one-party|one-man|influence|china|chinese|russia|united states|france|free|protest|demonstrat|attend|contact|closer|women|corrupt|ethnic|national identity|direction", re.I); R = {}
         Q = [k for k in d.columns if titre.get(k) and MOTS.search(titre[k]) and 2 <= len(lab(k)) <= 40 and d[k].notna().sum() > 2000]
@@ -95,5 +89,5 @@ def sondage():
                         if len(h) < 60: continue
                         t = h[h[k].notna() & (h[k] != -1)]; s = t.groupby(k).w.sum()
                         if s.sum(): R[c][k][f"{st}:{v}" if st != "tous" else "tous"] = [len(t), {str(int(a) if float(a).is_integer() else a): round(100 * b / s.sum(), 1) for a, b in s.items()}]
-        ranger(n, R); print(n, len(R), len(Q), flush=True)
+        ranger(n, R); print(n, len(R), len(Q), flush=True); ranger(n + "-dates", {c: [str(y) for y in g[next(k for k in d.columns if k.upper() == "DATEINTR")].agg(["min", "max"])] for c, g in d.groupby(d[pays].map(lab(pays))) if any(k.upper() == "DATEINTR" for k in d.columns)})
 globals()[quoi]()
