@@ -1,103 +1,64 @@
-# deuxième tour : des recherches plus courtes
-hemicycle||hémicycle Assemblée nationale ; National Assembly France hemicycle ; salle des séances Palais Bourbon
-luxembourg|Palais du Luxembourg|Palais du Luxembourg ; Luxembourg Palace Paris
-strasbourg||Louise Weiss building ; European Parliament Strasbourg
-bruxelles||Berlaymont building ; Berlaymont
+# troisième tour
 bercy||ministère des Finances Bercy ; Bercy ministère ; Ministry of Finance Paris Bercy
 region||hôtel de région ; siège région Hauts-de-France
 departement||hôtel du département ; hôtel de préfecture
 m-rouen||hôtel de ville de Rouen ; Rouen hôtel de ville
-m-avignon||hôtel de ville d'Avignon ; Avignon mairie
 m-evry||cathédrale d'Évry ; Évry-Courcouronnes
 m-epinal||Épinal mairie ; Épinal basilique
-m-belfort||Lion de Belfort ; Belfort hôtel de ville
 m-corbeil||Corbeil-Essonnes ; Corbeil-Essonnes mairie
 m-clichy||mairie de Clichy ; hôtel de ville Clichy
 m-aubervilliers||mairie d'Aubervilliers ; Aubervilliers
 m-sarcelles||Sarcelles ; mairie Sarcelles
 m-prades||Prades Pyrénées-Orientales ; Canigou Prades
 m-sable||Sablé-sur-Sarthe ; château de Sablé
-m-vernon||vieux moulin de Vernon ; Vernon Eure
 m-villeneuve||Villeneuve-sur-Lot ; Villeneuve-sur-Lot pont
-m-chatellerault||Châtellerault pont Henri-IV ; Châtellerault
 m-barleduc||Bar-le-Duc ville haute ; Bar-le-Duc
 m-quevilly||Le Grand-Quevilly ; Grand-Quevilly mairie
 m-saintamand||tour abbatiale Saint-Amand-les-Eaux
 m-p18||mairie du 18e arrondissement de Paris
 m-p7||mairie du 7e arrondissement de Paris
-s-travail||usine Renault ; usine Peugeot Sochaux ; chaîne de montage automobile ; chantier grues Paris
-s-ecole||salle de classe ; école primaire France ; école communale
-s-agri||tracteur moisson ; moissonneuse-batteuse ; vaches Normandie ; manifestation agriculteurs
-s-monde||Dassault Rafale ; porte-avions Charles de Gaulle ; char Leclerc
-s-honnetete||Cour de cassation ; palais Cambon
-s-medias||Maison de la Radio Paris ; kiosque à journaux Paris ; presse quotidienne journaux
 s-sante||hôpital Lyon ; hôpital Georges-Pompidou ; ambulance SAMU
 s-immigration||palais de la Porte Dorée ; passeport français
 s-europe||drapeau européen ; European Union flags Berlaymont
 s-securite||voiture police nationale ; gendarmerie nationale véhicule
-s-famille||salle des mariages ; alliances mariage
-s-laicite||liberté égalité fraternité école ; liberté égalité fraternité fronton
-s-logement||HLM ; toits de Paris
-s-territoires||Mamoudzou ; Corte Corse ; village Aveyron
-s-argent||billets euros ; pièces euros
-d-urne||urne électorale ; bulletin de vote ; bureau de vote France
 d-constitution||Constitution de 1958 ; Constitution Cinquième République
-d-jo||Journal officiel République française ; Journal officiel 1900
-d-carte||carte électorale ; carte d'électeur
 d-justice||salle d'audience ; statue justice balance ; cour d'assises
 h-1905||inventaires 1906 ; séparation des Églises et de l'État 1905
 h-jaccuse||J'accuse Zola ; L'Aurore 1898
 h-1934||6 février 1934 ; émeutes février 1934
-h-1936||grève 1936 ; Front populaire 1936 ; grèves 1936
 h-liberation||Libération de Paris 1944 ; Liberation of Paris 1944 ; Champs-Élysées 1944
-h-1968||mai 68 ; May 1968 Paris
-h-algerie||Alger 1958 ; Alger barricades
 h-giletsjaunes||gilets jaunes ; gilets jaunes rond-point
 h-tours||congrès de Tours 1920 ; Tours 1920
 p-sfio||L'Humanité 1904 ; L'Humanité journal
 p-verts||Larzac ; Superphénix ; Plogoff
 p-lfi||place de la République Paris manifestation ; place de la Bastille
 p-lo||île Seguin Renault ; usine Billancourt
-p-radical||classe école 1900 ; école Jules Ferry
 p-modem||château de Pau
-p-poujade||Poujade ; Saint-Céré
 p-af||L'Action française ; Action française journal
 p-cdf||Croix-de-Feu ; Croix de feu
 p-mrp||maison Robert Schuman ; Robert Schuman house
-a-panama||Panama Canal construction ; Culebra Cut ; Panama Canal
-a-stavisky||Bayonne ; Stavisky
 a-diamants||rough diamond ; diamond crystal
-a-rainbow||Rainbow Warrior Greenpeace ; Rainbow Warrior
 a-ecoutes||téléphone à cadran ; rotary telephone
 a-sang||poche de sang ; blood bag
-a-elf||station-service Elf ; tour Elf ; raffinerie
-a-clearstream||Clearstream ; Kirchberg Luxembourg
 a-libye||Tripoli Libya ; Martyrs Square Tripoli
 a-cahuzac||Singapore skyline ; Genève banque
 a-balkany||moulin Giverny ; Marrakech
-a-europe||European Parliament Brussels ; Parlement européen Bruxelles
 a-jeanne||imprimerie offset ; printing press offset
 a-benalla||place de la Contrescarpe
-a-msc||MSC container ship ; MSC Cruises ship
 a-renault||siège Renault ; Renault logo
 a-havre||docks Vauban ; Le Havre port
 a-millau||McDonald's Millau ; viaduc de Millau
-a-valises||suitcase leather ; valise
-a-media||chéquier ; bank cheque
 a-telephone||mobile phone Nokia ; flip phone
-a-avions||avion 1979 ; Fokker F27
 a-bygmalion||parc des expositions Villepinte ; empty chairs conference
 t-lafayette||Lafayette Court ; La Fayette portrait ; Lafayette painting
 t-gouges||Olympe de Gouges
 t-danton||Georges Danton ; Danton portrait
-t-robespierre||Robespierre portrait ; Maximilien de Robespierre
 t-napoleon1||Napoleon David study ; Napoleon I portrait David
 t-louisphilippe||Louis-Philippe Winterhalter ; Louis-Philippe I
-t-thiers||Thiers Bonnat ; Adolphe Thiers portrait
-t-lamartine||Lamartine portrait ; Alphonse de Lamartine
-t-schoelcher||Victor Schoelcher ; Schœlcher
 t-michel||Louise Michel Girardet ; Louise Michel
 t-gambetta||Gambetta Bonnat ; Gambetta portrait
 t-clemenceau||Clemenceau Manet ; Clemenceau Raffaëlli
 t-waldeck||Waldeck-Rousseau portrait ; Waldeck-Rousseau
 t-poincare||Poincaré portrait président ; Raymond Poincaré painting
+a-mckinsey||McKinsey ; consultant meeting room
+a-dreyfus||Dreyfus dégradation ; capitaine Dreyfus Petit Journal

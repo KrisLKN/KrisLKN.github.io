@@ -123,8 +123,8 @@ def api(site, **q):
     hote = {"wikidata": "www.wikidata.org", "commons": "commons.wikimedia.org"}.get(site, site + ".wikipedia.org"); q = {"format": "json", "formatversion": 2, "maxlag": 5, **q}
     for _ in range(8):
         j = json.loads(lire(f"https://{hote}/w/api.php?" + urllib.parse.urlencode(q)) or b"{}"); time.sleep(.6)
-        if (j.get("error") or {}).get("code") != "maxlag": return j
-        time.sleep(7)
+        if j and not j.get("error"): return j
+        print("  reprise", (j.get("error") or {}).get("code"), q.get("gsrsearch") or q.get("titles", "")[:60], flush=True); time.sleep(6 + _ * 5)
     return {}
 def suites(site, cle, **q):
     R, c = [], {}
@@ -267,7 +267,7 @@ def images():
         if page:
             p = (api("fr", action="query", titles=page, redirects=1, prop="pageimages", piprop="name", pilicense="free").get("query", {}).get("pages") or [{}])[0]
             if p.get("pageimage"): R += infos(api("commons", action="query", titles="File:" + p["pageimage"], **Q))
-        for c in [c.strip() for c in ch.split(";") if c.strip()]: R += infos(api("commons", action="query", generator="search", gsrnamespace=6, gsrlimit=8, gsrsearch=c + " filetype:bitmap", **Q))[:5]
+        for c in [c.strip() for c in ch.split(";") if c.strip()]: R += infos(api("commons", action="query", generator="search", gsrnamespace=6, gsrlimit=12, gsrsearch=c + " filetype:bitmap", **Q)); R = R[:6 * (1 + ch.split(";").index(next(z for z in ch.split(";") if z.strip() == c))) + 2]
         vu, B = set(), []
         for r in R:
             if r["f"] not in vu: vu.add(r["f"]); B.append(r)
