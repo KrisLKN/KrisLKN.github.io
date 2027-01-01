@@ -60,6 +60,7 @@ def parcours(g):
     return R
 OTE={(nu(a),nu(b)) for a,b in table("corrige-partis.txt")}
 NOMS={"rassemblement national":"Front national, devenu Rassemblement national","front national":"Front national, devenu Rassemblement national","renaissance":"En marche, devenu Renaissance","les ecologistes europe ecologie les verts":"Europe Écologie Les Verts, devenu Les Écologistes","parti republicain radical et radical socialiste":"Parti radical","debout la france":"Debout la France"}
+DP=table("dates-partis.txt")
 def sespartis(g):
     R={}
     for q,qs in F(g).get("P102",[]):
@@ -69,6 +70,8 @@ def sespartis(g):
         if k[3]!=d or k[4]!=a:
             if d and (not k[0] or d<k[0]): k[0]=d
             k[1]=0 if (d and not a) or (k[3] and not k[4]) else max(a,k[1])
+    for n,t,d,f in DP:
+        if nu(n)==nu(g["nom"]): R[nu(t)]=[int(d),int(f),t,0,0]
     return sorted([k[:3] for k in R.values()],key=lambda k:(k[0] or (k[1]-.5 if k[1] else 9999),k[2]))
 # ---------- les votes
 GV={}
@@ -242,5 +245,5 @@ tail={}
 for x in Li:
     if x[2]=="Assemblée": pass
 TJ=sorted({x[1] for x in Li if x[2]=="Assemblée"}); tt={d:V.tailles(d) for d in TJ if True}; ecrire("tailles.json",tt); auj=V.tailles("2026-12-18")
-ecrire("base.json",{"gens":IDX,"partis":[{k:p[k] for k in("id","nom","sigle","de","a","c","place","vient","ph","n","membres")} for p in PA.values()],"autres":AUTRES,"themes":[[k,n,d] for k,n,d,_ in THEMES]+[["autres","Autres sujets","Ce que notre règle de mots n'a pas classé"]],"mots":sorted(table("mots.txt"),key=lambda x:nu(x[0])),"lecons":table("lecons.txt"),"affaires":AF,"avis":AV,"hemi":auj,"anciens":ANC,"grands":len(GV)+len(V.GE),"lots":{k:len(v) for k,v in LOTS.items()}})
+ecrire("base.json",{"gens":IDX,"partis":[{k:p[k] for k in("id","nom","sigle","de","a","c","place","vient","ph","n","membres")}|{"gares":sorted({a for a,_ in H[p["id"]]})} for p in PA.values()],"autres":AUTRES,"themes":[[k,n,d] for k,n,d,_ in THEMES]+[["autres","Autres sujets","Ce que notre règle de mots n'a pas classé"]],"mots":sorted(table("mots.txt"),key=lambda x:nu(x[0])),"lecons":table("lecons.txt"),"affaires":AF,"avis":AV,"hemi":auj,"anciens":ANC,"grands":len(GV)+len(V.GE),"lots":{k:len(v) for k,v in LOTS.items()}})
 po=sum(f.stat().st_size for f in S.rglob("*") if f.is_file()); print(len(GE),"gens",len(PA),"partis",len(VX),"votes",len(EL),"élus",len(AF),"affaires",round(po/1e6,1),"Mo"); print("à voir :",soucis[:20]); print("sans carrière:",[g["nom"] for g in GE if not parcours(g)][:60]); print("sans page:",[g["nom"] for g in GE if g["nom"] not in DEM][:40]); print(auj)

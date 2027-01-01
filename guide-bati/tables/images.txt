@@ -1,0 +1,194 @@
+# clé | vignette (tour:fichier) | légende | où la coller (mairie:, gens:, sujet:, affaire:, parti:, fait:parti:année, vote:date, lecon:n)
+elysee | 1:elysee_0 | Le palais de l’Élysée, à Paris. Le président y travaille. | lecon:1, affaire:sondages, parti:ump>Le palais de l’Élysée, à Paris. Deux présidents viennent de ce parti, Jacques Chirac et Nicolas Sarkozy., gens:jacques-foccart>Le palais de l’Élysée, à Paris. Jacques Foccart y conseille de Gaulle sur l’Afrique.
+matignon | 1:matignon_0 | L’hôtel de Matignon, à Paris. Le Premier ministre y travaille. |
+bourbon | 1:bourbon_3 | Le palais Bourbon, à Paris. Les députés y siègent. | affaire:fillon>Le palais Bourbon, à Paris. Les députés y travaillent avec leurs assistants.
+hemicycle | 2:hemicycle_0 | La salle où votent les députés, à Paris. | lecon:8, sujet:institutions, vote:1962-10-05
+luxembourg | 2:luxembourg_4 | Le palais du Luxembourg, à Paris. Les sénateurs y siègent. | parti:lr>Le palais du Luxembourg, à Paris. C’est au Sénat que le parti a le plus d’élus.
+strasbourg | 1:strasbourg_0 | La grande salle du Parlement européen, à Strasbourg. |
+bruxelles | 2:bruxelles_1 | Le Berlaymont, à Bruxelles. La Commission européenne y travaille. | vote:2005-05-29
+beauvau | 1:beauvau_0 | L’hôtel de Beauvau, à Paris. C’est le ministère de l’Intérieur. | affaire:primes
+vendome | 1:vendome_2 | Place Vendôme, à Paris. C’est le ministère de la Justice. | affaire:dupond
+orsay | 1:orsay_0 | Le quai d’Orsay, à Paris. C’est le ministère des Affaires étrangères. | affaire:statuettes
+brienne | 1:brienne_0 | L’hôtel de Brienne, à Paris. C’est le ministère des Armées. |
+grenelle | 1:grenelle_0 | La cour du ministère de l’Éducation, à Paris. |
+culture | 1:culture_0 | Le Palais-Royal, à Paris. Le ministère de la Culture y a ses bureaux. |
+constitutionnel | 1:constitutionnel_0 | L’entrée du Conseil constitutionnel, à Paris. |
+m-paris | 1:m-paris_0 | L’hôtel de ville de Paris. | mairie:paris, affaire:emplois, parti:rpr>L’hôtel de ville de Paris. Jacques Chirac, le fondateur du parti, en est maire de 1977 à 1995.
+m-lille | 1:m-lille_0 | L’hôtel de ville de Lille et son beffroi. | mairie:lille
+m-bordeaux | 1:m-bordeaux_0 | L’hôtel de ville de Bordeaux. | mairie:bordeaux
+m-nice | 1:m-nice_2 | L’hôtel de ville de Nice. | mairie:nice, parti:udr>L’hôtel de ville de Nice. Éric Ciotti, le chef du parti, en est maire depuis 2026.
+m-lyon | 1:m-lyon_0 | L’hôtel de ville de Lyon. | mairie:lyon, fait:eelv:2020
+m-marseille | 1:m-marseille_0 | L’hôtel de ville de Marseille. | mairie:marseille
+m-nantes | 1:m-nantes_0 | L’hôtel de ville de Nantes. | mairie:nantes
+m-havre | 1:m-havre_0 | La place de l’hôtel de ville, au Havre. | mairie:havre, affaire:havre, parti:horizons>La place de l’hôtel de ville, au Havre, la ville d’Édouard Philippe.
+m-pau | 1:m-pau_0 | L’hôtel de ville de Pau. | mairie:pau
+m-perpignan | 1:m-perpignan_0 | L’hôtel de ville de Perpignan. | mairie:perpignan
+m-neuilly | 1:m-neuilly_0 | L’hôtel de ville de Neuilly-sur-Seine. | mairie:neuilly-sur-seine
+m-levallois | 1:m-levallois_0 | L’hôtel de ville de Levallois-Perret. | mairie:levallois-perret, affaire:balkany
+m-cannes | 1:m-cannes_0 | L’hôtel de ville de Cannes. | mairie:cannes, parti:nouvelle-energie>L’hôtel de ville de Cannes, la ville de David Lisnard.
+m-meaux | 1:m-meaux_0 | L’hôtel de ville de Meaux. | mairie:meaux
+m-arras | 1:m-arras_0 | L’hôtel de ville d’Arras et son beffroi. | mairie:arras
+m-blois | 1:m-blois_0 | Blois, au bord de la Loire. | mairie:blois
+m-chateauchinon | 1:m-chinon_2 | La mairie de Château-Chinon. | mairie:chateau-chinon (ville)
+m-tourcoing | 1:m-tourcoing_0 | L’hôtel de ville de Tourcoing. | mairie:tourcoing
+m-montreuil | 1:m-montreuil_0 | L’hôtel de ville de Montreuil. | mairie:montreuil
+m-saintdenis | 1:m-saintdenis_0 | L’hôtel de ville de Saint-Denis. | mairie:saint-denis, parti:ppf>L’hôtel de ville de Saint-Denis. Jacques Doriot, le fondateur du parti, en a été maire.
+m-nevers | 1:m-nevers_0 | Le palais ducal de Nevers. | mairie:nevers
+m-chamalieres | 1:m-chamalieres_0 | Un immeuble ancien de Chamalières. | mairie:chamalieres, parti:udf>Un immeuble ancien de Chamalières, la ville de Valéry Giscard d’Estaing.
+m-rambouillet | 1:m-rambouillet_0 | La mairie de Rambouillet, un 14 juillet. | mairie:rambouillet
+m-stquentin | 1:m-stquentin_0 | L’hôtel de ville de Saint-Quentin. | mairie:saint-quentin
+m-chantilly | 1:m-chantilly_1 | L’hôtel de ville de Chantilly. | mairie:chantilly
+m-conflans | 1:m-conflans_0 | La mairie de Conflans-Sainte-Honorine. | mairie:conflans-sainte-honorine
+m-yerres | 1:m-yerres_0 | La mairie de Yerres. | mairie:yerres, parti:dlf>La mairie de Yerres, la ville de Nicolas Dupont-Aignan.
+m-puy | 1:m-puy_0 | Le Puy-en-Velay et sa cathédrale. | mairie:puy-en-velay
+m-avignon | 2:m-avignon_1 | L’hôtel de ville d’Avignon. | mairie:avignon
+m-belfort | 2:m-belfort_4 | L’hôtel de ville de Belfort. | mairie:belfort, parti:mrc>L’hôtel de ville de Belfort, la ville de Jean-Pierre Chevènement.
+m-vernon | 2:m-vernon_3 | Le vieux moulin de Vernon, sur la Seine. | mairie:vernon
+m-chatellerault | 2:m-chatellerault_2 | Le pont Henri-IV, à Châtellerault. | mairie:chatellerault
+s-retraites | 1:s-retraites_1 | Une manifestation contre la réforme des retraites, à Paris, le 28 mars 2023. | sujet:retraites
+s-climat | 1:s-climat_0 | La centrale nucléaire de Cattenom, en Lorraine. | sujet:climat
+s-securite | 1:s-securite_0 | Le palais de justice de Paris. | affaire:detail, affaire:zemmour, affaire:motsdurs
+s-famille | 1:s-famille_2 | Un livret de famille de 2005. Il est donné aux mariés et aux parents. | sujet:famille
+s-travail | 2:s-travail_0 | L’usine Peugeot de Sochaux, dans les années 1930. | sujet:travail
+s-ecole | 2:s-ecole_0 | Une ancienne école de garçons, à Metz. | sujet:ecole
+s-agri | 2:s-agri_1 | Une moissonneuse vide son grain dans une remorque. Photo prise en Allemagne. | sujet:agri
+s-monde | 2:s-monde_2 | Le Rafale, l’avion de combat français. | sujet:monde
+s-honnetete | 2:s-honnetete_0 | La Cour de cassation, à Paris. C’est la plus haute cour de la justice. | sujet:honnetete, affaire:bismuth>La Cour de cassation, à Paris. Un de ses magistrats est condamné dans cette affaire.
+s-medias | 2:s-medias_0 | Un kiosque à journaux, à Paris, en 2020. | sujet:medias
+s-laicite | 2:s-laicite_3 | La devise de la République sur une école de Paris. | sujet:laicite, vote:2004-02-10
+s-territoires | 1:s-territoires_1 | La vieille ville d’Ajaccio, en Corse. | sujet:territoires
+s-argent | 1:h-ecu_0 | Des pièces et des billets en euros. | sujet:argent, vote:1992-09-20
+s-logement | 1:s-logement_1 | Un immeuble du quartier des 408, à Besançon. | sujet:logement
+isoloirs | 1:s-institutions_2 | Les isoloirs d’un bureau de vote, à Tourcoing, en 2022. | lecon:4, vote:1962-10-28
+urne | 2:d-urne_0 | Un bureau de vote en 1919. Les électeurs sortent de l’isoloir. | fait:radical:1924
+carte | 2:d-carte_1 | Une carte électorale et des enveloppes de vote. | vote:2000-09-24
+d-1789 | 1:d-1789_0 | Le Serment du Jeu de paume, le 20 juin 1789, peint d’après David. |
+d-chaises | 1:d-chaises_0 | L’ouverture des États généraux, le 5 mai 1789, peinte par Couder. | lecon:2
+affiches | 1:d-affiches_0 | Des affiches électorales dans la rue, en novembre 1919. | lecon:3, fait:sfio:1914
+marianne | 1:d-marianne_0 | Un buste de Marianne, le visage de la République. | vote:1875-01-30
+d-jo | 2:d-jo_1 | Un ancien numéro du Journal officiel. Une loi s’applique après y avoir paru. | lecon:5
+h-vichy | 1:h-vichy_0 | L’ancien hôtel du Parc, à Vichy. Pétain y avait ses bureaux. | vote:1940-07-10
+h-1936 | 2:h-1936_4 | Des ouvriers en grève dans leur usine, en 1936. | fait:pcf:1936, fait:radical:1936
+h-1968 | 2:h-1968_0 | Des affiches sur un mur de Paris, en juillet 1968. | fait:gaullistes:1968, gens:alain-krivine, gens:daniel-cohn-bendit
+p-pcf | 1:p-pcf_0 | La Fête de l’Humanité, en 2019. Ce journal, fondé par Jean Jaurès, a longtemps été celui du parti. | parti:pcf
+p-ps | 1:p-ps_0 | Le siège du parti rue de Solférino, à Paris, en 2010. | parti:ps
+p-gaullistes | 1:p-gaullistes_0 | La croix de Lorraine à Colombey-les-Deux-Églises, le village du général de Gaulle. | parti:gaullistes
+p-appel | 1:p-gaullistes_2 | Une affiche signée du général de Gaulle, en 1940. | fait:gaullistes:1947
+p-rn | 1:p-rn_0 | La statue de Jeanne d’Arc, place des Pyramides, à Paris. Le Front national y défilait le 1er mai. | parti:rn
+p-renaissance | 1:p-renaissance_0 | La cour du Louvre. Emmanuel Macron y a fêté sa victoire en 2017. | parti:renaissance
+p-radical | 2:p-radical_0 | Une salle de classe de 1900, en Haute-Vienne. L’école publique est au cœur du programme du parti. | parti:radical
+a-panama | 2:a-panama_5 | Une action de 500 francs de la compagnie du canal de Panama, en 1880. | affaire:panama
+a-stavisky | 2:a-stavisky_0 | Bayonne. Les faux bons de Stavisky sortaient du Crédit municipal de cette ville. | affaire:stavisky
+a-rainbow | 2:a-rainbow_1 | Un bateau de Greenpeace du même nom, qui a remplacé celui coulé en 1985. | affaire:rainbow
+a-vaom | 1:a-vaom_0 | Le stade de l’Olympique de Marseille, en 2021. | affaire:vaom
+a-karachi | 1:a-karachi_0 | Un sous-marin Agosta, le modèle vendu au Pakistan. Image de synthèse. | affaire:karachi
+a-angola | 1:a-angola_1 | Le port de Luanda, la capitale de l’Angola. | affaire:angola
+a-bettencourt | 1:a-bettencourt_0 | Le 14 rue Royale, à Paris, l’adresse officielle de L’Oréal. | affaire:bettencourt, gens:liliane-bettencourt
+a-mutuelle | 1:a-mutuelle_0 | La rue de Siam, à Brest. Les locaux loués étaient dans cette ville. | affaire:ferrand
+a-annemasse | 1:a-annemasse_1 | Le casino d’Annemasse, en Haute-Savoie. | affaire:annemasse
+a-liquide | 1:a-liquide_3 | Un ancien billet de 500 francs. |
+a-europe | 2:a-europe_1 | La salle du Parlement européen, à Bruxelles. | affaire:assistants-fn, affaire:assistants-modem
+a-msc | 2:a-msc_0 | Un porte-conteneurs de l’armateur MSC. | affaire:kohler
+a-valises | 2:a-valises_2 | Une valise ancienne. Image d’illustration. | affaire:valises
+t-mirabeau | 1:t-mirabeau_0 | Mirabeau, peint par Joseph Boze. | gens:honore-gabriel-riqueti-de-mirabeau
+t-robespierre | 2:t-robespierre_2 | Robespierre, vers 1790. Peintre inconnu. | gens:maximilien-de-robespierre
+t-guizot | 1:t-guizot_0 | François Guizot, peint par George Healy en 1841. | gens:francois-guizot
+t-hugo | 1:t-hugo_0 | Victor Hugo, peint par Daniel Saubès d’après Léon Bonnat. | gens:victor-hugo
+t-napoleon3 | 1:t-napoleon3_1 | Napoléon III, peint par Winterhalter en 1855. | gens:napoleon-iii
+t-macmahon | 1:t-macmahon_0 | Mac Mahon, peint par Horace Vernet en 1860. | gens:patrice-de-mac-mahon
+t-ferry | 1:t-ferry_0 | Jules Ferry, peint par Léon Bonnat en 1888. | gens:jules-ferry
+t-boulanger | 1:t-boulanger_1 | Le général Boulanger, peint par John Williamson. | gens:georges-boulanger
+t-barres | 1:t-barres_2 | Maurice Barrès, peint par Jacques-Émile Blanche vers 1890. | gens:maurice-barres
+t-thiers | 2:t-thiers_3 | Adolphe Thiers, peint par Léon Bonnat en 1876. | gens:adolphe-thiers
+t-lamartine | 2:t-lamartine_0 | Lamartine, peint par son épouse Élisa. | gens:alphonse-de-lamartine
+t-schoelcher | 2:t-schoelcher_1 | Victor Schœlcher, peint par Henri Decaisne en 1832. | gens:victor-schoelcher
+bercy | 3:bercy_2 | Le ministère des Finances, à Bercy, au bord de la Seine. |
+region | 3:region_1 | L’hôtel de région, à Besançon. Chaque région a le sien. |
+departement | 3:departement_0 | L’hôtel du département, à Marseille. Chaque département a le sien. |
+m-rouen | 3:m-rouen_12 | L’hôtel de ville de Rouen. | mairie:rouen
+m-evry | 3:m-evry_14 | La cathédrale d’Évry. | mairie:évry
+m-epinal | 3:m-epinal_4 | L’hôtel de ville d’Épinal. | mairie:épinal
+m-corbeil | 3:m-corbeil_0 | L’hôtel de ville de Corbeil-Essonnes. | mairie:corbeil-essonnes, affaire:dassault>L’hôtel de ville de Corbeil-Essonnes, dont Serge Dassault a été maire.
+m-clichy | 3:m-clichy_5 | Un ancien entrepôt de grand magasin, à Clichy. | mairie:clichy
+m-aubervilliers | 3:m-aubervilliers_7 | L’hôtel de ville d’Aubervilliers, sur une carte postale ancienne. | mairie:aubervilliers
+m-sarcelles | 3:m-sarcelles_7 | Le quartier de la gare, à Sarcelles. | mairie:sarcelles
+m-prades | 3:m-prades_8 | Prades, au pied des Pyrénées. | mairie:prades
+m-sable | 3:m-sable_0 | Le château de Sablé-sur-Sarthe. | mairie:sablé-sur-sarthe
+m-villeneuve | 3:m-villeneuve_5 | La place La Fayette, à Villeneuve-sur-Lot. | mairie:villeneuve-sur-lot
+m-barleduc | 3:m-barleduc_15 | Bar-le-Duc, vue de la ville haute. | mairie:bar-le-duc
+m-quevilly | 3:m-quevilly_0 | L’hôtel de ville du Grand-Quevilly. | mairie:grand-quevilly
+m-saintamand | 3:m-saintamand_0 | La tour de l’abbaye, à Saint-Amand-les-Eaux. | mairie:saint-amand-les-eaux
+m-p18 | 3:m-p18_12 | La mairie du 18e arrondissement de Paris. | mairie:18e arrondissement de paris
+m-p7 | 3:m-p7_19 | L’entrée de la mairie du 7e arrondissement de Paris. | mairie:7e arrondissement de paris
+m-tulle | 3:m-tulle_1 | La Corrèze traverse Tulle. | mairie:tulle
+m-montigny | 3:m-montigny_4 | Une rue de Montigny-lès-Cormeilles. | mairie:montigny-lès-cormeilles
+m-epaignes | 3:m-epaignes_0 | La mairie d’Épaignes, dans l’Eure. | mairie:épaignes
+m-lourdios | 3:m-lourdios_0 | Un troupeau traverse Lourdios-Ichère, dans les Pyrénées. | mairie:lourdios-ichère
+m-vanault | 3:m-vanault_0 | L’église de Vanault-les-Dames, dans la Marne. | mairie:vanault-les-dames
+m-saintbriac | 3:m-saintbriac_0 | Saint-Briac-sur-Mer, en Bretagne. | mairie:saint-briac-sur-mer
+m-saintamant | 3:m-saintamant_0 | Le village de Saint-Amant-Roche-Savine, en Auvergne. | mairie:saint-amant-roche-savine
+m-marchenoir | 3:m-marchenoir_0 | La mairie de Marchenoir, dans le Loir-et-Cher. | mairie:marchenoir
+s-sante | 3:s-sante_19 | Une ambulance, à Dieppe, en 2009. | sujet:sante
+s-immigration | 3:s-immigration_4 | Le palais de la Porte Dorée, à Paris. Il abrite le musée de l’histoire de l’immigration. | sujet:immigration
+s-europe | 3:s-europe_18 | Des drapeaux européens, devant la Commission européenne, à Bruxelles. | sujet:europe
+s-police | 3:s-securite_0 | Une voiture de police, à Toulouse. | sujet:securite
+d-constitution | 3:d-constitution_3 | La Constitution de 1958, avec son sceau. | vote:1958-09-28, lecon:6, fait:gaullistes:1958
+d-justice | 3:d-justice_9 | Une salle de tribunal, à Versailles. | lecon:7
+h-1905 | 3:h-1905_8 | Des heurts pendant les inventaires des églises, en 1906, dessinés par Le Petit Journal. | vote:1905-07-03
+h-jaccuse | 3:h-jaccuse_6 | La lettre d’Émile Zola pour Dreyfus, dans L’Aurore du 13 janvier 1898. | affaire:dreyfus
+h-1934 | 3:h-1934_0 | Les affrontements du 6 février 1934, place de la Concorde, à Paris. | affaire:stavisky, fait:af:1936
+h-populaire | 3:h-1936_12 | Le journal socialiste Le Populaire, le 4 mai 1936, au lendemain des élections. | fait:sfio:1936
+h-liberation | 3:h-liberation_0 | Les Champs-Élysées, à Paris, le 26 août 1944. | fait:pcf:1945
+h-tours | 3:h-tours_0 | La salle du congrès de Tours, en décembre 1920. | fait:pcf:1920, fait:sfio:1920
+p-sfio | 3:p-sfio_1 | Une page de L’Humanité, le journal de Jean Jaurès, en 1911. | parti:sfio
+p-verts | 3:p-verts_5 | Une affiche de 1975 pour la lutte du Larzac, neuf ans avant la création du parti. | parti:verts
+p-eelv | 3:p-verts_13 | La centrale nucléaire de Fessenheim, en Alsace. Le parti demandait sa fermeture, décidée en 2020. | parti:eelv
+p-lfi | 3:p-lfi_0 | La place de la République, à Paris. Une grande marche du mouvement s’y termine le 18 mars 2017. | parti:lfi
+p-lo | 3:p-lo_9 | L’usine Renault de Billancourt, dans les années 1950. Le parti s’adresse d’abord aux ouvriers. | parti:lo, gens:arlette-laguiller, gens:nathalie-arthaud
+p-modem | 3:p-modem_0 | Le château de Pau, la ville de François Bayrou. | parti:modem
+p-af | 3:p-af_0 | Une page de L’Action française, le journal de Charles Maurras, en 1923. | parti:af, gens:charles-maurras
+p-cdf | 3:p-cdf_9 | Les Croix-de-Feu sous l’Arc de triomphe, à Paris, le 28 mai 1933. | parti:cdf, gens:francois-de-la-rocque
+p-mrp | 3:p-mrp_0 | La maison de Robert Schuman, près de Metz. | parti:mrp, gens:robert-schuman
+p-udca | 2:p-poujade_5 | Saint-Céré, dans le Lot. Le mouvement est né dans cette ville. | parti:udca, gens:pierre-poujade>Saint-Céré, dans le Lot. Pierre Poujade y vendait des livres et du papier.
+a-diamants | 3:a-diamants_11 | Un diamant brut, trouvé en Angola. Image d’illustration. | affaire:diamants
+a-ecoutes | 3:a-ecoutes_3 | Un téléphone à cadran, modèle courant dans les années 1980. | affaire:ecoutes
+a-sang | 3:a-sang_11 | Une poche de sang pour une transfusion. Image d’illustration. | affaire:sang
+a-elf | 3:a-elf_0 | L’ancienne tour Elf, à la Défense, près de Paris. | affaire:elf, gens:alfred-sirven, gens:loik-le-floch-prigent
+a-libye | 3:a-libye_0 | La grande place de Tripoli, la capitale de la Libye, en 2007. | affaire:libye
+a-cahuzac | 3:a-cahuzac_3 | Genève, en Suisse. Jérôme Cahuzac y avait un compte caché. | affaire:cahuzac
+a-jeanne | 3:a-jeanne_0 | Des panneaux d’affiches électorales, en 2014. | affaire:jeanne
+a-benalla | 3:a-benalla_6 | La place de la Contrescarpe, à Paris. Les faits du 1er mai 2018 ont eu lieu ici. | affaire:benalla
+a-renault | 3:a-renault_12 | Un bâtiment de Renault, à Paris, en 2011. | affaire:dati
+a-millau | 3:a-millau_5 | Le viaduc de Millau, ouvert cinq ans après l’affaire. | affaire:millau, gens:jose-bove
+a-bygmalion | 3:a-bygmalion_0 | Le parc des expositions de Villepinte. Nicolas Sarkozy y tient un grand meeting en mars 2012. | affaire:bygmalion
+a-tapie | 3:a-tapie_3 | L’ancien siège du Crédit lyonnais, à Paris. | affaire:tapie
+a-fuites | 3:a-fuites_13 | Des soldats français à Diên Biên Phu, en 1954. Les secrets transmis portaient sur cette guerre. | affaire:fuites
+a-mnef | 3:a-mnef_11 | L’université du Panthéon, à Paris. La MNEF était une mutuelle d’étudiants. | affaire:mnef
+t-lafayette | 3:t-lafayette_0 | La Fayette, peint par Joseph-Désiré Court en 1834. | gens:gilbert-du-motier-de-la-fayette
+t-gouges | 3:t-gouges_4 | Olympe de Gouges, sur un dessin de 1793. Auteur inconnu. | gens:olympe-de-gouges
+t-danton | 3:t-danton_0 | Danton, vers 1790. Peintre inconnu. | gens:georges-jacques-danton
+t-napoleon1 | 3:t-napoleon1_0 | Napoléon dans son bureau, peint par Jacques-Louis David. | gens:napoleon-ier
+t-louisphilippe | 3:t-louisphilippe_0 | Louis-Philippe, peint par Winterhalter en 1839. | gens:louis-philippe-ier
+t-michel | 3:t-michel_3 | Louise Michel, debout à gauche, prisonnière en 1871. Tableau de Jules Girardet. | gens:louise-michel
+t-gambetta | 3:t-gambetta_8 | Léon Gambetta, peint par Alphonse Legros. | gens:leon-gambetta
+t-clemenceau | 3:t-clemenceau_15 | Georges Clemenceau, sur une gravure. | gens:georges-clemenceau
+t-waldeck | 3:t-waldeck_2 | Pierre Waldeck-Rousseau, peint par Henri Gervex en 1894. | gens:pierre-waldeck-rousseau
+t-guesde | 3:t-guesde_12 | Jules Guesde, dessiné par Aristide Delannoy en 1908. | gens:jules-guesde, parti:guesde
+t-jaures | 3:t-jaures_13 | La carte du parti socialiste de Jean Jaurès, pour 1913. | gens:jean-jaures
+t-combes | 3:t-combes_1 | Émile Combes et ses ministres, sur une image de 1902. | gens:emile-combes
+t-briand | 3:t-briand_0 | Aristide Briand, peint par Marcel Baschet en 1916. | gens:aristide-briand
+t-poincare | 3:t-poincare_7 | Raymond Poincaré, élu président, dans Le Petit Journal du 26 janvier 1913. | gens:raymond-poincare
+t-caillaux | 3:t-caillaux_9 | Joseph Caillaux, dessiné par Jean-Louis Forain. | gens:joseph-caillaux
+t-blum | 3:t-blum_0 | Une plaque sur une maison de Léon Blum, à Paris. | gens:leon-blum
+t-petain | 3:t-petain_7 | Une affiche de propagande du régime de Vichy, en 1942. | gens:philippe-petain
+l-boisserie | 3:l-boisserie_0 | La Boisserie, la maison du général de Gaulle, à Colombey-les-Deux-Églises. | gens:charles-de-gaulle
+l-moulin | 3:l-moulin_4 | Le monument à Jean Moulin, à Chartres, où il a été préfet. | gens:jean-moulin
+l-pantheon | 3:l-pantheon_0 | Le Panthéon, à Paris. La République y honore ses grandes figures. | gens:simone-veil, gens:robert-badinter, gens:jean-zay
+l-louvre | 3:l-louvre_0 | Le Louvre, à Paris. François Mitterrand a voulu sa pyramide. | gens:francois-mitterrand
+l-pompidou | 3:l-pompidou_2 | Le Centre Pompidou, à Paris. Georges Pompidou a voulu ce musée. | gens:georges-pompidou
+l-branly | 3:l-branly_9 | Le musée du quai Branly, à Paris. Il porte aujourd’hui le nom de Jacques Chirac. | gens:jacques-chirac
+l-monnet | 3:l-monnet_10 | La maison de Jean Monnet, dans les Yvelines. | gens:jean-monnet
+l-chaban | 3:l-chaban_0 | Le pont Jacques-Chaban-Delmas, à Bordeaux, le jour de son ouverture. | gens:jacques-chaban-delmas
+l-pcf | 3:l-pcf_5 | Le siège du Parti communiste français, à Paris. | gens:georges-marchais, gens:robert-hue, gens:marie-george-buffet
+l-figaro | 3:l-figaro_9 | Une page du Figaro, en 1918. Robert Hersant a acheté ce journal en 1975. | gens:robert-hersant
+l-guillotine | 3:l-guillotine_0 | Une guillotine, fabriquée sur un modèle de 1872. | vote:1981-09-18

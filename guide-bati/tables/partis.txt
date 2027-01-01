@@ -5,7 +5,7 @@ pcf|Parti communiste français|PCF|1920||#c8102e|1.5|sfio|Parti communiste fran�
 radical|Parti radical|RAD|1901||#c98a12|4.7||Parti radical (France)|70|Le plus vieux parti de France : la République, la laïcité, l'école.
 ad|Alliance démocratique|AD|1901|1949|#8a8f98|6.2||Alliance démocratique (France)||Des républicains modérés, entre les radicaux et la droite.
 af|Action française|AF|1899||#6b5b95|9.8||Action française||Un mouvement royaliste et nationaliste, qui refuse la République.
-fr|Fédération républicaine|FR|1903|1940|#5f7ea8|7.6||Fédération républicaine||La droite classique et catholique d'avant 1940.
+fr|Fédération républicaine|FR|1903|1948|#5f7ea8|7.6||Fédération républicaine||La droite classique et catholique d'avant 1940.
 cdf|Croix-de-Feu|CDF|1927|1936|#7c6a5a|8.6||Croix-de-Feu||Des anciens combattants devenus un grand mouvement de rue.
 psf|Parti social français|PSF|1936|1940|#7c6a5a|8.3|cdf|Parti social français||Un parti de masse de droite, né de l'interdiction des Croix-de-Feu.
 ppf|Parti populaire français|PPF|1936|1945|#4a4038|9.4||Parti populaire français||Un parti fasciste fondé par un ancien communiste, Jacques Doriot.

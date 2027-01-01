@@ -1,0 +1,10 @@
+# nom|parti|début|fin : dates absentes ou incomplètes dans Wikidata, lues dans les pages Wikipédia de la personne (0 = pas de date ou pas de fin)
+Édouard Philippe|Horizons|2021|0
+Christian Estrosi|Horizons|2021|0
+Gérald Darmanin|Les Républicains|2015|2017
+Gérald Darmanin|En marche, devenu Renaissance|2017|0
+Philippe Poutou|Nouveau Parti anticapitaliste|2009|0
+Jean-Philippe Tanguy|Debout la France|0|2020
+Bernard Cazeneuve|Parti socialiste|0|2022
+Alexis Corbière|La France insoumise|2016|2024
+Alexis Corbière|L'Après|2024|0
