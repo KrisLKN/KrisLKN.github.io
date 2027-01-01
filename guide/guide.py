@@ -25,7 +25,7 @@ def votes():
     R, NOM, EX = [], {}, {}
     for leg, l in sources.items():
         b = next((x for x in (lire(AN + u) for u in l) if x), None)
-        if not b: print("RIEN", leg); continue
+        if not b or b[:2] != b"PK": print("RIEN", leg, (b or b"")[:200]); continue
         z = zipfile.ZipFile(io.BytesIO(b)); n = 0
         for f in z.namelist():
             if not f.endswith(".json"): continue
@@ -57,7 +57,7 @@ def votes():
     for u in ("17/amo/tous_acteurs_mandats_organes_xi_legislature/AMO30_tous_acteurs_tous_mandats_tous_organes_historique.json.zip", "17/amo/acteurs_mandats_organes_divises/AMO50_acteurs_mandats_organes_divises.json.zip"):
         b = lire(AN + u)
         if b: break
-    if not b: return print("RIEN acteurs")
+    if not b or b[:2] != b"PK": return print("RIEN acteurs", (b or b"")[:200])
     z = zipfile.ZipFile(io.BytesIO(b)); print(len(z.namelist()), z.namelist()[:5]); ex = {}
     for f in z.namelist():
         if not f.endswith(".json"): continue
@@ -173,4 +173,39 @@ def pages():
         time.sleep(.8)
     ranger("wikidata", {"f": F, "n": N})
 
-{"votes": votes, "senat": senat, "discours": discours, "argent": argent, "pages": pages}[quoi]()
+def sonde():
+    U = """https://data.assemblee-nationale.fr/static/openData/repository/17/loi/scrutins/Scrutins.json.zip
+https://data.assemblee-nationale.fr/static/openData/repository/14/loi/scrutins/Scrutins_XIV.json.zip
+https://data.assemblee-nationale.fr/static/openData/repository/15/loi/scrutins/Scrutins_XV.json.zip
+http://data.assemblee-nationale.fr/static/openData/repository/16/loi/scrutins/Scrutins.json.zip
+https://www.assemblee-nationale.fr/dyn/17/scrutins
+https://www.assemblee-nationale.fr/dyn/17/scrutins/1
+https://www.assemblee-nationale.fr/dyn/opendata/VTANR5L17V1.json
+https://www2.assemblee-nationale.fr/scrutins/detail/(legislature)/16/(num)/1000
+https://www.nosdeputes.fr/17/scrutins/csv
+https://www.nosdeputes.fr/16/scrutins/json
+https://2017-2022.nosdeputes.fr/15/scrutins/json
+https://2012-2017.nosdeputes.fr/14/scrutins/json
+https://data.regardscitoyens.org/nosdeputes.fr/
+https://git.tricoteuses.fr/assemblee
+https://git.en-root.org/tricoteuses/data/assemblee-nettoye
+https://api.github.com/search/repositories?q=scrutins+assemblee+nationale&per_page=30
+https://api.github.com/orgs/regardscitoyens/repos?per_page=60
+https://www.data.gouv.fr/api/1/organizations/datan/datasets/?page_size=40
+https://www.data.gouv.fr/api/1/datasets/?q=scrutins+assembl%C3%A9e+nationale&page_size=30
+https://www.data.gouv.fr/api/1/datasets/?q=votes+d%C3%A9put%C3%A9s&page_size=30
+https://www.data.gouv.fr/api/1/datasets/?q=financement+partis+politiques+pr%C3%AAts&page_size=20
+https://www.data.gouv.fr/api/1/datasets/?q=r%C3%A9sultats+%C3%A9lection+pr%C3%A9sidentielle+premier+tour&page_size=30""".split()
+    for u in U:
+        try:
+            r = urllib.request.urlopen(urllib.request.Request(u, headers=UA), timeout=40); b = r.read(3_000_000); print("==", r.status, u, r.geturl() if r.geturl() != u else "", r.headers.get("Content-Type"), r.headers.get("Content-Length"), len(b))
+            if b[:1] in (b"{", b"["):
+                j = json.loads(b) if len(b) < 3_000_000 else {}
+                if "api/1" in u:
+                    for d in j.get("data", []): print("  *", d["slug"], "|", (d.get("organization") or {}).get("name"), "|", [(x["title"][:60], x["format"], x.get("filesize"), x["url"]) for x in d["resources"]][:8])
+                elif "api.github" in u:
+                    for d in j.get("items", j if isinstance(j, list) else []): print("  *", d["full_name"], d["size"], d["pushed_at"], d["description"])
+                else: print(b[:900])
+            else: print("  ", b[:700] if "html" in (r.headers.get("Content-Type") or "") else b[:60])
+        except Exception as e: print("==", u, repr(e)[:160])
+{"sonde": sonde, "votes": votes, "senat": senat, "discours": discours, "argent": argent, "pages": pages}[quoi]()
