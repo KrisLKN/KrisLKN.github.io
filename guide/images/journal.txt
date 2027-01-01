@@ -1,103 +1,176 @@
-hemicycle 4
-luxembourg 6
-strasbourg 5
-bruxelles 5
-bercy 0
-region 0
-departement 0
-m-rouen 0
-m-avignon 5
-m-evry 0
-m-epinal 0
-m-belfort 5
-m-corbeil 0
-m-clichy 0
-m-aubervilliers 0
-m-sarcelles 0
-m-prades 0
-m-sable 0
-m-vernon 5
-m-villeneuve 0
-m-chatellerault 10
-m-barleduc 0
-m-quevilly 0
-m-saintamand 0
-m-p18 0
-m-p7 0
-s-travail 5
-s-ecole 5
-s-agri 5
-s-monde 5
-s-honnetete 10
-s-medias 5
-s-sante 0
-s-immigration 0
-s-europe 0
-s-securite 0
-s-famille 5
-s-laicite 5
-s-logement 5
-s-territoires 5
-s-argent 5
-d-urne 5
-d-constitution 0
-d-jo 5
-d-carte 5
-d-justice 0
-h-1905 0
-h-jaccuse 0
-h-1934 0
-h-1936 5
-h-liberation 0
-h-1968 4
-h-algerie 3
-h-giletsjaunes 0
-h-tours 0
-p-sfio 0
-p-verts 0
-p-lfi 0
-p-lo 0
-p-radical 5
-p-modem 0
-p-poujade 10
-p-af 0
-p-cdf 0
-p-mrp 0
-a-panama 10
-a-stavisky 5
-a-diamants 0
-a-rainbow 5
-a-ecoutes 0
-a-sang 0
-a-elf 5
-a-clearstream 5
-a-libye 0
-a-cahuzac 0
-a-balkany 0
-a-europe 10
-a-jeanne 0
-a-benalla 0
-a-msc 5
-a-renault 0
-a-havre 0
-a-millau 0
-a-valises 5
-a-media 7
-a-telephone 0
-a-avions 5
-a-bygmalion 0
-t-lafayette 0
-t-gouges 0
-t-danton 0
-t-robespierre 5
-t-napoleon1 0
-t-louisphilippe 0
-t-thiers 5
-t-lamartine 5
-t-schoelcher 9
-t-michel 0
-t-gambetta 0
-t-clemenceau 0
-t-waldeck 0
-t-poincare 0
-rangé images 38920
+  pas de page Ministère de l'Économie et des Finances (bâtiment)
+  reprise maxlag 
+  reprise maxlag 
+  reprise maxlag 
+  reprise maxlag 
+  reprise maxlag 
+  reprise maxlag 
+  reprise maxlag 
+  reprise maxlag 
+  reprise maxlag 
+  reprise maxlag 
+  reprise maxlag 
+  reprise maxlag 
+  reprise maxlag 
+  reprise maxlag 
+  reprise maxlag 
+  reprise maxlag 
+bercy 5
+  pas de page Hôtel de région (Lyon)
+  pas de page Hôtel de région
+  pas de page Siège de région des Hauts-de-France
+region 8
+  reprise maxlag 
+  reprise maxlag 
+  reprise maxlag 
+  reprise maxlag 
+  reprise maxlag 
+  reprise maxlag 
+  reprise maxlag 
+  reprise maxlag 
+  pas de page Hôtel du département
+departement 2
+  reprise maxlag 
+  reprise maxlag 
+  reprise maxlag 
+  reprise maxlag 
+  reprise maxlag 
+  reprise maxlag 
+  reprise maxlag 
+m-rouen 16
+m-evry 18
+m-epinal 16
+m-corbeil 9
+m-clichy 9
+m-aubervilliers 9
+m-sarcelles 14
+m-prades 17
+m-sable 17
+m-villeneuve 9
+m-barleduc 17
+m-quevilly 17
+m-saintamand 17
+m-p18 20
+m-p7 20
+m-tulle 9
+m-montigny 9
+m-epaignes 11
+m-lourdios 17
+m-vanault 7
+m-saintbriac 17
+m-saintamant 9
+m-marchenoir 15
+s-sante 20
+s-immigration 20
+s-europe 20
+s-securite 20
+s-logement 20
+s-argent 20
+d-constitution 7
+  pas de page Allégorie de la justice
+d-justice 20
+h-1905 20
+h-jaccuse 14
+h-dreyfus 17
+h-1934 17
+h-1936 16
+h-liberation 17
+h-1968 17
+  pas de page Crise de mai 1958 en France
+h-algerie 2
+h-giletsjaunes 16
+h-tours 12
+p-sfio 20
+p-verts 20
+p-lfi 20
+p-lo 20
+p-modem 17
+p-af 20
+p-cdf 13
+p-mrp 13
+p-radical 8
+p-cnip 9
+  reprise maxlag 
+  reprise maxlag 
+  reprise maxlag 
+  reprise maxlag 
+  reprise maxlag 
+  reprise maxlag 
+  reprise maxlag 
+  reprise maxlag 
+a-diamants 20
+  reprise maxlag 
+  reprise maxlag 
+  reprise maxlag 
+  reprise maxlag 
+  reprise maxlag 
+  reprise maxlag 
+  reprise maxlag 
+  reprise maxlag 
+  reprise maxlag 
+  reprise maxlag 
+  reprise maxlag 
+  reprise maxlag 
+  reprise maxlag 
+  reprise maxlag 
+  reprise maxlag 
+  reprise maxlag 
+a-ecoutes 6
+  reprise maxlag 
+a-sang 20
+a-elf 16
+a-libye 10
+a-cahuzac 20
+a-balkany 20
+  pas de page Imprimerie offset
+a-jeanne 20
+a-benalla 16
+  pas de page Siège social de Renault
+a-renault 17
+a-havre 20
+a-millau 20
+a-telephone 10
+a-bygmalion 11
+a-avions 20
+a-tapie 20
+a-fillon 2
+a-primes 15
+a-mnef 17
+a-dassault 10
+a-dupond 3
+a-fuites 16
+t-lafayette 17
+t-gouges 16
+t-danton 17
+t-napoleon1 17
+t-louisphilippe 17
+t-michel 17
+t-gambetta 16
+t-clemenceau 16
+t-waldeck 16
+t-guesde 16
+t-jaures 17
+t-maurras 16
+t-combes 14
+t-briand 17
+t-poincare 17
+t-caillaux 16
+t-blum 16
+t-herriot 17
+t-petain 17
+l-boisserie 20
+l-moulin 16
+l-pantheon 11
+l-pompidou 13
+l-louvre 12
+l-branly 17
+l-orsay 10
+l-monnet 11
+l-chaban 16
+l-pcf 14
+l-figaro 17
+l-loreal 12
+l-guillotine 16
+l-tgv 17
+l-uclat 17
+rangé images 254843
