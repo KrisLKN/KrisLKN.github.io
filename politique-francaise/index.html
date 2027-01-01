@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>La politique française, depuis zéro</title>
+<meta name="description" content="Qui décide, qui pense quoi, qui a voté quoi, qui est lié à qui. Un guide pour quelqu'un qui n'y connaît rien.">
+<meta name="theme-color" content="#e6ebf2">
+<link rel="icon" href="icone.svg">
+<link rel="preload" href="polices/sofia-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="polices/sofia-sans-extra-condensed-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="saut" href="#page">Aller au texte</a>
+<header id="haut">
+  <a class="marque" href="#/">La politique, depuis zéro</a>
+  <nav id="menu" aria-label="Menu"></nav>
+</header>
+<section id="scene" aria-hidden="true"><canvas id="toile"></canvas><div id="noms"></div><p id="legende"></p></section>
+<main id="page" tabindex="-1"><p class="attente">Le guide se charge…</p></main>
+<div id="bulle" role="dialog" aria-modal="false" hidden></div>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
