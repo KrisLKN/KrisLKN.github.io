@@ -252,4 +252,38 @@ https://www.data.gouv.fr/api/1/datasets/?q=r%C3%A9sultats+%C3%A9lection+pr%C3%A9
                 else: print(b[:900])
             else: print("  ", b[:700] if "html" in (r.headers.get("Content-Type") or "") else b[:60])
         except Exception as e: print("==", u, repr(e)[:160])
-{"an": an, "progs": progs, "eutyn": eutyn, "sonde": sonde, "votes": votes, "senat": senat, "discours": discours, "argent": argent, "pages": pages}[quoi]()
+def images():
+    from concurrent.futures import ThreadPoolExecutor
+    def infos(j):
+        R = []
+        for p in sorted(j.get("query", {}).get("pages") or [], key=lambda p: p.get("index", 0)):
+            i = (p.get("imageinfo") or [{}])[0]; m = i.get("extmetadata") or {}; v = lambda k: re.sub(r"<[^>]+>|\s+", " ", str((m.get(k) or {}).get("value", ""))).strip()
+            if i.get("mime") not in ("image/jpeg", "image/png", "image/webp") or not LIBRE.match(v("LicenseShortName")) or (i.get("width") or 0) < 900: continue
+            R.append({"f": p["title"], "w": i["width"], "h": i["height"], "lic": v("LicenseShortName"), "aut": v("Artist")[:120], "date": v("DateTimeOriginal")[:40], "dit": v("ImageDescription")[:260], "cat": v("Categories")[:300], "page": i.get("descriptionurl"), "t": i.get("thumburl"), "u": i.get("url")})
+        return R
+    Q = dict(prop="imageinfo", iiprop="url|size|mime|extmetadata", iiurlwidth=400); T = {}
+    for l in liste("images.txt"):
+        k, page, ch = [x.strip() for x in l.split("|")]; R = []
+        if page:
+            p = (api("fr", action="query", titles=page, redirects=1, prop="pageimages", piprop="name", pilicense="free").get("query", {}).get("pages") or [{}])[0]
+            if p.get("pageimage"): R += infos(api("commons", action="query", titles="File:" + p["pageimage"], **Q))
+        for c in [c.strip() for c in ch.split(";") if c.strip()]: R += infos(api("commons", action="query", generator="search", gsrnamespace=6, gsrlimit=8, gsrsearch=c + " filetype:bitmap", **Q))[:5]
+        vu, B = set(), []
+        for r in R:
+            if r["f"] not in vu: vu.add(r["f"]); B.append(r)
+        T[k] = B[:10]; print(k, len(T[k]), flush=True)
+    ranger("images", T); (S / "vues").mkdir(exist_ok=True)
+    def prendre(a):
+        k, n, r = a; b = lire(r["t"]); 
+        if b: (S / "vues" / f"{k}_{n}.jpg").write_bytes(b)
+        time.sleep(.3)
+    with ThreadPoolExecutor(3) as x: list(x.map(prendre, [(k, n, r) for k, l in T.items() for n, r in enumerate(l)]))
+def choix():
+    (S / "grandes").mkdir(exist_ok=True); D = {}
+    for l in liste("choix.txt"):
+        k, f = l.split("|", 1); j = api("commons", action="query", titles=f.strip(), prop="imageinfo", iiprop="url|size|extmetadata", iiurlwidth=1100); i = ((j.get("query", {}).get("pages") or [{}])[0].get("imageinfo") or [{}])[0]; b = lire(i.get("thumburl") or i.get("url") or "https://commons.wikimedia.org/404"); m = i.get("extmetadata") or {}
+        if b: (S / "grandes" / f"{k.strip()}.jpg").write_bytes(b); D[k.strip()] = {"f": f.strip(), "page": i.get("descriptionurl"), **{a: re.sub(r"<[^>]+>|\s+", " ", str((m.get(c) or {}).get("value", ""))).strip()[:200] for a, c in (("lic", "LicenseShortName"), ("licu", "LicenseUrl"), ("aut", "Artist"))}}
+        else: print("manque", k, f, flush=True)
+        time.sleep(.5)
+    ranger("choix", D)
+{"images": images, "choix": choix, "an": an, "progs": progs, "eutyn": eutyn, "sonde": sonde, "votes": votes, "senat": senat, "discours": discours, "argent": argent, "pages": pages}[quoi]()
