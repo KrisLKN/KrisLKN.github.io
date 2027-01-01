@@ -1,0 +1,5 @@
+# Ceux qui ont gouverné
+SELECT ?v ?n ?page ?wen WHERE {
+  { SELECT DISTINCT ?v ?n WHERE { { wd:{Q} p:P35/ps:P35 ?v } UNION { wd:{Q} p:P6/ps:P6 ?v } UNION { wd:{Q} wdt:P1906|wdt:P1313 ?o . ?v wdt:P39 ?o } ?v wikibase:sitelinks ?n } ORDER BY DESC(?n) LIMIT 40 }
+  OPTIONAL { ?a schema:about ?v ; schema:isPartOf <https://{LG}.wikipedia.org/> ; schema:name ?page } OPTIONAL { ?b schema:about ?v ; schema:isPartOf <https://en.wikipedia.org/> ; schema:name ?wen }
+} ORDER BY DESC(?n)

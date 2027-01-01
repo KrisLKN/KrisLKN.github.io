@@ -1,0 +1,31 @@
+name: Les portraits
+on:
+  workflow_dispatch: {inputs: {nom: {description: "Le nom du sujet", required: true}}}
+permissions: {contents: write}
+concurrency: {group: sujets, cancel-in-progress: false}
+jobs:
+  sujet:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    env: {N: "${{ inputs.nom }}"}
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: savoir-atelier}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -q pillow
+      - name: Reprendre ce qui est déjà collecté
+        run: |
+          git fetch -q --depth 1 origin savoir-donnees && git checkout -q FETCH_HEAD -- "sujets/$N/brut" "sujets/$N/images" || true
+      - run: timeout 320m python sujets/collecter.py "sujets/$N" portraits || true
+      - name: Ranger sur la branche des données
+        run: |
+          v=$(python3 -c "import json;print(json.load(open('sujets/$N/fiche.json')).get('version',1))"); date -u +%FT%TZ > "sujets/$N/portraits.txt"; URL=$(git remote get-url origin); AUTH=$(git config --get http.https://github.com/.extraheader || true); SRC="$PWD/sujets/$N"
+          for i in 1 2 3 4 5 6; do
+            D=$(mktemp -d); H="http.https://github.com/.extraheader=$AUTH"
+            if git -c "$H" ls-remote --exit-code --heads "$URL" savoir-donnees >/dev/null; then git -c "$H" clone -q --depth 1 --filter=blob:none --no-checkout --branch savoir-donnees "$URL" "$D"; cd "$D"; git config http.https://github.com/.extraheader "$AUTH"; git sparse-checkout set "sujets/$N"; git checkout -q
+            else git init -q -b savoir-donnees "$D"; cd "$D"; git config http.https://github.com/.extraheader "$AUTH"; fi
+            mkdir -p "sujets/$N"; cp -r "$SRC/." "sujets/$N/"; git add "sujets/$N"
+            git -c user.name=robot -c user.email=robot@users.noreply.github.com commit -q -m "Sujet : $N" || exit 0
+            git push -q "$URL" HEAD:savoir-donnees && exit 0; cd /; sleep $((RANDOM % 15 + 3))
+          done; exit 1
