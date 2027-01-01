@@ -263,15 +263,21 @@ def images():
         return R
     Q = dict(prop="imageinfo", iiprop="url|size|mime|extmetadata", iiurlwidth=400); T = {}
     for l in liste("images.txt"):
-        k, page, ch = [x.strip() for x in l.split("|")]; R = []
-        if page:
-            p = (api("fr", action="query", titles=page, redirects=1, prop="pageimages", piprop="name", pilicense="free").get("query", {}).get("pages") or [{}])[0]
+        k, pages, cats = [x.strip() for x in l.split("|")]; R = []; C = [c.strip() for c in cats.split(";") if c.strip()]
+        for page in [p.strip() for p in pages.split(";") if p.strip()]:
+            p = (api("fr", action="query", titles=page, redirects=1, prop="pageimages|pageprops", piprop="name", pilicense="free", ppprop="wikibase_item").get("query", {}).get("pages") or [{}])[0]
+            if p.get("missing"): print("  pas de page", page, flush=True); continue
             if p.get("pageimage"): R += infos(api("commons", action="query", titles="File:" + p["pageimage"], **Q))
-        for c in [c.strip() for c in ch.split(";") if c.strip()]: R += infos(api("commons", action="query", generator="search", gsrnamespace=6, gsrlimit=12, gsrsearch=c + " filetype:bitmap", **Q)); R = R[:6 * (1 + ch.split(";").index(next(z for z in ch.split(";") if z.strip() == c))) + 2]
+            R += infos(api("fr", action="query", generator="images", titles=p["title"], gimlimit=50, **Q))[:8]
+            q = (p.get("pageprops") or {}).get("wikibase_item")
+            if q:
+                e = api("wikidata", action="wbgetclaims", entity=q, property="P373").get("claims", {}).get("P373") or []
+                C += [x["mainsnak"]["datavalue"]["value"] for x in e if x["mainsnak"].get("datavalue")]
+        for c in dict.fromkeys(C): R += infos(api("commons", action="query", generator="categorymembers", gcmtitle="Category:" + c, gcmtype="file", gcmlimit=50, **Q))[:8]
         vu, B = set(), []
         for r in R:
             if r["f"] not in vu: vu.add(r["f"]); B.append(r)
-        T[k] = B[:10]; print(k, len(T[k]), flush=True)
+        T[k] = B[:20]; print(k, len(T[k]), flush=True)
     ranger("images", T); (S / "vues").mkdir(exist_ok=True)
     def prendre(a):
         k, n, r = a; b = lire(r["t"]); 

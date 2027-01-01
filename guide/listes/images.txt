@@ -1,64 +1,111 @@
-# troisième tour
-bercy||ministère des Finances Bercy ; Bercy ministère ; Ministry of Finance Paris Bercy
-region||hôtel de région ; siège région Hauts-de-France
-departement||hôtel du département ; hôtel de préfecture
-m-rouen||hôtel de ville de Rouen ; Rouen hôtel de ville
-m-evry||cathédrale d'Évry ; Évry-Courcouronnes
-m-epinal||Épinal mairie ; Épinal basilique
-m-corbeil||Corbeil-Essonnes ; Corbeil-Essonnes mairie
-m-clichy||mairie de Clichy ; hôtel de ville Clichy
-m-aubervilliers||mairie d'Aubervilliers ; Aubervilliers
-m-sarcelles||Sarcelles ; mairie Sarcelles
-m-prades||Prades Pyrénées-Orientales ; Canigou Prades
-m-sable||Sablé-sur-Sarthe ; château de Sablé
-m-villeneuve||Villeneuve-sur-Lot ; Villeneuve-sur-Lot pont
-m-barleduc||Bar-le-Duc ville haute ; Bar-le-Duc
-m-quevilly||Le Grand-Quevilly ; Grand-Quevilly mairie
-m-saintamand||tour abbatiale Saint-Amand-les-Eaux
-m-p18||mairie du 18e arrondissement de Paris
-m-p7||mairie du 7e arrondissement de Paris
-s-sante||hôpital Lyon ; hôpital Georges-Pompidou ; ambulance SAMU
-s-immigration||palais de la Porte Dorée ; passeport français
-s-europe||drapeau européen ; European Union flags Berlaymont
-s-securite||voiture police nationale ; gendarmerie nationale véhicule
-d-constitution||Constitution de 1958 ; Constitution Cinquième République
-d-justice||salle d'audience ; statue justice balance ; cour d'assises
-h-1905||inventaires 1906 ; séparation des Églises et de l'État 1905
-h-jaccuse||J'accuse Zola ; L'Aurore 1898
-h-1934||6 février 1934 ; émeutes février 1934
-h-liberation||Libération de Paris 1944 ; Liberation of Paris 1944 ; Champs-Élysées 1944
-h-giletsjaunes||gilets jaunes ; gilets jaunes rond-point
-h-tours||congrès de Tours 1920 ; Tours 1920
-p-sfio||L'Humanité 1904 ; L'Humanité journal
-p-verts||Larzac ; Superphénix ; Plogoff
-p-lfi||place de la République Paris manifestation ; place de la Bastille
-p-lo||île Seguin Renault ; usine Billancourt
-p-modem||château de Pau
-p-af||L'Action française ; Action française journal
-p-cdf||Croix-de-Feu ; Croix de feu
-p-mrp||maison Robert Schuman ; Robert Schuman house
-a-diamants||rough diamond ; diamond crystal
-a-ecoutes||téléphone à cadran ; rotary telephone
-a-sang||poche de sang ; blood bag
-a-libye||Tripoli Libya ; Martyrs Square Tripoli
-a-cahuzac||Singapore skyline ; Genève banque
-a-balkany||moulin Giverny ; Marrakech
-a-jeanne||imprimerie offset ; printing press offset
-a-benalla||place de la Contrescarpe
-a-renault||siège Renault ; Renault logo
-a-havre||docks Vauban ; Le Havre port
-a-millau||McDonald's Millau ; viaduc de Millau
-a-telephone||mobile phone Nokia ; flip phone
-a-bygmalion||parc des expositions Villepinte ; empty chairs conference
-t-lafayette||Lafayette Court ; La Fayette portrait ; Lafayette painting
-t-gouges||Olympe de Gouges
-t-danton||Georges Danton ; Danton portrait
-t-napoleon1||Napoleon David study ; Napoleon I portrait David
-t-louisphilippe||Louis-Philippe Winterhalter ; Louis-Philippe I
-t-michel||Louise Michel Girardet ; Louise Michel
-t-gambetta||Gambetta Bonnat ; Gambetta portrait
-t-clemenceau||Clemenceau Manet ; Clemenceau Raffaëlli
-t-waldeck||Waldeck-Rousseau portrait ; Waldeck-Rousseau
-t-poincare||Poincaré portrait président ; Raymond Poincaré painting
-a-mckinsey||McKinsey ; consultant meeting room
-a-dreyfus||Dreyfus dégradation ; capitaine Dreyfus Petit Journal
+# troisième tour : sans la recherche de Commons, trop occupée. clé | pages Wikipédia | catégories Commons
+bercy|Ministère de l'Économie et des Finances (bâtiment) ; Bercy ; Ministère de l'Économie et des Finances (France)|Ministère de l'Économie et des Finances (Paris)
+region|Hôtel de région (Lyon) ; Hôtel de région ; Siège de région des Hauts-de-France|Hôtels de région in France
+departement|Hôtel du département des Bouches-du-Rhône ; Hôtel du département|Hôtels du département in France
+m-rouen|Hôtel de ville de Rouen|Hôtel de ville de Rouen
+m-evry|Évry-Courcouronnes ; Cathédrale de la Résurrection d'Évry|
+m-epinal|Épinal|
+m-corbeil|Corbeil-Essonnes|
+m-clichy|Clichy|
+m-aubervilliers|Aubervilliers|
+m-sarcelles|Sarcelles|
+m-prades|Prades (Pyrénées-Orientales)|
+m-sable|Sablé-sur-Sarthe|
+m-villeneuve|Villeneuve-sur-Lot|
+m-barleduc|Bar-le-Duc|
+m-quevilly|Le Grand-Quevilly|
+m-saintamand|Saint-Amand-les-Eaux|
+m-p18|Mairie du 18e arrondissement de Paris ; 18e arrondissement de Paris|Mairie du 18e arrondissement de Paris
+m-p7|Mairie du 7e arrondissement de Paris ; 7e arrondissement de Paris|Mairie du 7e arrondissement de Paris
+m-tulle|Tulle (Corrèze) ; Tulle|
+m-montigny|Montigny-lès-Cormeilles|
+m-epaignes|Épaignes|
+m-lourdios|Lourdios-Ichère|
+m-vanault|Vanault-les-Dames|
+m-saintbriac|Saint-Briac-sur-Mer|
+m-saintamant|Saint-Amant-Roche-Savine|
+m-marchenoir|Marchenoir|
+s-sante|Hôpital européen Georges-Pompidou ; Assurance maladie en France ; Hôtel-Dieu de Lyon|Ambulances in France
+s-immigration|Palais de la Porte-Dorée ; Passeport français|Palais de la Porte Dorée
+s-europe|Drapeau européen ; Bâtiment Berlaymont|
+s-securite|Police nationale (France) ; Gendarmerie nationale (France)|Police vehicles in France
+s-logement|Habitation à loyer modéré ; Grand ensemble ; Cité radieuse de Marseille|
+s-argent|Impôt sur le revenu (France) ; Impôt en France|
+d-constitution|Constitution française du 4 octobre 1958|Constitution of France (1958)
+d-justice|Palais de justice de Paris ; Cour d'assises (France) ; Allégorie de la justice|
+h-1905|Loi de séparation des Églises et de l'État ; Querelle des inventaires|1905 French law on the Separation of the Churches and the State
+h-jaccuse|J'accuse…! ; J'accuse... !|J'accuse
+h-dreyfus|Affaire Dreyfus|Dreyfus affair
+h-1934|Crise du 6 février 1934 ; 6 février 1934|6 February 1934 crisis
+h-1936|Front populaire (France)|Front populaire
+h-liberation|Libération de Paris|Liberation of Paris
+h-1968|Mai 68|May 1968 in France
+h-algerie|Putsch des généraux ; Crise de mai 1958 en France|
+h-giletsjaunes|Mouvement des Gilets jaunes ; Mouvement des gilets jaunes|Yellow vests movement
+h-tours|Congrès de Tours|Congrès de Tours
+p-sfio|L'Humanité ; Section française de l'Internationale ouvrière|L'Humanité
+p-verts|Lutte du Larzac ; Superphénix ; Centrale nucléaire de Fessenheim|
+p-lfi|Place de la République (Paris) ; Place de la Bastille|
+p-lo|Île Seguin ; Usine Renault de Billancourt|Île Seguin
+p-modem|Château de Pau|
+p-af|L'Action française (quotidien) ; Action française|L'Action française
+p-cdf|Croix-de-Feu|Croix-de-Feu
+p-mrp|Maison de Robert Schuman ; Déclaration Schuman|Maison de Robert Schuman
+p-radical|Parti radical (France)|
+p-cnip|Nouveau franc ; Franc français|
+a-diamants|Diamant ; Diamant brut|Rough diamonds
+a-ecoutes|Téléphone ; Téléphone S63|Socotel S63
+a-sang|Transfusion sanguine ; Don de sang|Blood bags
+a-elf|Tour Total ; Tour Coupole ; Elf Aquitaine|Elf Aquitaine
+a-libye|Tripoli ; Place des Martyrs (Tripoli)|
+a-cahuzac|Genève ; Union de banques suisses ; Singapour|
+a-balkany|Giverny ; Saint-Martin (Antilles françaises) ; Marrakech|
+a-jeanne|Affiche électorale ; Imprimerie offset ; Offset (imprimerie)|
+a-benalla|Place de la Contrescarpe|Place de la Contrescarpe
+a-renault|Siège social de Renault ; Renault|
+a-havre|Port du Havre ; Docks Vauban|
+a-millau|Viaduc de Millau ; Millau ; McDonald's France|
+a-telephone|Téléphone mobile|
+a-bygmalion|Parc des expositions de Villepinte ; Parc des expositions de Paris-Nord Villepinte|
+a-avions|Aéroport de Bruxelles ; Elf Aquitaine ; Douglas DC-9|
+a-tapie|Crédit lyonnais ; Siège central du Crédit lyonnais|
+a-fillon|Château de Beaucé ; Solesmes|
+a-primes|Place Beauvau|
+a-mnef|Boulevard Saint-Michel ; Université Panthéon-Sorbonne|
+a-dassault|Mirage III ; Dassault Mirage III|
+a-dupond|Cour de justice de la République|
+a-fuites|Bataille de Diên Biên Phu|
+t-lafayette|Gilbert du Motier de La Fayette|
+t-gouges|Olympe de Gouges|Olympe de Gouges
+t-danton|Georges Jacques Danton ; Danton|
+t-napoleon1|Napoléon Ier|
+t-louisphilippe|Louis-Philippe Ier|
+t-michel|Louise Michel|Louise Michel
+t-gambetta|Léon Gambetta|Léon Gambetta
+t-clemenceau|Georges Clemenceau|Portrait paintings of Georges Clemenceau
+t-waldeck|Pierre Waldeck-Rousseau|Pierre Waldeck-Rousseau
+t-guesde|Jules Guesde|Jules Guesde
+t-jaures|Jean Jaurès|Jean Jaurès
+t-maurras|Charles Maurras|Charles Maurras
+t-combes|Émile Combes|Émile Combes
+t-briand|Aristide Briand|Aristide Briand
+t-poincare|Raymond Poincaré|Raymond Poincaré
+t-caillaux|Joseph Caillaux|Joseph Caillaux
+t-blum|Léon Blum|Léon Blum
+t-herriot|Édouard Herriot|Édouard Herriot
+t-petain|Philippe Pétain|Philippe Pétain in art
+l-boisserie|La Boisserie ; Colombey-les-Deux-Églises|La Boisserie
+l-moulin|Jean Moulin|Jean Moulin memorials
+l-pantheon|Panthéon (Paris)|
+l-pompidou|Centre national d'art et de culture Georges-Pompidou|
+l-louvre|Pyramide du Louvre|
+l-branly|Musée du quai Branly - Jacques-Chirac|
+l-orsay|Musée d'Orsay|
+l-monnet|Maison de Jean Monnet|Maison de Jean Monnet
+l-chaban|Pont Jacques-Chaban-Delmas|
+l-pcf|Siège du Parti communiste français|Siège du Parti communiste français
+l-figaro|Le Figaro|
+l-loreal|L'Oréal|
+l-guillotine|Guillotine|
+l-tgv|TGV|
+l-uclat|Hôtel de ville de Paris|
