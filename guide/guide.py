@@ -173,6 +173,34 @@ def pages():
         time.sleep(.8)
     ranger("wikidata", {"f": F, "n": N})
 
+def an():
+    """Les votes des députés depuis 2012, lus chez Eutyn (Licence Ouverte 2.0). On garde tous les scrutins, et le vote de chaque député pour les textes entiers, les motions et les confiances."""
+    m = json.loads(lire("https://data.eutyn.fr/open-data/latest/manifest.json")); F = [f for d in m["datasets"] for f in d["files"]]; ranger("manifeste", m); cles = {}
+    for f in F:
+        n = f["fileName"]
+        if re.match(r"(deputes|mandats|groupes|appartenances|scrutins|votes_groupes|dossiers|textes)", n) and n.endswith(".csv") and f["bytes"] < 90_000_000:
+            b = lire(f["url"])
+            if not b: continue
+            print(n, len(b), b[:160]); (S / (n + ".gz")).write_bytes(gzip.compress(b))
+            if n.startswith("scrutins_L"):
+                for x in csv.DictReader(io.StringIO(b.decode("utf8"))):
+                    if x["vote_type"] not in ("ordinary_public_vote", "ordinary_public_ballot") and not x["vote_type"].startswith("ordinary") or re.search(r"^\s*l.ensemble|^la motion de censure|confiance|d.claration|^l.article unique|projet de loi constitutionnelle", x["title"], re.I): cles[x["auid"]] = 1
+    print(len(cles), "scrutins nominatifs"); R = collections.defaultdict(dict)
+    for f in F:
+        if f["fileName"].startswith("votes_deputes") and f["fileName"].endswith(".csv"):
+            b = lire(f["url"]); n = 0
+            for l in csv.reader(io.StringIO((b or b"").decode("utf8"))):
+                if l[0] in cles: R[l[0]][l[1]] = {"for": "p", "against": "c", "abstention": "a"}.get(l[2], "n"); n += 1
+            print(f["fileName"], n, flush=True)
+    P = collections.defaultdict(dict)
+    for k, v in R.items(): P[re.search(r"L(\d+)V", k)[1]][k] = v
+    for k, v in P.items(): ranger(f"nominatif-{k}", v)
+def progs():
+    for n, u in {"lucivote.json": "https://www.lucivote.fr/donnees/donnees.json", "presitracker.json": "https://raw.githubusercontent.com/fcroiseaux/presitracker2027-data/main/presitracker-data.json", "repere-positions.csv": "https://static.data.gouv.fr/resources/presidentielle-2027-sondages-candidatures-et-projection-departementale/5aa253c8-1f8e-4c0b-9edf-82198eeba59c/20261225-184926/positions-candidats-par-theme.csv", "repere-dico.csv": "https://static.data.gouv.fr/resources/presidentielle-2027-sondages-candidatures-et-projection-departementale/2e4d22fc-a77f-43dc-88e2-7b05263ad2bb/20261225-184959/dictionnaire-des-donnees.csv", "gouv-personnes.csv": "https://poligraph.fr/api/export/gouvernements/personnes", "gouv-fonctions.csv": "https://poligraph.fr/api/export/gouvernements/fonctions"}.items():
+        b = lire(u); print("==", n, len(b or b""), (b or b"")[:700]); b and (S / (n + ".gz")).write_bytes(gzip.compress(b))
+    for q in ("présidentielle 2027", "candidats présidentielle 2027", "personnalités politiques", "maires 2026", "partis politiques", "financement campagne présidentielle 2022", "élection présidentielle 1965 2012 résultats", "résultats législatives depuis 1958"):
+        for d in json.loads(lire("https://www.data.gouv.fr/api/1/datasets/?" + urllib.parse.urlencode({"q": q, "page_size": 15})) or b'{"data":[]}')["data"]:
+            print("  *", q, "|", d["slug"], "|", (d.get("organization") or {}).get("name"), d.get("license"), [(x["title"][:50], x["format"], x["url"]) for x in d["resources"]][:4])
 def eutyn():
     d = json.loads(lire("https://www.data.gouv.fr/api/1/datasets/scrutins-publics-et-votes-des-deputes-a-lassemblee-nationale-depuis-2012/")); ranger("jeu", d); print(d["license"], d["description"][:3000])
     for r in d["resources"]:
@@ -224,4 +252,4 @@ https://www.data.gouv.fr/api/1/datasets/?q=r%C3%A9sultats+%C3%A9lection+pr%C3%A9
                 else: print(b[:900])
             else: print("  ", b[:700] if "html" in (r.headers.get("Content-Type") or "") else b[:60])
         except Exception as e: print("==", u, repr(e)[:160])
-{"eutyn": eutyn, "sonde": sonde, "votes": votes, "senat": senat, "discours": discours, "argent": argent, "pages": pages}[quoi]()
+{"an": an, "progs": progs, "eutyn": eutyn, "sonde": sonde, "votes": votes, "senat": senat, "discours": discours, "argent": argent, "pages": pages}[quoi]()
