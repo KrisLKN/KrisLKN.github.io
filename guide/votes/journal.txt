@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "/home/runner/work/KrisLKN.github.io/KrisLKN.github.io/guide/guide.py", line 176, in <module>
+    {"votes": votes, "senat": senat, "discours": discours, "argent": argent, "pages": pages}[quoi]()
+  File "/home/runner/work/KrisLKN.github.io/KrisLKN.github.io/guide/guide.py", line 29, in votes
+    z = zipfile.ZipFile(io.BytesIO(b)); n = 0
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/zipfile/__init__.py", line 1396, in __init__
+    self._RealGetContents()
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/zipfile/__init__.py", line 1463, in _RealGetContents
+    raise BadZipFile("File is not a zip file")
+zipfile.BadZipFile: File is not a zip file
