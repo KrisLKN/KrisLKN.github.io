@@ -1,0 +1,6201 @@
+{
+ "foot": {
+  "foot_results": {
+   "lignes": 50093,
+   "colonnes": [
+    "date",
+    "home_team",
+    "away_team",
+    "home_score",
+    "away_score",
+    "tournament",
+    "city",
+    "country",
+    "neutral"
+   ]
+  },
+  "foot_goalscorers": {
+   "lignes": 47914,
+   "colonnes": [
+    "date",
+    "home_team",
+    "away_team",
+    "team",
+    "scorer",
+    "minute",
+    "own_goal",
+    "penalty",
+    "assist"
+   ]
+  },
+  "foot_shootouts": {
+   "lignes": 734,
+   "colonnes": [
+    "date",
+    "home_team",
+    "away_team",
+    "winner",
+    "first_shooter"
+   ]
+  },
+  "foot_former_names": {
+   "lignes": 36,
+   "colonnes": [
+    "current",
+    "former",
+    "start_date",
+    "end_date"
+   ]
+  },
+  "foot_lisezmoi.md": 3839,
+  "secondes": 1
+ },
+ "coupes": {
+  "coupes_award_winners": {
+   "lignes": 200,
+   "colonnes": [
+    "key_id",
+    "tournament_id",
+    "tournament_name",
+    "award_id",
+    "award_name",
+    "shared",
+    "player_id",
+    "family_name",
+    "given_name",
+    "team_id",
+    "team_name",
+    "team_code"
+   ]
+  },
+  "coupes_awards": {
+   "lignes": 8,
+   "colonnes": [
+    "key_id",
+    "award_id",
+    "award_name",
+    "award_description",
+    "year_introduced"
+   ]
+  },
+  "coupes_bookings": {
+   "lignes": 3178,
+   "colonnes": [
+    "key_id",
+    "booking_id",
+    "tournament_id",
+    "tournament_name",
+    "match_id",
+    "match_name",
+    "match_date",
+    "stage_name",
+    "group_name",
+    "team_id",
+    "team_name",
+    "team_code",
+    "home_team",
+    "away_team",
+    "player_id",
+    "family_name",
+    "given_name",
+    "shirt_number",
+    "minute_label",
+    "minute_regulation",
+    "minute_stoppage",
+    "match_period",
+    "yellow_card",
+    "red_card",
+    "second_yellow_card",
+    "sending_off"
+   ]
+  },
+  "coupes_confederations": {
+   "lignes": 6,
+   "colonnes": [
+    "key_id",
+    "confederation_id",
+    "confederation_name",
+    "confederation_code",
+    "confederation_wikipedia_link"
+   ]
+  },
+  "coupes_goals": {
+   "lignes": 3637,
+   "colonnes": [
+    "key_id",
+    "goal_id",
+    "tournament_id",
+    "tournament_name",
+    "match_id",
+    "match_name",
+    "match_date",
+    "stage_name",
+    "group_name",
+    "team_id",
+    "team_name",
+    "team_code",
+    "home_team",
+    "away_team",
+    "player_id",
+    "family_name",
+    "given_name",
+    "shirt_number",
+    "player_team_id",
+    "player_team_name",
+    "player_team_code",
+    "minute_label",
+    "minute_regulation",
+    "minute_stoppage",
+    "match_period",
+    "own_goal",
+    "penalty"
+   ]
+  },
+  "coupes_group_standings": {
+   "lignes": 626,
+   "colonnes": [
+    "key_id",
+    "tournament_id",
+    "tournament_name",
+    "stage_number",
+    "stage_name",
+    "group_name",
+    "position",
+    "team_id",
+    "team_name",
+    "team_code",
+    "played",
+    "wins",
+    "draws",
+    "losses",
+    "goals_for",
+    "goals_against",
+    "goal_difference",
+    "points",
+    "advanced"
+   ]
+  },
+  "coupes_groups": {
+   "lignes": 159,
+   "colonnes": [
+    "key_id",
+    "tournament_id",
+    "tournament_name",
+    "stage_number",
+    "stage_name",
+    "group_name",
+    "count_teams"
+   ]
+  },
+  "coupes_host_countries": {
+   "lignes": 31,
+   "colonnes": [
+    "key_id",
+    "tournament_id",
+    "tournament_name",
+    "team_id",
+    "team_name",
+    "team_code",
+    "performance"
+   ]
+  },
+  "coupes_manager_appearances": {
+   "lignes": 2538,
+   "colonnes": [
+    "key_id",
+    "tournament_id",
+    "tournament_name",
+    "match_id",
+    "match_name",
+    "match_date",
+    "stage_name",
+    "group_name",
+    "team_id",
+    "team_name",
+    "team_code",
+    "home_team",
+    "away_team",
+    "manager_id",
+    "family_name",
+    "given_name",
+    "country_name"
+   ]
+  },
+  "coupes_manager_appointments": {
+   "lignes": 637,
+   "colonnes": [
+    "key_id",
+    "tournament_id",
+    "tournament_name",
+    "team_id",
+    "team_name",
+    "team_code",
+    "manager_id",
+    "family_name",
+    "given_name",
+    "country_name"
+   ]
+  },
+  "coupes_managers": {
+   "lignes": 475,
+   "colonnes": [
+    "key_id",
+    "manager_id",
+    "family_name",
+    "given_name",
+    "female",
+    "country_name",
+    "manager_wikipedia_link"
+   ]
+  },
+  "coupes_matches": {
+   "lignes": 1248,
+   "colonnes": [
+    "key_id",
+    "tournament_id",
+    "tournament_name",
+    "match_id",
+    "match_name",
+    "stage_name",
+    "group_name",
+    "group_stage",
+    "knockout_stage",
+    "replayed",
+    "replay",
+    "match_date",
+    "match_time",
+    "stadium_id",
+    "stadium_name",
+    "city_name",
+    "country_name",
+    "home_team_id",
+    "home_team_name",
+    "home_team_code",
+    "away_team_id",
+    "away_team_name",
+    "away_team_code",
+    "score",
+    "home_team_score",
+    "away_team_score",
+    "home_team_score_margin",
+    "away_team_score_margin",
+    "extra_time",
+    "penalty_shootout",
+    "score_penalties",
+    "home_team_score_penalties",
+    "away_team_score_penalties",
+    "result",
+    "home_team_win",
+    "away_team_win",
+    "draw"
+   ]
+  },
+  "coupes_penalty_kicks": {
+   "lignes": 396,
+   "colonnes": [
+    "key_id",
+    "penalty_kick_id",
+    "tournament_id",
+    "tournament_name",
+    "match_id",
+    "match_name",
+    "match_date",
+    "stage_name",
+    "group_name",
+    "team_id",
+    "team_name",
+    "team_code",
+    "home_team",
+    "away_team",
+    "player_id",
+    "family_name",
+    "given_name",
+    "shirt_number",
+    "converted"
+   ]
+  },
+  "coupes_player_appearances": {
+   "lignes": 27432,
+   "colonnes": [
+    "key_id",
+    "tournament_id",
+    "tournament_name",
+    "match_id",
+    "match_name",
+    "match_date",
+    "stage_name",
+    "group_name",
+    "team_id",
+    "team_name",
+    "team_code",
+    "home_team",
+    "away_team",
+    "player_id",
+    "family_name",
+    "given_name",
+    "shirt_number",
+    "position_name",
+    "position_code",
+    "starter",
+    "substitute"
+   ]
+  },
+  "coupes_players": {
+   "lignes": 10401,
+   "colonnes": [
+    "key_id",
+    "player_id",
+    "family_name",
+    "given_name",
+    "birth_date",
+    "female",
+    "goal_keeper",
+    "defender",
+    "midfielder",
+    "forward",
+    "count_tournaments",
+    "list_tournaments",
+    "player_wikipedia_link"
+   ]
+  },
+  "coupes_qualified_teams": {
+   "lignes": 625,
+   "colonnes": [
+    "key_id",
+    "tournament_id",
+    "tournament_name",
+    "team_id",
+    "team_name",
+    "team_code",
+    "count_matches",
+    "performance"
+   ]
+  },
+  "coupes_referee_appearances": {
+   "lignes": 1248,
+   "colonnes": [
+    "key_id",
+    "tournament_id",
+    "tournament_name",
+    "match_id",
+    "match_name",
+    "match_date",
+    "stage_name",
+    "group_name",
+    "referee_id",
+    "family_name",
+    "given_name",
+    "country_name",
+    "confederation_id",
+    "confederation_name",
+    "confederation_code"
+   ]
+  },
+  "coupes_referee_appointments": {
+   "lignes": 668,
+   "colonnes": [
+    "key_id",
+    "tournament_id",
+    "tournament_name",
+    "referee_id",
+    "family_name",
+    "given_name",
+    "country_name",
+    "confederation_id",
+    "confederation_name",
+    "confederation_code"
+   ]
+  },
+  "coupes_referees": {
+   "lignes": 493,
+   "colonnes": [
+    "key_id",
+    "referee_id",
+    "family_name",
+    "given_name",
+    "female",
+    "country_name",
+    "confederation_id",
+    "confederation_name",
+    "confederation_code",
+    "referee_wikipedia_link"
+   ]
+  },
+  "coupes_squads": {
+   "lignes": 13843,
+   "colonnes": [
+    "key_id",
+    "tournament_id",
+    "tournament_name",
+    "team_id",
+    "team_name",
+    "team_code",
+    "player_id",
+    "family_name",
+    "given_name",
+    "shirt_number",
+    "position_name",
+    "position_code"
+   ]
+  },
+  "coupes_stadiums": {
+   "lignes": 240,
+   "colonnes": [
+    "key_id",
+    "stadium_id",
+    "stadium_name",
+    "city_name",
+    "country_name",
+    "stadium_capacity",
+    "stadium_wikipedia_link",
+    "city_wikipedia_link"
+   ]
+  },
+  "coupes_substitutions": {
+   "lignes": 10222,
+   "colonnes": [
+    "key_id",
+    "substitution_id",
+    "tournament_id",
+    "tournament_name",
+    "match_id",
+    "match_name",
+    "match_date",
+    "stage_name",
+    "group_name",
+    "team_id",
+    "team_name",
+    "team_code",
+    "home_team",
+    "away_team",
+    "player_id",
+    "family_name",
+    "given_name",
+    "shirt_number",
+    "minute_label",
+    "minute_regulation",
+    "minute_stoppage",
+    "match_period",
+    "going_off",
+    "coming_on"
+   ]
+  },
+  "coupes_team_appearances": {
+   "lignes": 2496,
+   "colonnes": [
+    "key_id",
+    "tournament_id",
+    "tournament_name",
+    "match_id",
+    "match_name",
+    "stage_name",
+    "group_name",
+    "group_stage",
+    "knockout_stage",
+    "replayed",
+    "replay",
+    "match_date",
+    "match_time",
+    "stadium_id",
+    "stadium_name",
+    "city_name",
+    "country_name",
+    "team_id",
+    "team_name",
+    "team_code",
+    "opponent_id",
+    "opponent_name",
+    "opponent_code",
+    "home_team",
+    "away_team",
+    "goals_for",
+    "goals_against",
+    "goal_differential",
+    "extra_time",
+    "penalty_shootout",
+    "penalties_for",
+    "penalties_against",
+    "result",
+    "win",
+    "lose",
+    "draw"
+   ]
+  },
+  "coupes_teams": {
+   "lignes": 88,
+   "colonnes": [
+    "key_id",
+    "team_id",
+    "team_name",
+    "team_code",
+    "mens_team",
+    "womens_team",
+    "federation_name",
+    "region_name",
+    "confederation_id",
+    "confederation_name",
+    "confederation_code",
+    "mens_team_wikipedia_link",
+    "womens_team_wikipedia_link",
+    "federation_wikipedia_link"
+   ]
+  },
+  "coupes_tournament_stages": {
+   "lignes": 155,
+   "colonnes": [
+    "key_id",
+    "tournament_id",
+    "tournament_name",
+    "stage_number",
+    "stage_name",
+    "group_stage",
+    "knockout_stage",
+    "unbalanced_groups",
+    "start_date",
+    "end_date",
+    "count_matches",
+    "count_teams",
+    "count_scheduled",
+    "count_replays",
+    "count_playoffs",
+    "count_walkovers"
+   ]
+  },
+  "coupes_tournament_standings": {
+   "lignes": 120,
+   "colonnes": [
+    "key_id",
+    "tournament_id",
+    "tournament_name",
+    "position",
+    "team_id",
+    "team_name",
+    "team_code"
+   ]
+  },
+  "coupes_tournaments": {
+   "lignes": 30,
+   "colonnes": [
+    "key_id",
+    "tournament_id",
+    "tournament_name",
+    "year",
+    "start_date",
+    "end_date",
+    "host_country",
+    "winner",
+    "host_won",
+    "count_teams",
+    "group_stage",
+    "second_group_stage",
+    "final_round",
+    "round_of_16",
+    "quarter_finals",
+    "semi_finals",
+    "third_place_match",
+    "final"
+   ]
+  },
+  "secondes": 6
+ },
+ "clubs": {
+  "fichiers": [
+   [
+    ".gitignore",
+    31
+   ],
+   [
+    "README.md",
+    3767
+   ],
+   [
+    "data/elo/elo.parquet",
+    324638
+   ],
+   [
+    "data/elo/team_dictionary_men.csv",
+    323945
+   ],
+   [
+    "data/formations/formations_1718_premier_league.csv",
+    42749
+   ],
+   [
+    "data/formations/formations_1920_premier_league.csv",
+    42526
+   ],
+   [
+    "data/formations/lineups_1718_premier_league.csv",
+    350437
+   ],
+   [
+    "data/formations/lineups_1920_premier_league.csv",
+    350820
+   ],
+   [
+    "data/goals_time/aut-bundesliga.csv",
+    3078857
+   ],
+   [
+    "data/goals_time/bel-pro-league.csv",
+    1523188
+   ],
+   [
+    "data/goals_time/bundesliga.csv",
+    5648562
+   ],
+   [
+    "data/goals_time/champions-league.csv",
+    1021088
+   ],
+   [
+    "data/goals_time/cze-1-fotbalova-liga.csv",
+    1544295
+   ],
+   [
+    "data/goals_time/dfb-pokal.csv",
+    1600592
+   ],
+   [
+    "data/goals_time/eng-fa-cup.csv",
+    1103420
+   ],
+   [
+    "data/goals_time/eng-league-cup.csv",
+    1139461
+   ],
+   [
+    "data/goals_time/eng-premier-league.csv",
+    3380304
+   ],
+   [
+    "data/goals_time/esp-copa-del-rey.csv",
+    614480
+   ],
+   [
+    "data/goals_time/esp-primera-division.csv",
+    2976003
+   ],
+   [
+    "data/goals_time/europa-league.csv",
+    807068
+   ],
+   [
+    "data/goals_time/fra-coupe-de-france.csv",
+    615740
+   ],
+   [
+    "data/goals_time/fra-ligue-1.csv",
+    2785243
+   ],
+   [
+    "data/goals_time/gre-super-league.csv",
+    1328560
+   ],
+   [
+    "data/goals_time/ita-serie-a.csv",
+    2697047
+   ],
+   [
+    "data/goals_time/ned-eredivisie.csv",
+    2760139
+   ],
+   [
+    "data/goals_time/nor-eliteserien.csv",
+    1335699
+   ],
+   [
+    "data/goals_time/pol-ekstraklasa.csv",
+    2022730
+   ],
+   [
+    "data/goals_time/por-primeira-liga.csv",
+    5337680
+   ],
+   [
+    "data/goals_time/sco-premiership.csv",
+    672579
+   ],
+   [
+    "data/goals_time/sui-super-league.csv",
+    1810672
+   ],
+   [
+    "data/goals_time/tur-sueperlig.csv",
+    2399214
+   ],
+   [
+    "data/goals_time2/belgien_jupiler-league-2014-2015.json",
+    879138
+   ],
+   [
+    "data/goals_time2/belgien_jupiler-league-2015-2016.json",
+    844713
+   ],
+   [
+    "data/goals_time2/belgien_jupiler-league-2016-2017.json",
+    929937
+   ],
+   [
+    "data/goals_time2/belgien_jupiler-league-2017-2018.json",
+    978164
+   ],
+   [
+    "data/goals_time2/belgien_jupiler-league-2018-2019.json",
+    974843
+   ],
+   [
+    "data/goals_time2/belgien_jupiler-league-2019-2020.json",
+    658707
+   ],
+   [
+    "data/goals_time2/belgien_jupiler-league-2020-2021.json",
+    1019637
+   ],
+   [
+    "data/goals_time2/belgien_jupiler-league-2021-2022.json",
+    1093282
+   ],
+   [
+    "data/goals_time2/belgien_jupiler-league-2022-2023.json",
+    1134975
+   ],
+   [
+    "data/goals_time2/belgien_jupiler-league-2023-2024.json",
+    1105381
+   ],
+   [
+    "data/goals_time2/belgien_jupiler-league-2024-2025.json",
+    1120988
+   ],
+   [
+    "data/goals_time2/danemark_superliga-2014-2015.json",
+    514018
+   ],
+   [
+    "data/goals_time2/danemark_superliga-2015-2016.json",
+    538224
+   ],
+   [
+    "data/goals_time2/danemark_superliga-2016-2017.json",
+    709831
+   ],
+   [
+    "data/goals_time2/danemark_superliga-2017-2018.json",
+    724798
+   ],
+   [
+    "data/goals_time2/danemark_superliga-2018-2019.json",
+    714681
+   ],
+   [
+    "data/goals_time2/danemark_superliga-2019-2020.json",
+    740415
+   ],
+   [
+    "data/goals_time2/danemark_superliga-2020-2021.json",
+    664856
+   ],
+   [
+    "data/goals_time2/danemark_superliga-2021-2022.json",
+    659999
+   ],
+   [
+    "data/goals_time2/danemark_superliga-2022-2023.json",
+    660768
+   ],
+   [
+    "data/goals_time2/danemark_superliga-2023-2024.json",
+    672715
+   ],
+   [
+    "data/goals_time2/danemark_superliga-2024-2025.json",
+    678725
+   ],
+   [
+    "data/goals_time2/deutschland_bundesliga-2000-2001.json",
+    109644
+   ],
+   [
+    "data/goals_time2/deutschland_bundesliga-2001-2002.json",
+    111770
+   ],
+   [
+    "data/goals_time2/deutschland_bundesliga-2002-2003.json",
+    112970
+   ],
+   [
+    "data/goals_time2/deutschland_bundesliga-2003-2004.json",
+    828092
+   ],
+   [
+    "data/goals_time2/deutschland_bundesliga-2004-2005.json",
+    779631
+   ],
+   [
+    "data/goals_time2/deutschland_bundesliga-2005-2006.json",
+    763190
+   ],
+   [
+    "data/goals_time2/deutschland_bundesliga-2006-2007.json",
+    775479
+   ],
+   [
+    "data/goals_time2/deutschland_bundesliga-2007-2008.json",
+    785245
+   ],
+   [
+    "data/goals_time2/deutschland_bundesliga-2008-2009.json",
+    805669
+   ],
+   [
+    "data/goals_time2/deutschland_bundesliga-2009-2010.json",
+    819103
+   ],
+   [
+    "data/goals_time2/deutschland_bundesliga-2010-2011.json",
+    856133
+   ],
+   [
+    "data/goals_time2/deutschland_bundesliga-2011-2012.json",
+    847558
+   ],
+   [
+    "data/goals_time2/deutschland_bundesliga-2012-2013.json",
+    876566
+   ],
+   [
+    "data/goals_time2/deutschland_bundesliga-2013-2014.json",
+    888582
+   ],
+   [
+    "data/goals_time2/deutschland_bundesliga-2014-2015.json",
+    898143
+   ],
+   [
+    "data/goals_time2/deutschland_bundesliga-2015-2016.json",
+    926665
+   ],
+   [
+    "data/goals_time2/deutschland_bundesliga-2016-2017.json",
+    936173
+   ],
+   [
+    "data/goals_time2/deutschland_bundesliga-2017-2018.json",
+    897924
+   ],
+   [
+    "data/goals_time2/deutschland_bundesliga-2018-2019.json",
+    925624
+   ],
+   [
+    "data/goals_time2/deutschland_bundesliga-2019-2020.json",
+    1010599
+   ],
+   [
+    "data/goals_time2/deutschland_bundesliga-2020-2021.json",
+    1072687
+   ],
+   [
+    "data/goals_time2/deutschland_bundesliga-2021-2022.json",
+    1099927
+   ],
+   [
+    "data/goals_time2/deutschland_bundesliga-2022-2023.json",
+    1168893
+   ],
+   [
+    "data/goals_time2/deutschland_bundesliga-2023-2024.json",
+    1187263
+   ],
+   [
+    "data/goals_time2/deutschland_bundesliga-2024-2025.json",
+    1166808
+   ],
+   [
+    "data/goals_time2/england_premier-league-2000-2001.json",
+    145460
+   ],
+   [
+    "data/goals_time2/england_premier-league-2001-2002.json",
+    142068
+   ]
+  ],
+  "clubs_README.md": 3767,
+  "clubs_data_results_games.parquet": 16400261,
+  "secondes": 1
+ },
+ "lieux": {
+  "villes": 172548,
+  "lieux_pays.txt": 32112,
+  "secondes": 8
+ },
+ "fossiles": {
+  "fossiles_decouvertes": {
+   "lignes": 27014,
+   "colonnes": [
+    "occurrence_no",
+    "record_type",
+    "reid_no",
+    "flags",
+    "collection_no",
+    "identified_name",
+    "identified_rank",
+    "identified_no",
+    "difference",
+    "accepted_name",
+    "accepted_rank",
+    "accepted_no",
+    "early_interval",
+    "late_interval",
+    "max_ma",
+    "min_ma",
+    "reference_no",
+    "lng",
+    "lat",
+    "paleomodel",
+    "geoplate",
+    "paleoage",
+    "paleolng",
+    "paleolat",
+    "paleomodel2",
+    "geoplate2",
+    "paleoage2",
+    "paleolng2",
+    "paleolat2",
+    "phylum",
+    "class",
+    "order",
+    "family",
+    "genus",
+    "primary_name",
+    "primary_reso",
+    "subgenus_name",
+    "subgenus_reso",
+    "species_name",
+    "species_reso",
+    "subspecies_name",
+    "subspecies_reso",
+    "cc",
+    "state",
+    "county",
+    "latlng_basis",
+    "latlng_precision",
+    "altitude_value",
+    "altitude_unit",
+    "geogscale",
+    "geogcomments",
+    "formation",
+    "geological_group",
+    "member",
+    "primary_reference"
+   ]
+  },
+  "fossiles_genres": {
+   "lignes": 3034,
+   "colonnes": [
+    "orig_no",
+    "taxon_no",
+    "record_type",
+    "flags",
+    "taxon_rank",
+    "taxon_name",
+    "taxon_attr",
+    "common_name",
+    "difference",
+    "accepted_no",
+    "accepted_rank",
+    "accepted_name",
+    "parent_no",
+    "reference_no",
+    "is_extant",
+    "n_occs",
+    "firstapp_max_ma",
+    "firstapp_min_ma",
+    "lastapp_max_ma",
+    "lastapp_min_ma",
+    "early_interval",
+    "late_interval",
+    "taxon_size",
+    "extant_size",
+    "kingdom",
+    "phylum",
+    "class",
+    "order",
+    "family",
+    "genus",
+    "type_taxon",
+    "taxon_environment",
+    "motility",
+    "life_habit",
+    "vision",
+    "diet",
+    "reproduction",
+    "ontogeny",
+    "ecospace_comments",
+    "image_no"
+   ]
+  },
+  "secondes": 33
+ },
+ "relief_ancien": {
+  "licence": {
+   "id": "cc-by-4.0"
+  },
+  "fichiers": [
+   [
+    "Scotese_Wright_2018_Maps_1-88_1degX1deg_PaleoDEMS_nc.zip",
+    9302291
+   ],
+   [
+    "PALEOMAP_PaleoAtlases.zip",
+    112896032
+   ],
+   [
+    "PaleoDEMS_long_lat_elev_csv_v2.zip",
+    20302272
+   ],
+   [
+    "Scotese_Wright2018_PALEOMAP_PaleoDEMs.pdf",
+    6840972
+   ],
+   [
+    "Scotese_Wright_2018_Maps_1-88_6minX6min_PaleoDEMS_nc.zip",
+    207273848
+   ],
+   [
+    "Scotese_PaleoAtlas_v3.zip",
+    58089990
+   ]
+  ],
+  "choisi": "Scotese_Wright_2018_Maps_1-88_6minX6min_PaleoDEMS_nc.zip",
+  "cartes": [
+   "Scotese_Wright_2018_Maps_1-88_6minX6min_PaleoDEMS_nc/Map82_PALEOMAP_6min_Early_Ordovician_480Ma.nc",
+   "Scotese_Wright_2018_Maps_1-88_6minX6min_PaleoDEMS_nc/Map62.5_PALEOMAP_6min_Middle_Mississippian_335Ma.nc",
+   "Scotese_Wright_2018_Maps_1-88_6minX6min_PaleoDEMS_nc/Map22_PALEOMAP_6min_Mid-Cretaceous_95Ma.nc",
+   "Scotese_Wright_2018_Maps_1-88_6minX6min_PaleoDEMS_nc/Map42_PALEOMAP_6min_Early_Jurassic_195Ma.nc",
+   "Scotese_Wright_2018_Maps_1-88_6minX6min_PaleoDEMS_nc/Map59_PALEOMAP_6min_Middle_Pennsylvanian_310Ma.nc",
+   "Scotese_Wright_2018_Maps_1-88_6minX6min_PaleoDEMS_nc/Map59.5_PALEOMAP_6min_EarlyMiddleCarboniferous_315Ma.nc",
+   "Scotese_Wright_2018_Maps_1-88_6minX6min_PaleoDEMS_nc/Map67.5_PALEOMAP_6min_Middle_Devonian_385Ma.nc",
+   "Scotese_Wright_2018_Maps_1-88_6minX6min_PaleoDEMS_nc/Map83_PALEOMAP_6min_Late_Cambrian_490Ma.nc",
+   "Scotese_Wright_2018_Maps_1-88_6minX6min_PaleoDEMS_nc/Map43_PALEOMAP_6min_Late_Triassic_200Ma.nc",
+   "Scotese_Wright_2018_Maps_1-88_6minX6min_PaleoDEMS_nc/Map84.2_PALEOMAP_6min_early_Middle_Cambrian_510Ma.nc",
+   "Scotese_Wright_2018_Maps_1-88_6minX6min_PaleoDEMS_nc/Map37_PALEOMAP_6min_Middle_Jurassic_170Ma.nc",
+   "Scotese_Wright_2018_Maps_1-88_6minX6min_PaleoDEMS_nc/Map27_PALEOMAP_6min_Early_Cretaceous_120Ma.nc",
+   "Scotese_Wright_2018_Maps_1-88_6minX6min_PaleoDEMS_nc/Map36_PALEOMAP_6min_Middle_Jurassic_165Ma.nc",
+   "Scotese_Wright_2018_Maps_1-88_6minX6min_PaleoDEMS_nc/Map80_PALEOMAP_6min_Middle_Ordovician_460Ma.nc",
+   "Scotese_Wright_2018_Maps_1-88_6minX6min_PaleoDEMS_nc/Map74_PALEOMAP_6min_Late_Silurian_425Ma.nc",
+   "Scotese_Wright_2018_Maps_1-88_6minX6min_PaleoDEMS_nc/Map65.5_PALEOMAP_6min_Late_Devonian_365Ma.nc",
+   "Scotese_Wright_2018_Maps_1-88_6minX6min_PaleoDEMS_nc/Map07_PALEOMAP_6min_Early_Miocene_20Ma.nc",
+   "Scotese_Wright_2018_Maps_1-88_6minX6min_PaleoDEMS_nc/Map45_PALEOMAP_6min_Late_Triassic_220Ma.nc",
+   "Scotese_Wright_2018_Maps_1-88_6minX6min_PaleoDEMS_nc/Map86_PALEOMAP_6min_Early_Middle_Cambrian_boundary_520Ma.nc",
+   "Scotese_Wright_2018_Maps_1-88_6minX6min_PaleoDEMS_nc/Map71_PALEOMAP_6min_Early_Devonian_410Ma.nc",
+   "Scotese_Wright_2018_Maps_1-88_6minX6min_PaleoDEMS_nc/Map51.5_PALEOMAP_6min_Middle_Permian_265Ma.nc",
+   "Scotese_Wright_2018_Maps_1-88_6minX6min_PaleoDEMS_nc/Map53_PALEOMAP_6min_Early_Permian_275Ma.nc",
+   "Scotese_Wright_2018_Maps_1-88_6minX6min_PaleoDEMS_nc/Map56_PALEOMAP_6min_Early_Permian_295Ma.nc",
+   "Scotese_Wright_2018_Maps_1-88_6minX6min_PaleoDEMS_nc/Map32_PALEOMAP_6min_Jurassic_Cretaceous_Boundary_145Ma.nc",
+   "Scotese_Wright_2018_Maps_1-88_6minX6min_PaleoDEMS_nc/Map57_PALEOMAP_6min_Late_Pennsylvanian_300Ma.nc",
+   "Scotese_Wright_2018_Maps_1-88_6minX6min_PaleoDEMS_nc/Map33_PALEOMAP_6min_Late_Jurassic_150Ma.nc",
+   "Scotese_Wright_2018_Maps_1-88_6minX6min_PaleoDEMS_nc/Map79_PALEOMAP_6min_Late_Ordovician_455Ma.nc",
+   "Scotese_Wright_2018_Maps_1-88_6minX6min_PaleoDEMS_nc/Map30_PALEOMAP_6min_Early_Cretaceous_135Ma.nc",
+   "Scotese_Wright_2018_Maps_1-88_6minX6min_PaleoDEMS_nc/Map87.5_PALEOMAP_6min_Early_Cambrian_535Ma.nc",
+   "Scotese_Wright_2018_Maps_1-88_6minX6min_PaleoDEMS_nc/Map13_PALEOMAP_6min_Early_Eocene_50Ma.nc",
+   "Scotese_Wright_2018_Maps_1-88_6minX6min_PaleoDEMS_nc/Map23_PALEOMAP_6min_Early_Cretaceous_100Ma.nc",
+   "Scotese_Wright_2018_Maps_1-88_6minX6min_PaleoDEMS_nc/Map75.5_PALEOMAP_6min_Early_Silurian_435Ma.nc",
+   "Scotese_Wright_2018_Maps_1-88_6minX6min_PaleoDEMS_nc/Map44.5_PALEOMAP_6min_Late_Triassic_215Ma.nc",
+   "Scotese_Wright_2018_Maps_1-88_6minX6min_PaleoDEMS_nc/Map44_PALEOMAP_6min_Late_Triassic_210Ma.nc",
+   "Scotese_Wright_2018_Maps_1-88_6minX6min_PaleoDEMS_nc/Map75_PALEOMAP_6min_Middle_Silurian_430Ma.nc",
+   "Scotese_Wright_2018_Maps_1-88_6minX6min_PaleoDEMS_nc/Map82.5_PALEOMAP_6min_Cambro-Ordovician_Boundary_485Ma.nc",
+   "Scotese_Wright_2018_Maps_1-88_6minX6min_PaleoDEMS_nc/Map63.5_PALEOMAP_6min_Middle_Mississippian_345Ma.nc",
+   "Scotese_Wright_2018_Maps_1-88_6minX6min_PaleoDEMS_nc/Map11_PALEOMAP_6min_late_Middle_Eocene_40Ma.nc",
+   "Scotese_Wright_2018_Maps_1-88_6minX6min_PaleoDEMS_nc/Map25_PALEOMAP_6min_Early_Cretaceous_110Ma.nc",
+   "Scotese_Wright_2018_Maps_1-88_6minX6min_PaleoDEMS_nc/Map60_PALEOMAP_6min_Early_Pennsylvanian_320Ma.nc",
+   "Scotese_Wright_2018_Maps_1-88_6minX6min_PaleoDEMS_nc/Map40_PALEOMAP_6min_Early_Jurassic_185Ma.nc",
+   "Scotese_Wright_2018_Maps_1-88_6minX6min_PaleoDEMS_nc/Map53.5_PALEOMAP_6min_Early_Permian_280Ma.nc",
+   "Scotese_Wright_2018_Maps_1-88_6minX6min_PaleoDEMS_nc/Map64.5_PALEOMAP_6min_Early_Mississippian_355Ma.nc",
+   "Scotese_Wright_2018_Maps_1-88_6minX6min_PaleoDEMS_nc/Map55_PALEOMAP_6min_Early_Permian_290Ma.nc",
+   "Scotese_Wright_2018_Maps_1-88_6minX6min_PaleoDEMS_nc/Map16_PALEOMAP_6min_KT_Boundary_65Ma.nc",
+   "Scotese_Wright_2018_Maps_1-88_6minX6min_PaleoDEMS_nc/Map66_PALEOMAP_6min_Late_Devonian_370Ma.nc",
+   "Scotese_Wright_2018_Maps_1-88_6minX6min_PaleoDEMS_nc/Map68_PALEOMAP_6min_Middle_Devonian_390Ma.nc",
+   "Scotese_Wright_2018_Maps_1-88_6minX6min_PaleoDEMS_nc/Map35_PALEOMAP_6min_Late_Jurassic_160Ma.nc",
+   "Scotese_Wright_2018_Maps_1-88_6minX6min_PaleoDEMS_nc/Map47_PALEOMAP_6min_Middle_Triassic_240Ma.nc",
+   "Scotese_Wright_2018_Maps_1-88_6minX6min_PaleoDEMS_nc/Map70_PALEOMAP_6min_Early_Devonian_400Ma.nc",
+   "Scotese_Wright_2018_Maps_1-88_6minX6min_PaleoDEMS_nc/Map66.5_PALEOMAP_6min_Late_Devonian_375Ma.nc",
+   "Scotese_Wright_2018_Maps_1-88_6minX6min_PaleoDEMS_nc/Map05_PALEOMAP_6min_middle_Late_Miocene_10Ma.nc",
+   "Scotese_Wright_2018_Maps_1-88_6minX6min_PaleoDEMS_nc/Map80.5_PALEOMAP_6min_Middle_Ordovician_465Ma.nc",
+   "Scotese_Wright_2018_Maps_1-88_6minX6min_PaleoDEMS_nc/Map21_PALEOMAP_6min_Mid-Cretaceous_90Ma.nc",
+   "Scotese_Wright_2018_Maps_1-88_6minX6min_PaleoDEMS_nc/Map15_PALEOMAP_6min_Paleocene_60Ma.nc",
+   "Scotese_Wright_2018_Maps_1-88_6minX6min_PaleoDEMS_nc/Map78_PALEOMAP_6min_Late_Ordovician_450Ma.nc",
+   "Scotese_Wright_2018_Maps_1-88_6minX6min_PaleoDEMS_nc/Map83.5_PALEOMAP_6min_Late_Cambrian_495Ma.nc",
+   "Scotese_Wright_2018_Maps_1-88_6minX6min_PaleoDEMS_nc/Map03_PALEOMAP_6min_Pliocene_5Ma.nc",
+   "Scotese_Wright_2018_Maps_1-88_6minX6min_PaleoDEMS_nc/Map08_PALEOMAP_6min_Late_Oligocene_25Ma.nc",
+   "Scotese_Wright_2018_Maps_1-88_6minX6min_PaleoDEMS_nc/Map81.5_PALEOMAP_6min_Early_Ordovician_475Ma.nc",
+   "Scotese_Wright_2018_Maps_1-88_6minX6min_PaleoDEMS_nc/Map86.5_PALEOMAP_6min_Early_Cambrian_525Ma.nc",
+   "Scotese_Wright_2018_Maps_1-88_6minX6min_PaleoDEMS_nc/Map10_PALEOMAP_6min_Late_Eocene_35Ma.nc",
+   "Scotese_Wright_2018_Maps_1-88_6minX6min_PaleoDEMS_nc/Map29_PALEOMAP_6min_Early_Cretaceous_130Ma.nc",
+   "Scotese_Wright_2018_Maps_1-88_6minX6min_PaleoDEMS_nc/Map24_PALEOMAP_6min_Early Cretaceous_105Ma.nc",
+   "Scotese_Wright_2018_Maps_1-88_6minX6min_PaleoDEMS_nc/Map51_PALEOMAP_6min_Middle_Permian_260Ma.nc",
+   "Scotese_Wright_2018_Maps_1-88_6minX6min_PaleoDEMS_nc/Map73_PALEOMAP_6min_Late_Silurian_420Ma.nc",
+   "Scotese_Wright_2018_Maps_1-88_6minX6min_PaleoDEMS_nc/Map54_PALEOMAP_6min_Early_Permian_285Ma.nc",
+   "Scotese_Wright_2018_Maps_1-88_6minX6min_PaleoDEMS_nc/Map84_PALEOMAP_6min_late_Middle_Cambrian_500Ma.nc",
+   "Scotese_Wright_2018_Maps_1-88_6minX6min_PaleoDEMS_nc/Map12_PALEOMAP_6min_early_Middle_Eocene_45Ma.nc",
+   "Scotese_Wright_2018_Maps_1-88_6minX6min_PaleoDEMS_nc/Map17_PALEOMAP_6min_Late_Cretaceous_70Ma.nc",
+   "Scotese_Wright_2018_Maps_1-88_6minX6min_PaleoDEMS_nc/Map84.1_PALEOMAP_6min_late_Middle_Cambrian_505Ma.nc",
+   "Scotese_Wright_2018_Maps_1-88_6minX6min_PaleoDEMS_nc/Map81_PALEOMAP_6min_Early_Ordovician_470Ma.nc",
+   "Scotese_Wright_2018_Maps_1-88_6minX6min_PaleoDEMS_nc/Map20_PALEOMAP_6min_Late_Cretaceous_85Ma.nc",
+   "Scotese_Wright_2018_Maps_1-88_6minX6min_PaleoDEMS_nc/Map28_PALEOMAP_6min_Early_Cretaceous_125Ma.nc",
+   "Scotese_Wright_2018_Maps_1-88_6minX6min_PaleoDEMS_nc/Map34_PALEOMAP_6min_Late_Jurassic_155Ma.nc",
+   "Scotese_Wright_2018_Maps_1-88_6minX6min_PaleoDEMS_nc/Map72_PALEOMAP_6min_Early_Devonian_415Ma.nc",
+   "Scotese_Wright_2018_Maps_1-88_6minX6min_PaleoDEMS_nc/Map41_PALEOMAP_6min_Early_Jurassic_190Ma.nc",
+   "Scotese_Wright_2018_Maps_1-88_6minX6min_PaleoDEMS_nc/Map62_PALEOMAP_6min_Late_Mississippian_330Ma.nc",
+   "Scotese_Wright_2018_Maps_1-88_6minX6min_PaleoDEMS_nc/Map18_PALEOMAP_6min_Late_Cretaceous_75Ma.nc",
+   "Scotese_Wright_2018_Maps_1-88_6minX6min_PaleoDEMS_nc/Map65_PALEOMAP_6min_Devono-Carboniferous Boundary_360Ma.nc",
+   "Scotese_Wright_2018_Maps_1-88_6minX6min_PaleoDEMS_nc/Map39_PALEOMAP_6min_Early_Jurassic_180Ma.nc",
+   "Scotese_Wright_2018_Maps_1-88_6minX6min_PaleoDEMS_nc/Map48_PALEOMAP_6min_Middle_Triassic_245Ma.nc",
+   "Scotese_Wright_2018_Maps_1-88_6minX6min_PaleoDEMS_nc/Map46_PALEOMAP_6min_Late_Triassic_230Ma.nc",
+   "Scotese_Wright_2018_Maps_1-88_6minX6min_PaleoDEMS_nc/Map85_PALEOMAP_6min_early_Middle_Cambrian_515Ma.nc",
+   "Scotese_Wright_2018_Maps_1-88_6minX6min_PaleoDEMS_nc/Map88_PALEOMAP_6min_Cambrian_Precambrian boundary_540Ma.nc",
+   "Scotese_Wright_2018_Maps_1-88_6minX6min_PaleoDEMS_nc/Map19_PALEOMAP_6min_Late_Cretaceous_80Ma.nc",
+   "Scotese_Wright_2018_Maps_1-88_6minX6min_PaleoDEMS_nc/Map46.5_PALEOMAP_6min_Late_Triassic_235Ma.nc",
+   "Scotese_Wright_2018_Maps_1-88_6minX6min_PaleoDEMS_nc/Map67_PALEOMAP_6min_Late_Devonian_380Ma.nc",
+   "Scotese_Wright_2018_Maps_1-88_6minX6min_PaleoDEMS_nc/Map01_PALEOMAP_6min_Holocene_0Ma.nc",
+   "Scotese_Wright_2018_Maps_1-88_6minX6min_PaleoDEMS_nc/Map61_PALEOMAP_6min_Late_Mississippian_325Ma.nc",
+   "Scotese_Wright_2018_Maps_1-88_6minX6min_PaleoDEMS_nc/Map76_PALEOMAP_6min_Early_Silurian_440Ma.nc",
+   "Scotese_Wright_2018_Maps_1-88_6minX6min_PaleoDEMS_nc/Map50_PALEOMAP_6min_LatePermian_255Ma.nc",
+   "Scotese_Wright_2018_Maps_1-88_6minX6min_PaleoDEMS_nc/Map26_PALEOMAP_6min_Early_Cretaceous_115Ma.nc",
+   "Scotese_Wright_2018_Maps_1-88_6minX6min_PaleoDEMS_nc/Map58_PALEOMAP_6min_Late_Pennsylvanian_305Ma.nc",
+   "Scotese_Wright_2018_Maps_1-88_6minX6min_PaleoDEMS_nc/Map14_PALEOMAP_6min_Paleocene_Eocene_Boundary_55Ma.nc",
+   "Scotese_Wright_2018_Maps_1-88_6minX6min_PaleoDEMS_nc/Map52_PALEOMAP_6min_Middle_Permian_270Ma.nc",
+   "Scotese_Wright_2018_Maps_1-88_6minX6min_PaleoDEMS_nc/Map63_PALEOMAP_6min_Middle_Mississippian_340Ma.nc",
+   "Scotese_Wright_2018_Maps_1-88_6minX6min_PaleoDEMS_nc/Map49_PALEOMAP_6min_Permo-Triassic Boundary_250Ma.nc",
+   "Scotese_Wright_2018_Maps_1-88_6minX6min_PaleoDEMS_nc/Map87_PALEOMAP_6min_Early_Cambrian_530Ma.nc",
+   "Scotese_Wright_2018_Maps_1-88_6minX6min_PaleoDEMS_nc/Map43.5_PALEOMAP_6min_Late_Triassic_205Ma.nc",
+   "Scotese_Wright_2018_Maps_1-88_6minX6min_PaleoDEMS_nc/Map77_PALEOMAP_6min_Late_Ordovician_445Ma.nc",
+   "Scotese_Wright_2018_Maps_1-88_6minX6min_PaleoDEMS_nc/Map64_PALEOMAP_6min_Early_Mississippian_350Ma.nc",
+   "Scotese_Wright_2018_Maps_1-88_6minX6min_PaleoDEMS_nc/Map70.5_PALEOMAP_6min_Early_Devonian_405Ma.nc",
+   "Scotese_Wright_2018_Maps_1-88_6minX6min_PaleoDEMS_nc/Map31_PALEOMAP_6min_Early_Cretaceous_140Ma.nc",
+   "Scotese_Wright_2018_Maps_1-88_6minX6min_PaleoDEMS_nc/Map38_PALEOMAP_6min_Middle_Jurassic_175Ma.nc",
+   "Scotese_Wright_2018_Maps_1-88_6minX6min_PaleoDEMS_nc/Map09_PALEOMAP_6min_Early_Oligocene_30Ma.nc",
+   "Scotese_Wright_2018_Maps_1-88_6minX6min_PaleoDEMS_nc/Map45.5_PALEOMAP_6min_Late_Triassic_225Ma.nc",
+   "Scotese_Wright_2018_Maps_1-88_6minX6min_PaleoDEMS_nc/Map06_PALEOMAP_6min_Middle_Miocene_15Ma.nc",
+   "Scotese_Wright_2018_Maps_1-88_6minX6min_PaleoDEMS_nc/Map69_PALEOMAP_6min_Early_Devonian_395Ma.nc"
+  ],
+  "tailles": {
+   "95": [
+    1801,
+    3601
+   ],
+   "195": [
+    1801,
+    3601
+   ],
+   "200": [
+    1801,
+    3601
+   ],
+   "170": [
+    1801,
+    3601
+   ],
+   "120": [
+    1801,
+    3601
+   ],
+   "165": [
+    1801,
+    3601
+   ],
+   "20": [
+    1801,
+    3601
+   ],
+   "220": [
+    1801,
+    3601
+   ],
+   "145": [
+    1801,
+    3601
+   ],
+   "150": [
+    1801,
+    3601
+   ],
+   "135": [
+    1801,
+    3601
+   ],
+   "50": [
+    1801,
+    3601
+   ],
+   "100": [
+    1801,
+    3601
+   ],
+   "215": [
+    1801,
+    3601
+   ],
+   "210": [
+    1801,
+    3601
+   ],
+   "40": [
+    1801,
+    3601
+   ],
+   "110": [
+    1801,
+    3601
+   ],
+   "185": [
+    1801,
+    3601
+   ],
+   "65": [
+    1801,
+    3601
+   ],
+   "160": [
+    1801,
+    3601
+   ],
+   "240": [
+    1801,
+    3601
+   ],
+   "10": [
+    1801,
+    3601
+   ],
+   "90": [
+    1801,
+    3601
+   ],
+   "60": [
+    1801,
+    3601
+   ],
+   "5": [
+    1801,
+    3601
+   ],
+   "25": [
+    1801,
+    3601
+   ],
+   "35": [
+    1801,
+    3601
+   ],
+   "130": [
+    1801,
+    3601
+   ],
+   "105": [
+    1801,
+    3601
+   ],
+   "260": [
+    1801,
+    3601
+   ],
+   "45": [
+    1801,
+    3601
+   ],
+   "70": [
+    1801,
+    3601
+   ],
+   "85": [
+    1801,
+    3601
+   ],
+   "125": [
+    1801,
+    3601
+   ],
+   "155": [
+    1801,
+    3601
+   ],
+   "190": [
+    1801,
+    3601
+   ],
+   "75": [
+    1801,
+    3601
+   ],
+   "180": [
+    1801,
+    3601
+   ],
+   "245": [
+    1801,
+    3601
+   ],
+   "230": [
+    1801,
+    3601
+   ],
+   "80": [
+    1801,
+    3601
+   ],
+   "235": [
+    1801,
+    3601
+   ],
+   "0": [
+    1801,
+    3601
+   ],
+   "255": [
+    1801,
+    3601
+   ],
+   "115": [
+    1801,
+    3601
+   ],
+   "55": [
+    1801,
+    3601
+   ],
+   "250": [
+    1801,
+    3601
+   ],
+   "205": [
+    1801,
+    3601
+   ],
+   "140": [
+    1801,
+    3601
+   ],
+   "175": [
+    1801,
+    3601
+   ],
+   "30": [
+    1801,
+    3601
+   ],
+   "225": [
+    1801,
+    3601
+   ],
+   "15": [
+    1801,
+    3601
+   ]
+  },
+  "gardees": [
+   "ma000",
+   "ma005",
+   "ma010",
+   "ma015",
+   "ma020",
+   "ma025",
+   "ma030",
+   "ma035",
+   "ma040",
+   "ma045",
+   "ma050",
+   "ma055",
+   "ma060",
+   "ma065",
+   "ma070",
+   "ma075",
+   "ma080",
+   "ma085",
+   "ma090",
+   "ma095",
+   "ma100",
+   "ma105",
+   "ma110",
+   "ma115",
+   "ma120",
+   "ma125",
+   "ma130",
+   "ma135",
+   "ma140",
+   "ma145",
+   "ma150",
+   "ma155",
+   "ma160",
+   "ma165",
+   "ma170",
+   "ma175",
+   "ma180",
+   "ma185",
+   "ma190",
+   "ma195",
+   "ma200",
+   "ma205",
+   "ma210",
+   "ma215",
+   "ma220",
+   "ma225",
+   "ma230",
+   "ma235",
+   "ma240",
+   "ma245",
+   "ma250",
+   "ma255",
+   "ma260"
+  ],
+  "secondes": 167
+ },
+ "positions_anciennes": {
+  "modeles": [
+   "default",
+   "muller2025",
+   "shirmard2025",
+   "alfonso2024",
+   "cao2024",
+   "cao2023",
+   "muller2022",
+   "zahirovic2022",
+   "merdith2021",
+   "clennett2020",
+   "clennett2020_m2019",
+   "clennett2020_s2013",
+   "muller2019",
+   "scotese_and_wright2018",
+   "young2018",
+   "torsvikcocks2017",
+   "matthews2016",
+   "matthews2016_mantle_ref",
+   "matthews2016_pmag_ref",
+   "muller2016",
+   "scotese2016",
+   "zahirovic2016",
+   "gibbons2015",
+   "domeier2014",
+   "zahirovic2014",
+   "shephard2013",
+   "gurnis2012",
+   "seton2012",
+   "li2008",
+   "muller2008",
+   "golonka",
+   "paleomap",
+   "rodinia"
+  ],
+  "couches": [
+   "Coastlines",
+   "StaticPolygons"
+  ],
+  "points": 64800,
+  "bouges": 25232,
+  "secondes": 38
+ },
+ "silhouettes": {
+  "silhouettes.json": 13152,
+  "trouvees": 69,
+  "secondes": 189
+ },
+ "satellites": {
+  "satellites_actifs.csv.gz": 896479,
+  "satellites_actifs.csv": {
+   "octets": 2545542,
+   "lignes": 17005,
+   "debut": "OBJECT_NAME,OBJECT_ID,EPOCH,MEAN_MOTION,ECCENTRICITY,INCLINATION,RA_OF_ASC_NODE,ARG_OF_PERICENTER,MEAN_ANOMALY,EPHEMERIS_TYPE,CLASSIFICATION_TYPE,NORAD_CAT_ID,ELEMENT_SET_NO,REV_AT_EPOCH,BSTAR,MEAN_MOTION_DOT,MEAN_MOTION_DDOT\r\nCALSPHERE 1,1964-063C,2026-12-27T03:21:11.204928,13.76805623,.0027452,90."
+  },
+  "satellites_catalogue.csv.gz": 1501343,
+  "satellites_catalogue.csv": {
+   "octets": 6838929,
+   "lignes": 71769,
+   "debut": "OBJECT_NAME,OBJECT_ID,NORAD_CAT_ID,OBJECT_TYPE,OPS_STATUS_CODE,OWNER,LAUNCH_DATE,LAUNCH_SITE,DECAY_DATE,PERIOD,INCLINATION,APOGEE,PERIGEE,RCS,DATA_STATUS_CODE,ORBIT_CENTER,ORBIT_TYPE\r\nSL-1 R/B,1957-001A,1,R/B,D,CIS,1957-10-04,TYMSC,1957-12-01,96.19,65.10,938,214,20.4200,,EA,IMP\r\nSPUTNIK 1,1957-001B,"
+  },
+  "satellites_debris_fengyun.csv.gz": 109312,
+  "satellites_debris_fengyun.csv": {
+   "octets": 303555,
+   "lignes": 1994,
+   "debut": "OBJECT_NAME,OBJECT_ID,EPOCH,MEAN_MOTION,ECCENTRICITY,INCLINATION,RA_OF_ASC_NODE,ARG_OF_PERICENTER,MEAN_ANOMALY,EPHEMERIS_TYPE,CLASSIFICATION_TYPE,NORAD_CAT_ID,ELEMENT_SET_NO,REV_AT_EPOCH,BSTAR,MEAN_MOTION_DOT,MEAN_MOTION_DDOT\r\nFENGYUN 1C,1999-025A,2026-12-26T10:56:35.743200,14.27616497,.00128885,98."
+  },
+  "satellites_debris_cosmos1408.csv.gz": 340,
+  "satellites_debris_cosmos1408.csv": {
+   "octets": 542,
+   "lignes": 3,
+   "debut": "OBJECT_NAME,OBJECT_ID,EPOCH,MEAN_MOTION,ECCENTRICITY,INCLINATION,RA_OF_ASC_NODE,ARG_OF_PERICENTER,MEAN_ANOMALY,EPHEMERIS_TYPE,CLASSIFICATION_TYPE,NORAD_CAT_ID,ELEMENT_SET_NO,REV_AT_EPOCH,BSTAR,MEAN_MOTION_DOT,MEAN_MOTION_DDOT\r\nCOSMOS 1408 DEB,1982-092RU,2026-12-26T19:21:32.031936,15.49152746,.001281"
+  },
+  "satellites_debris_cosmos2251.csv.gz": 32569,
+  "satellites_debris_cosmos2251.csv": {
+   "octets": 89718,
+   "lignes": 582,
+   "debut": "OBJECT_NAME,OBJECT_ID,EPOCH,MEAN_MOTION,ECCENTRICITY,INCLINATION,RA_OF_ASC_NODE,ARG_OF_PERICENTER,MEAN_ANOMALY,EPHEMERIS_TYPE,CLASSIFICATION_TYPE,NORAD_CAT_ID,ELEMENT_SET_NO,REV_AT_EPOCH,BSTAR,MEAN_MOTION_DOT,MEAN_MOTION_DDOT\r\nCOSMOS 2251,1993-036A,2026-12-26T16:27:33.596928,14.33285040,.00253197,74"
+  },
+  "satellites_debris_iridium33.csv.gz": 6524,
+  "satellites_debris_iridium33.csv": {
+   "octets": 16850,
+   "lignes": 110,
+   "debut": "OBJECT_NAME,OBJECT_ID,EPOCH,MEAN_MOTION,ECCENTRICITY,INCLINATION,RA_OF_ASC_NODE,ARG_OF_PERICENTER,MEAN_ANOMALY,EPHEMERIS_TYPE,CLASSIFICATION_TYPE,NORAD_CAT_ID,ELEMENT_SET_NO,REV_AT_EPOCH,BSTAR,MEAN_MOTION_DOT,MEAN_MOTION_DDOT\r\nIRIDIUM 33,1997-051C,2026-12-26T17:23:03.652512,14.35209810,.0009741,86.3"
+  },
+  "satellites_stations.csv.gz": 908,
+  "satellites_stations.csv": {
+   "octets": 2796,
+   "lignes": 18,
+   "debut": "OBJECT_NAME,OBJECT_ID,EPOCH,MEAN_MOTION,ECCENTRICITY,INCLINATION,RA_OF_ASC_NODE,ARG_OF_PERICENTER,MEAN_ANOMALY,EPHEMERIS_TYPE,CLASSIFICATION_TYPE,NORAD_CAT_ID,ELEMENT_SET_NO,REV_AT_EPOCH,BSTAR,MEAN_MOTION_DOT,MEAN_MOTION_DDOT\r\nISS (ZARYA),1998-067A,2026-12-26T16:04:20.616384,15.50007816,.0006566,51."
+  },
+  "gcat_satcat.tsv.gz": 2600034,
+  "gcat_satcat.tsv": {
+   "octets": 19302363,
+   "lignes": 70001,
+   "debut": "#JCAT\tSatcat\tLaunch_Tag\tPiece\tType\tName\tPLName\tLDate\tParent\tSDate\tPrimary\tDDate\tStatus\tDest\tOwner\tState\tManufacturer\tBus\tMotor\tMass\tMassFlag\tDryMass\tDryFlag\tTotMass\tTotFlag\tLength\tLFlag\tDiameter\tDFlag\tSpan\tSpanFlag\tShape\tODate\tPerigee\tPF\tApogee\tAF\tInc\tIF\tOpOrbit\tOQUAL\tAltNames\n# Updated 2026 Dec 26 "
+  },
+  "gcat_psatcat.tsv.gz": 727699,
+  "gcat_psatcat.tsv": {
+   "octets": 5238746,
+   "lignes": 27942,
+   "debut": "#JCAT\tPiece\tName\tLDate\tTLast\tTOp\tTDate\tTF\tProgram\tPlane\tAtt\tMvr\tClass\tCategory\tResult\tControl\tDiscipline\tUNState\tUNReg\tUNPeriod\tUNPerigee\tUNApogee\tUNInc\tDispEpoch\tDispPeri\tDispApo\tDispInc\tComment\n# Updated 2026 Dec 26 2302:37\nS00002    \t1957 ALP 2\tFirst Sputnik\t1957 Oct  4 \t1957 Oct 27\t1957 Oct 27\t1"
+  },
+  "gcat_currentcat.tsv.gz": 2115276,
+  "gcat_currentcat.tsv": {
+   "octets": 14544020,
+   "lignes": 84248,
+   "debut": "#JCAT\tDeepCat\tSatcat\tPiece\tActive\tType\tName\tLDate\tParent\tOwner\tState\tSDate\tExpandedStatus\tDDate\tODate\tPeriod\tPerigee\tPF\tApogee\tAF\tInc\tIF\tOpOrbit\n# Updated 2026 Dec 26 2329:45\nS00001    \t-\t00001\t1957 ALP 1\tR\tR2          \t8K71PS No. M1-10 Stage 2\t1957 Oct  4\t-\tRKKE\tSU\t1957 Oct  4 1933\tReentered Earth "
+  },
+  "gcat_orgs.tsv.gz": 224996,
+  "gcat_orgs.tsv": {
+   "octets": 713468,
+   "lignes": 4157,
+   "debut": "#Code\tUCode\tStateCode\tType\tClass\tTStart\tTStop\tShortName\tName\tLocation\tLongitude\tLatitude\tError\tParent\tShortEName\tEName\tUName\n# Updated 2026 Dec 26 2301:36\nEARTH\tEARTH\tEARTH\tAP\tC\t-\t-\tEarth\tEarth\tEarth\t-\t-\t0.0200 \t-\tEarth (Terra)\tEarth\tEarth\nLUNA\tLUNA\tLUNA\tAP\tC\t-\t-\tLuna\tLuna\tLuna\t-\t-\t0.0200 \t-\tMoon\tMo"
+  },
+  "gcat_sites.tsv.gz": 32677,
+  "gcat_sites.tsv": {
+   "octets": 126380,
+   "lignes": 717,
+   "debut": "#Site\tCode\tUCode\tType\tStateCode\tTStart\tTStop\tShortName\tName\tLocation\tLongitude\tLatitude\tError\tParent\tShortEName\tEName\tGroup\tUName\n# Updated 2026 Dec 26 2301:36\nOCEAN\t-\tOCEAN\tLS\tEARTH\t-\t-\tOcean\tOcean launch sites\t-\t-\t-\t0.0000 \t-\tOcean\t-\t-\tOcean launch sites\nA51\t-\tA51\tLS\tUS\t1968\t1972\tArea 51\tGroom Lak"
+  },
+  "gcat_launch.tsv.gz": 1909187,
+  "gcat_launch.tsv": {
+   "octets": 13828333,
+   "lignes": 76086,
+   "debut": "#Launch_Tag\tLaunch_JD\tLaunch_Date\tLV_Type\tVariant\tFairing\tFlight_ID\tFlight\tMission\tFlightCode\tPlatform\tLaunch_Site\tLaunch_Pad\tAscent_Site\tAscent_Pad\tPerigee\tApogee\tApoflag\tInc\tAzimuth\tRange\tRangeFlag\tDest\tOrbMass\tOrbPay\tAgency\tLaunchCode\tFailCode\tGroup\tCategory\tLTCite\tCite\tNotes\n# Updated 2026 Dec 2"
+  },
+  "secondes": 23
+ },
+ "langues": {
+  "langues_langues": {
+   "lignes": 27275,
+   "colonnes": [
+    "ID",
+    "Name",
+    "Macroarea",
+    "Latitude",
+    "Longitude",
+    "Glottocode",
+    "ISO639P3code",
+    "Level",
+    "Countries",
+    "Family_ID",
+    "Language_ID",
+    "Closest_ISO369P3code",
+    "First_Year_Of_Documentation",
+    "Last_Year_Of_Documentation",
+    "Is_Isolate"
+   ]
+  },
+  "langues_codes": {
+   "lignes": 29,
+   "colonnes": [
+    "ID",
+    "Parameter_ID",
+    "Name",
+    "Description",
+    "numerical_value"
+   ]
+  },
+  "langues_parametres": {
+   "lignes": 8,
+   "colonnes": [
+    "ID",
+    "Name",
+    "Description",
+    "ColumnSpec",
+    "type",
+    "infoUrl",
+    "Source"
+   ]
+  },
+  "langues_valeurs": {
+   "lignes": 126701,
+   "colonnes": [
+    "ID",
+    "Language_ID",
+    "Parameter_ID",
+    "Value",
+    "Code_ID",
+    "Comment",
+    "Source",
+    "codeReference"
+   ]
+  },
+  "langues_noms": {
+   "lignes": 120262,
+   "colonnes": [
+    "ID",
+    "Language_ID",
+    "Name",
+    "Provider",
+    "lang"
+   ]
+  },
+  "langues_lisezmoi.md": 3353,
+  "secondes": 6
+ },
+ "pays": {
+  "ddf--gapminder--fasttrack": [
+   [
+    ".gitignore",
+    1111
+   ],
+   [
+    ".gitmodules",
+    299
+   ],
+   [
+    "README.md",
+    626
+   ],
+   [
+    "datapackage.json",
+    541954
+   ],
+   [
+    "ddf--concepts.csv",
+    118779
+   ],
+   [
+    "ddf--entities--geo--country.csv",
+    52934
+   ],
+   [
+    "ddf--entities--geo--g77_and_oecd_countries.csv",
+    113
+   ],
+   [
+    "ddf--entities--geo--global.csv",
+    120
+   ],
+   [
+    "ddf--entities--geo--income_3groups.csv",
+    139
+   ],
+   [
+    "ddf--entities--geo--income_groups.csv",
+    196
+   ],
+   [
+    "ddf--entities--geo--landlocked.csv",
+    92
+   ],
+   [
+    "ddf--entities--geo--main_religion_2008.csv",
+    143
+   ],
+   [
+    "ddf--entities--geo--un_sdg_ldc.csv",
+    134
+   ],
+   [
+    "ddf--entities--geo--un_sdg_region.csv",
+    640
+   ],
+   [
+    "ddf--entities--geo--unhcr_region.csv",
+    380
+   ],
+   [
+    "ddf--entities--geo--unicef_region.csv",
+    246
+   ],
+   [
+    "ddf--entities--geo--west_and_rest.csv",
+    67
+   ],
+   [
+    "ddf--entities--geo--world_4region.csv",
+    9722
+   ],
+   [
+    "ddf--entities--geo--world_6region.csv",
+    36744
+   ],
+   [
+    "ddf--entities--tag.csv",
+    1267
+   ],
+   [
+    "etl/README.md",
+    69
+   ],
+   [
+    "etl/notebooks/.gitkeep",
+    0
+   ],
+   [
+    "etl/notebooks/ETL.ipynb",
+    92679
+   ],
+   [
+    "etl/recipes/.gitkeep",
+    0
+   ],
+   [
+    "etl/recipes/_template.yaml",
+    2018
+   ],
+   [
+    "etl/recipes/translation_dictionaries/.gitkeep",
+    0
+   ],
+   [
+    "etl/requirements.txt",
+    75
+   ],
+   [
+    "etl/scripts/.gitkeep",
+    0
+   ],
+   [
+    "etl/scripts/etl.py",
+    10675
+   ],
+   [
+    "etl/scripts/etl_template.py",
+    353
+   ],
+   [
+    "etl/scripts/update_source.py",
+    5385
+   ],
+   [
+    "etl/source/.gitignore",
+    12
+   ],
+   [
+    "etl/source/concepts.csv",
+    112264
+   ],
+   [
+    "etl/source/topics.csv",
+    1284
+   ]
+  ],
+  "ddf--gapminder--fasttrack_mesures": 655,
+  "pays_fasttrack_liste.json": 64473,
+  "pays_fasttrack__ddf--datapoints--child_mortality_0_5_year_olds_dying_per_1000_born--by--country--time.csv": 873425,
+  "pays_fasttrack__ddf--datapoints--children_per_woman_total_fertility--by--country--time.csv": 820668,
+  "pays_fasttrack__ddf--datapoints--co2_pcap_cons--by--country--time.csv": 639764,
+  "pays_fasttrack__ddf--datapoints--co2_pcap_terr--by--country--time.csv": 621253,
+  "pays_fasttrack__ddf--datapoints--gdp_pcap--by--country--time.csv": 1177038,
+  "pays_fasttrack__ddf--datapoints--gini--by--country--time.csv": 728584,
+  "pays_fasttrack__ddf--datapoints--lex--by--country--time.csv": 827323,
+  "pays_fasttrack__ddf--datapoints--pop--by--country--time.csv": 994825,
+  "pays_fasttrack__ddf--concepts.csv": 118779,
+  "pays_fasttrack__ddf--entities--geo--country.csv": 52934,
+  "pays_fasttrack__concepts.csv": 112264,
+  "ddf--gapminder--systema_globalis": [
+   [
+    ".gitignore",
+    1142
+   ],
+   [
+    "README.md",
+    1169
+   ],
+   [
+    "assets/world-50m.json",
+    725463
+   ],
+   [
+    "datapackage.json",
+    742918
+   ],
+   [
+    "ddf--concepts.csv",
+    201757
+   ],
+   [
+    "ddf--entities--gender.csv",
+    28
+   ],
+   [
+    "ddf--entities--geo--country.csv",
+    52934
+   ],
+   [
+    "ddf--entities--geo--g77_and_oecd_countries.csv",
+    113
+   ],
+   [
+    "ddf--entities--geo--global.csv",
+    120
+   ],
+   [
+    "ddf--entities--geo--income_3groups.csv",
+    139
+   ],
+   [
+    "ddf--entities--geo--income_groups.csv",
+    196
+   ],
+   [
+    "ddf--entities--geo--landlocked.csv",
+    92
+   ],
+   [
+    "ddf--entities--geo--main_religion_2008.csv",
+    143
+   ],
+   [
+    "ddf--entities--geo--un_sdg_ldc.csv",
+    134
+   ],
+   [
+    "ddf--entities--geo--un_sdg_region.csv",
+    640
+   ],
+   [
+    "ddf--entities--geo--unhcr_region.csv",
+    380
+   ],
+   [
+    "ddf--entities--geo--unicef_region.csv",
+    246
+   ],
+   [
+    "ddf--entities--geo--west_and_rest.csv",
+    67
+   ],
+   [
+    "ddf--entities--geo--world_4region.csv",
+    9722
+   ],
+   [
+    "ddf--entities--geo--world_6region.csv",
+    36744
+   ],
+   [
+    "ddf--entities--tag.csv",
+    3192
+   ],
+   [
+    "etl/README.md",
+    5622
+   ],
+   [
+    "etl/external_csv/ddf--concepts.csv",
+    350
+   ],
+   [
+    "etl/external_csv/ddf--entities--geo--global.csv",
+    41
+   ],
+   [
+    "etl/external_csv/ddf--entities--tag.csv",
+    3192
+   ],
+   [
+    "etl/map/countries (GEOJSON output).json",
+    3485710
+   ],
+   [
+    "etl/map/countries (TOPOJSON output).json",
+    725654
+   ],
+   [
+    "etl/map/mapshaper_snapshot.msx",
+    1227865
+   ],
+   [
+    "etl/map/ne_50m_admin_0_countries.zip",
+    799734
+   ],
+   [
+    "etl/recipes/countries.yaml",
+    11489
+   ],
+   [
+    "etl/recipes/countries/recipe_billionaire.yaml",
+    573
+   ],
+   [
+    "etl/recipes/countries/recipe_bp.yaml",
+    241
+   ],
+   [
+    "etl/recipes/countries/recipe_death_rates.yaml",
+    223
+   ],
+   [
+    "etl/recipes/countries/recipe_em_dat.yaml",
+    446
+   ],
+   [
+    "etl/recipes/countries/recipe_fao_aqua.yaml",
+    2774
+   ],
+   [
+    "etl/recipes/countries/recipe_fao_faostat.yaml",
+    211
+   ],
+   [
+    "etl/recipes/countries/recipe_fao_fra.yaml",
+    205
+   ],
+   [
+    "etl/recipes/countries/recipe_gbd.yaml",
+    192
+   ],
+   [
+    "etl/recipes/countries/recipe_gw_co2.yaml",
+    1841
+   ],
+   [
+    "etl/recipes/countries/recipe_gw_core_indicators.yaml",
+    431
+   ],
+   [
+    "etl/recipes/countries/recipe_gw_geo.yaml",
+    1242
+   ],
+   [
+    "etl/recipes/countries/recipe_gw_gini.yaml",
+    1130
+   ],
+   [
+    "etl/recipes/countries/recipe_gw_tfr.yaml",
+    492
+   ],
+   [
+    "etl/recipes/countries/recipe_hdi.yaml",
+    1314
+   ],
+   [
+    "etl/recipes/countries/recipe_igme_cme.yaml",
+    2196
+   ],
+   [
+    "etl/recipes/countries/recipe_ihme_edu_attainment.yaml",
+    213
+   ],
+   [
+    "etl/recipes/countries/recipe_ilostat.yaml",
+    154
+   ],
+   [
+    "etl/recipes/countries/recipe_imf_mfs.yaml",
+    1803
+   ],
+   [
+    "etl/recipes/countries/recipe_ncdrisc.yaml",
+    1908
+   ],
+   [
+    "etl/recipes/countries/recipe_oecd.yaml",
+    4980
+   ],
+   [
+    "etl/recipes/countries/recipe_polity5.yaml",
+    2403
+   ],
+   [
+    "etl/recipes/countries/recipe_pwt.yaml",
+    4928
+   ],
+   [
+    "etl/recipes/countries/recipe_unesco_edu.yaml",
+    1913
+   ],
+   [
+    "etl/recipes/countries/recipe_unicef_stillbirth.yaml",
+    1825
+   ],
+   [
+    "etl/recipes/countries/recipe_unpop.yaml",
+    748
+   ],
+   [
+    "etl/recipes/countries/recipe_wb_edstats.yaml",
+    1902
+   ],
+   [
+    "etl/recipes/countries/recipe_wb_pip.yaml",
+    976
+   ],
+   [
+    "etl/recipes/countries/recipe_wdi.yaml",
+    3220
+   ],
+   [
+    "etl/recipes/countries/recipe_who_gho.yaml",
+    189
+   ],
+   [
+    "etl/recipes/countries/recipe_whotb.yaml",
+    1921
+   ]
+  ],
+  "ddf--gapminder--systema_globalis_mesures": 689,
+  "pays_systema_globalis_liste.json": 65991,
+  "pays_systema_globalis__ddf--datapoints--internet_users--by--geo--time.csv": 95604,
+  "pays_systema_globalis__ddf--datapoints--mean_years_in_school_men_25_years_and_older--by--geo--time.csv": 90716,
+  "pays_systema_globalis__ddf--datapoints--mean_years_in_school_women_25_years_and_older--by--geo--time.csv": 90618,
+  "pays_systema_globalis__ddf--datapoints--mean_years_in_school_women_percent_men_25_to_34_years--by--geo--time.csv": 156576,
+  "pays_systema_globalis__ddf--datapoints--median_age_years--by--geo--time.csv": 567674,
+  "pays_systema_globalis__ddf--datapoints--total_population_with_projections--by--geo--time.csv": 372471,
+  "pays_systema_globalis__ddf--datapoints--urban_population_percent_of_total--by--geo--time.csv": 246909,
+  "pays_systema_globalis__ddf--concepts.csv": 20864,
+  "pays_systema_globalis__ddf--entities--geo--country.csv": 4842,
+  "secondes": 8
+ },
+ "ufc": {
+  "fichiers": [
+   [
+    ".gitignore",
+    2801
+   ],
+   [
+    "LICENSE",
+    35149
+   ],
+   [
+    "README.md",
+    2047
+   ],
+   [
+    "requirements.txt",
+    174
+   ],
+   [
+    "scrape_ufc_stats_all_historical_data.ipynb",
+    55375
+   ],
+   [
+    "scrape_ufc_stats_config.yaml",
+    1585
+   ],
+   [
+    "scrape_ufc_stats_fighter_tott.ipynb",
+    17507
+   ],
+   [
+    "scrape_ufc_stats_library.py",
+    26487
+   ],
+   [
+    "scrape_ufc_stats_unparsed_data.ipynb",
+    15933
+   ],
+   [
+    "scrape_ufc_stats_unparsed_data.py",
+    10172
+   ],
+   [
+    "scrape_ufc_stats_working_example.ipynb",
+    60273
+   ],
+   [
+    "ufc_event_details.csv",
+    103811
+   ],
+   [
+    "ufc_fight_details.csv",
+    1056888
+   ],
+   [
+    "ufc_fight_results.csv",
+    2131133
+   ],
+   [
+    "ufc_fight_stats.csv",
+    7760900
+   ],
+   [
+    "ufc_fighter_details.csv",
+    340509
+   ],
+   [
+    "ufc_fighter_tott.csv",
+    508505
+   ]
+  ],
+  "ufc_LICENSE": 35149,
+  "ufc_README.md": 2047,
+  "ufc_ufc_event_details": {
+   "lignes": 801,
+   "colonnes": [
+    "EVENT",
+    "URL",
+    "DATE",
+    "LOCATION"
+   ]
+  },
+  "ufc_ufc_fight_details": {
+   "lignes": 9075,
+   "colonnes": [
+    "EVENT",
+    "BOUT",
+    "URL"
+   ]
+  },
+  "ufc_ufc_fight_results": {
+   "lignes": 9075,
+   "colonnes": [
+    "EVENT",
+    "BOUT",
+    "OUTCOME",
+    "WEIGHTCLASS",
+    "METHOD",
+    "ROUND",
+    "TIME",
+    "TIME FORMAT",
+    "REFEREE",
+    "DETAILS",
+    "URL"
+   ]
+  },
+  "ufc_ufc_fight_stats": {
+   "lignes": 42646,
+   "colonnes": [
+    "EVENT",
+    "BOUT",
+    "ROUND",
+    "FIGHTER",
+    "KD",
+    "SIG.STR.",
+    "SIG.STR. %",
+    "TOTAL STR.",
+    "TD",
+    "TD %",
+    "SUB.ATT",
+    "REV.",
+    "CTRL",
+    "HEAD",
+    "BODY",
+    "LEG",
+    "DISTANCE",
+    "CLINCH",
+    "GROUND"
+   ]
+  },
+  "ufc_ufc_fighter_details": {
+   "lignes": 4629,
+   "colonnes": [
+    "FIRST",
+    "LAST",
+    "NICKNAME",
+    "URL"
+   ]
+  },
+  "ufc_ufc_fighter_tott": {
+   "lignes": 4630,
+   "colonnes": [
+    "FIGHTER",
+    "HEIGHT",
+    "WEIGHT",
+    "REACH",
+    "STANCE",
+    "DOB",
+    "URL"
+   ]
+  },
+  "secondes": 3
+ },
+ "wyscout": {
+  "licences": {
+   "eventid2name.csv": "CC BY 4.0, selon l'article PMC6817871",
+   "tags2name.csv": "CC BY 4.0, selon l'article PMC6817871",
+   "data_paper_soccer_nsd.pdf": "CC BY 4.0, selon l'article PMC6817871",
+   "soccer_nsd_code.ipynb": "CC BY 4.0, selon l'article PMC6817871",
+   "playerank.json": "CC BY 4.0, selon l'article PMC6817871",
+   "referees.json": "CC BY 4.0, selon l'article PMC6817871",
+   "coaches.json": "CC BY 4.0, selon l'article PMC6817871",
+   "players.json": "CC BY 4.0, selon l'article PMC6817871",
+   "teams.json": "CC BY 4.0, selon l'article PMC6817871",
+   "competitions.json": "CC BY 4.0, selon l'article PMC6817871",
+   "events.zip": "CC BY 4.0, selon l'article PMC6817871",
+   "matches.zip": "CC BY 4.0, selon l'article PMC6817871"
+  },
+  "wyscout_eventid2name.csv": 1001,
+  "wyscout_tags2name.csv": 1754,
+  "wyscout_data_paper_soccer_nsd.pdf": 4594739,
+  "wyscout_soccer_nsd_code.ipynb": 874788,
+  "wyscout_playerank.json": 6241757,
+  "wyscout_referees.json": 196709,
+  "wyscout_coaches.json": 70664,
+  "wyscout_players.json": 1737347,
+  "wyscout_teams.json": 27404,
+  "wyscout_competitions.json": 1209,
+  "wyscout_matches.zip": 645097,
+  "wyscout_actions": 3251294,
+  "secondes": 52
+ },
+ "joueurs": {
+  "competitions": {
+   "lignes": 65,
+   "colonnes": [
+    "competition_id",
+    "competition_code",
+    "name",
+    "sub_type",
+    "type",
+    "country_id",
+    "country_name",
+    "domestic_league_code",
+    "confederation",
+    "total_clubs"
+   ]
+  },
+  "clubs": {
+   "lignes": 796,
+   "colonnes": [
+    "club_id",
+    "club_code",
+    "name",
+    "domestic_competition_id",
+    "total_market_value",
+    "squad_size",
+    "average_age",
+    "foreigners_number",
+    "foreigners_percentage",
+    "national_team_players",
+    "stadium_name",
+    "stadium_seats",
+    "net_transfer_record",
+    "coach_name",
+    "last_season"
+   ]
+  },
+  "players": {
+   "lignes": 50149,
+   "colonnes": [
+    "player_id",
+    "first_name",
+    "last_name",
+    "name",
+    "last_season",
+    "current_club_id",
+    "player_code",
+    "country_of_birth",
+    "city_of_birth",
+    "country_of_citizenship",
+    "date_of_birth",
+    "sub_position",
+    "position",
+    "foot",
+    "height_in_cm",
+    "international_caps",
+    "international_goals",
+    "current_national_team_id",
+    "current_club_domestic_competition_id",
+    "current_club_name",
+    "market_value_in_eur",
+    "highest_market_value_in_eur"
+   ]
+  },
+  "games": {
+   "lignes": 88958,
+   "colonnes": [
+    "game_id",
+    "competition_id",
+    "season",
+    "round",
+    "date",
+    "home_club_id",
+    "away_club_id",
+    "home_club_goals",
+    "away_club_goals",
+    "home_club_position",
+    "away_club_position",
+    "home_club_manager_name",
+    "away_club_manager_name",
+    "stadium",
+    "attendance",
+    "referee",
+    "home_club_formation",
+    "away_club_formation",
+    "home_club_name",
+    "away_club_name",
+    "aggregate",
+    "competition_type"
+   ]
+  },
+  "appearances": {
+   "lignes": 1894350,
+   "colonnes": [
+    "appearance_id",
+    "game_id",
+    "player_id",
+    "player_club_id",
+    "player_current_club_id",
+    "date",
+    "player_name",
+    "competition_id",
+    "yellow_cards",
+    "red_cards",
+    "goals",
+    "assists",
+    "minutes_played"
+   ]
+  },
+  "transfers": {
+   "lignes": 175165,
+   "colonnes": [
+    "player_id",
+    "transfer_date",
+    "transfer_season",
+    "from_club_id",
+    "to_club_id",
+    "from_club_name",
+    "to_club_name",
+    "transfer_fee",
+    "market_value_in_eur",
+    "player_name"
+   ]
+  },
+  "player_valuations": {
+   "lignes": 656301,
+   "colonnes": [
+    "player_id",
+    "date",
+    "market_value_in_eur",
+    "current_club_name",
+    "current_club_id",
+    "player_club_domestic_competition_id"
+   ]
+  },
+  "game_events": {
+   "lignes": 1274469,
+   "colonnes": [
+    "game_event_id",
+    "date",
+    "game_id",
+    "minute",
+    "type",
+    "club_id",
+    "club_name",
+    "player_id",
+    "description",
+    "player_in_id",
+    "player_assist_id"
+   ]
+  },
+  "national_teams": {
+   "lignes": 124,
+   "colonnes": [
+    "national_team_id",
+    "name",
+    "team_code",
+    "country_id",
+    "country_name",
+    "country_code",
+    "confederation",
+    "squad_size",
+    "average_age",
+    "foreigners_number",
+    "foreigners_percentage",
+    "total_market_value",
+    "coach_name",
+    "fifa_ranking",
+    "last_season"
+   ]
+  },
+  "countries": {
+   "lignes": 124,
+   "colonnes": [
+    "country_id",
+    "country_name",
+    "country_code",
+    "confederation",
+    "total_clubs",
+    "total_players",
+    "average_age"
+   ]
+  },
+  "secondes": 36
+ },
+ "wikidata_foot": {
+  "wikidata_prets.json": 8135905,
+  "wikidata_buteurs.json": 175273,
+  "prets": 88889,
+  "buteurs": 2173,
+  "wikidata_noms.json": 2735588,
+  "secondes": 415
+ },
+ "skillcorner": {
+  "fichiers": [
+   [
+    ".gitattributes",
+    44
+   ],
+   [
+    ".github/workflows/deploy.yml",
+    863
+   ],
+   [
+    ".gitignore",
+    214
+   ],
+   [
+    ".python-version",
+    8
+   ],
+   [
+    "LICENSE",
+    1097
+   ],
+   [
+    "README.md",
+    12212
+   ],
+   [
+    "assets/cutback_workflow_diagram.png",
+    559029
+   ],
+   [
+    "assets/field.jpg",
+    11963
+   ],
+   [
+    "assets/tracking_tutorial_pipeline.png",
+    470961
+   ],
+   [
+    "assets/tracking_tutorial_pitch_viz.png",
+    401782
+   ],
+   [
+    "data/aggregates/aus1league_obraggregates_20242025.csv",
+    263921
+   ],
+   [
+    "data/aggregates/aus1league_passingaggregates_20242025.csv",
+    124039
+   ],
+   [
+    "data/aggregates/aus1league_physicalaggregates_20242025.csv",
+    167312
+   ],
+   [
+    "data/bodypose/MANIFEST.json",
+    1278
+   ],
+   [
+    "data/bodypose/README.md",
+    6542
+   ],
+   [
+    "data/bodypose/sample_1925299_phase406.jsonl.gz",
+    1926895
+   ],
+   [
+    "data/matches.json",
+    6648
+   ],
+   [
+    "data/matches/1874553/1874553_dynamic_events.csv",
+    4738858
+   ],
+   [
+    "data/matches/1874553/1874553_match.json",
+    33730
+   ],
+   [
+    "data/matches/1874553/1874553_phases_of_play.csv",
+    115978
+   ],
+   [
+    "data/matches/1874553/1874553_tracking_extrapolated.jsonl",
+    133
+   ],
+   [
+    "data/matches/1886347/1886347_dynamic_events.csv",
+    4918599
+   ],
+   [
+    "data/matches/1886347/1886347_match.json",
+    27541
+   ],
+   [
+    "data/matches/1886347/1886347_phases_of_play.csv",
+    121864
+   ],
+   [
+    "data/matches/1886347/1886347_tracking_extrapolated.jsonl",
+    133
+   ],
+   [
+    "data/matches/1899585/1899585_dynamic_events.csv",
+    4375032
+   ],
+   [
+    "data/matches/1899585/1899585_match.json",
+    27810
+   ],
+   [
+    "data/matches/1899585/1899585_phases_of_play.csv",
+    119735
+   ],
+   [
+    "data/matches/1899585/1899585_tracking_extrapolated.jsonl",
+    133
+   ],
+   [
+    "data/matches/1925299/1925299_dynamic_events.csv",
+    5043601
+   ],
+   [
+    "data/matches/1925299/1925299_match.json",
+    28396
+   ],
+   [
+    "data/matches/1925299/1925299_phases_of_play.csv",
+    131104
+   ],
+   [
+    "data/matches/1925299/1925299_tracking_extrapolated.jsonl",
+    133
+   ],
+   [
+    "data/matches/1927964/1927964_dynamic_events.csv",
+    5509112
+   ],
+   [
+    "data/matches/1927964/1927964_match.json",
+    33400
+   ],
+   [
+    "data/matches/1927964/1927964_phases_of_play.csv",
+    117263
+   ],
+   [
+    "data/matches/1927964/1927964_tracking_extrapolated.jsonl",
+    133
+   ],
+   [
+    "data/matches/1953632/1953632_dynamic_events.csv",
+    4643533
+   ],
+   [
+    "data/matches/1953632/1953632_match.json",
+    27767
+   ],
+   [
+    "data/matches/1953632/1953632_phases_of_play.csv",
+    114478
+   ],
+   [
+    "data/matches/1953632/1953632_tracking_extrapolated.jsonl",
+    133
+   ],
+   [
+    "data/matches/1959846/1959846_dynamic_events.csv",
+    4499680
+   ],
+   [
+    "data/matches/1959846/1959846_match.json",
+    32946
+   ],
+   [
+    "data/matches/1959846/1959846_phases_of_play.csv",
+    128571
+   ],
+   [
+    "data/matches/1959846/1959846_tracking_extrapolated.jsonl",
+    133
+   ],
+   [
+    "data/matches/1986691/1986691_dynamic_events.csv",
+    4290910
+   ],
+   [
+    "data/matches/1986691/1986691_match.json",
+    33792
+   ],
+   [
+    "data/matches/1986691/1986691_phases_of_play.csv",
+    115267
+   ],
+   [
+    "data/matches/1986691/1986691_tracking_extrapolated.jsonl",
+    133
+   ],
+   [
+    "data/matches/1996435/1996435_dynamic_events.csv",
+    4964532
+   ],
+   [
+    "data/matches/1996435/1996435_match.json",
+    27830
+   ],
+   [
+    "data/matches/1996435/1996435_phases_of_play.csv",
+    120335
+   ],
+   [
+    "data/matches/1996435/1996435_tracking_extrapolated.jsonl",
+    133
+   ],
+   [
+    "data/matches/1996436/1996436_dynamic_events.csv",
+    3760511
+   ],
+   [
+    "data/matches/1996436/1996436_match.json",
+    32859
+   ],
+   [
+    "data/matches/1996436/1996436_phases_of_play.csv",
+    104584
+   ],
+   [
+    "data/matches/1996436/1996436_tracking_extrapolated.jsonl",
+    133
+   ],
+   [
+    "data/matches/2006229/2006229_dynamic_events.csv",
+    4778846
+   ],
+   [
+    "data/matches/2006229/2006229_match.json",
+    28213
+   ],
+   [
+    "data/matches/2006229/2006229_phases_of_play.csv",
+    122340
+   ],
+   [
+    "data/matches/2006229/2006229_tracking_extrapolated.jsonl",
+    133
+   ],
+   [
+    "data/matches/2006363/2006363_dynamic_events.csv",
+    4794999
+   ],
+   [
+    "data/matches/2006363/2006363_match.json",
+    33294
+   ],
+   [
+    "data/matches/2006363/2006363_phases_of_play.csv",
+    119862
+   ],
+   [
+    "data/matches/2006363/2006363_tracking_extrapolated.jsonl",
+    133
+   ],
+   [
+    "data/matches/2007448/2007448_dynamic_events.csv",
+    4146729
+   ],
+   [
+    "data/matches/2007448/2007448_match.json",
+    32670
+   ],
+   [
+    "data/matches/2007448/2007448_phases_of_play.csv",
+    113871
+   ],
+   [
+    "data/matches/2007448/2007448_tracking_extrapolated.jsonl",
+    133
+   ],
+   [
+    "data/matches/2007721/2007721_dynamic_events.csv",
+    4653039
+   ],
+   [
+    "data/matches/2007721/2007721_match.json",
+    33745
+   ],
+   [
+    "data/matches/2007721/2007721_phases_of_play.csv",
+    116997
+   ],
+   [
+    "data/matches/2007721/2007721_tracking_extrapolated.jsonl",
+    133
+   ],
+   [
+    "data/matches/2010085/2010085_dynamic_events.csv",
+    4484006
+   ],
+   [
+    "data/matches/2010085/2010085_match.json",
+    33744
+   ],
+   [
+    "data/matches/2010085/2010085_phases_of_play.csv",
+    115871
+   ],
+   [
+    "data/matches/2010085/2010085_tracking_extrapolated.jsonl",
+    133
+   ],
+   [
+    "data/matches/2011166/2011166_dynamic_events.csv",
+    3846412
+   ],
+   [
+    "data/matches/2011166/2011166_match.json",
+    28420
+   ],
+   [
+    "data/matches/2011166/2011166_phases_of_play.csv",
+    121175
+   ],
+   [
+    "data/matches/2011166/2011166_tracking_extrapolated.jsonl",
+    133
+   ],
+   [
+    "data/matches/2013725/2013725_dynamic_events.csv",
+    4508257
+   ],
+   [
+    "data/matches/2013725/2013725_match.json",
+    27899
+   ],
+   [
+    "data/matches/2013725/2013725_phases_of_play.csv",
+    130821
+   ],
+   [
+    "data/matches/2013725/2013725_tracking_extrapolated.jsonl",
+    133
+   ],
+   [
+    "data/matches/2015213/2015213_dynamic_events.csv",
+    4417152
+   ],
+   [
+    "data/matches/2015213/2015213_match.json",
+    27937
+   ],
+   [
+    "data/matches/2015213/2015213_phases_of_play.csv",
+    134493
+   ],
+   [
+    "data/matches/2015213/2015213_tracking_extrapolated.jsonl",
+    134
+   ],
+   [
+    "data/matches/2016236/2016236_dynamic_events.csv",
+    4542962
+   ],
+   [
+    "data/matches/2016236/2016236_match.json",
+    33791
+   ],
+   [
+    "data/matches/2016236/2016236_phases_of_play.csv",
+    133630
+   ],
+   [
+    "data/matches/2016236/2016236_tracking_extrapolated.jsonl",
+    133
+   ],
+   [
+    "data/matches/2017461/2017461_dynamic_events.csv",
+    3957366
+   ],
+   [
+    "data/matches/2017461/2017461_match.json",
+    28545
+   ],
+   [
+    "data/matches/2017461/2017461_phases_of_play.csv",
+    118313
+   ],
+   [
+    "data/matches/2017461/2017461_tracking_extrapolated.jsonl",
+    133
+   ],
+   [
+    "docs/assets",
+    9
+   ],
+   [
+    "docs/index.md",
+    12
+   ],
+   [
+    "docs/notebooks",
+    12
+   ],
+   [
+    "docs/overrides/main.html",
+    447
+   ],
+   [
+    "docs/src.md",
+    16
+   ],
+   [
+    "docs/stylesheets/extra.css",
+    1806
+   ],
+   [
+    "docs/tools",
+    12
+   ],
+   [
+    "docs/viz_tools.md",
+    1524
+   ],
+   [
+    "mkdocs.yml",
+    3796
+   ],
+   [
+    "notebooks/tutorials/01_Getting_Started_with_SkillCorner_Data/DATA_NORMALIZATION_BASICS.md",
+    2497
+   ],
+   [
+    "notebooks/tutorials/01_Getting_Started_with_SkillCorner_Data/Part1_Visualization_with_SkillCorner_Tutorial.ipynb",
+    496766
+   ],
+   [
+    "notebooks/tutorials/01_Getting_Started_with_SkillCorner_Data/Part2_Multiple_Metrics_and_Z_Scores_Tutorial.ipynb",
+    198677
+   ],
+   [
+    "notebooks/tutorials/01_Getting_Started_with_SkillCorner_Data/Part3_Building_Striker_Archetypes_Tutorial.ipynb",
+    505000
+   ],
+   [
+    "notebooks/tutorials/02_Working_with_Game_Intelligence_and_Dynamic_Events/Part1_Aggregating_Dynamic_Events_Tutorial.ipynb",
+    25228
+   ],
+   [
+    "notebooks/tutorials/02_Working_with_Game_Intelligence_and_Dynamic_Events/Part2_Data_Aggregating_Phases_of_Play_Tutorial.ipynb",
+    88098
+   ],
+   [
+    "notebooks/tutorials/02_Working_with_Game_Intelligence_and_Dynamic_Events/Part3_Offball_Runs_Pitch_visualization.ipynb",
+    149584
+   ],
+   [
+    "notebooks/tutorials/02_Working_with_Game_Intelligence_and_Dynamic_Events/Part4_Merging_Dynamic_Events_and_Tracking_Data_Tutorial.ipynb",
+    144309
+   ],
+   [
+    "notebooks/tutorials/02_Working_with_Game_Intelligence_and_Dynamic_Events/Part5_Animated_2D_Video_From_Tracking_And_Events.ipynb",
+    3926052
+   ],
+   [
+    "notebooks/tutorials/02_Working_with_Game_Intelligence_and_Dynamic_Events/Part6_BuildYourOwnMetric_Detecting_and_Evaluating_Cutback_Opportunities.ipynb",
+    376148
+   ],
+   [
+    "notebooks/tutorials/02_Working_with_Game_Intelligence_and_Dynamic_Events/Part7_Pitch_Maps_Tracking_by_Phase_Tutorial.ipynb",
+    453596
+   ],
+   [
+    "notebooks/tutorials/03_Basics_of_Tracking/Open_Data_Getting_Started_with_Tracking_and_Kloppy_Tutorial.ipynb",
+    8167
+   ],
+   [
+    "notebooks/tutorials/03_Basics_of_Tracking/Open_Data_Tracking_Tutorial.ipynb",
+    17648
+   ],
+   [
+    "notebooks/tutorials/04_Visualizations/OBR_Simple_Radar_Viz.ipynb",
+    267459
+   ]
+  ],
+  "licences": {
+   "skillcorner": "The MIT License\n\nCopyright (c) 2020 SkillCorner. https://ski"
+  },
+  "skillcorner_README.md": 12212,
+  "skillcorner_data_bodypose_README.md": 6542,
+  "skillcorner_matches.json.gz": 646,
+  "skillcorner_1874553_dynamic_events.csv.gz": 746959,
+  "skillcorner_1874553_match.json.gz": 3707,
+  "skillcorner_1874553_phases_of_play.csv.gz": 26281,
+  "skillcorner_1874553_tracking_extrapolated.jsonl.gz": 7928943,
+  "skillcorner_1886347_dynamic_events.csv.gz": 775702,
+  "skillcorner_1886347_match.json.gz": 3411,
+  "skillcorner_1886347_phases_of_play.csv.gz": 27788,
+  "skillcorner_1886347_tracking_extrapolated.jsonl.gz": 7704022,
+  "skillcorner_1899585_dynamic_events.csv.gz": 689009,
+  "skillcorner_1899585_match.json.gz": 3438,
+  "skillcorner_1899585_phases_of_play.csv.gz": 27143,
+  "skillcorner_1899585_tracking_extrapolated.jsonl.gz": 7207142,
+  "skillcorner_1925299_dynamic_events.csv.gz": 790770,
+  "skillcorner_1925299_match.json.gz": 3465,
+  "skillcorner_1925299_phases_of_play.csv.gz": 29822,
+  "skillcorner_1925299_tracking_extrapolated.jsonl.gz": 8562973,
+  "skillcorner_1927964_dynamic_events.csv.gz": 853203,
+  "skillcorner_1927964_match.json.gz": 3560,
+  "skillcorner_1927964_phases_of_play.csv.gz": 26279,
+  "skillcorner_1927964_tracking_extrapolated.jsonl.gz": 7979307,
+  "skillcorner_1953632_dynamic_events.csv.gz": 724280,
+  "skillcorner_1953632_match.json.gz": 3566,
+  "skillcorner_1953632_phases_of_play.csv.gz": 25821,
+  "skillcorner_1953632_tracking_extrapolated.jsonl.gz": 7769431,
+  "skillcorner_1959846_dynamic_events.csv.gz": 705749,
+  "skillcorner_1959846_match.json.gz": 3507,
+  "skillcorner_1959846_phases_of_play.csv.gz": 28939,
+  "skillcorner_1959846_tracking_extrapolated.jsonl.gz": 7555765,
+  "skillcorner_1986691_dynamic_events.csv.gz": 671352,
+  "skillcorner_1986691_match.json.gz": 3641,
+  "skillcorner_1986691_phases_of_play.csv.gz": 25927,
+  "skillcorner_1986691_tracking_extrapolated.jsonl.gz": 7574907,
+  "skillcorner_1996435_dynamic_events.csv.gz": 780693,
+  "skillcorner_1996435_match.json.gz": 3495,
+  "skillcorner_1996435_phases_of_play.csv.gz": 27419,
+  "skillcorner_1996435_tracking_extrapolated.jsonl.gz": 7725211,
+  "skillcorner_1996436_dynamic_events.csv.gz": 595437,
+  "skillcorner_1996436_match.json.gz": 3561,
+  "skillcorner_1996436_phases_of_play.csv.gz": 24056,
+  "skillcorner_1996436_tracking_extrapolated.jsonl.gz": 7534051,
+  "skillcorner_2006229_dynamic_events.csv.gz": 752344,
+  "skillcorner_2006229_match.json.gz": 3474,
+  "skillcorner_2006229_phases_of_play.csv.gz": 27505,
+  "skillcorner_2006229_tracking_extrapolated.jsonl.gz": 7856298,
+  "skillcorner_2006363_dynamic_events.csv.gz": 757524,
+  "skillcorner_2006363_match.json.gz": 3548,
+  "skillcorner_2006363_phases_of_play.csv.gz": 27218,
+  "skillcorner_2006363_tracking_extrapolated.jsonl.gz": 7885380,
+  "skillcorner_2007448_dynamic_events.csv.gz": 652398,
+  "skillcorner_2007448_match.json.gz": 3516,
+  "skillcorner_2007448_phases_of_play.csv.gz": 25972,
+  "skillcorner_2007448_tracking_extrapolated.jsonl.gz": 7789779,
+  "skillcorner_2007721_dynamic_events.csv.gz": 732767,
+  "skillcorner_2007721_match.json.gz": 3658,
+  "skillcorner_2007721_phases_of_play.csv.gz": 26898,
+  "skillcorner_2007721_tracking_extrapolated.jsonl.gz": 8109029,
+  "skillcorner_2010085_dynamic_events.csv.gz": 703900,
+  "skillcorner_2010085_match.json.gz": 3673,
+  "skillcorner_2010085_phases_of_play.csv.gz": 26347,
+  "skillcorner_2010085_tracking_extrapolated.jsonl.gz": 8074546,
+  "skillcorner_2011166_dynamic_events.csv.gz": 609304,
+  "skillcorner_2011166_match.json.gz": 3504,
+  "skillcorner_2011166_phases_of_play.csv.gz": 27311,
+  "skillcorner_2011166_tracking_extrapolated.jsonl.gz": 6992532,
+  "skillcorner_2013725_dynamic_events.csv.gz": 709238,
+  "skillcorner_2013725_match.json.gz": 3378,
+  "skillcorner_2013725_phases_of_play.csv.gz": 29660,
+  "skillcorner_2013725_tracking_extrapolated.jsonl.gz": 7967858,
+  "skillcorner_2015213_dynamic_events.csv.gz": 695929,
+  "skillcorner_2015213_match.json.gz": 3392,
+  "skillcorner_2015213_phases_of_play.csv.gz": 30264,
+  "skillcorner_2015213_tracking_extrapolated.jsonl.gz": 8574978,
+  "skillcorner_2016236_dynamic_events.csv.gz": 715823,
+  "skillcorner_2016236_match.json.gz": 3630,
+  "skillcorner_2016236_phases_of_play.csv.gz": 29894,
+  "skillcorner_2016236_tracking_extrapolated.jsonl.gz": 7883301,
+  "skillcorner_2017461_dynamic_events.csv.gz": 625409,
+  "skillcorner_2017461_match.json.gz": 3517,
+  "skillcorner_2017461_phases_of_play.csv.gz": 26830,
+  "skillcorner_2017461_tracking_extrapolated.jsonl.gz": 7292305,
+  "skillcorner_notebooks_tutorials_README.md": 5177,
+  "skillcorner_src_README.md": 1255,
+  "skillcorner_viz_tools_README.md": 2013,
+  "squelettes": [
+   [
+    "raw",
+    0
+   ],
+   [
+    ".gitattributes",
+    2504
+   ],
+   [
+    "README.md",
+    6408
+   ],
+   [
+    "raw/1925299.jsonl.zip",
+    623408231
+   ],
+   [
+    "raw/1996435.jsonl.zip",
+    644327811
+   ]
+  ],
+  "skillcorner_debut_.gitattributes": 2504,
+  "skillcorner_debut_README.md": 6408,
+  "skillcorner_debut_raw_1925299.jsonl.zip": 400001,
+  "skillcorner_debut_raw_1996435.jsonl.zip": 400001,
+  "secondes": 192
+ },
+ "frontieres": {
+  "licences": {
+   "cliopatria": "cc-by-4.0"
+  },
+  "contenu": [
+   [
+    "Seshat-Global-History-Databank-cliopatria-dd267f4/",
+    0
+   ],
+   [
+    "Seshat-Global-History-Databank-cliopatria-dd267f4/.gitignore",
+    3225
+   ],
+   [
+    "Seshat-Global-History-Databank-cliopatria-dd267f4/LICENSE.md",
+    404
+   ],
+   [
+    "Seshat-Global-History-Databank-cliopatria-dd267f4/README.md",
+    3484
+   ],
+   [
+    "Seshat-Global-History-Databank-cliopatria-dd267f4/cliopatria.geojson.zip",
+    49252712
+   ],
+   [
+    "Seshat-Global-History-Databank-cliopatria-dd267f4/notebooks/",
+    0
+   ],
+   [
+    "Seshat-Global-History-Databank-cliopatria-dd267f4/notebooks/README.md",
+    1564
+   ],
+   [
+    "Seshat-Global-History-Databank-cliopatria-dd267f4/notebooks/cliopatria.ipynb",
+    2964
+   ],
+   [
+    "Seshat-Global-History-Databank-cliopatria-dd267f4/notebooks/convert_data.py",
+    2782
+   ],
+   [
+    "Seshat-Global-History-Databank-cliopatria-dd267f4/notebooks/map_functions.py",
+    8493
+   ],
+   [
+    "Seshat-Global-History-Databank-cliopatria-dd267f4/notebooks/requirements.txt",
+    101
+   ]
+  ],
+  "frontieres_cliopatria.zip": 49215745,
+  "secondes": 101
+ },
+ "carbone": {
+  "licence_lue": "# MIT License\n\nCopyright (c) 2025 p3k14c authors\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to ",
+  "licences": {
+   "p3k14c": "MIT"
+  },
+  "carbone_dates": {
+   "lignes": 173946,
+   "lignes_du_fichier": 173946,
+   "colonnes": [
+    "LabID",
+    "Age",
+    "Error",
+    "Material",
+    "Taxa",
+    "d13C",
+    "Method",
+    "Long",
+    "Lat",
+    "LocAccuracy",
+    "Period",
+    "SiteID",
+    "SiteName",
+    "Country",
+    "Province",
+    "Continent",
+    "Source",
+    "Reference"
+   ]
+  },
+  "carbone_README.md": 4721,
+  "secondes": 15
+ },
+ "richesse": {
+  "licences": {
+   "maddison": "CC-BY-4.0",
+   "villes_2059494": null,
+   "villes_2059497": null,
+   "villes_2059500": null
+  },
+  "richesse_mpd2023_web.xlsx": 4903804,
+  "villes_2059494": "licence non libre ou inconnue pour villes_2059494 : None",
+  "villes_2059497": "licence non libre ou inconnue pour villes_2059497 : None",
+  "villes_2059500": "licence non libre ou inconnue pour villes_2059500 : None",
+  "secondes": 4
+ },
+ "personnes": {
+  "erreur": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+  "trace": "]\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/KrisLKN.github.io/KrisLKN.github.io/recuperer.py\", line 51, in lire_json\n    return json.loads(lire(url, **o))\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/json/__init__.py\", line 346, in loads\n    return _default_decoder.decode(s)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/json/decoder.py\", line 338, in decode\n    obj, end = self.raw_decode(s, idx=_w(s, 0).end())\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/json/decoder.py\", line 356, in raw_decode\n    raise JSONDecodeError(\"Expecting value\", s, err.value) from None\njson.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)\n",
+  "secondes": 1
+ },
+ "positions_match": {
+  "licences": {
+   "idsse": "CC BY"
+  },
+  "fichiers": [
+   [
+    "DFL_02_01_matchinformation_DFL-COM-000001_DFL-MAT-J03WN1.xml",
+    11722
+   ],
+   [
+    "DFL_02_01_matchinformation_DFL-COM-000001_DFL-MAT-J03WMX.xml",
+    11930
+   ],
+   [
+    "DFL_02_01_matchinformation_DFL-COM-000002_DFL-MAT-J03WOH.xml",
+    11745
+   ],
+   [
+    "DFL_02_01_matchinformation_DFL-COM-000002_DFL-MAT-J03WR9.xml",
+    11823
+   ],
+   [
+    "DFL_02_01_matchinformation_DFL-COM-000002_DFL-MAT-J03WPY.xml",
+    11922
+   ],
+   [
+    "DFL_02_01_matchinformation_DFL-COM-000002_DFL-MAT-J03WQQ.xml",
+    11932
+   ],
+   [
+    "DFL_02_01_matchinformation_DFL-COM-000002_DFL-MAT-J03WOY.xml",
+    11952
+   ],
+   [
+    "DFL_03_02_events_raw_DFL-COM-000001_DFL-MAT-J03WMX.xml",
+    776578
+   ],
+   [
+    "DFL_03_02_events_raw_DFL-COM-000001_DFL-MAT-J03WN1.xml",
+    612114
+   ],
+   [
+    "DFL_03_02_events_raw_DFL-COM-000002_DFL-MAT-J03WOH.xml",
+    635747
+   ],
+   [
+    "DFL_03_02_events_raw_DFL-COM-000002_DFL-MAT-J03WOY.xml",
+    683018
+   ],
+   [
+    "DFL_03_02_events_raw_DFL-COM-000002_DFL-MAT-J03WPY.xml",
+    698898
+   ],
+   [
+    "DFL_03_02_events_raw_DFL-COM-000002_DFL-MAT-J03WQQ.xml",
+    732186
+   ],
+   [
+    "DFL_03_02_events_raw_DFL-COM-000002_DFL-MAT-J03WR9.xml",
+    681050
+   ],
+   [
+    "DFL_04_03_positions_raw_observed_DFL-COM-000001_DFL-MAT-J03WMX.xml",
+    418524833
+   ],
+   [
+    "DFL_04_03_positions_raw_observed_DFL-COM-000001_DFL-MAT-J03WN1.xml",
+    391722803
+   ],
+   [
+    "DFL_04_03_positions_raw_observed_DFL-COM-000002_DFL-MAT-J03WOH.xml",
+    348945715
+   ],
+   [
+    "DFL_04_03_positions_raw_observed_DFL-COM-000002_DFL-MAT-J03WOY.xml",
+    362567859
+   ],
+   [
+    "DFL_04_03_positions_raw_observed_DFL-COM-000002_DFL-MAT-J03WPY.xml",
+    371688499
+   ],
+   [
+    "DFL_04_03_positions_raw_observed_DFL-COM-000002_DFL-MAT-J03WQQ.xml",
+    356219423
+   ],
+   [
+    "DFL_04_03_positions_raw_observed_DFL-COM-000002_DFL-MAT-J03WR9.xml",
+    372934140
+   ]
+  ],
+  "match_DFL_02_01_matchinformation_DFL-COM-000001_DFL-MAT-J03WN1.xml.gz": 2720,
+  "match_DFL_02_01_matchinformation_DFL-COM-000001_DFL-MAT-J03WMX.xml.gz": 2712,
+  "match_DFL_02_01_matchinformation_DFL-COM-000002_DFL-MAT-J03WOH.xml.gz": 2639,
+  "match_DFL_02_01_matchinformation_DFL-COM-000002_DFL-MAT-J03WR9.xml.gz": 2702,
+  "match_DFL_02_01_matchinformation_DFL-COM-000002_DFL-MAT-J03WPY.xml.gz": 2682,
+  "match_DFL_02_01_matchinformation_DFL-COM-000002_DFL-MAT-J03WQQ.xml.gz": 2737,
+  "match_DFL_02_01_matchinformation_DFL-COM-000002_DFL-MAT-J03WOY.xml.gz": 2722,
+  "match_DFL_03_02_events_raw_DFL-COM-000001_DFL-MAT-J03WMX.xml.gz": 71911,
+  "match_DFL_03_02_events_raw_DFL-COM-000001_DFL-MAT-J03WN1.xml.gz": 57841,
+  "match_DFL_03_02_events_raw_DFL-COM-000002_DFL-MAT-J03WOH.xml.gz": 60699,
+  "match_DFL_03_02_events_raw_DFL-COM-000002_DFL-MAT-J03WOY.xml.gz": 63707,
+  "match_DFL_03_02_events_raw_DFL-COM-000002_DFL-MAT-J03WPY.xml.gz": 63779,
+  "match_DFL_03_02_events_raw_DFL-COM-000002_DFL-MAT-J03WQQ.xml.gz": 67680,
+  "match_DFL_03_02_events_raw_DFL-COM-000002_DFL-MAT-J03WR9.xml.gz": 63726,
+  "DFL_04_03_positions_raw_observed_DFL-COM-000001_DFL-MAT-J03WMX.xml": {
+   "firstHalf|referee|DFL-OBJ-00011W": 14142,
+   "firstHalf|referee|DFL-OBJ-00011J": 14142,
+   "firstHalf|referee|DFL-OBJ-000141": 14142
+  },
+  "DFL_04_03_positions_raw_observed_DFL-COM-000001_DFL-MAT-J03WN1.xml": {
+   "firstHalf|referee|DFL-OBJ-00011X": 13858,
+   "firstHalf|referee|DFL-OBJ-00011V": 13858,
+   "firstHalf|referee|DFL-OBJ-0001DW": 13858
+  },
+  "DFL_04_03_positions_raw_observed_DFL-COM-000002_DFL-MAT-J03WOH.xml": {
+   "firstHalf|DFL-CLU-00000P|DFL-OBJ-00003X": 13885,
+   "firstHalf|DFL-CLU-00000P|DFL-OBJ-0000NZ": 13885,
+   "firstHalf|DFL-CLU-00000P|DFL-OBJ-00006V": 13885
+  },
+  "DFL_04_03_positions_raw_observed_DFL-COM-000002_DFL-MAT-J03WOY.xml": {
+   "firstHalf|DFL-CLU-00000Q|DFL-OBJ-002FZB": 13823,
+   "firstHalf|DFL-CLU-00000Q|DFL-OBJ-00019R": 13823,
+   "firstHalf|DFL-CLU-00000Q|DFL-OBJ-0001IG": 13823
+  },
+  "DFL_04_03_positions_raw_observed_DFL-COM-000002_DFL-MAT-J03WPY.xml": {
+   "firstHalf|DFL-CLU-00000P|DFL-OBJ-0000NZ": 13827,
+   "firstHalf|DFL-CLU-00000P|DFL-OBJ-0000F8": 13827,
+   "firstHalf|DFL-CLU-00000P|DFL-OBJ-00028V": 13827
+  },
+  "DFL_04_03_positions_raw_observed_DFL-COM-000002_DFL-MAT-J03WQQ.xml": {
+   "firstHalf|DFL-CLU-00000P|DFL-OBJ-00008K": 13841,
+   "firstHalf|DFL-CLU-00000P|DFL-OBJ-0000NZ": 13841,
+   "firstHalf|DFL-CLU-00000P|DFL-OBJ-J0130T": 13841
+  },
+  "DFL_04_03_positions_raw_observed_DFL-COM-000002_DFL-MAT-J03WR9.xml": {
+   "firstHalf|DFL-CLU-00000I|DFL-OBJ-0025YM": 13671,
+   "firstHalf|DFL-CLU-00000I|DFL-OBJ-00003W": 13671,
+   "firstHalf|DFL-CLU-00000I|DFL-OBJ-0000YE": 13671
+  },
+  "secondes": 164
+ },
+ "questions": {
+  "questions": 218,
+  "articles_absents": [],
+  "secondes": 32
+ },
+ "wikidata_monde": {
+  "wd_evenements": {
+   "lignes": 18592,
+   "colonnes": [
+    "x",
+    "n",
+    "fr",
+    "en",
+    "type",
+    "date",
+    "debut",
+    "fin",
+    "point",
+    "pays"
+   ]
+  },
+  "patrimoine sur qlever.dev": "https://qlever.dev/api/wikidata : HTTP Error 429: Too Many Requests",
+  "pays sur qlever.dev": "https://qlever.dev/api/wikidata : HTTP Error 429: Too Many Requests",
+  "secondes": 240
+ },
+ "relief_tres_ancien": {
+  "licence": {
+   "id": "cc-by-4.0"
+  },
+  "fichiers": [
+   [
+    "Scotese_Wright_2018_Maps_1-88_1degX1deg_PaleoDEMS_nc.zip",
+    9302291
+   ],
+   [
+    "PALEOMAP_PaleoAtlases.zip",
+    112896032
+   ],
+   [
+    "PaleoDEMS_long_lat_elev_csv_v2.zip",
+    20302272
+   ],
+   [
+    "Scotese_Wright2018_PALEOMAP_PaleoDEMs.pdf",
+    6840972
+   ],
+   [
+    "Scotese_Wright_2018_Maps_1-88_6minX6min_PaleoDEMS_nc.zip",
+    207273848
+   ],
+   [
+    "Scotese_PaleoAtlas_v3.zip",
+    58089990
+   ]
+  ],
+  "choisi": "Scotese_Wright_2018_Maps_1-88_6minX6min_PaleoDEMS_nc.zip",
+  "erreur": "HTTPError: HTTP Error 504: Gateway Time-out",
+  "trace": " \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/urllib/request.py\", line 521, in open\n    response = meth(req, response)\n               ^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/urllib/request.py\", line 630, in http_response\n    response = self.parent.error(\n               ^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/urllib/request.py\", line 559, in error\n    return self._call_chain(*args)\n           ^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/urllib/request.py\", line 492, in _call_chain\n    result = func(*args)\n             ^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/urllib/request.py\", line 639, in http_error_default\n    raise HTTPError(req.full_url, code, msg, hdrs, fp)\nurllib.error.HTTPError: HTTP Error 504: Gateway Time-out\n",
+  "secondes": 69
+ },
+ "reperes": {
+  "etats": {
+   "non trouvé": 1,
+   "article absent": 1,
+   "sans article": 2,
+   "trouvé": 100
+  },
+  "secondes": 91
+ },
+ "positions_tres_anciennes": {
+  "modeles": [
+   "default",
+   "muller2025",
+   "shirmard2025",
+   "alfonso2024",
+   "cao2024",
+   "cao2023",
+   "muller2022",
+   "zahirovic2022",
+   "merdith2021",
+   "clennett2020",
+   "clennett2020_m2019",
+   "clennett2020_s2013",
+   "muller2019",
+   "scotese_and_wright2018",
+   "young2018",
+   "torsvikcocks2017",
+   "matthews2016",
+   "matthews2016_mantle_ref",
+   "matthews2016_pmag_ref",
+   "muller2016",
+   "scotese2016",
+   "zahirovic2016",
+   "gibbons2015",
+   "domeier2014",
+   "zahirovic2014",
+   "shephard2013",
+   "gurnis2012",
+   "seton2012",
+   "li2008",
+   "muller2008",
+   "golonka",
+   "paleomap",
+   "rodinia"
+  ],
+  "couches": [
+   "Coastlines",
+   "StaticPolygons"
+  ],
+  "points": 64800,
+  "bouges": 23364,
+  "secondes": 35
+ },
+ "relief_fin": {
+  "licences": {
+   "etopo2022": "CC0-1.0, fiche gov.noaa.ngdc.mgg.dem:etopo_2022"
+  },
+  "taille": [
+   10800,
+   21600
+  ],
+  "bornes": [
+   -180.0,
+   -90.0,
+   180.0,
+   90.0
+  ],
+  "gros_plans": [
+   [
+    16,
+    18,
+    30,
+    1.0,
+    2.396,
+    30.0,
+    31.209
+   ],
+   [
+    9,
+    40,
+    30,
+    -6.0,
+    24.813,
+    30.0,
+    30.374
+   ],
+   [
+    41,
+    44,
+    30,
+    26.0,
+    24.125,
+    30.0,
+    39.75
+   ],
+   [
+    32,
+    -9,
+    30,
+    17.0,
+    -26.688,
+    30.0,
+    35.375
+   ],
+   [
+    -5,
+    120,
+    30,
+    -20.0,
+    104.943,
+    30.0,
+    30.115
+   ],
+   [
+    45,
+    3,
+    22,
+    34.0,
+    -12.556,
+    22.0,
+    31.113
+   ],
+   [
+    37,
+    39,
+    22,
+    26.0,
+    25.227,
+    22.0,
+    27.547
+   ],
+   [
+    33,
+    44,
+    44,
+    11.0,
+    17.768,
+    44.0,
+    52.464
+   ],
+   [
+    38,
+    33,
+    22,
+    27.0,
+    19.041,
+    22.0,
+    27.918
+   ],
+   [
+    54,
+    2,
+    30,
+    39.0,
+    -23.52,
+    30.0,
+    51.039
+   ],
+   [
+    24,
+    -2,
+    44,
+    2.0,
+    -26.082,
+    44.0,
+    48.164
+   ],
+   [
+    22,
+    24,
+    44,
+    0.0,
+    0.272,
+    44.0,
+    47.456
+   ],
+   [
+    31,
+    46,
+    22,
+    20.0,
+    33.167,
+    22.0,
+    25.666
+   ],
+   [
+    30,
+    31,
+    22,
+    19.0,
+    18.298,
+    22.0,
+    25.403
+   ],
+   [
+    27,
+    68,
+    22,
+    16.0,
+    55.654,
+    22.0,
+    24.691
+   ],
+   [
+    36,
+    114,
+    22,
+    25.0,
+    100.403,
+    22.0,
+    27.193
+   ],
+   [
+    18,
+    -95,
+    22,
+    7.0,
+    -106.566,
+    22.0,
+    23.132
+   ],
+   [
+    34,
+    34,
+    44,
+    12.0,
+    7.463,
+    44.0,
+    53.074
+   ],
+   [
+    37,
+    12,
+    44,
+    15.0,
+    -15.547,
+    44.0,
+    55.094
+   ],
+   [
+    38,
+    24,
+    22,
+    27.0,
+    10.041,
+    22.0,
+    27.918
+   ],
+   [
+    31,
+    70,
+    44,
+    9.0,
+    44.334,
+    44.0,
+    51.332
+   ],
+   [
+    34,
+    109,
+    44,
+    12.0,
+    82.463,
+    44.0,
+    53.074
+   ],
+   [
+    17,
+    -90,
+    22,
+    6.0,
+    -101.503,
+    22.0,
+    23.005
+   ],
+   [
+    52,
+    -52,
+    44,
+    30.0,
+    -87.734,
+    44.0,
+    71.468
+   ],
+   [
+    13,
+    104,
+    22,
+    2.0,
+    92.711,
+    22.0,
+    22.579
+   ],
+   [
+    47,
+    103,
+    44,
+    25.0,
+    70.742,
+    44.0,
+    64.516
+   ],
+   [
+    15,
+    -2,
+    44,
+    -7.0,
+    -24.776,
+    44.0,
+    45.552
+   ],
+   [
+    25,
+    34,
+    44,
+    3.0,
+    9.726,
+    44.0,
+    48.549
+   ],
+   [
+    -20,
+    -66,
+    44,
+    -42.0,
+    -89.412,
+    44.0,
+    46.824
+   ],
+   [
+    -9,
+    -75,
+    44,
+    -31.0,
+    -97.274,
+    44.0,
+    44.548
+   ],
+   [
+    50,
+    8,
+    22,
+    39.0,
+    -9.113,
+    22.0,
+    34.226
+   ],
+   [
+    33,
+    -15,
+    44,
+    11.0,
+    -41.232,
+    44.0,
+    52.464
+   ],
+   [
+    25,
+    -68,
+    44,
+    3.0,
+    -92.274,
+    44.0,
+    48.549
+   ],
+   [
+    -14,
+    -72,
+    30,
+    -29.0,
+    -87.459,
+    30.0,
+    30.918
+   ],
+   [
+    44,
+    11,
+    22,
+    33.0,
+    -4.292,
+    22.0,
+    30.584
+   ],
+   [
+    40,
+    -75,
+    30,
+    25.0,
+    -94.581,
+    30.0,
+    39.162
+   ],
+   [
+    19,
+    -72,
+    22,
+    8.0,
+    -83.634,
+    22.0,
+    23.268
+   ],
+   [
+    41,
+    -80,
+    44,
+    19.0,
+    -109.15,
+    44.0,
+    58.301
+   ],
+   [
+    39,
+    -118,
+    44,
+    17.0,
+    -146.309,
+    44.0,
+    56.617
+   ],
+   [
+    -41,
+    175,
+    22,
+    -52.0,
+    160.425,
+    22.0,
+    29.15
+   ],
+   [
+    44,
+    18,
+    22,
+    33.0,
+    2.708,
+    22.0,
+    30.584
+   ],
+   [
+    60,
+    30,
+    30,
+    45.0,
+    0.0,
+    30.0,
+    60.0
+   ],
+   [
+    51,
+    20,
+    44,
+    29.0,
+    -14.958,
+    44.0,
+    69.917
+   ],
+   [
+    34,
+    132,
+    22,
+    23.0,
+    118.732,
+    22.0,
+    26.537
+   ],
+   [
+    52,
+    13,
+    22,
+    41.0,
+    -4.867,
+    22.0,
+    35.734
+   ],
+   [
+    29,
+    -81,
+    30,
+    14.0,
+    -98.15,
+    30.0,
+    34.301
+   ],
+   [
+    47,
+    2,
+    44,
+    25.0,
+    -30.258,
+    44.0,
+    64.516
+   ],
+   [
+    25,
+    72,
+    30,
+    10.0,
+    55.449,
+    30.0,
+    33.101
+   ],
+   [
+    -30,
+    172,
+    44,
+    -52.0,
+    146.597,
+    44.0,
+    50.807
+   ]
+  ],
+  "ages_disponibles": [
+   0,
+   5,
+   10,
+   15,
+   20,
+   25,
+   30,
+   35,
+   40,
+   45,
+   50,
+   55,
+   60,
+   65,
+   70,
+   75,
+   80,
+   85,
+   90,
+   95,
+   100,
+   105,
+   110,
+   115,
+   120,
+   125,
+   130,
+   135,
+   140,
+   145,
+   150,
+   155,
+   160,
+   165,
+   170,
+   175,
+   180,
+   185,
+   190,
+   195,
+   200,
+   205,
+   210,
+   215,
+   220,
+   225,
+   230,
+   235,
+   240,
+   245,
+   250,
+   255,
+   260,
+   265,
+   270,
+   275,
+   280,
+   285,
+   290,
+   295,
+   300,
+   305,
+   310,
+   315,
+   320,
+   325,
+   330,
+   335,
+   340,
+   345,
+   350,
+   355,
+   360,
+   365,
+   370,
+   375,
+   380,
+   385,
+   390,
+   395,
+   400,
+   405,
+   410,
+   415,
+   420,
+   425,
+   430,
+   435,
+   440,
+   445,
+   450,
+   455,
+   460,
+   465,
+   470,
+   475,
+   480,
+   485,
+   490,
+   495,
+   500,
+   505,
+   510,
+   515,
+   520,
+   525,
+   530,
+   535,
+   540
+  ],
+  "poids": {
+   "ancien_130.webp": 541228,
+   "ancien_150.webp": 445724,
+   "ancien_170.webp": 379288,
+   "ancien_200.webp": 302044,
+   "ancien_230.webp": 346980,
+   "ancien_250.webp": 274136,
+   "ancien_270.webp": 278960,
+   "ancien_300.webp": 126488,
+   "ancien_320.webp": 150230,
+   "ancien_340.webp": 131472,
+   "ancien_375.webp": 236836,
+   "ancien_400.webp": 194304,
+   "ancien_440.webp": 141742,
+   "ancien_470.webp": 246734,
+   "ancien_500.webp": 151184,
+   "ancien_540.webp": 160076,
+   "ancien_65.webp": 972540,
+   "ancien_95.webp": 796064,
+   "gros_-14_-72_30.webp": 327966,
+   "gros_-20_-66_44.webp": 303554,
+   "gros_-30_172_44.webp": 372384,
+   "gros_-41_175_22.webp": 265010,
+   "gros_-5_120_30.webp": 339252,
+   "gros_-9_-75_44.webp": 343360,
+   "gros_13_104_22.webp": 361238,
+   "gros_15_-2_44.webp": 240192,
+   "gros_16_18_30.webp": 179854,
+   "gros_17_-90_22.webp": 354956,
+   "gros_18_-95_22.webp": 384100,
+   "gros_19_-72_22.webp": 330030,
+   "gros_22_24_44.webp": 259884,
+   "gros_24_-2_44.webp": 257208,
+   "gros_25_-68_44.webp": 337300,
+   "gros_25_34_44.webp": 271312,
+   "gros_25_72_30.webp": 335752,
+   "gros_27_68_22.webp": 353966,
+   "gros_29_-81_30.webp": 273520,
+   "gros_30_31_22.webp": 320306,
+   "gros_31_46_22.webp": 310168,
+   "gros_31_70_44.webp": 302556,
+   "gros_32_-9_30.webp": 290192,
+   "gros_33_-15_44.webp": 328654,
+   "gros_33_44_44.webp": 264466,
+   "gros_34_109_44.webp": 414034,
+   "gros_34_132_22.webp": 373552,
+   "gros_34_34_44.webp": 265942,
+   "gros_36_114_22.webp": 385384,
+   "gros_37_12_44.webp": 256604,
+   "gros_37_39_22.webp": 322778,
+   "gros_38_24_22.webp": 369304,
+   "gros_38_33_22.webp": 352394,
+   "gros_39_-118_44.webp": 373654,
+   "gros_40_-75_30.webp": 254040,
+   "gros_41_-80_44.webp": 258738,
+   "gros_41_44_30.webp": 278822,
+   "gros_44_11_22.webp": 383324,
+   "gros_44_18_22.webp": 382124,
+   "gros_45_3_22.webp": 348744,
+   "gros_47_103_44.webp": 380812,
+   "gros_47_2_44.webp": 310998,
+   "gros_50_8_22.webp": 337260,
+   "gros_51_20_44.webp": 284036,
+   "gros_52_-52_44.webp": 312744,
+   "gros_52_13_22.webp": 321946,
+   "gros_54_2_30.webp": 318810,
+   "gros_60_30_30.webp": 245894,
+   "gros_9_40_30.webp": 247478,
+   "terre-altitude.webp": 399598,
+   "terre-pente-est.webp": 1404440,
+   "terre-pente-nord.webp": 1111028
+  },
+  "secondes": 185
+ },
+ "noms_etats": {
+  "titres": 1706,
+  "etats_noms.csv": 208264,
+  "trouvés en français": 1609,
+  "secondes": 81
+ },
+ "villes_anciennes": {
+  "erreur": "RuntimeError: https://cmr.earthdata.nasa.gov/search/concepts/C1527281913-SEDAC.umm_json : HTTP Error 404: Not Found",
+  "trace": "xception:\n\nTraceback (most recent call last):\n  File \"/home/runner/work/KrisLKN.github.io/KrisLKN.github.io/recuperer.py\", line 942, in <module>\n    sources[nom](j)\n  File \"/home/runner/work/KrisLKN.github.io/KrisLKN.github.io/recuperer.py\", line 907, in villes_anciennes\n    fiche = lire_json(\"https://cmr.earthdata.nasa.gov/search/concepts/C1527281913-SEDAC.umm_json\")\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/KrisLKN.github.io/KrisLKN.github.io/recuperer.py\", line 51, in lire_json\n    return json.loads(lire(url, **o))\n                      ^^^^^^^^^^^^^^\n  File \"/home/runner/work/KrisLKN.github.io/KrisLKN.github.io/recuperer.py\", line 46, in lire\n    raise RuntimeError(f\"{url} : {e}\") from e\nRuntimeError: https://cmr.earthdata.nasa.gov/search/concepts/C1527281913-SEDAC.umm_json : HTTP Error 404: Not Found\n",
+  "secondes": 12
+ },
+ "population_ancienne": {
+  "hyde": "https://phys-techsciences.datastations.nl/api/datasets/:persistentId/?persistentId=doi:10.17026/DANS-25G-GEZ3 : HTTP Error 404: Not Found",
+  "anthromes": "https://dataverse.harvard.edu/api/datasets/:persistentId/?persistentId=doi:10.7910/DVN/G0QDNQ : HTTP Error 403: Forbidden",
+  "villes_europe": {
+   "licence": {
+    "name": "CC0-1.0",
+    "uri": "http://creativecommons.org/publicdomain/zero/1.0",
+    "iconUri": "https://licensebuttons.net/p/zero/1.0/88x31.png",
+    "rightsIdentifier": "CC0-1.0",
+    "rightsIdentifierScheme": "SPDX",
+    "schemeUri": "https://spdx.org/licenses/",
+    "languageCode": "en"
+   },
+   "conditions": "None",
+   "demande": true,
+   "fichiers": [
+    [
+     "",
+     "easy-migration.zip",
+     16597,
+     20412,
+     false
+    ],
+    [
+     "",
+     "European urban population, 700 - 2000 - Annex A.pdf",
+     196426,
+     20414,
+     false
+    ],
+    [
+     "",
+     "European urban population, 700 - 2000 - Annex B.pdf",
+     437903,
+     20413,
+     false
+    ],
+    [
+     "",
+     "European urban population, 700 - 2000.ods",
+     3199050,
+     20416,
+     false
+    ],
+    [
+     "",
+     "European urban population, 700 - 2000.tab",
+     4920472,
+     20415,
+     false
+    ],
+    [
+     "",
+     "European urban population, 700 - 2000.txt",
+     7822554,
+     20418,
+     false
+    ]
+   ]
+  },
+  "secondes": 29
+ },
+ "essai_questions": {
+  "resultat": "fr {\"base\":{\"bon\":148,\"faux\":3,\"pas de réponse\":1},\"calcul\":{\"bon\":5,\"pas de réponse\":8},\"passage\":{\"bon\":27,\"pas de réponse\":2},\"refus\":{\"bon\":18},\"positions\":{\"bon\":6}}\nen {\"base\":{\"bon\":144,\"pas de réponse\":5,\"faux\":3},\"calcul\":{\"faux\":3,\"bon\":2,\"pas de réponse\":8},\"passage\":{\"bon\":12,\"pas de réponse\":9,\"faux\":8},\"refus\":{\"bon\":18},\"positions\":{\"bon\":6}}\n",
+  "secondes": 615
+ },
+ "noms_utiles": {
+  "a_nommer": 37380,
+  "nommes": 37380,
+  "lots_rates": 0,
+  "secondes": 297
+ },
+ "villes_europe": {
+  "licences": {
+   "villes_europe": "CC0-1.0"
+  },
+  "villes_europe.tab": 4920667,
+  "secondes": 3
+ },
+ "histoire_pays": {
+  "demandes": {
+   "guerre": {
+    "service": "qlever.dev",
+    "lignes": 1314
+   },
+   "bataille": {
+    "service": "qlever.dev",
+    "lignes": 5531
+   },
+   "siege": {
+    "service": "qlever.dev",
+    "lignes": 994
+   },
+   "conflit": {
+    "service": "qlever.dev",
+    "lignes": 12480
+   },
+   "revolution": {
+    "service": "qlever.dev",
+    "lignes": 114
+   },
+   "rebellion": {
+    "service": "qlever.dev",
+    "lignes": 789
+   },
+   "coup": {
+    "service": "query.wikidata.org",
+    "lignes": 355
+   },
+   "traite": {
+    "service": "query.wikidata.org",
+    "lignes": 1682
+   },
+   "massacre": {
+    "service": "query.wikidata.org",
+    "lignes": 683
+   },
+   "genocide": {
+    "service": "query.wikidata.org",
+    "lignes": 88
+   },
+   "assassinat": {
+    "service": "query.wikidata.org",
+    "lignes": 101
+   },
+   "attentat": {
+    "service": "query.wikidata.org",
+    "lignes": 641
+   },
+   "seisme": {
+    "service": "query.wikidata.org",
+    "lignes": 614
+   },
+   "eruption": {
+    "service": "query.wikidata.org",
+    "lignes": 43
+   },
+   "inondation": {
+    "service": "query.wikidata.org",
+    "lignes": 211
+   },
+   "famine": {
+    "service": "query.wikidata.org",
+    "lignes": 60
+   },
+   "epidemie": {
+    "service": "query.wikidata.org",
+    "lignes": 97
+   },
+   "catastrophe": {
+    "service": "query.wikidata.org",
+    "lignes": 3388
+   },
+   "naturelle": {
+    "service": "query.wikidata.org",
+    "lignes": 686
+   },
+   "independance": {
+    "service": "query.wikidata.org",
+    "lignes": 59
+   },
+   "referendum": {
+    "service": "query.wikidata.org",
+    "lignes": 439
+   },
+   "constitution": {
+    "service": "query.wikidata.org",
+    "lignes": 345
+   },
+   "manifestation": {
+    "service": "query.wikidata.org",
+    "lignes": 823
+   },
+   "expedition": {
+    "service": "query.wikidata.org",
+    "lignes": 354
+   },
+   "periode": {
+    "service": "query.wikidata.org",
+    "lignes": 1102
+   },
+   "historique": {
+    "service": "query.wikidata.org",
+    "lignes": 6548
+   },
+   "annexion": {
+    "service": "query.wikidata.org",
+    "lignes": 54
+   },
+   "exposition": {
+    "service": "query.wikidata.org",
+    "lignes": 83
+   },
+   "jeux": {
+    "service": "query.wikidata.org",
+    "lignes": 0
+   },
+   "etat": {
+    "service": "query.wikidata.org",
+    "lignes": 2867
+   },
+   "royaume": {
+    "service": "query.wikidata.org",
+    "lignes": 186
+   },
+   "empire": {
+    "service": "query.wikidata.org",
+    "lignes": 20
+   },
+   "dynastie": {
+    "service": "query.wikidata.org",
+    "lignes": 645
+   },
+   "colonie": {
+    "service": "query.wikidata.org",
+    "lignes": 285
+   },
+   "operation": {
+    "service": "query.wikidata.org",
+    "lignes": 8827
+   },
+   "crise": {
+    "service": "query.wikidata.org",
+    "lignes": 46
+   },
+   "ere": {
+    "service": "query.wikidata.org",
+    "lignes": 547
+   },
+   "unification": {
+    "service": "query.wikidata.org",
+    "lignes": 9061
+   },
+   "incident": {
+    "service": "query.wikidata.org",
+    "lignes": 0
+   },
+   "postes": {
+    "erreurs": [
+     "qlever.dev : HTTP Error 429: Too Many Requests {\n    \"exception\": \"The query was rejected because the queries from auto-ab0a1bf4 have used up their budget of 600s of query time per 3600s (see the runtime parameters `client-query-time-long-budget` and `client-query-time-long-window`). Please retry in 1741s\",\n    \"query\": \"PREFIX wd: <http://www.w",
+     "query.wikidata.org : HTTP Error 500: Internal Server Error SPARQL-QUERY: queryStr=PREFIX wd: <http://www.wikidata.org/entity/>\nPREFIX wdt: <http://www.wikidata.org/prop/direct/>\nPREFIX p: <http://www.wikidata.org/prop/>\nPREFIX ps: <http://www.wikidata.org/prop/statement/>\nPREFIX psv: <http://www.wikidata.org/prop/statement/value/>\nPREFIX pq: <http://www.wik",
+     "qlever.dev : HTTP Error 429: Too Many Requests {\n    \"exception\": \"The query was rejected because the queries from auto-ab0a1bf4 have used up their budget of 600s of query time per 3600s (see the runtime parameters `client-query-time-long-budget` and `client-query-time-long-window`). Please retry in 1646s\",\n    \"query\": \"PREFIX wd: <http://www.w",
+     "query.wikidata.org : HTTP Error 500: Internal Server Error SPARQL-QUERY: queryStr=PREFIX wd: <http://www.wikidata.org/entity/>\nPREFIX wdt: <http://www.wikidata.org/prop/direct/>\nPREFIX p: <http://www.wikidata.org/prop/>\nPREFIX ps: <http://www.wikidata.org/prop/statement/>\nPREFIX psv: <http://www.wikidata.org/prop/statement/value/>\nPREFIX pq: <http://www.wik"
+    ]
+   },
+   "postes_des_etats": {
+    "service": "query.wikidata.org",
+    "lignes": 840
+   },
+   "mandats_0": {
+    "service": "query.wikidata.org",
+    "lignes": 14581
+   },
+   "mandats_400": {
+    "service": "query.wikidata.org",
+    "lignes": 10015
+   },
+   "P35": {
+    "service": "query.wikidata.org",
+    "lignes": 2809
+   },
+   "P6": {
+    "service": "query.wikidata.org",
+    "lignes": 3997
+   },
+   "P585_0": {
+    "service": "query.wikidata.org",
+    "lignes": 1046
+   },
+   "P580_0": {
+    "service": "query.wikidata.org",
+    "lignes": 669
+   },
+   "P582_0": {
+    "service": "query.wikidata.org",
+    "lignes": 548
+   },
+   "P571_0": {
+    "service": "query.wikidata.org",
+    "lignes": 300
+   },
+   "P576_0": {
+    "service": "query.wikidata.org",
+    "lignes": 228
+   },
+   "liens_0": {
+    "service": "query.wikidata.org",
+    "lignes": 9764
+   },
+   "P585_2500": {
+    "service": "query.wikidata.org",
+    "lignes": 915
+   },
+   "P580_2500": {
+    "service": "query.wikidata.org",
+    "lignes": 748
+   },
+   "P582_2500": {
+    "service": "query.wikidata.org",
+    "lignes": 623
+   },
+   "P571_2500": {
+    "service": "query.wikidata.org",
+    "lignes": 330
+   },
+   "P576_2500": {
+    "service": "query.wikidata.org",
+    "lignes": 233
+   },
+   "liens_2500": {
+    "service": "query.wikidata.org",
+    "lignes": 10303
+   },
+   "P585_5000": {
+    "service": "query.wikidata.org",
+    "lignes": 861
+   },
+   "P580_5000": {
+    "service": "query.wikidata.org",
+    "lignes": 531
+   },
+   "P582_5000": {
+    "service": "query.wikidata.org",
+    "lignes": 429
+   },
+   "P571_5000": {
+    "service": "query.wikidata.org",
+    "lignes": 401
+   },
+   "P576_5000": {
+    "service": "query.wikidata.org",
+    "lignes": 301
+   },
+   "liens_5000": {
+    "service": "query.wikidata.org",
+    "lignes": 9821
+   },
+   "P585_7500": {
+    "service": "query.wikidata.org",
+    "lignes": 885
+   },
+   "P580_7500": {
+    "service": "query.wikidata.org",
+    "lignes": 634
+   },
+   "P582_7500": {
+    "service": "query.wikidata.org",
+    "lignes": 591
+   },
+   "P571_7500": {
+    "service": "query.wikidata.org",
+    "lignes": 400
+   },
+   "P576_7500": {
+    "service": "query.wikidata.org",
+    "lignes": 324
+   },
+   "liens_7500": {
+    "service": "query.wikidata.org",
+    "lignes": 9312
+   },
+   "P585_10000": {
+    "service": "query.wikidata.org",
+    "lignes": 961
+   },
+   "P580_10000": {
+    "service": "query.wikidata.org",
+    "lignes": 557
+   },
+   "P582_10000": {
+    "service": "query.wikidata.org",
+    "lignes": 537
+   },
+   "P571_10000": {
+    "service": "query.wikidata.org",
+    "lignes": 388
+   },
+   "P576_10000": {
+    "service": "query.wikidata.org",
+    "lignes": 297
+   },
+   "liens_10000": {
+    "service": "query.wikidata.org",
+    "lignes": 9841
+   },
+   "P585_12500": {
+    "service": "query.wikidata.org",
+    "lignes": 987
+   },
+   "P580_12500": {
+    "service": "query.wikidata.org",
+    "lignes": 613
+   },
+   "P582_12500": {
+    "service": "query.wikidata.org",
+    "lignes": 582
+   },
+   "P571_12500": {
+    "service": "query.wikidata.org",
+    "lignes": 340
+   },
+   "P576_12500": {
+    "service": "query.wikidata.org",
+    "lignes": 273
+   },
+   "liens_12500": {
+    "service": "query.wikidata.org",
+    "lignes": 9530
+   },
+   "P585_15000": {
+    "service": "query.wikidata.org",
+    "lignes": 1182
+   },
+   "P580_15000": {
+    "service": "query.wikidata.org",
+    "lignes": 557
+   },
+   "P582_15000": {
+    "service": "query.wikidata.org",
+    "lignes": 529
+   },
+   "P571_15000": {
+    "service": "query.wikidata.org",
+    "lignes": 240
+   },
+   "P576_15000": {
+    "service": "query.wikidata.org",
+    "lignes": 197
+   },
+   "liens_15000": {
+    "service": "query.wikidata.org",
+    "lignes": 9544
+   },
+   "P585_17500": {
+    "service": "query.wikidata.org",
+    "lignes": 865
+   },
+   "P580_17500": {
+    "service": "query.wikidata.org",
+    "lignes": 637
+   },
+   "P582_17500": {
+    "service": "query.wikidata.org",
+    "lignes": 611
+   },
+   "P571_17500": {
+    "service": "query.wikidata.org",
+    "lignes": 290
+   },
+   "P576_17500": {
+    "service": "query.wikidata.org",
+    "lignes": 225
+   },
+   "liens_17500": {
+    "service": "query.wikidata.org",
+    "lignes": 8963
+   },
+   "P585_20000": {
+    "service": "query.wikidata.org",
+    "lignes": 748
+   },
+   "P580_20000": {
+    "service": "query.wikidata.org",
+    "lignes": 463
+   },
+   "P582_20000": {
+    "service": "query.wikidata.org",
+    "lignes": 444
+   },
+   "P571_20000": {
+    "service": "query.wikidata.org",
+    "lignes": 246
+   },
+   "P576_20000": {
+    "service": "query.wikidata.org",
+    "lignes": 161
+   },
+   "liens_20000": {
+    "service": "query.wikidata.org",
+    "lignes": 8004
+   },
+   "P585_22500": {
+    "service": "query.wikidata.org",
+    "lignes": 1256
+   },
+   "P580_22500": {
+    "service": "query.wikidata.org",
+    "lignes": 566
+   },
+   "P582_22500": {
+    "service": "query.wikidata.org",
+    "lignes": 537
+   },
+   "P571_22500": {
+    "service": "query.wikidata.org",
+    "lignes": 233
+   },
+   "P576_22500": {
+    "service": "query.wikidata.org",
+    "lignes": 182
+   },
+   "liens_22500": {
+    "service": "query.wikidata.org",
+    "lignes": 9286
+   },
+   "P585_25000": {
+    "service": "query.wikidata.org",
+    "lignes": 738
+   },
+   "P580_25000": {
+    "service": "query.wikidata.org",
+    "lignes": 442
+   },
+   "P582_25000": {
+    "service": "query.wikidata.org",
+    "lignes": 411
+   },
+   "P571_25000": {
+    "service": "query.wikidata.org",
+    "lignes": 250
+   },
+   "P576_25000": {
+    "service": "query.wikidata.org",
+    "lignes": 203
+   },
+   "liens_25000": {
+    "service": "query.wikidata.org",
+    "lignes": 8308
+   },
+   "P585_27500": {
+    "service": "query.wikidata.org",
+    "lignes": 1002
+   },
+   "P580_27500": {
+    "service": "query.wikidata.org",
+    "lignes": 616
+   },
+   "P582_27500": {
+    "service": "query.wikidata.org",
+    "lignes": 586
+   },
+   "P571_27500": {
+    "service": "query.wikidata.org",
+    "lignes": 372
+   },
+   "P576_27500": {
+    "service": "query.wikidata.org",
+    "lignes": 300
+   },
+   "liens_27500": {
+    "service": "query.wikidata.org",
+    "lignes": 9922
+   },
+   "P585_30000": {
+    "service": "query.wikidata.org",
+    "lignes": 753
+   },
+   "P580_30000": {
+    "service": "query.wikidata.org",
+    "lignes": 628
+   },
+   "P582_30000": {
+    "service": "query.wikidata.org",
+    "lignes": 603
+   },
+   "P571_30000": {
+    "service": "query.wikidata.org",
+    "lignes": 337
+   },
+   "P576_30000": {
+    "service": "query.wikidata.org",
+    "lignes": 219
+   },
+   "liens_30000": {
+    "service": "query.wikidata.org",
+    "lignes": 9529
+   },
+   "P585_32500": {
+    "service": "query.wikidata.org",
+    "lignes": 694
+   },
+   "P580_32500": {
+    "service": "query.wikidata.org",
+    "lignes": 503
+   },
+   "P582_32500": {
+    "service": "query.wikidata.org",
+    "lignes": 464
+   },
+   "P571_32500": {
+    "service": "query.wikidata.org",
+    "lignes": 410
+   },
+   "P576_32500": {
+    "service": "query.wikidata.org",
+    "lignes": 277
+   },
+   "liens_32500": {
+    "service": "query.wikidata.org",
+    "lignes": 8014
+   },
+   "points_0": {
+    "service": "query.wikidata.org",
+    "lignes": 2218
+   },
+   "points_4000": {
+    "service": "query.wikidata.org",
+    "lignes": 2186
+   },
+   "points_8000": {
+    "service": "qlever.dev",
+    "lignes": 2282
+   },
+   "points_12000": {
+    "service": "qlever.dev",
+    "lignes": 2482
+   },
+   "points_16000": {
+    "service": "query.wikidata.org",
+    "lignes": 2345
+   },
+   "points_20000": {
+    "service": "query.wikidata.org",
+    "lignes": 2287
+   },
+   "points_24000": {
+    "service": "query.wikidata.org",
+    "lignes": 2246
+   },
+   "points_28000": {
+    "service": "query.wikidata.org",
+    "lignes": 2067
+   },
+   "points_32000": {
+    "service": "qlever.dev",
+    "lignes": 2255
+   },
+   "points_36000": {
+    "service": "qlever.dev",
+    "lignes": 2304
+   },
+   "points_40000": {
+    "service": "query.wikidata.org",
+    "lignes": 2293
+   },
+   "points_44000": {
+    "service": "query.wikidata.org",
+    "lignes": 1346
+   }
+  },
+  "histoire_elements": 33962,
+  "histoire_postes": 840,
+  "histoire_mandats": 24596,
+  "histoire_chefs": 6806,
+  "histoire_dates": 36509,
+  "histoire_liens": 130141,
+  "histoire_points": 26311,
+  "a_nommer": 66499,
+  "dernière erreur": "HTTP Error 429: Too Many Requests",
+  "nommes": 66499,
+  "lots_rates": 0,
+  "secondes": 2808
+ },
+ "verifier_naissances": {
+  "lignes": 193,
+  "sans": [
+   "DK",
+   "NL",
+   "OM"
+  ],
+  "secondes": 289
+ },
+ "dirigeants": {
+  "demandes": {
+   "etat": {
+    "service": "qlever.dev",
+    "lignes": 1886
+   },
+   "gouvernement": {
+    "service": "qlever.dev",
+    "lignes": 59131
+   },
+   "monarque": {
+    "service": "qlever.dev",
+    "lignes": 833
+   },
+   "etats_0": {
+    "service": "qlever.dev",
+    "lignes": 1404
+   },
+   "inverse_0": {
+    "service": "qlever.dev",
+    "lignes": 1312
+   },
+   "mandats_0": {
+    "service": "qlever.dev",
+    "lignes": 10667
+   },
+   "etats_700": {
+    "service": "qlever.dev",
+    "lignes": 1301
+   },
+   "inverse_700": {
+    "service": "qlever.dev",
+    "lignes": 406
+   },
+   "mandats_700": {
+    "service": "qlever.dev",
+    "lignes": 4538
+   },
+   "etats_1400": {
+    "service": "qlever.dev",
+    "lignes": 1376
+   },
+   "inverse_1400": {
+    "service": "qlever.dev",
+    "lignes": 570
+   },
+   "mandats_1400": {
+    "service": "qlever.dev",
+    "lignes": 2322
+   },
+   "etats_2100": {
+    "service": "qlever.dev",
+    "lignes": 1409
+   },
+   "inverse_2100": {
+    "service": "qlever.dev",
+    "lignes": 712
+   },
+   "mandats_2100": {
+    "service": "qlever.dev",
+    "lignes": 3781
+   },
+   "etats_2800": {
+    "service": "qlever.dev",
+    "lignes": 1411
+   },
+   "inverse_2800": {
+    "service": "qlever.dev",
+    "lignes": 184
+   },
+   "mandats_2800": {
+    "service": "qlever.dev",
+    "lignes": 455
+   },
+   "etats_3500": {
+    "service": "qlever.dev",
+    "lignes": 1402
+   },
+   "inverse_3500": {
+    "service": "qlever.dev",
+    "lignes": 87
+   },
+   "mandats_3500": {
+    "service": "qlever.dev",
+    "lignes": 58
+   },
+   "etats_4200": {
+    "service": "qlever.dev",
+    "lignes": 1421
+   },
+   "inverse_4200": {
+    "service": "qlever.dev",
+    "lignes": 214
+   },
+   "mandats_4200": {
+    "service": "query.wikidata.org",
+    "lignes": 202
+   },
+   "etats_4900": {
+    "service": "query.wikidata.org",
+    "lignes": 1400
+   },
+   "inverse_4900": {
+    "service": "query.wikidata.org",
+    "lignes": 689
+   },
+   "mandats_4900": {
+    "service": "query.wikidata.org",
+    "lignes": 74
+   },
+   "etats_5600": {
+    "service": "query.wikidata.org",
+    "lignes": 1400
+   },
+   "inverse_5600": {
+    "service": "query.wikidata.org",
+    "lignes": 699
+   },
+   "mandats_5600": {
+    "service": "query.wikidata.org",
+    "lignes": 2
+   },
+   "etats_6300": {
+    "service": "query.wikidata.org",
+    "lignes": 1580
+   },
+   "inverse_6300": {
+    "service": "query.wikidata.org",
+    "lignes": 618
+   },
+   "mandats_6300": {
+    "service": "query.wikidata.org",
+    "lignes": 1013
+   },
+   "etats_7000": {
+    "service": "query.wikidata.org",
+    "lignes": 2038
+   },
+   "inverse_7000": {
+    "service": "query.wikidata.org",
+    "lignes": 682
+   },
+   "mandats_7000": {
+    "service": "query.wikidata.org",
+    "lignes": 993
+   },
+   "etats_7700": {
+    "service": "query.wikidata.org",
+    "lignes": 2088
+   },
+   "inverse_7700": {
+    "service": "query.wikidata.org",
+    "lignes": 700
+   },
+   "mandats_7700": {
+    "service": "query.wikidata.org",
+    "lignes": 453
+   },
+   "etats_8400": {
+    "service": "query.wikidata.org",
+    "lignes": 2078
+   },
+   "inverse_8400": {
+    "service": "query.wikidata.org",
+    "lignes": 700
+   },
+   "mandats_8400": {
+    "service": "query.wikidata.org",
+    "lignes": 397
+   },
+   "etats_9100": {
+    "service": "query.wikidata.org",
+    "lignes": 2084
+   },
+   "inverse_9100": {
+    "service": "query.wikidata.org",
+    "lignes": 700
+   },
+   "mandats_9100": {
+    "service": "query.wikidata.org",
+    "lignes": 446
+   },
+   "etats_9800": {
+    "service": "query.wikidata.org",
+    "lignes": 2031
+   },
+   "inverse_9800": {
+    "service": "query.wikidata.org",
+    "lignes": 679
+   },
+   "mandats_9800": {
+    "service": "query.wikidata.org",
+    "lignes": 462
+   },
+   "etats_10500": {
+    "service": "query.wikidata.org",
+    "lignes": 2095
+   },
+   "inverse_10500": {
+    "service": "query.wikidata.org",
+    "lignes": 701
+   },
+   "mandats_10500": {
+    "service": "query.wikidata.org",
+    "lignes": 190
+   },
+   "etats_11200": {
+    "service": "query.wikidata.org",
+    "lignes": 1979
+   },
+   "inverse_11200": {
+    "service": "query.wikidata.org",
+    "lignes": 659
+   },
+   "mandats_11200": {
+    "service": "query.wikidata.org",
+    "lignes": 103
+   },
+   "etats_11900": {
+    "service": "query.wikidata.org",
+    "lignes": 2031
+   },
+   "inverse_11900": {
+    "service": "query.wikidata.org",
+    "lignes": 699
+   },
+   "mandats_11900": {
+    "service": "query.wikidata.org",
+    "lignes": 12
+   },
+   "etats_12600": {
+    "service": "query.wikidata.org",
+    "lignes": 2034
+   },
+   "inverse_12600": {
+    "service": "query.wikidata.org",
+    "lignes": 700
+   },
+   "mandats_12600": {
+    "service": "query.wikidata.org",
+    "lignes": 14
+   },
+   "etats_13300": {
+    "service": "query.wikidata.org",
+    "lignes": 2051
+   },
+   "inverse_13300": {
+    "service": "query.wikidata.org",
+    "lignes": 700
+   },
+   "mandats_13300": {
+    "service": "query.wikidata.org",
+    "lignes": 12
+   },
+   "etats_14000": {
+    "service": "query.wikidata.org",
+    "lignes": 2039
+   },
+   "inverse_14000": {
+    "service": "query.wikidata.org",
+    "lignes": 700
+   },
+   "mandats_14000": {
+    "service": "query.wikidata.org",
+    "lignes": 10
+   },
+   "etats_14700": {
+    "service": "query.wikidata.org",
+    "lignes": 2035
+   },
+   "inverse_14700": {
+    "service": "query.wikidata.org",
+    "lignes": 700
+   },
+   "mandats_14700": {
+    "service": "query.wikidata.org",
+    "lignes": 10
+   },
+   "etats_15400": {
+    "service": "query.wikidata.org",
+    "lignes": 2043
+   },
+   "inverse_15400": {
+    "service": "query.wikidata.org",
+    "lignes": 700
+   },
+   "mandats_15400": {
+    "service": "query.wikidata.org",
+    "lignes": 8
+   },
+   "etats_16100": {
+    "service": "query.wikidata.org",
+    "lignes": 2041
+   },
+   "inverse_16100": {
+    "service": "query.wikidata.org",
+    "lignes": 699
+   },
+   "mandats_16100": {
+    "service": "query.wikidata.org",
+    "lignes": 15
+   },
+   "etats_16800": {
+    "service": "query.wikidata.org",
+    "lignes": 2056
+   },
+   "inverse_16800": {
+    "service": "query.wikidata.org",
+    "lignes": 700
+   },
+   "mandats_16800": {
+    "service": "query.wikidata.org",
+    "lignes": 9
+   },
+   "etats_17500": {
+    "service": "query.wikidata.org",
+    "lignes": 2033
+   },
+   "inverse_17500": {
+    "service": "query.wikidata.org",
+    "lignes": 700
+   },
+   "mandats_17500": {
+    "service": "query.wikidata.org",
+    "lignes": 8
+   },
+   "etats_18200": {
+    "service": "query.wikidata.org",
+    "lignes": 2034
+   },
+   "inverse_18200": {
+    "service": "query.wikidata.org",
+    "lignes": 700
+   },
+   "mandats_18200": {
+    "service": "query.wikidata.org",
+    "lignes": 16
+   },
+   "etats_18900": {
+    "service": "query.wikidata.org",
+    "lignes": 2038
+   },
+   "inverse_18900": {
+    "service": "query.wikidata.org",
+    "lignes": 700
+   },
+   "mandats_18900": {
+    "service": "query.wikidata.org",
+    "lignes": 9
+   },
+   "etats_19600": {
+    "service": "query.wikidata.org",
+    "lignes": 2050
+   },
+   "inverse_19600": {
+    "service": "query.wikidata.org",
+    "lignes": 699
+   },
+   "mandats_19600": {
+    "service": "query.wikidata.org",
+    "lignes": 7
+   },
+   "etats_20300": {
+    "service": "query.wikidata.org",
+    "lignes": 2050
+   },
+   "inverse_20300": {
+    "service": "query.wikidata.org",
+    "lignes": 700
+   },
+   "mandats_20300": {
+    "service": "query.wikidata.org",
+    "lignes": 14
+   },
+   "etats_21000": {
+    "service": "query.wikidata.org",
+    "lignes": 2042
+   },
+   "inverse_21000": {
+    "service": "query.wikidata.org",
+    "lignes": 700
+   },
+   "mandats_21000": {
+    "service": "query.wikidata.org",
+    "lignes": 11
+   },
+   "etats_21700": {
+    "service": "query.wikidata.org",
+    "lignes": 2041
+   },
+   "inverse_21700": {
+    "service": "query.wikidata.org",
+    "lignes": 700
+   },
+   "mandats_21700": {
+    "service": "query.wikidata.org",
+    "lignes": 15
+   },
+   "etats_22400": {
+    "service": "query.wikidata.org",
+    "lignes": 2056
+   },
+   "inverse_22400": {
+    "service": "query.wikidata.org",
+    "lignes": 699
+   },
+   "mandats_22400": {
+    "service": "query.wikidata.org",
+    "lignes": 9
+   },
+   "etats_23100": {
+    "service": "query.wikidata.org",
+    "lignes": 2044
+   },
+   "inverse_23100": {
+    "service": "query.wikidata.org",
+    "lignes": 699
+   },
+   "mandats_23100": {
+    "service": "query.wikidata.org",
+    "lignes": 17
+   },
+   "etats_23800": {
+    "service": "query.wikidata.org",
+    "lignes": 2043
+   },
+   "inverse_23800": {
+    "service": "query.wikidata.org",
+    "lignes": 701
+   },
+   "mandats_23800": {
+    "service": "query.wikidata.org",
+    "lignes": 8
+   },
+   "etats_24500": {
+    "service": "query.wikidata.org",
+    "lignes": 2034
+   },
+   "inverse_24500": {
+    "service": "query.wikidata.org",
+    "lignes": 700
+   },
+   "mandats_24500": {
+    "service": "query.wikidata.org",
+    "lignes": 13
+   },
+   "etats_25200": {
+    "service": "query.wikidata.org",
+    "lignes": 2015
+   },
+   "inverse_25200": {
+    "service": "query.wikidata.org",
+    "lignes": 698
+   },
+   "mandats_25200": {
+    "service": "query.wikidata.org",
+    "lignes": 8
+   },
+   "etats_25900": {
+    "service": "query.wikidata.org",
+    "lignes": 2038
+   },
+   "inverse_25900": {
+    "service": "query.wikidata.org",
+    "lignes": 700
+   },
+   "mandats_25900": {
+    "service": "query.wikidata.org",
+    "lignes": 1
+   },
+   "etats_26600": {
+    "service": "query.wikidata.org",
+    "lignes": 2044
+   },
+   "inverse_26600": {
+    "service": "query.wikidata.org",
+    "lignes": 700
+   },
+   "mandats_26600": {
+    "service": "query.wikidata.org",
+    "lignes": 12
+   },
+   "etats_27300": {
+    "service": "query.wikidata.org",
+    "lignes": 1988
+   },
+   "inverse_27300": {
+    "service": "query.wikidata.org",
+    "lignes": 688
+   },
+   "mandats_27300": {
+    "service": "query.wikidata.org",
+    "lignes": 23
+   },
+   "etats_28000": {
+    "service": "query.wikidata.org",
+    "lignes": 2023
+   },
+   "inverse_28000": {
+    "service": "query.wikidata.org",
+    "lignes": 698
+   },
+   "mandats_28000": {
+    "service": "query.wikidata.org",
+    "lignes": 53
+   },
+   "etats_28700": {
+    "service": "query.wikidata.org",
+    "lignes": 2046
+   },
+   "inverse_28700": {
+    "service": "query.wikidata.org",
+    "lignes": 700
+   },
+   "mandats_28700": {
+    "service": "query.wikidata.org",
+    "lignes": 15
+   },
+   "etats_29400": {
+    "service": "query.wikidata.org",
+    "lignes": 2039
+   },
+   "inverse_29400": {
+    "service": "query.wikidata.org",
+    "lignes": 700
+   },
+   "mandats_29400": {
+    "service": "query.wikidata.org",
+    "lignes": 15
+   },
+   "etats_30100": {
+    "service": "query.wikidata.org",
+    "lignes": 2050
+   },
+   "inverse_30100": {
+    "service": "query.wikidata.org",
+    "lignes": 700
+   },
+   "mandats_30100": {
+    "service": "query.wikidata.org",
+    "lignes": 10
+   },
+   "etats_30800": {
+    "service": "query.wikidata.org",
+    "lignes": 2041
+   },
+   "inverse_30800": {
+    "service": "query.wikidata.org",
+    "lignes": 700
+   },
+   "mandats_30800": {
+    "service": "query.wikidata.org",
+    "lignes": 10
+   },
+   "etats_31500": {
+    "service": "query.wikidata.org",
+    "lignes": 2067
+   },
+   "inverse_31500": {
+    "service": "query.wikidata.org",
+    "lignes": 700
+   },
+   "mandats_31500": {
+    "service": "qlever.dev",
+    "lignes": 6
+   },
+   "etats_32200": {
+    "service": "qlever.dev",
+    "lignes": 2047
+   },
+   "inverse_32200": {
+    "service": "query.wikidata.org",
+    "lignes": 701
+   },
+   "mandats_32200": {
+    "service": "query.wikidata.org",
+    "lignes": 10
+   },
+   "etats_32900": {
+    "service": "query.wikidata.org",
+    "lignes": 2022
+   },
+   "inverse_32900": {
+    "service": "query.wikidata.org",
+    "lignes": 699
+   },
+   "mandats_32900": {
+    "service": "qlever.dev",
+    "lignes": 10
+   },
+   "etats_33600": {
+    "service": "qlever.dev",
+    "lignes": 2046
+   },
+   "inverse_33600": {
+    "service": "qlever.dev",
+    "lignes": 700
+   },
+   "mandats_33600": {
+    "service": "qlever.dev",
+    "lignes": 10
+   },
+   "etats_34300": {
+    "service": "qlever.dev",
+    "lignes": 2041
+   },
+   "inverse_34300": {
+    "service": "query.wikidata.org",
+    "lignes": 701
+   },
+   "mandats_34300": {
+    "service": "qlever.dev",
+    "lignes": 4
+   },
+   "etats_35000": {
+    "service": "qlever.dev",
+    "lignes": 2040
+   },
+   "inverse_35000": {
+    "service": "qlever.dev",
+    "lignes": 699
+   },
+   "mandats_35000": {
+    "service": "qlever.dev",
+    "lignes": 0
+   },
+   "etats_35700": {
+    "service": "query.wikidata.org",
+    "lignes": 2044
+   },
+   "inverse_35700": {
+    "service": "qlever.dev",
+    "lignes": 699
+   },
+   "mandats_35700": {
+    "service": "query.wikidata.org",
+    "lignes": 19
+   },
+   "etats_36400": {
+    "service": "query.wikidata.org",
+    "lignes": 2044
+   },
+   "inverse_36400": {
+    "service": "query.wikidata.org",
+    "lignes": 700
+   },
+   "mandats_36400": {
+    "service": "qlever.dev",
+    "lignes": 11
+   },
+   "etats_37100": {
+    "service": "qlever.dev",
+    "lignes": 2045
+   },
+   "inverse_37100": {
+    "service": "qlever.dev",
+    "lignes": 698
+   },
+   "mandats_37100": {
+    "service": "qlever.dev",
+    "lignes": 18
+   },
+   "etats_37800": {
+    "service": "query.wikidata.org",
+    "lignes": 2037
+   },
+   "inverse_37800": {
+    "service": "query.wikidata.org",
+    "lignes": 700
+   },
+   "mandats_37800": {
+    "service": "qlever.dev",
+    "lignes": 9
+   },
+   "etats_38500": {
+    "service": "qlever.dev",
+    "lignes": 2016
+   },
+   "inverse_38500": {
+    "service": "qlever.dev",
+    "lignes": 700
+   },
+   "mandats_38500": {
+    "service": "qlever.dev",
+    "lignes": 11
+   },
+   "etats_39200": {
+    "service": "qlever.dev",
+    "lignes": 2027
+   },
+   "inverse_39200": {
+    "service": "qlever.dev",
+    "lignes": 700
+   },
+   "mandats_39200": {
+    "service": "query.wikidata.org",
+    "lignes": 16
+   },
+   "etats_39900": {
+    "service": "query.wikidata.org",
+    "lignes": 2040
+   },
+   "inverse_39900": {
+    "service": "qlever.dev",
+    "lignes": 700
+   },
+   "mandats_39900": {
+    "service": "qlever.dev",
+    "lignes": 7
+   },
+   "etats_40600": {
+    "service": "query.wikidata.org",
+    "lignes": 2044
+   },
+   "inverse_40600": {
+    "service": "qlever.dev",
+    "lignes": 700
+   },
+   "mandats_40600": {
+    "service": "query.wikidata.org",
+    "lignes": 14
+   },
+   "etats_41300": {
+    "service": "query.wikidata.org",
+    "lignes": 2037
+   },
+   "inverse_41300": {
+    "service": "qlever.dev",
+    "lignes": 700
+   },
+   "mandats_41300": {
+    "service": "qlever.dev",
+    "lignes": 9
+   },
+   "etats_42000": {
+    "service": "query.wikidata.org",
+    "lignes": 2040
+   },
+   "inverse_42000": {
+    "service": "qlever.dev",
+    "lignes": 700
+   },
+   "mandats_42000": {
+    "service": "query.wikidata.org",
+    "lignes": 17
+   },
+   "etats_42700": {
+    "service": "query.wikidata.org",
+    "lignes": 2040
+   },
+   "inverse_42700": {
+    "service": "qlever.dev",
+    "lignes": 700
+   },
+   "mandats_42700": {
+    "service": "qlever.dev",
+    "lignes": 17
+   },
+   "etats_43400": {
+    "service": "query.wikidata.org",
+    "lignes": 2048
+   },
+   "inverse_43400": {
+    "service": "query.wikidata.org",
+    "lignes": 700
+   },
+   "mandats_43400": {
+    "service": "query.wikidata.org",
+    "lignes": 3
+   },
+   "etats_44100": {
+    "service": "query.wikidata.org",
+    "lignes": 2049
+   },
+   "inverse_44100": {
+    "service": "query.wikidata.org",
+    "lignes": 700
+   },
+   "mandats_44100": {
+    "service": "query.wikidata.org",
+    "lignes": 9
+   },
+   "etats_44800": {
+    "service": "query.wikidata.org",
+    "lignes": 2038
+   },
+   "inverse_44800": {
+    "service": "query.wikidata.org",
+    "lignes": 700
+   },
+   "mandats_44800": {
+    "service": "query.wikidata.org",
+    "lignes": 7
+   },
+   "etats_45500": {
+    "service": "query.wikidata.org",
+    "lignes": 2066
+   },
+   "inverse_45500": {
+    "service": "qlever.dev",
+    "lignes": 700
+   },
+   "mandats_45500": {
+    "service": "qlever.dev",
+    "lignes": 17
+   },
+   "etats_46200": {
+    "service": "qlever.dev",
+    "lignes": 1932
+   },
+   "inverse_46200": {
+    "service": "qlever.dev",
+    "lignes": 570
+   },
+   "mandats_46200": {
+    "service": "query.wikidata.org",
+    "lignes": 950
+   },
+   "etats_46900": {
+    "service": "query.wikidata.org",
+    "lignes": 1467
+   },
+   "inverse_46900": {
+    "service": "query.wikidata.org",
+    "lignes": 246
+   },
+   "mandats_46900": {
+    "service": "query.wikidata.org",
+    "lignes": 493
+   },
+   "etats_47600": {
+    "service": "query.wikidata.org",
+    "lignes": 1422
+   },
+   "inverse_47600": {
+    "service": "qlever.dev",
+    "lignes": 124
+   },
+   "mandats_47600": {
+    "service": "qlever.dev",
+    "lignes": 525
+   },
+   "etats_48300": {
+    "service": "qlever.dev",
+    "lignes": 1401
+   },
+   "inverse_48300": {
+    "service": "query.wikidata.org",
+    "lignes": 700
+   },
+   "mandats_48300": {
+    "service": "query.wikidata.org",
+    "lignes": 15
+   },
+   "etats_49000": {
+    "service": "query.wikidata.org",
+    "lignes": 1400
+   },
+   "inverse_49000": {
+    "service": "query.wikidata.org",
+    "lignes": 700
+   },
+   "mandats_49000": {
+    "service": "query.wikidata.org",
+    "lignes": 1
+   },
+   "etats_49700": {
+    "service": "qlever.dev",
+    "lignes": 1400
+   },
+   "inverse_49700": {
+    "service": "qlever.dev",
+    "lignes": 700
+   },
+   "mandats_49700": {
+    "service": "qlever.dev",
+    "lignes": 0
+   },
+   "etats_50400": {
+    "service": "query.wikidata.org",
+    "lignes": 1400
+   },
+   "inverse_50400": {
+    "service": "query.wikidata.org",
+    "lignes": 700
+   },
+   "mandats_50400": {
+    "service": "query.wikidata.org",
+    "lignes": 0
+   },
+   "etats_51100": {
+    "service": "qlever.dev",
+    "lignes": 1421
+   },
+   "inverse_51100": {
+    "service": "qlever.dev",
+    "lignes": 426
+   },
+   "mandats_51100": {
+    "service": "qlever.dev",
+    "lignes": 743
+   },
+   "etats_51800": {
+    "service": "qlever.dev",
+    "lignes": 1401
+   },
+   "inverse_51800": {
+    "service": "query.wikidata.org",
+    "lignes": 699
+   },
+   "mandats_51800": {
+    "service": "query.wikidata.org",
+    "lignes": 188
+   },
+   "etats_52500": {
+    "service": "query.wikidata.org",
+    "lignes": 1400
+   },
+   "inverse_52500": {
+    "service": "qlever.dev",
+    "lignes": 701
+   },
+   "mandats_52500": {
+    "service": "qlever.dev",
+    "lignes": 156
+   },
+   "etats_53200": {
+    "service": "query.wikidata.org",
+    "lignes": 1423
+   },
+   "inverse_53200": {
+    "service": "query.wikidata.org",
+    "lignes": 504
+   },
+   "mandats_53200": {
+    "service": "query.wikidata.org",
+    "lignes": 256
+   },
+   "etats_53900": {
+    "service": "query.wikidata.org",
+    "lignes": 1418
+   },
+   "inverse_53900": {
+    "service": "query.wikidata.org",
+    "lignes": 578
+   },
+   "mandats_53900": {
+    "service": "query.wikidata.org",
+    "lignes": 929
+   },
+   "etats_54600": {
+    "service": "query.wikidata.org",
+    "lignes": 1356
+   },
+   "inverse_54600": {
+    "service": "query.wikidata.org",
+    "lignes": 539
+   },
+   "mandats_54600": {
+    "service": "query.wikidata.org",
+    "lignes": 445
+   },
+   "etats_55300": {
+    "service": "query.wikidata.org",
+    "lignes": 1423
+   },
+   "inverse_55300": {
+    "service": "query.wikidata.org",
+    "lignes": 549
+   },
+   "mandats_55300": {
+    "service": "query.wikidata.org",
+    "lignes": 628
+   },
+   "etats_56000": {
+    "service": "query.wikidata.org",
+    "lignes": 1374
+   },
+   "inverse_56000": {
+    "service": "query.wikidata.org",
+    "lignes": 348
+   },
+   "mandats_56000": {
+    "service": "query.wikidata.org",
+    "lignes": 532
+   },
+   "etats_56700": {
+    "service": "query.wikidata.org",
+    "lignes": 1257
+   },
+   "inverse_56700": {
+    "service": "query.wikidata.org",
+    "lignes": 527
+   },
+   "mandats_56700": {
+    "service": "query.wikidata.org",
+    "lignes": 53
+   },
+   "etats_57400": {
+    "service": "query.wikidata.org",
+    "lignes": 1371
+   },
+   "inverse_57400": {
+    "service": "query.wikidata.org",
+    "lignes": 664
+   },
+   "mandats_57400": {
+    "service": "query.wikidata.org",
+    "lignes": 7
+   },
+   "etats_58100": {
+    "service": "query.wikidata.org",
+    "lignes": 1830
+   },
+   "inverse_58100": {
+    "service": "query.wikidata.org",
+    "lignes": 81
+   },
+   "mandats_58100": {
+    "service": "query.wikidata.org",
+    "lignes": 203
+   },
+   "etats_58800": {
+    "service": "query.wikidata.org",
+    "lignes": 1526
+   },
+   "inverse_58800": {
+    "service": "query.wikidata.org",
+    "lignes": 232
+   },
+   "mandats_58800": {
+    "service": "query.wikidata.org",
+    "lignes": 338
+   },
+   "etats_59500": {
+    "service": "query.wikidata.org",
+    "lignes": 1401
+   },
+   "inverse_59500": {
+    "service": "query.wikidata.org",
+    "lignes": 3
+   },
+   "mandats_59500": {
+    "service": "query.wikidata.org",
+    "lignes": 41
+   },
+   "etats_60200": {
+    "service": "query.wikidata.org",
+    "lignes": 1360
+   },
+   "inverse_60200": {
+    "service": "query.wikidata.org",
+    "lignes": 52
+   },
+   "mandats_60200": {
+    "service": "query.wikidata.org",
+    "lignes": 179
+   },
+   "precis_Q12097": {
+    "service": "query.wikidata.org",
+    "lignes": 380
+   },
+   "precis_Q116": {
+    "erreurs": [
+     "qlever.dev : HTTP Error 429: Too Many Requests {\n    \"exception\": \"The query was rejected because the queries from auto-ab0a1bf4 have used up their budget of 600s of query time per 3600s (see the runtime parameters `client-query-time-long-budget` and `client-query-time-long-window`). Please retry in 1717s\",\n    \"query\": \"PREFIX wd: <http://www.w",
+     "query.wikidata.org : HTTP Error 500: Internal Server Error SPARQL-QUERY: queryStr=PREFIX wd: <http://www.wikidata.org/entity/>\nPREFIX wdt: <http://www.wikidata.org/prop/direct/>\nPREFIX p: <http://www.wikidata.org/prop/>\nPREFIX ps: <http://www.wikidata.org/prop/statement/>\nPREFIX psv: <http://www.wikidata.org/prop/statement/value/>\nPREFIX pq: <http://www.wik",
+     "qlever.dev : HTTP Error 429: Too Many Requests {\n    \"exception\": \"The query was rejected because the queries from auto-ab0a1bf4 have used up their budget of 600s of query time per 3600s (see the runtime parameters `client-query-time-long-budget` and `client-query-time-long-window`). Please retry in 1623s\",\n    \"query\": \"PREFIX wd: <http://www.w",
+     "query.wikidata.org : HTTP Error 500: Internal Server Error x,o,v,d,f,n\r\nhttp://www.wikidata.org/entity/Q13017908,http://www.wikidata.org/entity/Q116,http://www.wikidata.org/entity/Q4920941,0379-01-01T00:00:00Z,0438-01-01T00:00:00Z,5\r\nhttp://www.wikidata.org/entity/Q207303,http://www.wikidata.org/entity/Q116,http://www.wikidata.org/entity/Q403,1331-09-16T00:"
+    ]
+   },
+   "precis_Q39018": {
+    "erreurs": [
+     "qlever.dev : HTTP Error 429: Too Many Requests {\n    \"exception\": \"The query was rejected because the queries from auto-ab0a1bf4 have used up their budget of 600s of query time per 3600s (see the runtime parameters `client-query-time-long-budget` and `client-query-time-long-window`). Please retry in 1373s\",\n    \"query\": \"PREFIX wd: <http://www.w",
+     "query.wikidata.org : HTTP Error 502: Bad Gateway <html>\r\n<head><title>502 Bad Gateway</title></head>\r\n<body>\r\n<center><h1>502 Bad Gateway</h1></center>\r\n<hr><center>nginx/1.22.1</center>\r\n</body>\r\n</html>\r\n",
+     "qlever.dev : HTTP Error 429: Too Many Requests {\n    \"exception\": \"The query was rejected because the queries from auto-ab0a1bf4 have used up their budget of 600s of query time per 3600s (see the runtime parameters `client-query-time-long-budget` and `client-query-time-long-window`). Please retry in 1304s\",\n    \"query\": \"PREFIX wd: <http://www.w",
+     "query.wikidata.org : HTTP Error 500: Internal Server Error SPARQL-QUERY: queryStr=PREFIX wd: <http://www.wikidata.org/entity/>\nPREFIX wdt: <http://www.wikidata.org/prop/direct/>\nPREFIX p: <http://www.wikidata.org/prop/>\nPREFIX ps: <http://www.wikidata.org/prop/statement/>\nPREFIX psv: <http://www.wikidata.org/prop/statement/value/>\nPREFIX pq: <http://www.wik"
+    ]
+   },
+   "precis_Q30461": {
+    "erreurs": [
+     "qlever.dev : HTTP Error 429: Too Many Requests {\n    \"exception\": \"The query was rejected because the queries from auto-ab0a1bf4 have used up their budget of 600s of query time per 3600s (see the runtime parameters `client-query-time-long-budget` and `client-query-time-long-window`). Please retry in 1055s\",\n    \"query\": \"PREFIX wd: <http://www.w",
+     "query.wikidata.org : HTTP Error 500: Internal Server Error SPARQL-QUERY: queryStr=PREFIX wd: <http://www.wikidata.org/entity/>\nPREFIX wdt: <http://www.wikidata.org/prop/direct/>\nPREFIX p: <http://www.wikidata.org/prop/>\nPREFIX ps: <http://www.wikidata.org/prop/statement/>\nPREFIX psv: <http://www.wikidata.org/prop/statement/value/>\nPREFIX pq: <http://www.wik",
+     "qlever.dev : HTTP Error 429: Too Many Requests {\n    \"exception\": \"The query was rejected because the queries from auto-ab0a1bf4 have used up their budget of 600s of query time per 3600s (see the runtime parameters `client-query-time-long-budget` and `client-query-time-long-window`). Please retry in 954s\",\n    \"query\": \"PREFIX wd: <http://www.wi",
+     "query.wikidata.org : HTTP Error 500: Internal Server Error SPARQL-QUERY: queryStr=PREFIX wd: <http://www.wikidata.org/entity/>\nPREFIX wdt: <http://www.wikidata.org/prop/direct/>\nPREFIX p: <http://www.wikidata.org/prop/>\nPREFIX ps: <http://www.wikidata.org/prop/statement/>\nPREFIX psv: <http://www.wikidata.org/prop/statement/value/>\nPREFIX pq: <http://www.wik"
+    ]
+   },
+   "precis_Q43292": {
+    "erreurs": [
+     "qlever.dev : HTTP Error 429: Too Many Requests {\n    \"exception\": \"The query was rejected because the queries from auto-ab0a1bf4 have used up their budget of 600s of query time per 3600s (see the runtime parameters `client-query-time-long-budget` and `client-query-time-long-window`). Please retry in 705s\",\n    \"query\": \"PREFIX wd: <http://www.wi",
+     "query.wikidata.org : HTTP Error 500: Internal Server Error SPARQL-QUERY: queryStr=PREFIX wd: <http://www.wikidata.org/entity/>\nPREFIX wdt: <http://www.wikidata.org/prop/direct/>\nPREFIX p: <http://www.wikidata.org/prop/>\nPREFIX ps: <http://www.wikidata.org/prop/statement/>\nPREFIX psv: <http://www.wikidata.org/prop/statement/value/>\nPREFIX pq: <http://www.wik",
+     "qlever.dev : HTTP Error 429: Too Many Requests {\n    \"exception\": \"The query was rejected because the queries from auto-ab0a1bf4 have used up their budget of 600s of query time per 3600s (see the runtime parameters `client-query-time-long-budget` and `client-query-time-long-window`). Please retry in 610s\",\n    \"query\": \"PREFIX wd: <http://www.wi",
+     "query.wikidata.org : HTTP Error 500: Internal Server Error SPARQL-QUERY: queryStr=PREFIX wd: <http://www.wikidata.org/entity/>\nPREFIX wdt: <http://www.wikidata.org/prop/direct/>\nPREFIX p: <http://www.wikidata.org/prop/>\nPREFIX ps: <http://www.wikidata.org/prop/statement/>\nPREFIX psv: <http://www.wikidata.org/prop/statement/value/>\nPREFIX pq: <http://www.wik"
+    ]
+   },
+   "precis_Q166382": {
+    "erreurs": [
+     "qlever.dev : HTTP Error 429: Too Many Requests {\n    \"exception\": \"The query was rejected because the queries from auto-ab0a1bf4 have used up their budget of 600s of query time per 3600s (see the runtime parameters `client-query-time-long-budget` and `client-query-time-long-window`). Please retry in 393s\",\n    \"query\": \"PREFIX wd: <http://www.wi",
+     "query.wikidata.org : HTTP Error 500: Internal Server Error SPARQL-QUERY: queryStr=PREFIX wd: <http://www.wikidata.org/entity/>\nPREFIX wdt: <http://www.wikidata.org/prop/direct/>\nPREFIX p: <http://www.wikidata.org/prop/>\nPREFIX ps: <http://www.wikidata.org/prop/statement/>\nPREFIX psv: <http://www.wikidata.org/prop/statement/value/>\nPREFIX pq: <http://www.wik",
+     "qlever.dev : HTTP Error 429: Too Many Requests {\n    \"exception\": \"The query was rejected because the queries from auto-ab0a1bf4 have used up their budget of 600s of query time per 3600s (see the runtime parameters `client-query-time-long-budget` and `client-query-time-long-window`). Please retry in 298s\",\n    \"query\": \"PREFIX wd: <http://www.wi",
+     "query.wikidata.org : HTTP Error 500: Internal Server Error SPARQL-QUERY: queryStr=PREFIX wd: <http://www.wikidata.org/entity/>\nPREFIX wdt: <http://www.wikidata.org/prop/direct/>\nPREFIX p: <http://www.wikidata.org/prop/>\nPREFIX ps: <http://www.wikidata.org/prop/statement/>\nPREFIX psv: <http://www.wikidata.org/prop/statement/value/>\nPREFIX pq: <http://www.wik"
+    ]
+   },
+   "precis_Q181888": {
+    "erreurs": [
+     "qlever.dev : HTTP Error 429: Too Many Requests {\n    \"exception\": \"The query was rejected because the queries from auto-ab0a1bf4 have used up their budget of 600s of query time per 3600s (see the runtime parameters `client-query-time-long-budget` and `client-query-time-long-window`). Please retry in 48s\",\n    \"query\": \"PREFIX wd: <http://www.wik",
+     "query.wikidata.org : HTTP Error 500: Internal Server Error SPARQL-QUERY: queryStr=PREFIX wd: <http://www.wikidata.org/entity/>\nPREFIX wdt: <http://www.wikidata.org/prop/direct/>\nPREFIX p: <http://www.wikidata.org/prop/>\nPREFIX ps: <http://www.wikidata.org/prop/statement/>\nPREFIX psv: <http://www.wikidata.org/prop/statement/value/>\nPREFIX pq: <http://www.wik",
+     "qlever.dev : HTTP Error 429: Too Many Requests {\n    \"exception\": \"The query was rejected because the queries from auto-ab0a1bf4 have used up their budget of 600s of query time per 3600s (see the runtime parameters `client-query-time-long-budget` and `client-query-time-long-window`). Please retry in 80s\",\n    \"query\": \"PREFIX wd: <http://www.wik",
+     "query.wikidata.org : HTTP Error 500: Internal Server Error SPARQL-QUERY: queryStr=PREFIX wd: <http://www.wikidata.org/entity/>\nPREFIX wdt: <http://www.wikidata.org/prop/direct/>\nPREFIX p: <http://www.wikidata.org/prop/>\nPREFIX ps: <http://www.wikidata.org/prop/statement/>\nPREFIX psv: <http://www.wikidata.org/prop/statement/value/>\nPREFIX pq: <http://www.wik"
+    ]
+   },
+   "precis_Q37110": {
+    "service": "qlever.dev",
+    "lignes": 1
+   },
+   "precis_Q14212": {
+    "service": "qlever.dev",
+    "lignes": 11
+   },
+   "precis_Q48352": {
+    "service": "qlever.dev",
+    "lignes": 19
+   },
+   "precis_Q2285706": {
+    "service": "qlever.dev",
+    "lignes": 9
+   },
+   "precis_Q1097498": {
+    "service": "qlever.dev",
+    "lignes": 58
+   },
+   "precis_Q2304859": {
+    "service": "qlever.dev",
+    "lignes": 4
+   },
+   "precis_Q16511993": {
+    "service": "qlever.dev",
+    "lignes": 17
+   },
+   "precis_Q2472587": {
+    "service": "qlever.dev",
+    "lignes": 0
+   }
+  },
+  "genres": 60884,
+  "postes": 60884,
+  "postes2": 213069,
+  "mandats2": 33426,
+  "precis": 433,
+  "erreur": "IndexError: list index out of range",
+  "trace": "Traceback (most recent call last):\n  File \"/home/runner/work/KrisLKN.github.io/KrisLKN.github.io/recuperer.py\", line 1246, in <module>\n    sources[nom](j)\n  File \"/home/runner/work/KrisLKN.github.io/KrisLKN.github.io/recuperer.py\", line 1132, in dirigeants\n    etats = {p[2] for p in postes} | {p[2] for p in precis}\n                                      ~^^^\nIndexError: list index out of range\n",
+  "secondes": 6887
+ },
+ "petits_pays": {
+  "demandes": {
+   "petits_0": {
+    "service": "qlever.dev",
+    "lignes": 85
+   },
+   "petits_8": {
+    "erreurs": [
+     "qlever.dev : HTTP Error 429: Too Many Requests <html>\r\n<head><title>429 Too Many Requests</title></head>\r\n<body>\r\n<center><h1>429 Too Many Requests</h1></center>\r\n<hr><center>nginx/1.18.0 (Ubuntu)</center>\r\n</body>\r\n</html>\r\n",
+     "query.wikidata.org : HTTP Error 500: Internal Server Error SPARQL-QUERY: queryStr=PREFIX wd: <http://www.wikidata.org/entity/>\nPREFIX wdt: <http://www.wikidata.org/prop/direct/>\nPREFIX p: <http://www.wikidata.org/prop/>\nPREFIX ps: <http://www.wikidata.org/prop/statement/>\nPREFIX psv: <http://www.wikidata.org/prop/statement/value/>\nPREFIX pq: <http://www.wik",
+     "qlever.dev : HTTP Error 429: Too Many Requests {\n    \"exception\": \"The query was rejected because the queries from auto-ab0a1bf4 have used up their budget of 30s of query time per 60s (see the runtime parameters `client-query-time-budget` and `client-query-time-window`). Please retry in 33s\",\n    \"query\": \"PREFIX wd: <http://www.wikidata.org/ent",
+     "query.wikidata.org : HTTP Error 500: Internal Server Error x,f,n\r\nhttp://www.wikidata.org/entity/Q43084692,http://www.wikidata.org/entity/Q3839081,5\r\nhttp://www.wikidata.org/entity/Q1323522,http://www.wikidata.org/entity/Q198,4\r\nhttp://www.wikidata.org/entity/Q44442950,http://www.wikidata.org/entity/Q3839081,2\r\nhttp://www.wikidata.org/entity/Q20982123,http:"
+    ]
+   },
+   "petits_16": {
+    "service": "query.wikidata.org",
+    "lignes": 80
+   },
+   "petits_24": {
+    "erreurs": [
+     "qlever.dev : HTTP Error 429: Too Many Requests {\n    \"exception\": \"The query was rejected because the queries from auto-ab0a1bf4 have used up their budget of 600s of query time per 3600s (see the runtime parameters `client-query-time-long-budget` and `client-query-time-long-window`). Please retry in 2081s\",\n    \"query\": \"PREFIX wd: <http://www.w",
+     "query.wikidata.org : HTTP Error 500: Internal Server Error SPARQL-QUERY: queryStr=PREFIX wd: <http://www.wikidata.org/entity/>\nPREFIX wdt: <http://www.wikidata.org/prop/direct/>\nPREFIX p: <http://www.wikidata.org/prop/>\nPREFIX ps: <http://www.wikidata.org/prop/statement/>\nPREFIX psv: <http://www.wikidata.org/prop/statement/value/>\nPREFIX pq: <http://www.wik",
+     "qlever.dev : HTTP Error 429: Too Many Requests {\n    \"exception\": \"The query was rejected because the queries from auto-ab0a1bf4 have used up their budget of 600s of query time per 3600s (see the runtime parameters `client-query-time-long-budget` and `client-query-time-long-window`). Please retry in 1986s\",\n    \"query\": \"PREFIX wd: <http://www.w",
+     "query.wikidata.org : HTTP Error 502: Bad Gateway <html>\r\n<head><title>502 Bad Gateway</title></head>\r\n<body>\r\n<center><h1>502 Bad Gateway</h1></center>\r\n<hr><center>nginx/1.22.1</center>\r\n</body>\r\n</html>\r\n"
+    ]
+   },
+   "petits_32": {
+    "service": "query.wikidata.org",
+    "lignes": 188
+   },
+   "petits_40": {
+    "service": "query.wikidata.org",
+    "lignes": 87
+   },
+   "petits_48": {
+    "erreurs": [
+     "qlever.dev : HTTP Error 429: Too Many Requests {\n    \"exception\": \"The query was rejected because the queries from auto-ab0a1bf4 have used up their budget of 600s of query time per 3600s (see the runtime parameters `client-query-time-long-budget` and `client-query-time-long-window`). Please retry in 1353s\",\n    \"query\": \"PREFIX wd: <http://www.w",
+     "query.wikidata.org : HTTP Error 502: Bad Gateway <html>\r\n<head><title>502 Bad Gateway</title></head>\r\n<body>\r\n<center><h1>502 Bad Gateway</h1></center>\r\n<hr><center>nginx/1.22.1</center>\r\n</body>\r\n</html>\r\n",
+     "qlever.dev : HTTP Error 429: Too Many Requests {\n    \"exception\": \"The query was rejected because the queries from auto-ab0a1bf4 have used up their budget of 600s of query time per 3600s (see the runtime parameters `client-query-time-long-budget` and `client-query-time-long-window`). Please retry in 1264s\",\n    \"query\": \"PREFIX wd: <http://www.w",
+     "query.wikidata.org : HTTP Error 500: Internal Server Error SPARQL-QUERY: queryStr=PREFIX wd: <http://www.wikidata.org/entity/>\nPREFIX wdt: <http://www.wikidata.org/prop/direct/>\nPREFIX p: <http://www.wikidata.org/prop/>\nPREFIX ps: <http://www.wikidata.org/prop/statement/>\nPREFIX psv: <http://www.wikidata.org/prop/statement/value/>\nPREFIX pq: <http://www.wik"
+    ]
+   },
+   "petits_56": {
+    "service": "query.wikidata.org",
+    "lignes": 117
+   },
+   "petits_64": {
+    "service": "query.wikidata.org",
+    "lignes": 191
+   },
+   "petits_72": {
+    "service": "query.wikidata.org",
+    "lignes": 76
+   },
+   "petits_P585_0": {
+    "service": "query.wikidata.org",
+    "lignes": 365
+   },
+   "petits_P580_0": {
+    "service": "query.wikidata.org",
+    "lignes": 112
+   },
+   "petits_P582_0": {
+    "service": "query.wikidata.org",
+    "lignes": 110
+   },
+   "petits_P571_0": {
+    "service": "query.wikidata.org",
+    "lignes": 18
+   },
+   "petits_P576_0": {
+    "service": "query.wikidata.org",
+    "lignes": 12
+   },
+   "petits_liens_0": {
+    "service": "query.wikidata.org",
+    "lignes": 1514
+   },
+   "petits_points_0": {
+    "service": "query.wikidata.org",
+    "lignes": 186
+   }
+  },
+  "elements": 465,
+  "dates": 617,
+  "liens": 1514,
+  "points": 186,
+  "a_nommer": 465,
+  "nommes": 465,
+  "lots_rates": 0,
+  "secondes": 2116
+ },
+ "noms_dirigeants": {
+  "a_nommer": 16426,
+  "dernière erreur": "HTTP Error 429: Too Many Requests",
+  "nommes": 16426,
+  "lots_rates": 0,
+  "etats": 836,
+  "demandes": {
+   "liens3": {
+    "service": "qlever.dev",
+    "lignes": 2693
+   },
+   "points3": {
+    "service": "qlever.dev",
+    "lignes": 443
+   }
+  },
+  "secondes": 111
+ },
+ "vie": {
+  "licences": {
+   "Banque mondiale, World Development Indicators": "CC BY-4.0",
+   "Banque mondiale, Poverty and Inequality Platform": "CC BY 4.0",
+   "PNUD, Rapport sur le développement humain 2026": "CC BY 3.0 IGO"
+  },
+  "vie_SP.DYN.TFRT.IN_maj": "2026-12-16",
+  "vie/bm_SP.DYN.TFRT.IN.json": 694275,
+  "vie/bm_SP.DYN.TFRT.IN_fiche.json": 800,
+  "vie_SP.DYN.LE00.IN_maj": "2026-12-16",
+  "vie/bm_SP.DYN.LE00.IN.json": 745399,
+  "vie/bm_SP.DYN.LE00.IN_fiche.json": 988,
+  "vie_SP.URB.TOTL.IN.ZS_maj": "2026-12-16",
+  "vie/bm_SP.URB.TOTL.IN.ZS.json": 858250,
+  "vie/bm_SP.URB.TOTL.IN.ZS_fiche.json": 746,
+  "vie_IT.NET.USER.ZS_maj": "2026-12-16",
+  "vie/bm_IT.NET.USER.ZS.json": 299675,
+  "vie/bm_IT.NET.USER.ZS_fiche.json": 652,
+  "vie_SI.POV.GINI_maj": "2026-12-16",
+  "vie/bm_SI.POV.GINI.json": 80995,
+  "vie/bm_SI.POV.GINI_fiche.json": 1517,
+  "vie/bm_enquetes_revenus.csv": 1305619,
+  "vie/pnud_series.csv.gz": 947669,
+  "vie/pnud_definitions.xlsx": 21060,
+  "secondes": 4
+ },
+ "relief_afrique": {
+  "licences": {
+   "etopo2022": "CC0-1.0, fiche gov.noaa.ngdc.mgg.dem:etopo_2022"
+  },
+  "taille": [
+   2520,
+   2820
+  ],
+  "secondes": 30
+ },
+ "sol_afrique": {
+  "licences": {
+   "NASA Blue Marble Next Generation": "public domain (NASA)"
+  },
+  "erreur": "RuntimeError: https://eoimages.gsfc.nasa.gov/images/imagerecords/73000/73580/world.200401.3x5400x2700.jpg : <urlopen error [Errno 101] Network is unreachable>",
+  "trace": "the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"/home/runner/work/KrisLKN.github.io/KrisLKN.github.io/recuperer.py\", line 1427, in <module>\n    sources[nom](j)\n  File \"/home/runner/work/KrisLKN.github.io/KrisLKN.github.io/recuperer.py\", line 1326, in sol_afrique\n    im = Image.open(io.BytesIO(lire(f\"https://eoimages.gsfc.nasa.gov/images/imagerecords/73000/{dossier}/world.2004{mois}.3x5400x2700.jpg\"))).convert(\"RGB\")\n                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/KrisLKN.github.io/KrisLKN.github.io/recuperer.py\", line 46, in lire\n    raise RuntimeError(f\"{url} : {e}\") from e\nRuntimeError: https://eoimages.gsfc.nasa.gov/images/imagerecords/73000/73580/world.200401.3x5400x2700.jpg : <urlopen error [Errno 101] Network is unreachable>\n",
+  "secondes": 415
+ },
+ "chefs_afrique": {
+  "licences": {
+   "Wikidata": "CC0"
+  },
+  "chefs": 323,
+  "mandats": 1425,
+  "coups": 196,
+  "secondes": 14
+ },
+ "textes_afrique": {
+  "licences": {
+   "Wikipédia": "CC BY-SA 4.0"
+  },
+  "articles": 202,
+  "manquants": [
+   "Afonso Ier (roi du Kongo)",
+   "Agudas",
+   "Année de l'Afrique",
+   "Corps expéditionnaire français (1943-1944)",
+   "Culture Nok",
+   "Njinga",
+   "Ouverture de l'océan Atlantique sud",
+   "Peuplement de Madagascar",
+   "Pirogue de Dufuna",
+   "Relations entre la Chine et l'Afrique",
+   "Royaume Ndébélé du Nord",
+   "Royaumes haoussas",
+   "Révolte des Maji-Maji",
+   "Égypte sous domination britannique",
+   "Émigration vers l'Abyssinie"
+  ],
+  "secondes": 65
+ },
+ "photos_afrique": {
+  "vide m_spinosaure": "{'error': {'code': 'cirrussearch-too-busy-error', 'info': 'Search is currently too busy. Please try again later.', '*': 'See https://commons.wikimedia.org/w/api",
+  "vide m_blombos": "{'error': {'code': 'cirrussearch-too-busy-error', 'info': 'Search is currently too busy. Please try again later.', '*': 'See https://commons.wikimedia.org/w/api",
+  "vide p_BW": "{'error': {'code': 'cirrussearch-too-busy-error', 'info': 'Search is currently too busy. Please try again later.', '*': 'See https://commons.wikimedia.org/w/api",
+  "vide p_CD": "{'error': {'code': 'cirrussearch-too-busy-error', 'info': 'Search is currently too busy. Please try again later.', '*': 'See https://commons.wikimedia.org/w/api",
+  "vide p_GM": "{'error': {'code': 'cirrussearch-too-busy-error', 'info': 'Search is currently too busy. Please try again later.', '*': 'See https://commons.wikimedia.org/w/api",
+  "vide p_ZW": "{'error': {'code': 'cirrussearch-too-busy-error', 'info': 'Search is currently too busy. Please try again later.', '*': 'See https://commons.wikimedia.org/w/api",
+  "photos": 24,
+  "sans photo": [],
+  "secondes": 700
+ },
+ "personnes_afrique": {
+  "personnes": 470,
+  "sans page directe": 19,
+  "secondes": 38
+ },
+ "essai_scripts": {
+  "telecharger_photos.py Tour Eiffel, Mont Fuji, Lac Tchad, Grand Canyon, Taj Mahal, Machu Picchu": [
+   "6 sujets, 0 déjà faits, 6 à faire.\n\nPhotos 0 %\nPhotos 10 %\nPhotos 20 % · reste 50 s\nPhotos 30 % · reste 48 s\nPhotos 40 % · reste 37 s\nPhotos 50 % · reste 28 s\nPhotos 60 % · reste 30 s\nPhotos 70 % · reste 21 s\nPhotos 80 % · reste 13 s\nPhotos 90 % · reste 7 s\nPhotos 100 %\n\n30 photos dans /home/runner/work/KrisLKN.github.io/KrisLKN.github.io/photos\n",
+   ""
+  ],
+  "telecharger_photos_afrique.py pays royaumes essai": [
+   "6 sujets, 0 déjà faits, 6 à faire. Tu peux arrêter avec Ctrl+C et relancer plus tard.\n\nLes photos  0 %\nLes photos  17 %\nLes photos  33 %\nLes photos  50 %\nLes photos  67 %\nLes photos  83 % · reste 29 s\nLes photos  100 %\n\nJe prépare les zip…\n\n36 photos dans /home/runner/work/KrisLKN.github.io/KrisLKN.github.io/photos afrique\n   personnes : 0\n   pays : 24\n   etapes : 0\n   royaumes : 12\n   moments : 0\n   à vérifier : 0\n0 sujets sans photo : voir sans_photo.csv\n",
+   ""
+  ],
+  "telecharger_photos_afrique.py etapes essai": [
+   "3 sujets, 0 déjà faits, 3 à faire. Tu peux arrêter avec Ctrl+C et relancer plus tard.\n\nLes photos  0 %\nLes photos  33 %\nLes photos  67 %\nLes photos  100 %\n\nJe prépare les zip…\n\n45 photos dans /home/runner/work/KrisLKN.github.io/KrisLKN.github.io/photos afrique\n   personnes : 0\n   pays : 24\n   etapes : 9\n   royaumes : 12\n   moments : 0\n   à vérifier : 0\n0 sujets sans photo : voir sans_photo.csv\n",
+   ""
+  ],
+  "telecharger_photos_afrique.py pays royaumes etapes essai": [
+   "9 sujets, 9 déjà faits, 0 à faire. Tu peux arrêter avec Ctrl+C et relancer plus tard.\n\nLes photos  0 %\nLes photos  100 %\n\nJe prépare les zip…\n\n45 photos dans /home/runner/work/KrisLKN.github.io/KrisLKN.github.io/photos afrique\n   personnes : 0\n   pays : 24\n   etapes : 9\n   royaumes : 12\n   moments : 0\n   à vérifier : 0\n0 sujets sans photo : voir sans_photo.csv\n",
+   ""
+  ],
+  "fichiers photos": [
+   "Grand Canyon 1.jpg 470 ko",
+   "Grand Canyon 2.jpg 92 ko",
+   "Grand Canyon 3.jpg 199 ko",
+   "Grand Canyon 4.jpg 206 ko",
+   "Grand Canyon 5.jpg 209 ko",
+   "Lac Tchad 1.jpg 258 ko",
+   "Lac Tchad 2.jpg 248 ko",
+   "Lac Tchad 3.jpg 158 ko",
+   "Lac Tchad 4.jpg 290 ko",
+   "Lac Tchad 5.jpg 269 ko",
+   "Machu Picchu 1.jpg 356 ko",
+   "Machu Picchu 2.jpg 296 ko",
+   "Machu Picchu 3.jpg 207 ko",
+   "Machu Picchu 4.png 371 ko",
+   "Machu Picchu 5.jpg 488 ko",
+   "Mont Fuji 1.jpg 107 ko",
+   "Mont Fuji 2.jpg 160 ko",
+   "Mont Fuji 3.jpg 250 ko",
+   "Mont Fuji 4.jpg 358 ko",
+   "Mont Fuji 5.jpg 377 ko",
+   "Taj Mahal 1.jpg 161 ko",
+   "Taj Mahal 2.jpg 132 ko",
+   "Taj Mahal 3.jpg 84 ko",
+   "Taj Mahal 4.jpg 226 ko",
+   "Taj Mahal 5.jpg 195 ko",
+   "Tour Eiffel 1.jpg 442 ko",
+   "Tour Eiffel 2.jpg 206 ko",
+   "Tour Eiffel 3.jpg 410 ko",
+   "Tour Eiffel 4.jpg 387 ko",
+   "Tour Eiffel 5.jpg 303 ko",
+   "avancement.json 0 ko",
+   "credits.csv 7 ko",
+   "sans_photo.csv 0 ko"
+  ],
+  "credits photos": "dossier;sujet;fichier;auteur;licence;lien_licence;page_photo;page_wikipedia\n;Grand Canyon;Grand Canyon 1.jpg;Hendric Stattmann;CC BY-SA 4.0;https://creativecommons.org/licenses/by-sa/4.0;https://commons.wikimedia.org/wiki/File:Grand_Canyon_North.jpg;https://fr.wikipedia.org/wiki/Grand_Canyon\n;Grand Canyon;Grand Canyon 2.jpg;Mgimelfarb;CC0;http://creativecommons.org/publicdomain/zero/1.0/deed.en;https://commons.wikimedia.org/wiki/File:Grand_Canyon_South_Rim_at_Sunset.jpg;https://fr.wikipedia.org/wiki/Grand_Canyon\n;Grand Canyon;Grand Canyon 3.jpg;Tuxyso;CC BY-SA 3.0;https://creativecommons.org/licenses/by-sa/3.0;https://commons.wikimedia.org/wiki/File:Grand_Canyon_Hopi_Point_with_rainbow_2013.jpg;https://fr.wikipedia.org/wiki/Grand_Canyon\n;Grand Canyon;Grand Canyon 4.jpg;Tomascastelazo;CC BY-SA 3.0;https://creativecommons.org/licenses/by-sa/3.0;https://commons.wikimedia.org/wiki/File:Grand_canyon_march_2013.jpg;https://fr.wikipedia.org/wiki/Grand_Canyon\n;Grand Canyon;Grand Canyon 5.jpg;Luca Galuzzi ( Lucag );CC BY-SA 2.5;https://creativecommons.org/licenses/by-sa/2.5;https://commons.wikimedia.org/wiki/File:USA_09847_Grand_Canyon_Luca_Galuzzi_2007.jpg;https://fr.wikipedia.org/wiki/Grand_Canyon\n;Lac Tchad;Lac Tchad 1.jpg;NASA;Public domain;;https://commons.wikimedia.org/wiki/File:Lake_Chad_satellite.jpg;https://fr.wikipedia.org/wiki/Lac_Tchad\n;Lac Tchad;Lac Tchad 2.jpg;NASA;Public domain;;https://commons.wikimedia.org/wiki/File:S66-38444_Lake_Chad.jpg;https://fr.wikipedia.org/wiki/Lac_Tchad\n;Lac Tchad;Lac Tchad 3.jpg;NASA;Public domain;;https://commons.wikimedia.org/wiki/File:Lake_Chad_from_Apollo_7.jpg;https://fr.wikipedia.org/wiki/Lac_Tchad\n;Lac Tchad;Lac Tchad 4.jpg;Audoin, Antoine (1874-1931). Auteur du texte;Public domain;;https://commons.wikimedia.org/wiki/File:A._G._Audoin_envoie_une_notice_sur_le_lac_Tchad,_24_mars_1905_-_btv1b108700147_(2_of_3).jpg;https://fr.wikipedia.org/wiki/Lac_Tchad\n;Lac Tchad;Lac Tchad 5.jpg;Audoin, Antoine (1874-1931). Auteur du texte;Public domain;;https://commons.wikimedia.org/wiki/File:A._G._Audoin_envoie_une_notice_sur_le_lac_Tchad,_24_mars_1905_-_btv1b108700147_(1_of_3).jpg;https://fr.wikipedia.org/wiki/Lac_Tchad\n;Machu Picchu;Machu Picchu 1.jpg;icelight from Boston, MA, US;CC BY 2.0;https://creativecommons.org/licenses/by/2.0;https://commons.wikimedia.org/wiki/File:Before_Machu_Picchu.jpg;https://fr.wikipedia.org/wiki/Machu_Picchu\n;Machu Picchu;Machu Picchu 2.jpg;Martin St-Amant ( S23678 );CC BY-SA 3.0;https://creativecommons.org/licenses/by-sa/3.0;https://commons.wikimedia.org/wiki/File:80_-_Machu_Picchu_-_Juin_2009_-_edit.jpg;https://fr.wikipedia.org/wiki/Machu_Picchu\n;Machu Picchu;Machu Picchu 3.jpg;Diego Delso;CC BY-SA 4.0;https://creativecommons.org/licenses/by-sa/4.0;https://commons.wikimedia.org/wiki/File:Machu_Picchu,_Per%C3%BA,_2015-07-30,_DD_47.JPG;https://fr.wikipedia.org/wiki/Machu_Picchu\n;Machu Picchu;Machu Picchu 4.png;Hiram Bingham III;Public domain;;https://commons.wikimedia.org/wiki/File:Machu_Picchu.png;https://fr.wikipedia.org/wiki/Machu_Picchu\n;Machu Picchu;Machu Picchu 5.jpg;Allard Schmidt (The Netherlands);Public domain;;https://commons.wikimedia.org/wiki/File:Peru_Machu_Picchu_Sunrise.jpg;https://fr.wikipedia.org/wiki/Machu_Picchu\n;Mont Fuji;Mont Fuji 1.jpg;Marion & Christoph Aistleitner;CC0;http://creativecommons.org/publicdomain/zero/1.0/deed.en;https://commons.wikimedia.org/wiki/File:Fuji_Kawaguchi_357.JPG;https://fr.wikipedia.org/wiki/Mont_Fuji\n;Mont Fuji;Mont Fuji 2.jpg;U.S. Navy photo by Lt. j.g. Andrew Leatherwood;Public domain;;https://commons.wikimedia.org/wiki/File:Grumman_E-2C_Hawkeyes_of_VAW-115_fly_past_Mount_Fuji_on_15_February_2007_(070215-N-2604L-024).jpg;https://fr.wikipedia.org/wiki/Mont_Fuji\n;Mont Fuji;Mont Fuji 3.jpg;Katsushika Hokusai, published by Nishimuraya Yohachi (Eijudō) (1760 - 1849) – Artist (Japanese) Details on Google Art Project;Public domain;;https://commons.wikimedia.org/wiki/File:Katsushika_Hokusai,_published_by_Nishimuraya_Yohachi_(Eijud%C5%8D)_-_Fine_Wind,_Clear_Weather_(Gaif%C5%AB_kaisei),_also_known_as_Red_Fuji,_from_the_series_Thirty-six_Views_o..._-_Google_Art_Project_-_Cropped.jpg;https://fr.wikipedia.org/wiki/Mont_Fuji\n;Mont Fuji;Mont Fuji 4.jpg;Didier Descouens;Public domain;;https://commons.wikimedia.org/wiki/File:Labit_%E2%80%93_Le_Mont_Fuji_dans_les_nuages_(S%C3%A9rie_Trois_r%C3%AAves_de_chance)_retirage_v.1890_-_Inv.70.3.13.jpg;https://fr.wikipedia.org/wiki/Mont_Fuji\n;Mont Fuji;Mont Fuji 5.jpg;Ogata Gekkō / Adam Cuerden;Public domain;;https://commons.wikimedia.org/wiki/File:Ogata_Gekko_-_Ryu_sho_ten.jpg;https://fr.wikipedia.org/wiki/Mont_Fuji\n;Taj Mahal;Taj Mahal 1.jpg;\"Taj_Mahal,_Agra,_India_edit2.jpg : Yann ; edited by King of Hearts derivative work: Jbarta ( talk )\";CC BY-SA 3.0;https://creativecommons.org/licenses/by-sa/3.0;https://commons.wikimedia.org/wiki/File:Taj_Mahal,_Agra,_India_edit3.jpg;https://fr.wikipedia.org/wiki/Taj_Mahal\n;Taj Mahal;Taj Mahal 2.jpg;\"Yann ; edited by King of Hearts\";CC BY-SA 4.0;https://creativecommons.org/licenses/by-sa/4.0;https://commons.wikimedia.org/wiki/File:Taj_Mahal,_Agra,_India_edit2.jpg;https://fr.wikipedia.org/wiki/Taj_Mahal\n;Taj Mahal;Taj Mahal 3.jpg;Muhammad Mahdi Karim , Stitching assisted by Benh;GFDL 1.2;http://www.gnu.org/licenses/old-licenses/fdl-1.2.html;https://commons.wikimedia.org/wiki/File:Taj_Mahal_Sunset.jpg;https://fr.wikipedia.org/wiki/Taj_Mahal\n;Taj Mahal;Taj Mahal 4.jpg;Dhirad , picture edited by J. A. Knudsen;CC BY-SA 3.0;http://creativecommons.org/licenses/by-sa/3.0/;https://commons.wikimedia.org/wiki/File:Taj_Mahal_in_March_2004.jpg;https://fr.wikipedia.org/wiki/Taj_Mahal\n;Taj Mahal;Taj Mahal 5.jpg;Diego Delso;CC BY-SA 3.0;https://creativecommons.org/licenses/by-sa/3.0;https://commons.wikimedia.org/wiki/File:El_Taj_Mahal-Agra_India0023.JPG;https://fr.wikipedia.org/wiki/Taj_Mahal\n;Tour Eiffel;Tour Eiffel 1.jpg;Lviatour;CC BY-SA 3.0;https://creativecommons.org/licenses/by-sa/3.0;https://commons.wikimedia.org/wiki/File:Ref",
+  "fichiers photos afrique": [
+   "avancement.json 0 ko",
+   "credits.csv 9 ko",
+   "envoi/etapes.zip 1811 ko",
+   "envoi/pays.zip 5484 ko",
+   "envoi/royaumes.zip 2424 ko",
+   "etapes/Algérie, 1516, La régence d'Alger 1.png 75 ko",
+   "etapes/Algérie, 1516, La régence d'Alger 2.png 230 ko",
+   "etapes/Algérie, 1516, La régence d'Alger 3.jpg 179 ko",
+   "etapes/Algérie, 1830, La France prend Alger 1.jpg 229 ko",
+   "etapes/Algérie, 1830, La France prend Alger 2.jpg 225 ko",
+   "etapes/Algérie, 1830, La France prend Alger 3.jpg 218 ko",
+   "etapes/Algérie, 202 av JC, La Numidie de Massinissa 1.jpg 208 ko",
+   "etapes/Algérie, 202 av JC, La Numidie de Massinissa 2.jpg 191 ko",
+   "etapes/Algérie, 202 av JC, La Numidie de Massinissa 3.jpg 240 ko",
+   "pays/Algérie 1.jpg 163 ko",
+   "pays/Algérie 2.jpg 298 ko",
+   "pays/Algérie 3.jpg 152 ko",
+   "pays/Algérie 4.jpg 407 ko",
+   "pays/Algérie 5.jpg 121 ko",
+   "pays/Algérie 6.jpg 156 ko",
+   "pays/Algérie 7.jpg 137 ko",
+   "pays/Algérie 8.jpg 225 ko",
+   "pays/Angola 1.jpg 153 ko",
+   "pays/Angola 2.jpg 128 ko",
+   "pays/Angola 3.jpg 241 ko",
+   "pays/Angola 4.jpg 167 ko",
+   "pays/Angola 5.png 392 ko",
+   "pays/Angola 6.jpg 129 ko",
+   "pays/Angola 7.jpg 450 ko",
+   "pays/Angola 8.jpg 234 ko",
+   "pays/Bénin 1.jpg 169 ko",
+   "pays/Bénin 2.jpg 185 ko",
+   "pays/Bénin 3.jpg 227 ko",
+   "pays/Bénin 4.jpg 152 ko",
+   "pays/Bénin 5.jpg 144 ko",
+   "pays/Bénin 6.jpg 299 ko",
+   "pays/Bénin 7.jpg 396 ko",
+   "pays/Bénin 8.jpg 338 ko",
+   "royaumes/Royaume de Kerma 1.jpg 202 ko",
+   "royaumes/Royaume de Kerma 2.jpg 79 ko",
+   "royaumes/Royaume de Kerma 3.jpg 73 ko",
+   "royaumes/Royaume de Kerma 4.jpg 152 ko",
+   "royaumes/Royaume de Koush 1.jpg 138 ko",
+   "royaumes/Royaume de Koush 2.jpg 136 ko",
+   "royaumes/Royaume de Koush 3.jpg 591 ko",
+   "royaumes/Royaume de Koush 4.jpg 135 ko",
+   "royaumes/Égypte des pharaons 1.jpg 248 ko",
+   "royaumes/Égypte des pharaons 2.jpg 264 ko",
+   "royaumes/Égypte des pharaons 3.jpg 156 ko",
+   "royaumes/Égypte des pharaons 4.jpg 232 ko",
+   "sans_photo.csv 0 ko"
+  ],
+  "credits photos afrique": "genre;sujet;fichier;auteur;licence;lien_licence;page_photo;page_wikipedia\netapes;Algérie, 1516, La régence d'Alger;etapes/Algérie, 1516, La régence d'Alger 1.png;Nourerrahmane;CC BY-SA 4.0;https://creativecommons.org/licenses/by-sa/4.0;https://commons.wikimedia.org/wiki/File:Regency_of_Algiers_beyliks.png;\netapes;Algérie, 1516, La régence d'Alger;etapes/Algérie, 1516, La régence d'Alger 2.png;TheAlgerine-Borek;CC0;http://creativecommons.org/publicdomain/zero/1.0/deed.en;https://commons.wikimedia.org/wiki/File:Regency_of_Algiers_(1795-1830).png;\netapes;Algérie, 1516, La régence d'Alger;etapes/Algérie, 1516, La régence d'Alger 3.jpg;Anthony Finley;CC BY-SA 4.0;https://creativecommons.org/licenses/by-sa/4.0;https://commons.wikimedia.org/wiki/File:Regency-of-Algiers-1824.jpg;\netapes;Algérie, 1830, La France prend Alger;etapes/Algérie, 1830, La France prend Alger 1.jpg;Photochrom Print Collection;Public domain;;https://commons.wikimedia.org/wiki/File:Arabs_disputing,_Algiers,_Algeria-LCCN2001697838.jpg;\netapes;Algérie, 1830, La France prend Alger;etapes/Algérie, 1830, La France prend Alger 2.jpg;Photochrom Print Collection;Public domain;;https://commons.wikimedia.org/wiki/File:Arab_school_of_embroidery,_Algiers,_Algeria-LCCN2001697839.jpg;\netapes;Algérie, 1830, La France prend Alger;etapes/Algérie, 1830, La France prend Alger 3.jpg;Photochrom Print Collection;Public domain;;https://commons.wikimedia.org/wiki/File:Arabs_before_a_cafe,_Algiers,_Algeria-LCCN2001697837.jpg;\netapes;Algérie, 202 av JC, La Numidie de Massinissa;etapes/Algérie, 202 av JC, La Numidie de Massinissa 1.jpg;Bernard Gagnon;CC BY 4.0;https://creativecommons.org/licenses/by/4.0;https://commons.wikimedia.org/wiki/File:Massinissa_Tomb_01.jpg;\netapes;Algérie, 202 av JC, La Numidie de Massinissa;etapes/Algérie, 202 av JC, La Numidie de Massinissa 2.jpg;Bernard Gagnon;CC BY 4.0;https://creativecommons.org/licenses/by/4.0;https://commons.wikimedia.org/wiki/File:Massinissa_Tomb_05.jpg;\netapes;Algérie, 202 av JC, La Numidie de Massinissa;etapes/Algérie, 202 av JC, La Numidie de Massinissa 3.jpg;Bernard Gagnon;CC BY 4.0;https://creativecommons.org/licenses/by/4.0;https://commons.wikimedia.org/wiki/File:Massinissa_Tomb_06.jpg;\npays;Algérie;pays/Algérie 1.jpg;Muhammed amine benloulou;CC BY-SA 4.0;https://creativecommons.org/licenses/by-sa/4.0;https://commons.wikimedia.org/wiki/File:Male_traditional_clothing_of_Mzab.jpg;\npays;Algérie;pays/Algérie 2.jpg;Camille Gillet;CC BY-SA 4.0;https://creativecommons.org/licenses/by-sa/4.0;https://commons.wikimedia.org/wiki/File:Ksar_Beni_Isguen_2.jpg;\npays;Algérie;pays/Algérie 3.jpg;Muhammed amine benloulou;CC BY-SA 4.0;https://creativecommons.org/licenses/by-sa/4.0;https://commons.wikimedia.org/wiki/File:At_night_in_Algiers,_Algeria.jpg;\npays;Algérie;pays/Algérie 4.jpg;Rachid Hamatou;CC BY-SA 4.0;https://creativecommons.org/licenses/by-sa/4.0;https://commons.wikimedia.org/wiki/File:Doors_in_Algiers,_Algeria_2.jpg;\npays;Algérie;pays/Algérie 5.jpg;Momotlemcen13;CC BY-SA 3.0;https://creativecommons.org/licenses/by-sa/3.0;https://commons.wikimedia.org/wiki/File:Algeria_coastal_landscape_view.jpg;\npays;Algérie;pays/Algérie 6.jpg;Gustave Achille Guillaumet;Public domain;;https://commons.wikimedia.org/wiki/File:Gustave_Guillaumet_(1840-1887)_-_Desert_Landscape,_Algeria_-_OP44_-_Aberystwyth_University,_School_of_Art_Museum_and_Galleries.jpg;\npays;Algérie;pays/Algérie 7.jpg;Credits to Reda Kerbush / Wikimedia Commons;CC BY-SA 3.0;https://creativecommons.org/licenses/by-sa/3.0;https://commons.wikimedia.org/wiki/File:March%C3%A9_de_l%27Est_(Timgad).JPG;\npays;Algérie;pays/Algérie 8.jpg;Bernard Gagnon;CC BY 4.0;https://creativecommons.org/licenses/by/4.0;https://commons.wikimedia.org/wiki/File:Market_of_Ksar_Gharda%C3%AFa_04.jpg;\npays;Angola;pays/Angola 1.jpg;Paulo César Santos;CC0;http://creativecommons.org/publicdomain/zero/1.0/deed.en;https://commons.wikimedia.org/wiki/File:Kalandula_waterfalls_of_the_Lucala-River_in_Malange,_Angola.JPG;\npays;Angola;pays/Angola 2.jpg;Zorglub;CC BY-SA 3.0;https://creativecommons.org/licenses/by-sa/3.0;https://commons.wikimedia.org/wiki/File:Kalandula_Falls_C.jpg;\npays;Angola;pays/Angola 3.jpg;Edward Middleton;CC BY-SA 4.0;https://creativecommons.org/licenses/by-sa/4.0;https://commons.wikimedia.org/wiki/File:Pr%C3%A9dio_do_Baleiz%C3%A3o,_Luanda_-_2019-06-28.jpg;\npays;Angola;pays/Angola 4.jpg;Fabiovieiramd;CC BY-SA 4.0;https://creativecommons.org/licenses/by-sa/4.0;https://commons.wikimedia.org/wiki/File:Technical_visit_Josina_Machel_Hospital_Luanda_Angola_2007_Gonzalo_Vecina_Kimfumo_Fabio_Vieira.jpg;\npays;Angola;pays/Angola 5.png;ERCC - Emergency Response Coordination Centre;Public domain;;https://commons.wikimedia.org/wiki/File:ECHO_Angola_Editable_A4_Landscape.png;\npays;Angola;pays/Angola 6.jpg;jlrsousa;CC BY-SA 2.0;https://creativecommons.org/licenses/by-sa/2.0;https://commons.wikimedia.org/wiki/File:Angola_landscape.jpg;\npays;Angola;pays/Angola 7.jpg;Pepeangola;CC BY-SA 4.0;https://creativecommons.org/licenses/by-sa/4.0;https://commons.wikimedia.org/wiki/File:ANGOLA_FASHION_2.jpg;\npays;Angola;pays/Angola 8.jpg;Paulo César Santos;CC0;http://creativecommons.org/publicdomain/zero/1.0/deed.en;https://commons.wikimedia.org/wiki/File:Streetscene_Angola_village.JPG;\npays;Bénin;pays/Bénin 1.jpg;Adoscam;CC BY-SA 4.0;https://creativecommons.org/licenses/by-sa/4.0;https://commons.wikimedia.org/wiki/File:Pirogue_%C3%A0_voile_ou_pirogue_%C3%A0_balancier_de_type_b%C3%A9ninois_sur_le_fleuve_de_Ganvi%C3%A9_05.jpg;\npays;Bénin;pays/Bénin 2.jpg;jbdodane;CC BY 2.0;https://creativecommons.org/licenses/by/2.0;https://commons.wikimedia.org/wiki/File:Ganvi%C3%A9_fishing_village_on_stilts_in_Benin_DSC_2926_(10281995914)_(2).jpg;\npays;Bénin;pays/Bénin 3.jpg;GBETONGNINOUGBO JOSEPH HERVE AHISSOU;CC BY-SA 4.0;https://creativecommons.org/licenses/by-sa/4.0;https://commons.wikimedia.org/wiki/File:Grande_Mosquee_Porto-Novo_Benin_Joseph_Herve_Ahissou.jpg;\npays;Bénin;pays/Bénin 4.jpg;Saliousoft;CC BY-SA 4.",
+  "secondes": 243
+ },
+ "photos_du_site": {
+  "passage 1": 469,
+  "passage 2": 510,
+  "passage 3": 516,
+  "photos": 1935,
+  "par genre": {
+   "personnes": 0,
+   "pays": 432,
+   "etapes": 992,
+   "royaumes": 260,
+   "moments": 251
+  },
+  "erreur": "ValueError: Decompressed data too large for PngImagePlugin.MAX_TEXT_CHUNK",
+  "trace": "pen()\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/PIL/PngImagePlugin.py\", line 809, in _open\n    s = self.png.call(cid, pos, length)\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/PIL/PngImagePlugin.py\", line 214, in call\n    return getattr(self, f\"chunk_{cid.decode('ascii')}\")(pos, length)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/PIL/PngImagePlugin.py\", line 636, in chunk_zTXt\n    v = _safe_zlib_decompress(v[1:])\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/PIL/PngImagePlugin.py\", line 159, in _safe_zlib_decompress\n    raise ValueError(msg)\nValueError: Decompressed data too large for PngImagePlugin.MAX_TEXT_CHUNK\n",
+  "secondes": 11117
+ },
+ "alleger_photos_du_site": {
+  "photos": 1935,
+  "ratées": [],
+  "secondes": 132
+ }
+}

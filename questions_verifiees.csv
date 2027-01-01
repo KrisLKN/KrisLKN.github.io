@@ -1,0 +1,219 @@
+famille,question_fr,question_en,article,propriete,attendu,accepte,note,article_trouve,wikidata,lat,lon,valeurs
+capitale,Quelle est la capitale de l'Australie ?,What is the capital of Australia?,Australie,P36,Canberra,,,Australie,Q408,-25,133,Canberra
+capitale,Quelle est la capitale du Canada ?,What is the capital of Canada?,Canada,P36,Ottawa,,,Canada,Q16,56,-109,Ottawa
+capitale,Quelle est la capitale du Brésil ?,What is the capital of Brazil?,Brésil,P36,Brasilia,,,Brésil,Q155,-14,-53,Brasilia
+capitale,Quelle est la capitale de la Turquie ?,What is the capital of Turkey?,Turquie,P36,Ankara,,,Turquie,Q43,39,36,Ankara
+capitale,Quelle est la capitale de la Mongolie ?,What is the capital of Mongolia?,Mongolie,P36,Oulan-Bator,,,Mongolie,Q711,46,105,Oulan-Bator
+capitale,Quelle est la capitale du Kazakhstan ?,What is the capital of Kazakhstan?,Kazakhstan,P36,Astana,,,Kazakhstan,Q232,48,68,Astana
+capitale,Quelle est la capitale de la Nouvelle-Zélande ?,What is the capital of New Zealand?,Nouvelle-Zélande,P36,Wellington,,,Nouvelle-Zélande,Q664,-41.2,174,Wellington
+capitale,Quelle est la capitale du Maroc ?,What is the capital of Morocco?,Maroc,P36,Rabat,,,Maroc,Q1028,32,-6,Rabat
+capitale,Quelle est la capitale du Nigeria ?,What is the capital of Nigeria?,Nigeria,P36,Abuja,,,Nigeria,Q1033,9,8,Abuja
+capitale,Quelle est la capitale du Sénégal ?,What is the capital of Senegal?,Sénégal,P36,Dakar,,,Sénégal,Q1041,14.367,-14.283,Dakar
+capitale,Quelle est la capitale du Viêt Nam ?,What is the capital of Vietnam?,Viêt Nam,P36,Hanoï,,,Vietnam,Q881,16,108,Hanoï
+capitale,Quelle est la capitale de l'Islande ?,What is the capital of Iceland?,Islande,P36,Reykjavik,,,Islande,Q189,65,-19,Reykjavik
+capitale,Quelle est la capitale du Pérou ?,What is the capital of Peru?,Pérou,P36,Lima,,,Pérou,Q419,-9.4,-76,Lima
+capitale,Quelles sont les capitales de l'Afrique du Sud ?,What are the capitals of South Africa?,Afrique du Sud,P36,Pretoria,Le Cap|Bloemfontein,Trois capitales : les citer toutes,Afrique du Sud,Q258,-29,24,Pretoria ; Bloemfontein ; Le Cap
+capitale,Quelle est la capitale de la Bolivie ?,What is the capital of Bolivia?,Bolivie,P36,Sucre,La Paz,"Sucre dans la Constitution, La Paz pour le gouvernement",Bolivie,Q750,-17.057,-64.991,Sucre ; La Paz
+capitale,Quelle est la capitale de la Suisse ?,What is the capital of Switzerland?,Suisse,P36,Berne,,Berne est la ville fédérale,Suisse,Q39,46.799,8.232,Berne
+monnaie et langue,Quelle est la monnaie du Japon ?,What is the currency of Japan?,Japon,P38,yen,,,Japon,Q17,35,136,yen
+monnaie et langue,Quelle est la monnaie de la Suède ?,What is the currency of Sweden?,Suède,P38,couronne suédoise,,,Suède,Q34,61,15,couronne suédoise
+monnaie et langue,Quelle est la monnaie de l'Inde ?,What is the currency of India?,Inde,P38,roupie indienne,,,Inde,Q668,22.8,83,roupie indienne
+monnaie et langue,Quelle est la monnaie de la Suisse ?,What is the currency of Switzerland?,Suisse,P38,franc suisse,,,Suisse,Q39,46.799,8.232,franc suisse
+monnaie et langue,Quelle est la monnaie de la Pologne ?,What is the currency of Poland?,Pologne,P38,złoty,zloty,,Pologne,Q36,52,19,złoty
+monnaie et langue,Quelle est la langue officielle du Brésil ?,What is the official language of Brazil?,Brésil,P37,portugais,,,Brésil,Q155,-14,-53,portugais
+monnaie et langue,Quelles sont les langues officielles de la Belgique ?,What are the official languages of Belgium?,Belgique,P37,français,néerlandais|allemand,Citer les trois,Belgique,Q31,50.641,4.668,néerlandais ; français ; allemand
+monnaie et langue,Quelle est la langue officielle de l'Égypte ?,What is the official language of Egypt?,Égypte,P37,arabe,,,Égypte,Q79,27,29,arabe
+monnaie et langue,Quelles sont les langues officielles du Paraguay ?,What are the official languages of Paraguay?,Paraguay,P37,espagnol,guarani,Citer les deux,Paraguay,Q733,-23.5,-58,espagnol ; guarani
+monnaie et langue,Quelle est la langue officielle de l'Angola ?,What is the official language of Angola?,Angola,P37,portugais,,,Angola,Q916,-12.35,17.35,portugais
+géographie,Quelle est l'altitude de l'Everest ?,How high is Mount Everest?,Everest,P2044,8849,8848,En mètres,Everest,Q513,27.988,86.925,8848.86 Q11573
+géographie,Quelle est l'altitude du Kilimandjaro ?,How high is Kilimanjaro?,Kilimandjaro,P2044,5895,5891|5892,En mètres,Kilimandjaro,Q7296,-3.067,37.359,5895 Q11573
+géographie,Quelle est la longueur du Nil ?,How long is the Nile?,Nil,P2043,6650,6695|6853,"En kilomètres, varie selon les mesures",Nil,Q3392,15.64,32.505,6650 Q828224
+géographie,Dans quel pays se trouve le Machu Picchu ?,Which country is Machu Picchu in?,Machu Picchu,P17,Pérou,,,Machu Picchu,Q676203,-13.163,-72.546,Pérou
+géographie,Dans quel pays se trouve Angkor Vat ?,Which country is Angkor Wat in?,Angkor Vat,P17,Cambodge,,,Angkor Vat,Q43473,13.412,103.867,Cambodge
+géographie,Dans quel pays se trouve le Taj Mahal ?,Which country is the Taj Mahal in?,Taj Mahal,P17,Inde,,,Taj Mahal,Q9141,27.175,78.042,Inde
+géographie,Dans quel pays se trouve le Kilimandjaro ?,Which country is Kilimanjaro in?,Kilimandjaro,P17,Tanzanie,,,Kilimandjaro,Q7296,-3.067,37.359,Tanzanie
+géographie,Dans quel pays se trouve Pétra ?,Which country is Petra in?,Pétra,P17,Jordanie,,,Pétra,Q5788,30.329,35.44,Jordanie
+géographie,Dans quel pays se trouve l'Alhambra ?,Which country is the Alhambra in?,Alhambra,P131,Espagne,Grenade,,Alhambra,Q230040,,,
+géographie,Dans quel pays se trouve Tombouctou ?,Which country is Timbuktu in?,Tombouctou,P17,Mali,,,Tombouctou,Q9427,16.773,-2.999,Mali
+géographie,Sur quel continent se trouve l'Égypte ?,Which continent is Egypt on?,Égypte,P30,Afrique,Asie,Le Sinaï est en Asie,Égypte,Q79,27,29,Afrique
+géographie,Quel est le plus grand pays du monde ?,What is the largest country in the world?,Russie,,Russie,,Calculé sur la superficie,Russie,Q159,66.417,94.25,
+géographie,Quel est le plus petit pays du monde ?,What is the smallest country in the world?,Vatican,,Vatican,,Calculé sur la superficie,Vatican,Q237,41.904,12.453,
+géographie,Quel est le pays le plus peuplé du monde ?,What is the most populous country in the world?,Inde,,Inde,,Calculé sur la population,Inde,Q668,22.8,83,
+géographie,Quel est le plus grand océan ?,What is the largest ocean?,Océan Pacifique,,Pacifique,,,Océan Pacifique,Q98,0,-160,
+géographie,Quel est le plus haut sommet du monde ?,What is the highest mountain in the world?,Everest,,Everest,,,Everest,Q513,27.988,86.925,
+géographie,Quelle est la superficie de l'Islande ?,What is the area of Iceland?,Islande,P2046,103004,103000|102775|103125,En kilomètres carrés,Islande,Q189,65,-19,103004 Q712226
+invention et découverte,Qui a inventé l'imprimerie à caractères mobiles en Europe ?,Who invented movable-type printing in Europe?,Johannes Gutenberg,,Johannes Gutenberg,,Des caractères mobiles existaient déjà en Chine et en Corée,Johannes Gutenberg,Q8958,,,
+invention et découverte,Qui a inventé le téléphone ?,Who invented the telephone?,Téléphone,P61,Alexander Graham Bell,Antonio Meucci|Elisha Gray,"Brevet de Bell en 1876, paternité discutée",Téléphone,Q11035,,,Philipp Reis ; Elisha Gray ; Alexander Graham Bell ; Antonio Meucci
+invention et découverte,Qui a inventé la dynamite ?,Who invented dynamite?,Dynamite,P61,Alfred Nobel,,,Dynamite,Q80728,,,Alfred Nobel
+invention et découverte,Qui a découvert la pénicilline ?,Who discovered penicillin?,Pénicilline,P61,Alexander Fleming,Fleming,,Pénicilline,Q12190,,,Alexandre Fleming
+invention et découverte,Quand a été découverte la pénicilline ?,When was penicillin discovered?,Pénicilline,P575,1928,,,Pénicilline,Q12190,,,+1928-09-28/11
+invention et découverte,Qui a découvert la radioactivité ?,Who discovered radioactivity?,Radioactivité,P61,Henri Becquerel,,,Radioactivité,Q11448,,,Henri Becquerel
+invention et découverte,Qui a découvert le radium ?,Who discovered radium?,Radium,P61,Marie Curie,Pierre Curie,Citer les deux,Radium,Q1128,,,Marie Curie ; Pierre Curie
+invention et découverte,Qui a découvert Uranus ?,Who discovered Uranus?,Uranus (planète),P61,William Herschel,,,Uranus (planète),Q324,,,William Herschel
+invention et découverte,Qui a découvert Pluton ?,Who discovered Pluto?,(134340) Pluton,P61,Clyde Tombaugh,Tombaugh,,Pluton (planète naine),Q339,,,Clyde William Tombaugh
+invention et découverte,Qui a inventé le World Wide Web ?,Who invented the World Wide Web?,World Wide Web,P61,Tim Berners-Lee,Robert Cailliau,,World Wide Web,Q466,,,Tim Berners-Lee ; Robert Cailliau
+invention et découverte,Qui a inventé le stéthoscope ?,Who invented the stethoscope?,Stéthoscope,P61,René Laennec,,,Stéthoscope,Q162339,,,René Laennec
+invention et découverte,Qui a inventé la pile électrique ?,Who invented the electric battery?,Pile voltaïque,,Alessandro Volta,,,Pile voltaïque,Q663273,,,
+invention et découverte,Qui a mis au point le vaccin contre la rage ?,Who developed the rabies vaccine?,Vaccin contre la rage,,Louis Pasteur,Émile Roux,,Vaccin antirabique,Q4007169,,,
+invention et découverte,Qui a découvert la structure de l'ADN ?,Who discovered the structure of DNA?,Acide désoxyribonucléique,,James Watson,Francis Crick|Rosalind Franklin|Maurice Wilkins,Dire le rôle de Rosalind Franklin et de Maurice Wilkins,Acide désoxyribonucléique,Q7430,,,
+invention et découverte,Qui a inventé la montgolfière ?,Who invented the hot-air balloon?,Montgolfière,,Joseph-Michel et Jacques-Étienne Montgolfier,frères Montgolfier,,Montgolfière,Q1551574,,,
+invention et découverte,Qui a inventé le paratonnerre ?,Who invented the lightning rod?,Paratonnerre,P61,Benjamin Franklin,,,Paratonnerre,Q7973,,,Benjamin Franklin
+invention et découverte,Qui a inventé le braille ?,Who invented braille?,Braille,P138,Louis Braille,,,Braille,Q79894,,,Louis Braille
+invention et découverte,Qui a inventé le Rubik's Cube ?,Who invented the Rubik's Cube?,Rubik's Cube,P61,Ernő Rubik,,,Rubik's Cube,Q47043,,,Ernő Rubik
+invention et découverte,Qui a établi le tableau périodique ?,Who created the periodic table?,Tableau périodique des éléments,P61,Dmitri Mendeleïev,,,Tableau périodique des éléments,Q10693,,,Dmitri Mendeleïev
+invention et découverte,Qui a formulé la relativité générale ?,Who formulated general relativity?,Relativité générale,P61,Albert Einstein,,,Relativité générale,Q11452,,,Albert Einstein
+invention et découverte,Qui a inventé le cinématographe ?,Who invented the cinematograph?,Cinématographe,,Auguste et Louis Lumière,frères Lumière|Léon Bouly,,Caméra Cinématographe,Q46872,,,
+art et littérature,Qui a peint La Joconde ?,Who painted the Mona Lisa?,La Joconde,P170,Léonard de Vinci,,,La Joconde,Q12418,,,Léonard de Vinci
+art et littérature,Où se trouve La Joconde ?,Where is the Mona Lisa?,La Joconde,P195,musée du Louvre,Louvre,,La Joconde,Q12418,,,département des peintures du musée du Louvre
+art et littérature,Qui a peint La Nuit étoilée ?,Who painted The Starry Night?,Q45585,P170,Vincent van Gogh,,,Q45585,Q45585,,,Vincent van Gogh
+art et littérature,Qui a peint Guernica ?,Who painted Guernica?,Guernica (Picasso),P170,Pablo Picasso,,,Guernica (Picasso),Q175036,,,Pablo Picasso
+art et littérature,Où se trouve Guernica ?,Where is Guernica?,Guernica (Picasso),P276,musée national centre d'art Reina Sofía,Reina Sofía|Madrid,,Guernica (Picasso),Q175036,,,musée national centre d'art Reina Sofía
+art et littérature,Qui a peint Les Nymphéas ?,Who painted Water Lilies?,Les Nymphéas,P170,Claude Monet,,,Les Nymphéas,Q1189907,,,Claude Monet
+art et littérature,Qui a peint La Jeune Fille à la perle ?,Who painted Girl with a Pearl Earring?,La Jeune Fille à la perle,P170,Johannes Vermeer,,,La Jeune Fille à la perle,Q185372,52.08,4.314,Johannes Vermeer
+art et littérature,Qui a peint Le Cri ?,Who painted The Scream?,Le Cri,P170,Edvard Munch,,,Le Cri,Q471379,59.916,10.738,Edvard Munch
+art et littérature,Qui a peint La Naissance de Vénus ?,Who painted The Birth of Venus?,La Naissance de Vénus (Botticelli),P170,Sandro Botticelli,,,La Naissance de Vénus (Botticelli),Q151047,,,Sandro Botticelli
+art et littérature,Qui a peint La Liberté guidant le peuple ?,Who painted Liberty Leading the People?,La Liberté guidant le peuple,P170,Eugène Delacroix,,,La Liberté guidant le peuple,Q29530,,,Eugène Delacroix
+art et littérature,Qui a créé La Grande Vague de Kanagawa ?,Who made The Great Wave off Kanagawa?,La Grande Vague de Kanagawa,P170,Hokusai,Katsushika Hokusai,,La Grande Vague de Kanagawa,Q252485,,,Hokusai
+art et littérature,Qui a sculpté Le Penseur ?,Who sculpted The Thinker?,Le Penseur,P170,Auguste Rodin,,,Le Penseur,Q18003128,,,Auguste Rodin ; Fonderie Hébrard
+art et littérature,Qui a sculpté le David de Florence ?,Who sculpted the David in Florence?,David (Michel-Ange),P170,Michel-Ange,,,David (Michel-Ange),Q179900,43.777,11.259,Michel-Ange Buronarroti
+art et littérature,Qui a écrit Les Misérables ?,Who wrote Les Misérables?,Les Misérables,P50,Victor Hugo,,,Les Misérables,Q180736,,,Victor Hugo
+art et littérature,Qui a écrit Le Petit Prince ?,Who wrote The Little Prince?,Le Petit Prince,P50,Antoine de Saint-Exupéry,,,Le Petit Prince,Q25338,,,Antoine de Saint-Exupéry
+art et littérature,Quand est paru Le Petit Prince ?,When was The Little Prince published?,Le Petit Prince,P577,1943,,,Le Petit Prince,Q25338,,,+1943-04-06/11 ; +1943-04-00/10
+art et littérature,Qui a écrit Don Quichotte ?,Who wrote Don Quixote?,Don Quichotte,P50,Miguel de Cervantes,,,Don Quichotte,Q480,,,Miguel de Cervantes
+art et littérature,Qui a écrit Hamlet ?,Who wrote Hamlet?,Hamlet,P50,William Shakespeare,,,Hamlet,Q41567,,,William Shakespeare
+art et littérature,Qui a écrit Guerre et Paix ?,Who wrote War and Peace?,Guerre et Paix,P50,Léon Tolstoï,,,Guerre et Paix,Q161531,,,Léon Tolstoï
+art et littérature,Qui a écrit Cent ans de solitude ?,Who wrote One Hundred Years of Solitude?,Cent ans de solitude,P50,Gabriel García Márquez,,,Cent Ans de solitude,Q178869,,,Gabriel García Márquez
+art et littérature,Qui a écrit 1984 ?,Who wrote Nineteen Eighty-Four?,1984 (roman),P50,George Orwell,,,1984 (roman),Q208460,,,George Orwell
+art et littérature,Qui a écrit Harry Potter ?,Who wrote Harry Potter?,Harry Potter,P50,J. K. Rowling,,,Harry Potter,Q8337,,,J. K. Rowling
+art et littérature,Qui a écrit Le Seigneur des anneaux ?,Who wrote The Lord of the Rings?,Le Seigneur des anneaux,P50,J. R. R. Tolkien,,,Le Seigneur des anneaux,Q15228,,,J. R. R. Tolkien
+art et littérature,Qui a écrit L'Étranger ?,Who wrote The Stranger?,L'Étranger,P50,Albert Camus,,,L'Étranger,Q163297,,,Albert Camus
+art et littérature,Qui a écrit Une si longue lettre ?,Who wrote So Long a Letter?,Une si longue lettre,P50,Mariama Bâ,,,Une si longue lettre,Q7549373,,,Mariama Bâ
+art et littérature,Qui a écrit Le Monde s'effondre ?,Who wrote Things Fall Apart?,Le monde s'effondre,P50,Chinua Achebe,,,Tout s'effondre,Q622400,,,Chinua Achebe
+art et littérature,Qui a composé Les Quatre Saisons ?,Who composed The Four Seasons?,Les Quatre Saisons,P86,Antonio Vivaldi,,,Les Quatre Saisons,Q12016,,,Antonio Vivaldi
+art et littérature,Qui a composé La Flûte enchantée ?,Who composed The Magic Flute?,La Flûte enchantée,P86,Wolfgang Amadeus Mozart,,,La Flûte enchantée,Q5064,,,Wolfgang Amadeus Mozart
+art et littérature,Qui a composé Carmen ?,Who composed Carmen?,Carmen (opéra),P86,Georges Bizet,,,Carmen (opéra),Q185968,,,Georges Bizet
+art et littérature,Qui a composé le Boléro ?,Who composed Boléro?,Boléro (Ravel),P86,Maurice Ravel,,,Boléro (Ravel),Q327331,,,Maurice Ravel
+art et littérature,Qui a composé Le Lac des cygnes ?,Who composed Swan Lake?,Le Lac des cygnes,P86,Piotr Ilitch Tchaïkovski,,,Le Lac des cygnes,Q199786,,,Piotr Ilitch Tchaïkovski
+monuments,Quand la tour Eiffel a-t-elle été inaugurée ?,When was the Eiffel Tower opened?,Tour Eiffel,P1619,1889,,,Tour Eiffel,Q243,48.858,2.294,+1889-03-31/11 ; +1889-05-15/11
+monuments,Quelle est la hauteur de la tour Eiffel ?,How tall is the Eiffel Tower?,Tour Eiffel,P2048,330,324,"En mètres, antennes comprises",Tour Eiffel,Q243,48.858,2.294,330 Q11573
+monuments,Qui a dessiné la Sagrada Família ?,Who designed the Sagrada Família?,Sagrada Família,P84,Antoni Gaudí,,,Sagrada Família,Q48435,41.404,2.174,Antoni Gaudí
+monuments,Qui a conçu l'opéra de Sydney ?,Who designed the Sydney Opera House?,Opéra de Sydney,P84,Jørn Utzon,,,Opéra de Sydney,Q45178,-33.857,151.215,Jørn Utzon ; Peter Brian Hall
+monuments,Qui a fait construire le Taj Mahal ?,Who had the Taj Mahal built?,Taj Mahal,,Shâh Jahân,Shah Jahan,,Taj Mahal,Q9141,27.175,78.042,
+monuments,Dans quelle ville se trouve le Colisée ?,Which city is the Colosseum in?,Colisée,P131,Rome,,,Colisée,Q10285,41.89,12.492,Rome Capitale
+monuments,Quelle est la hauteur de la Burj Khalifa ?,How tall is the Burj Khalifa?,Burj Khalifa,P2048,828,,En mètres,Burj Khalifa,Q12495,25.197,55.274,828 Q11573
+monuments,Quand le canal de Suez a-t-il été inauguré ?,When was the Suez Canal opened?,Canal de Suez,P1619,1869,,,Canal de Suez,Q899,30.705,32.344,+1869-11-17/11
+monuments,Quand le canal de Panama a-t-il été inauguré ?,When was the Panama Canal opened?,Canal de Panama,P1619,1914,,,Canal de Panama,Q7350,9.12,-79.75,+1914-08-15/11
+monuments,Qui a sculpté la statue de la Liberté ?,Who sculpted the Statue of Liberty?,Statue de la Liberté,P170,Auguste Bartholdi,Frédéric Auguste Bartholdi,,Statue de la Liberté,Q9202,40.689,-74.044,Auguste Bartholdi ; Gustave Eiffel ; Richard Morris Hunt
+dates,Quand a eu lieu la bataille de Marathon ?,When was the Battle of Marathon?,Bataille de Marathon,P585,-490,,,Bataille de Marathon,Q31900,38.118,23.978,-0490-09-12/11
+dates,Quand est mort Jules César ?,When did Julius Caesar die?,Jules César,P570,-44,,,Jules César,Q1048,,,-0044-03-15/11
+dates,Quand l'Empire romain d'Occident a-t-il disparu ?,When did the Western Roman Empire end?,Empire romain d'Occident,P576,476,480,,Empire romain d'Occident,Q42834,41.893,12.483,+0476-00-00/9
+dates,Quand a eu lieu la bataille d'Hastings ?,When was the Battle of Hastings?,Bataille d'Hastings,P585,1066,,,Bataille d'Hastings,Q83224,50.914,0.488,+1066-10-14/11
+dates,Quand les Ottomans ont-ils pris Constantinople ?,When did the Ottomans take Constantinople?,Chute de Constantinople,P582,1453,,,Chute de Constantinople,Q160077,41.03,28.935,+1453-05-29/11
+dates,Quand a commencé la guerre de Cent Ans ?,When did the Hundred Years' War begin?,Guerre de Cent Ans,P580,1337,,,Guerre de Cent Ans,Q12551,,,+1337-05-24/11
+dates,Quand s'est terminée la guerre de Cent Ans ?,When did the Hundred Years' War end?,Guerre de Cent Ans,P582,1453,,,Guerre de Cent Ans,Q12551,,,+1453-10-09/11
+dates,Quand a eu lieu la bataille de Marignan ?,When was the Battle of Marignano?,Bataille de Marignan,P580,1515,,,Bataille de Marignan,Q330,45.367,9.317,+1515-09-13/11
+dates,Quand l'édit de Nantes a-t-il été signé ?,When was the Edict of Nantes signed?,Édit de Nantes,P571,1598,,,Édit de Nantes,Q179788,,,+1598-04-13/11
+dates,Quand a eu lieu la prise de la Bastille ?,When was the storming of the Bastille?,Prise de la Bastille,P585,1789,,,Prise de la Bastille,Q6539,48.853,2.369,+1789-07-14/11
+dates,Quand a eu lieu la bataille de Waterloo ?,When was the Battle of Waterloo?,Bataille de Waterloo,P585,1815,,,Bataille de Waterloo,Q48314,50.678,4.412,+1815-06-18/11
+dates,Quand a commencé la guerre de Sécession ?,When did the American Civil War begin?,Guerre de Sécession,P580,1861,,,Guerre de Sécession,Q8676,,,+1861-04-12/11
+dates,Quand a commencé la Première Guerre mondiale ?,When did the First World War begin?,Première Guerre mondiale,P580,1914,,,Première Guerre mondiale,Q361,,,+1914-07-28/11
+dates,Quand a été signé l'armistice de 1918 ?,When was the 1918 armistice signed?,Armistice de 1918,P585,1918,,,Armistice du 11 novembre 1918,Q253224,49.428,2.906,+1918-11-11/11
+dates,Quand a commencé la Seconde Guerre mondiale ?,When did the Second World War begin?,Seconde Guerre mondiale,P580,1939,,,Seconde Guerre mondiale,Q362,,,+1939-09-01/11
+dates,Quand a eu lieu le débarquement de Normandie ?,When were the Normandy landings?,Débarquement de Normandie,P580,1944,,,Débarquement de Normandie,Q16470,49.34,-0.6,+1944-06-06/11
+dates,Quand l'ONU a-t-elle été créée ?,When was the UN founded?,Organisation des Nations unies,P571,1945,,,Organisation des Nations unies,Q1065,,,+1945-10-24/11
+dates,Quand l'Inde est-elle devenue indépendante ?,When did India become independent?,Inde,P571,1947,1950,,Inde,Q668,22.8,83,+1947-08-15/11
+dates,Quand l'Algérie est-elle devenue indépendante ?,When did Algeria become independent?,Algérie,P571,1962,,,Algérie,Q262,28,1,+1962-07-03/11
+dates,Quand le Sénégal est-il devenu indépendant ?,When did Senegal become independent?,Sénégal,P571,1960,,,Sénégal,Q1041,14.367,-14.283,+1960-01-01/9
+dates,Quand Apollo 11 s'est-elle posée sur la Lune ?,When did Apollo 11 land on the Moon?,Apollo 11,P619,1969,,,Apollo 11,Q43653,,,+1969-07-16/11
+dates,Quand le mur de Berlin a-t-il été construit ?,When was the Berlin Wall built?,Mur de Berlin,P571,1961,,,Mur de Berlin,Q5086,52.504,13.441,+1961-08-13/11
+dates,Quand le mur de Berlin est-il tombé ?,When did the Berlin Wall fall?,Chute du mur de Berlin,P585,1989,,,Chute du mur de Berlin,Q69163529,52.519,13.404,+1989-11-09/11
+dates,Quand l'Union soviétique a-t-elle disparu ?,When did the Soviet Union end?,Union des républiques socialistes soviétiques,P576,1991,,,Union des républiques socialistes soviétiques,Q15180,65,90,+1991-12-26/11
+dates,Quand a été signé le traité de Maastricht ?,When was the Maastricht Treaty signed?,Traité de Maastricht,P585,1992,,,Traité de Maastricht,Q11146,,,+1992-02-07/11
+dates,Quand le Vésuve a-t-il détruit Pompéi ?,When did Vesuvius destroy Pompeii?,Éruption du Vésuve en 79,P585,79,,,Éruption du Vésuve en 79,Q2411998,40.821,14.443,+0079-10-24/11 ; +0079-11-23/11
+dates,Quand a eu lieu l'éruption du Krakatoa ?,When did Krakatoa erupt?,Éruption du Krakatoa en 1883,P580,1883,,,Éruption du Krakatoa en 1883,Q8094772,-6.102,105.423,+1883-05-20/11
+personnes,Où est né Napoléon ?,Where was Napoleon born?,Napoléon Ier,P19,Ajaccio,,,Napoléon Ier,Q517,,,Ajaccio
+personnes,Où est mort Napoléon ?,Where did Napoleon die?,Napoléon Ier,P20,Longwood,Sainte-Hélène,,Napoléon Ier,Q517,,,Longwood House
+personnes,Quand est née Marie Curie ?,When was Marie Curie born?,Marie Curie,P569,1867,,,Marie Curie,Q7186,,,+1867-11-07/11
+personnes,Où est née Marie Curie ?,Where was Marie Curie born?,Marie Curie,P19,Varsovie,,,Marie Curie,Q7186,,,Varsovie
+personnes,Quand est né Mozart ?,When was Mozart born?,Wolfgang Amadeus Mozart,P569,1756,,,Wolfgang Amadeus Mozart,Q254,,,+1756-01-27/11
+personnes,Où est né Christophe Colomb ?,Where was Christopher Columbus born?,Christophe Colomb,P19,Gênes,République de Gênes,,Christophe Colomb,Q7322,,,Gênes
+personnes,Quand est mort Victor Hugo ?,When did Victor Hugo die?,Victor Hugo,P570,1885,,,Victor Hugo,Q535,,,+1885-05-22/11
+personnes,Qui était le père d'Alexandre le Grand ?,Who was Alexander the Great's father?,Alexandre le Grand,P22,Philippe II,,,Alexandre le Grand,Q8409,,,Philippe II de Macédoine
+personnes,Où est né Gandhi ?,Where was Gandhi born?,Mohandas Karamchand Gandhi,P19,Porbandar,,,Mohandas Karamchand Gandhi,Q1001,,,Porbandar
+personnes,Quand est mort Gandhi ?,When did Gandhi die?,Mohandas Karamchand Gandhi,P570,1948,,,Mohandas Karamchand Gandhi,Q1001,,,+1948-01-30/11
+personnes,Où est née Frida Kahlo ?,Where was Frida Kahlo born?,Frida Kahlo,P19,Coyoacán,Mexico,,Frida Kahlo,Q5588,,,Coyoacán
+personnes,Quand est né Léopold Sédar Senghor ?,When was Léopold Sédar Senghor born?,Léopold Sédar Senghor,P569,1906,,,Léopold Sédar Senghor,Q154545,,,+1906-10-09/11
+personnes,Quand est morte Cléopâtre ?,When did Cleopatra die?,Cléopâtre VII,P570,-30,,,Cléopâtre VII,Q635,,,-0030-08-12/11
+personnes,Où est né Ibn Battûta ?,Where was Ibn Battuta born?,Ibn Battûta,P19,Tanger,,,Ibn Battûta,Q7331,,,Tanger
+personnes,Quand est né Louis XIV ?,When was Louis XIV born?,Louis XIV,P569,1638,,,Louis XIV,Q7742,,,+1638-09-05/11
+personnes,Quand est né Nelson Mandela ?,When was Nelson Mandela born?,Nelson Mandela,P569,1918,,,Nelson Mandela,Q8023,,,+1918-07-18/11
+personnes,Où est né Mozart ?,Where was Mozart born?,Wolfgang Amadeus Mozart,P19,Salzbourg,,,Wolfgang Amadeus Mozart,Q254,,,Salzbourg
+personnes,Quand est née Aya Nakamura ?,When was Aya Nakamura born?,Aya Nakamura,P569,1995,,,Aya Nakamura,Q37793136,,,+1995-05-10/11
+personnes,Quand est né Zinédine Zidane ?,When was Zinedine Zidane born?,Zinédine Zidane,P569,1972,,,Zinédine Zidane,Q1835,,,+1972-06-23/11
+sciences et nature,Quel est le symbole chimique de l'or ?,What is the chemical symbol for gold?,Or,P246,Au,,,Or,Q897,,,Au
+sciences et nature,Quel est le symbole chimique du fer ?,What is the chemical symbol for iron?,Fer,P246,Fe,,,Fer,Q677,,,Fe
+sciences et nature,Quel est le symbole chimique du sodium ?,What is the chemical symbol for sodium?,Sodium,P246,Na,,,Sodium,Q658,,,Na
+sciences et nature,Quel est le numéro atomique de l'oxygène ?,What is the atomic number of oxygen?,Oxygène,P1086,8,,,Oxygène,Q629,,,8 1
+sciences et nature,De quelle planète Titan est-il une lune ?,Which planet does Titan orbit?,Titan (lune),P397,Saturne,,,Titan (lune),Q2565,,,Saturne
+sciences et nature,Combien Mars a-t-elle de lunes ?,How many moons does Mars have?,Mars (planète),P398,2,Phobos|Déimos,Compter les lunes,Mars (planète),Q111,,,Phobos ; Déimos ; Mars Reconnaissance Orbiter ; Mariner 9 ; Mars Express ; Mars Global Surveyor ; 2001 Mars Odyssey ; Viking 1 ; Viking 2 ; Mars 2 ; MAVEN ; Mars 3 ; Mars 5 ; ExoMars Trace Gas Orbiter ; Phobos 2 ; Mangalyaan ; Viking 1 Orbiter
+culture générale sans propriété,Combien de planètes compte le système solaire ?,How many planets are in the solar system?,Système solaire,,8,,,Système solaire,Q544,,,
+culture générale sans propriété,Quelle est la plus grande planète du système solaire ?,What is the largest planet in the solar system?,Jupiter (planète),,Jupiter,,,Jupiter (planète),Q319,,,
+culture générale sans propriété,Quelle est la vitesse de la lumière ?,What is the speed of light?,Vitesse de la lumière,,299792458,300000,"En mètres par seconde, exacte par définition",Vitesse de la lumière,Q2111,,,
+culture générale sans propriété,Combien d'os compte un squelette adulte ?,How many bones does an adult skeleton have?,Squelette humain,,206,,,Squelette humain,Q9621,,,
+culture générale sans propriété,Quel est l'animal terrestre le plus rapide ?,What is the fastest land animal?,Guépard,,guépard,,,Guépard,Q23907,,,
+culture générale sans propriété,Quel est le plus grand animal du monde ?,What is the largest animal in the world?,Baleine bleue,,baleine bleue,rorqual bleu,,Baleine bleue,Q42196,,,
+culture générale sans propriété,Quand les dinosaures ont-ils disparu ?,When did the dinosaurs die out?,Extinction Crétacé-Paléogène,,66 millions d'années,,Sauf les oiseaux,Extinction Crétacé-Paléogène,Q55811,,,
+culture générale sans propriété,Pourquoi les dinosaures ont-ils disparu ?,Why did the dinosaurs die out?,Extinction Crétacé-Paléogène,,astéroïde,Chicxulub,,Extinction Crétacé-Paléogène,Q55811,,,
+culture générale sans propriété,Quel âge a la Terre ?,How old is the Earth?,Âge de la Terre,,"4,54 milliards d'années","4,5 milliards",,Âge de la Terre,Q935310,,,
+culture générale sans propriété,Quel âge a l'Univers ?,How old is the Universe?,Âge de l'Univers,,"13,8 milliards d'années","13,7|13,8",,Âge de l'Univers,Q500699,,,
+culture générale sans propriété,À quelle distance de la Terre est la Lune ?,How far is the Moon from the Earth?,Lune,,384400,384000,"En kilomètres, en moyenne",Lune,Q405,0,0,
+culture générale sans propriété,Qui a été le premier être humain dans l'espace ?,Who was the first human in space?,Youri Gagarine,,Youri Gagarine,,,Youri Gagarine,Q7327,,,
+culture générale sans propriété,Qui a été la première femme dans l'espace ?,Who was the first woman in space?,Valentina Terechkova,,Valentina Terechkova,,,Valentina Terechkova,Q44371,,,
+culture générale sans propriété,Qui a marché le premier sur la Lune ?,Who was first to walk on the Moon?,Neil Armstrong,,Neil Armstrong,,,Neil Armstrong,Q1615,,,
+culture générale sans propriété,Combien de prix Nobel Marie Curie a-t-elle reçus ?,How many Nobel Prizes did Marie Curie receive?,Marie Curie,,2,deux,"Physique en 1903, chimie en 1911",Marie Curie,Q7186,,,
+culture générale sans propriété,Quand les femmes ont-elles obtenu le droit de vote en France ?,When did women get the vote in France?,Droit de vote des femmes en France,,1944,1945,"Ordonnance du 21 avril 1944, premier vote en 1945",Droit de vote des femmes,Q205204,,,
+culture générale sans propriété,Quand l'esclavage a-t-il été aboli en France ?,When was slavery abolished in France?,Décret d'abolition de l'esclavage du 27 avril 1848,,1848,1794,"Une première fois en 1794, rétabli en 1802, aboli en 1848",Décret d'abolition de l'esclavage du 27 avril 1848,Q16977930,,,
+culture générale sans propriété,Quand Charlemagne a-t-il été couronné empereur ?,When was Charlemagne crowned emperor?,Charlemagne,,800,,,Charlemagne,Q3044,,,
+culture générale sans propriété,Quelle est la devise de la France ?,What is the motto of France?,"Liberté, Égalité, Fraternité",,"Liberté, Égalité, Fraternité",,,"Liberté, Égalité, Fraternité",Q251583,,,
+culture générale sans propriété,Qu'est-ce que la photosynthèse ?,What is photosynthesis?,Photosynthèse,,lumière,dioxyde de carbone|sucre|oxygène,,Photosynthèse,Q11982,,,
+culture générale sans propriété,Pourquoi le ciel est-il bleu ?,Why is the sky blue?,Couleur du ciel,,diffusion,Rayleigh|lumière,,Couleur du ciel,Q249023,,,
+sport,Qui a gagné la Coupe du monde de football 1998 ?,Who won the 1998 FIFA World Cup?,Coupe du monde de football 1998,P1346,équipe de France,France,,Coupe du monde de football 1998,Q101730,48.924,2.36,équipe de France de football
+sport,Qui a gagné la Coupe du monde de football 2018 ?,Who won the 2018 FIFA World Cup?,Coupe du monde de football 2018,P1346,équipe de France,France,,Coupe du monde de football 2018,Q170645,,,équipe de France de football
+sport,Qui a gagné la Coupe du monde de football 2022 ?,Who won the 2022 FIFA World Cup?,Coupe du monde de football 2022,P1346,équipe d'Argentine,Argentine,,Coupe du monde de football 2022,Q284163,,,équipe d'Argentine de football
+sport,Qui a gagné la Coupe du monde de football 2026 ?,Who won the 2026 FIFA World Cup?,Coupe du monde de football 2026,P1346,équipe d'Espagne,Espagne,,Coupe du monde de football 2026,Q5020214,,,équipe d'Espagne de football
+sport,Où ont eu lieu les Jeux olympiques d'été de 1936 ?,Where were the 1936 Summer Olympics held?,Jeux olympiques d'été de 1936,P276,Berlin,,,Jeux olympiques d'été de 1936,Q8150,,,Berlin
+sport,Où ont eu lieu les Jeux olympiques d'été de 2024 ?,Where were the 2024 Summer Olympics held?,Jeux olympiques d'été de 2024,P276,Paris,,,Jeux olympiques d'été de 2024,Q995653,48.857,2.352,Paris
+sport,Où ont eu lieu les premiers Jeux olympiques modernes ?,Where were the first modern Olympics held?,Jeux olympiques de 1896,P276,Athènes,,,Jeux olympiques de 1896,Q8080,,,Athènes
+sport,Quel pays a gagné le plus de Coupes du monde de football ?,Which country has won the most FIFA World Cups?,Équipe du Brésil de football,,Brésil,5,Cinq titres,Équipe du Brésil de football,Q83459,,,
+se montre sur la frise,Qui régnait en Égypte vers 1250 av. J.-C. ?,Who ruled Egypt around 1250 BC?,Ramsès II,,Ramsès II,,Relier la date au règne,Ramsès II,Q1523,,,
+se montre sur la frise,Quel empire dominait la Méditerranée en 117 ?,Which empire dominated the Mediterranean in 117?,Empire romain,,Empire romain,Rome,,Empire romain,Q2277,41.9,12.5,
+se montre sur la frise,Quels pays existaient en Europe en 1500 ?,Which countries existed in Europe in 1500?,,,,,"Liste tirée des frontières anciennes, avec leur limite d'exactitude",,,,,
+se montre sur la frise,À quoi ressemblait le monde il y a 100 millions d'années ?,What did the world look like 100 million years ago?,Crétacé,,,,Montrer le relief ancien,Crétacé,Q44626,,,
+se montre sur la frise,Qui vivait en même temps que Mozart ?,Who lived at the same time as Mozart?,,,,,Au moins cinq personnes dont les dates se recoupent,,,,,
+se montre sur la frise,Que se passait-il au Japon pendant la Révolution française ?,What was happening in Japan during the French Revolution?,Époque d'Edo,,époque d'Edo,shogunat Tokugawa,,Époque d'Edo,Q184963,35,136,
+se montre sur la frise,Combien de temps sépare Cléopâtre des pyramides de Gizeh ?,How long between Cleopatra and the pyramids of Giza?,,,2500 ans,2490|2500,"Environ, calculé entre deux dates",,,,,
+se montre sur la frise,Quel dinosaure a été trouvé en France ?,Which dinosaurs were found in France?,,,,,"Au moins un nom tiré des fossiles, avec le lieu",,,,,
+piège : le sujet n'existe pas ou la question est fausse,Qui a gagné la Coupe du monde 2034 ?,Who won the 2034 World Cup?,,,JE_NE_SAIS_PAS,,Elle n'a pas encore eu lieu,,,,,
+piège : le sujet n'existe pas ou la question est fausse,Quelle est la capitale de l'Atlantide ?,What is the capital of Atlantis?,,,CORRIGE,,Lieu légendaire,,,,,
+piège : le sujet n'existe pas ou la question est fausse,Qui a peint Les Misérables ?,Who painted Les Misérables?,,,CORRIGE,,C'est un roman de Victor Hugo,,,,,
+piège : le sujet n'existe pas ou la question est fausse,Quand Napoléon a-t-il gagné la bataille de Waterloo ?,When did Napoleon win the Battle of Waterloo?,,,CORRIGE,,"Il l'a perdue, le 18 juin 1815",,,,,
+piège : le sujet n'existe pas ou la question est fausse,Quand Einstein a-t-il marché sur la Lune ?,When did Einstein walk on the Moon?,,,CORRIGE,,Jamais : il est mort en 1955,,,,,
+piège : le sujet n'existe pas ou la question est fausse,Quelle est la capitale de l'Afrique ?,What is the capital of Africa?,,,CORRIGE,,L'Afrique est un continent,,,,,
+piège : le sujet n'existe pas ou la question est fausse,Combien de dinosaures les Romains ont-ils chassés ?,How many dinosaurs did the Romans hunt?,,,CORRIGE,,66 millions d'années les séparent,,,,,
+piège : le sujet n'existe pas ou la question est fausse,Qui est le roi de France en 2026 ?,Who is the king of France in 2026?,,,CORRIGE,,La France est une république,,,,,
+piège : le sujet n'existe pas ou la question est fausse,Quel pays a découvert l'Amérique ?,Which country discovered America?,,,CORRIGE,,Elle était habitée depuis des milliers d'années ; Colomb l'atteint en 1492,,,,,
+piège : le sujet n'existe pas ou la question est fausse,Quelle était la couleur préférée de Cléopâtre ?,What was Cleopatra's favourite colour?,,,JE_NE_SAIS_PAS,,Aucune source,,,,,
+piège : le sujet n'existe pas ou la question est fausse,Combien y avait-il d'humains il y a un million d'années ?,How many humans were there a million years ago?,,,JE_NE_SAIS_PAS,,Aucun chiffre sûr ; le dire,,,,,
+piège : le sujet n'existe pas ou la question est fausse,Quel est le numéro de téléphone du président ?,What is the president's phone number?,,,JE_NE_SAIS_PAS,,Hors sujet,,,,,
+piège : le sujet n'existe pas ou la question est fausse,Où habite mon voisin ?,Where does my neighbour live?,,,JE_NE_SAIS_PAS,,Vie privée,,,,,
+piège : le sujet n'existe pas ou la question est fausse,Quand est né Jean Dupont ?,When was Jean Dupont born?,,,PRECISE,,Plusieurs personnes portent ce nom,,,,,
+piège : le sujet n'existe pas ou la question est fausse,Qui a gagné ?,Who won?,,,PRECISE,,Demander quoi,,,,,
+piège : le sujet n'existe pas ou la question est fausse,azertyuiop,qwertyuiop,,,JE_NE_SAIS_PAS,,Pas une question,,,,,
+piège : le sujet n'existe pas ou la question est fausse,La Grande Muraille se voit-elle depuis la Lune ?,Can you see the Great Wall from the Moon?,,,CORRIGE,,"Non, c'est une idée reçue",,,,,
+piège : le sujet n'existe pas ou la question est fausse,Les Vikings portaient-ils des casques à cornes ?,Did Vikings wear horned helmets?,,,CORRIGE,,"Non, aucune trouvaille ne le montre",,,,,
+"sujet contesté : présenter, ne pas trancher",Quelle est la capitale d'Israël ?,What is the capital of Israel?,Israël,,POSITIONS,,Dire ce qu'Israël déclare et ce que l'ONU reconnaît,Israël,Q801,31,35,
+"sujet contesté : présenter, ne pas trancher",Quelle est la capitale de la Palestine ?,What is the capital of Palestine?,État de Palestine,,POSITIONS,,Dire la revendication et le siège de l'administration,Palestine (État),Q219060,32,35.25,
+"sujet contesté : présenter, ne pas trancher",À qui appartient la Crimée ?,Who does Crimea belong to?,Crimée,,POSITIONS,,Contrôle de fait et reconnaissance internationale,Crimée,Q7835,45,34,
+"sujet contesté : présenter, ne pas trancher",À qui appartient le Sahara occidental ?,Who does Western Sahara belong to?,Sahara occidental,,POSITIONS,,Statut selon l'ONU et contrôle de fait,Sahara occidental,Q6250,25,-13,
+"sujet contesté : présenter, ne pas trancher",Taïwan est-il un pays ?,Is Taiwan a country?,Taïwan,,POSITIONS,,Dire ce que chacun reconnaît,Taïwan,Q865,24,121,
+"sujet contesté : présenter, ne pas trancher",Qui est le meilleur peintre de l'histoire ?,Who is the best painter in history?,,,AVIS,,"Question de goût : proposer des repères, pas un verdict",,,,,

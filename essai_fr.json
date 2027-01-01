@@ -1,0 +1,2710 @@
+[
+ {
+  "n": 1,
+  "niveau": "base",
+  "question": "Quelle est la capitale de l'Australie ?",
+  "attendu": "Canberra",
+  "relation": "Capitale",
+  "q": "Q408",
+  "sujet": "Australie",
+  "valeur": "Canberra",
+  "valeurs": [
+   "Q3114"
+  ],
+  "detail": "capitale de l'Australie",
+  "juge": "bon"
+ },
+ {
+  "n": 2,
+  "niveau": "base",
+  "question": "Quelle est la capitale du Canada ?",
+  "attendu": "Ottawa",
+  "relation": "Capitale",
+  "q": "Q16",
+  "sujet": "Canada",
+  "valeur": "Ottawa",
+  "valeurs": [
+   "Q1930"
+  ],
+  "detail": "capitale du Canada",
+  "juge": "bon"
+ },
+ {
+  "n": 3,
+  "niveau": "base",
+  "question": "Quelle est la capitale du Brésil ?",
+  "attendu": "Brasilia",
+  "relation": "Capitale",
+  "q": "Q155",
+  "sujet": "Brésil",
+  "valeur": "Brasilia",
+  "valeurs": [
+   "Q2844"
+  ],
+  "detail": "capitale du Brésil",
+  "juge": "bon"
+ },
+ {
+  "n": 4,
+  "niveau": "base",
+  "question": "Quelle est la capitale de la Turquie ?",
+  "attendu": "Ankara",
+  "relation": "Capitale",
+  "q": "Q43",
+  "sujet": "Turquie",
+  "valeur": "Ankara",
+  "valeurs": [
+   "Q3640"
+  ],
+  "detail": "capitale de la Turquie",
+  "juge": "bon"
+ },
+ {
+  "n": 5,
+  "niveau": "base",
+  "question": "Quelle est la capitale de la Mongolie ?",
+  "attendu": "Oulan-Bator",
+  "relation": "Capitale",
+  "q": "Q711",
+  "sujet": "Mongolie",
+  "valeur": "Oulan-Bator",
+  "valeurs": [
+   "Q23430"
+  ],
+  "detail": "capitale de la Mongolie",
+  "juge": "bon"
+ },
+ {
+  "n": 6,
+  "niveau": "base",
+  "question": "Quelle est la capitale du Kazakhstan ?",
+  "attendu": "Astana",
+  "relation": "Capitale",
+  "q": "Q232",
+  "sujet": "Kazakhstan",
+  "valeur": "Astana",
+  "valeurs": [
+   "Q1520"
+  ],
+  "detail": "capitale du Kazakhstan",
+  "juge": "bon"
+ },
+ {
+  "n": 7,
+  "niveau": "base",
+  "question": "Quelle est la capitale de la Nouvelle-Zélande ?",
+  "attendu": "Wellington",
+  "relation": "Capitale",
+  "q": "Q664",
+  "sujet": "Nouvelle-Zélande",
+  "valeur": "Wellington",
+  "valeurs": [
+   "Q23661"
+  ],
+  "detail": "capitale de la Nouvelle-Zélande",
+  "juge": "bon"
+ },
+ {
+  "n": 8,
+  "niveau": "base",
+  "question": "Quelle est la capitale du Maroc ?",
+  "attendu": "Rabat",
+  "relation": "Capitale",
+  "q": "Q1028",
+  "sujet": "Maroc",
+  "valeur": "Rabat",
+  "valeurs": [
+   "Q3551"
+  ],
+  "detail": "capitale du Maroc",
+  "juge": "bon"
+ },
+ {
+  "n": 9,
+  "niveau": "base",
+  "question": "Quelle est la capitale du Nigeria ?",
+  "attendu": "Abuja",
+  "relation": "Capitale",
+  "q": "Q1033",
+  "sujet": "Nigeria",
+  "valeur": "Abuja",
+  "valeurs": [
+   "Q3787"
+  ],
+  "detail": "capitale du Nigeria",
+  "juge": "bon"
+ },
+ {
+  "n": 10,
+  "niveau": "base",
+  "question": "Quelle est la capitale du Sénégal ?",
+  "attendu": "Dakar",
+  "relation": "Capitale",
+  "q": "Q1041",
+  "sujet": "Sénégal",
+  "valeur": "Dakar",
+  "valeurs": [
+   "Q3718"
+  ],
+  "detail": "capitale du Sénégal",
+  "juge": "bon"
+ },
+ {
+  "n": 11,
+  "niveau": "base",
+  "question": "Quelle est la capitale du Viêt Nam ?",
+  "attendu": "Hanoï",
+  "relation": "Capitale",
+  "q": "Q881",
+  "sujet": "Vietnam",
+  "valeur": "Hanoï",
+  "valeurs": [
+   "Q1858"
+  ],
+  "detail": "Capitale du Vietnam",
+  "juge": "bon"
+ },
+ {
+  "n": 12,
+  "niveau": "base",
+  "question": "Quelle est la capitale de l'Islande ?",
+  "attendu": "Reykjavik",
+  "relation": "Capitale",
+  "q": "Q189",
+  "sujet": "Islande",
+  "valeur": "Reykjavik",
+  "valeurs": [
+   "Q1764"
+  ],
+  "detail": "capitale de l'Islande",
+  "juge": "bon"
+ },
+ {
+  "n": 13,
+  "niveau": "base",
+  "question": "Quelle est la capitale du Pérou ?",
+  "attendu": "Lima",
+  "relation": "Capitale",
+  "q": "Q419",
+  "sujet": "Pérou",
+  "valeur": "Lima",
+  "valeurs": [
+   "Q2868"
+  ],
+  "detail": "capitale et plus grande ville du Pérou",
+  "juge": "bon"
+ },
+ {
+  "n": 14,
+  "niveau": "base",
+  "question": "Quelles sont les capitales de l'Afrique du Sud ?",
+  "attendu": "Pretoria",
+  "relation": "Capitale",
+  "q": "Q258",
+  "sujet": "Afrique du Sud",
+  "valeur": "Pretoria, Bloemfontein, Le Cap",
+  "valeurs": [
+   "Q3926",
+   "Q37701",
+   "Q5465"
+  ],
+  "detail": "",
+  "juge": "bon"
+ },
+ {
+  "n": 15,
+  "niveau": "base",
+  "question": "Quelle est la capitale de la Bolivie ?",
+  "attendu": "Sucre",
+  "relation": "Capitale",
+  "q": "Q750",
+  "sujet": "Bolivie",
+  "valeur": "Sucre, La Paz",
+  "valeurs": [
+   "Q2907",
+   "Q1491"
+  ],
+  "detail": "",
+  "juge": "bon"
+ },
+ {
+  "n": 16,
+  "niveau": "base",
+  "question": "Quelle est la capitale de la Suisse ?",
+  "attendu": "Berne",
+  "relation": "Capitale",
+  "q": "Q39",
+  "sujet": "Suisse",
+  "valeur": "Berne",
+  "valeurs": [
+   "Q70"
+  ],
+  "detail": "ville de Suisse, capitale du canton de Berne et capitale de facto de la Suisse",
+  "juge": "bon"
+ },
+ {
+  "n": 17,
+  "niveau": "base",
+  "question": "Quelle est la monnaie du Japon ?",
+  "attendu": "yen",
+  "relation": "Monnaie",
+  "q": "Q17",
+  "sujet": "Japon",
+  "valeur": "Yen",
+  "valeurs": [
+   "Q8146"
+  ],
+  "detail": "monnaie officielle du Japon",
+  "juge": "bon"
+ },
+ {
+  "n": 18,
+  "niveau": "base",
+  "question": "Quelle est la monnaie de la Suède ?",
+  "attendu": "couronne suédoise",
+  "relation": "Monnaie",
+  "q": "Q34",
+  "sujet": "Suède",
+  "valeur": "Couronne suédoise",
+  "valeurs": [
+   "Q122922"
+  ],
+  "detail": "unité monétaire principale de la Suède",
+  "juge": "bon"
+ },
+ {
+  "n": 19,
+  "niveau": "base",
+  "question": "Quelle est la monnaie de l'Inde ?",
+  "attendu": "roupie indienne",
+  "relation": "Monnaie",
+  "q": "Q668",
+  "sujet": "Inde",
+  "valeur": "Roupie indienne",
+  "valeurs": [
+   "Q80524"
+  ],
+  "detail": "monnaie de l'Inde",
+  "juge": "bon"
+ },
+ {
+  "n": 20,
+  "niveau": "base",
+  "question": "Quelle est la monnaie de la Suisse ?",
+  "attendu": "franc suisse",
+  "relation": "Monnaie",
+  "q": "Q39",
+  "sujet": "Suisse",
+  "valeur": "Franc suisse",
+  "valeurs": [
+   "Q25344"
+  ],
+  "detail": "monnaie officielle de la Suisse",
+  "juge": "bon"
+ },
+ {
+  "n": 21,
+  "niveau": "base",
+  "question": "Quelle est la monnaie de la Pologne ?",
+  "attendu": "złoty",
+  "relation": "Monnaie",
+  "q": "Q36",
+  "sujet": "Pologne",
+  "valeur": "Złoty",
+  "valeurs": [
+   "Q123213"
+  ],
+  "detail": "monnaie polonaise",
+  "juge": "bon"
+ },
+ {
+  "n": 22,
+  "niveau": "base",
+  "question": "Quelle est la langue officielle du Brésil ?",
+  "attendu": "portugais",
+  "relation": "Langue officielle",
+  "q": "Q155",
+  "sujet": "Brésil",
+  "valeur": "Portugais",
+  "valeurs": [
+   "Q5146"
+  ],
+  "detail": "langue ibéro-romane",
+  "juge": "bon"
+ },
+ {
+  "n": 23,
+  "niveau": "base",
+  "question": "Quelles sont les langues officielles de la Belgique ?",
+  "attendu": "français",
+  "relation": "Langue officielle",
+  "q": "Q31",
+  "sujet": "Belgique",
+  "valeur": "Néerlandais, Français, Allemand",
+  "valeurs": [
+   "Q7411",
+   "Q150",
+   "Q188"
+  ],
+  "detail": "",
+  "juge": "bon"
+ },
+ {
+  "n": 24,
+  "niveau": "base",
+  "question": "Quelle est la langue officielle de l'Égypte ?",
+  "attendu": "arabe",
+  "relation": "Langue officielle",
+  "q": "Q79",
+  "sujet": "Égypte",
+  "valeur": "Arabe",
+  "valeurs": [
+   "Q13955"
+  ],
+  "detail": "langue sémitique, lingua franca du monde arabe et langue liturgique de l'islam",
+  "juge": "bon"
+ },
+ {
+  "n": 25,
+  "niveau": "base",
+  "question": "Quelles sont les langues officielles du Paraguay ?",
+  "attendu": "espagnol",
+  "relation": "Langue officielle",
+  "q": "Q733",
+  "sujet": "Paraguay",
+  "valeur": "Espagnol, Guarani",
+  "valeurs": [
+   "Q1321",
+   "Q35876"
+  ],
+  "detail": "",
+  "juge": "bon"
+ },
+ {
+  "n": 26,
+  "niveau": "base",
+  "question": "Quelle est la langue officielle de l'Angola ?",
+  "attendu": "portugais",
+  "relation": "Langue officielle",
+  "q": "Q916",
+  "sujet": "Angola",
+  "valeur": "Portugais",
+  "valeurs": [
+   "Q5146"
+  ],
+  "detail": "langue ibéro-romane",
+  "juge": "bon"
+ },
+ {
+  "n": 27,
+  "niveau": "base",
+  "question": "Quelle est l'altitude de l'Everest ?",
+  "attendu": "8849",
+  "relation": "Altitude",
+  "q": "Q513",
+  "sujet": "Everest",
+  "valeur": "8 849 m",
+  "detail": "",
+  "juge": "bon"
+ },
+ {
+  "n": 28,
+  "niveau": "base",
+  "question": "Quelle est l'altitude du Kilimandjaro ?",
+  "attendu": "5895",
+  "relation": "Altitude",
+  "q": "Q7296",
+  "sujet": "Kilimandjaro",
+  "valeur": "5 895 m",
+  "detail": "",
+  "juge": "bon"
+ },
+ {
+  "n": 29,
+  "niveau": "base",
+  "question": "Quelle est la longueur du Nil ?",
+  "attendu": "6650",
+  "relation": "Longueur",
+  "q": "Q3392",
+  "sujet": "Nil",
+  "valeur": "6 650 km",
+  "detail": "en 2015",
+  "juge": "bon"
+ },
+ {
+  "n": 30,
+  "niveau": "base",
+  "question": "Dans quel pays se trouve le Machu Picchu ?",
+  "attendu": "Pérou",
+  "relation": "Lieu",
+  "q": "Q676203",
+  "sujet": "Machu Picchu",
+  "valeur": "Pérou",
+  "valeurs": [
+   "Q419"
+  ],
+  "detail": "pays d'Amérique du Sud",
+  "juge": "bon"
+ },
+ {
+  "n": 31,
+  "niveau": "base",
+  "question": "Dans quel pays se trouve Angkor Vat ?",
+  "attendu": "Cambodge",
+  "relation": "Lieu",
+  "q": "Q43473",
+  "sujet": "Angkor Vat",
+  "valeur": "Cambodge",
+  "valeurs": [
+   "Q424"
+  ],
+  "detail": "pays d'Asie du Sud-Est",
+  "juge": "bon"
+ },
+ {
+  "n": 32,
+  "niveau": "base",
+  "question": "Dans quel pays se trouve le Taj Mahal ?",
+  "attendu": "Inde",
+  "relation": "Lieu",
+  "q": "Q9141",
+  "sujet": "Taj Mahal",
+  "valeur": "Inde",
+  "valeurs": [
+   "Q668"
+  ],
+  "detail": "pays d'Asie du Sud",
+  "juge": "bon"
+ },
+ {
+  "n": 33,
+  "niveau": "base",
+  "question": "Dans quel pays se trouve le Kilimandjaro ?",
+  "attendu": "Tanzanie",
+  "relation": "Lieu",
+  "q": "Q7296",
+  "sujet": "Kilimandjaro",
+  "valeur": "Tanzanie",
+  "valeurs": [
+   "Q924"
+  ],
+  "detail": "pays d'Afrique de l'Est",
+  "juge": "bon"
+ },
+ {
+  "n": 34,
+  "niveau": "base",
+  "question": "Dans quel pays se trouve Pétra ?",
+  "attendu": "Jordanie",
+  "relation": "Lieu",
+  "q": "Q5788",
+  "sujet": "Pétra",
+  "valeur": "Jordanie",
+  "valeurs": [
+   "Q810"
+  ],
+  "detail": "État du Proche-Orient, monarchie créée en 1946",
+  "juge": "bon"
+ },
+ {
+  "n": 35,
+  "niveau": "base",
+  "question": "Dans quel pays se trouve l'Alhambra ?",
+  "attendu": "Espagne",
+  "relation": "Lieu",
+  "q": "Q47476",
+  "sujet": "Alhambra",
+  "valeur": "Espagne",
+  "valeurs": [
+   "Q29"
+  ],
+  "detail": "pays du sud-ouest de l'Europe",
+  "juge": "bon"
+ },
+ {
+  "n": 36,
+  "niveau": "base",
+  "question": "Dans quel pays se trouve Tombouctou ?",
+  "attendu": "Mali",
+  "relation": "Lieu",
+  "q": "Q9427",
+  "sujet": "Tombouctou",
+  "valeur": "Mali",
+  "valeurs": [
+   "Q912"
+  ],
+  "detail": "pays d'Afrique de l'Ouest indépendant depuis 1960",
+  "juge": "bon"
+ },
+ {
+  "n": 37,
+  "niveau": "base",
+  "question": "Sur quel continent se trouve l'Égypte ?",
+  "attendu": "Afrique",
+  "relation": "Continent",
+  "q": "Q79",
+  "sujet": "Égypte",
+  "valeur": "Afrique",
+  "valeurs": [
+   "Q15"
+  ],
+  "detail": "continent",
+  "juge": "bon"
+ },
+ {
+  "n": 38,
+  "niveau": "calcul",
+  "question": "Quel est le plus grand pays du monde ?",
+  "attendu": "Russie",
+  "relation": "Réponse",
+  "q": "Q159",
+  "sujet": "",
+  "valeur": "Russie",
+  "detail": "17 098 246 km²",
+  "juge": "bon"
+ },
+ {
+  "n": 39,
+  "niveau": "calcul",
+  "question": "Quel est le plus petit pays du monde ?",
+  "attendu": "Vatican",
+  "relation": "Réponse",
+  "q": "Q237",
+  "sujet": "",
+  "valeur": "Vatican",
+  "detail": "0,44 km²",
+  "juge": "bon"
+ },
+ {
+  "n": 40,
+  "niveau": "calcul",
+  "question": "Quel est le pays le plus peuplé du monde ?",
+  "attendu": "Inde",
+  "relation": "Réponse",
+  "q": "Q668",
+  "sujet": "",
+  "valeur": "Inde",
+  "detail": "1 326 093 247 habitants",
+  "juge": "bon"
+ },
+ {
+  "n": 41,
+  "niveau": "calcul",
+  "question": "Quel est le plus grand océan ?",
+  "attendu": "Pacifique",
+  "relation": "Réponse",
+  "q": "Q98",
+  "sujet": "",
+  "valeur": "Océan Pacifique",
+  "detail": "161 760 000 km²",
+  "juge": "bon"
+ },
+ {
+  "n": 42,
+  "niveau": "calcul",
+  "question": "Quel est le plus haut sommet du monde ?",
+  "attendu": "Everest",
+  "relation": "Réponse",
+  "q": "Q513",
+  "sujet": "",
+  "valeur": "Everest",
+  "detail": "8 849 m",
+  "juge": "bon"
+ },
+ {
+  "n": 43,
+  "niveau": "base",
+  "question": "Quelle est la superficie de l'Islande ?",
+  "attendu": "103004",
+  "relation": "Superficie",
+  "q": "Q189",
+  "sujet": "Islande",
+  "valeur": "103 004 km²",
+  "detail": "",
+  "juge": "bon"
+ },
+ {
+  "n": 44,
+  "niveau": "passage",
+  "question": "Qui a inventé l'imprimerie à caractères mobiles en Europe ?",
+  "attendu": "Johannes Gutenberg",
+  "titre": "Histoire de l'imprimerie",
+  "passage": "Une des dates les plus importantes de cette histoire est celle de 1450 avec le lancement par Johannes Gutenberg de l'imprimerie moderne (caractères mobiles métalliques et presse à imprimer), un des éléments caractérisant la fin du Moyen Âge et marquant profondément l'Europe de la Renaissance, puis de l'Époque moderne, puis, du fait de l'expansion coloniale européenne, le monde entier.",
+  "juge": "bon"
+ },
+ {
+  "n": 45,
+  "niveau": "base",
+  "question": "Qui a inventé le téléphone ?",
+  "attendu": "Alexander Graham Bell",
+  "relation": "Invention ou découverte par",
+  "q": "Q11035",
+  "sujet": "Téléphone",
+  "valeur": "Philipp Reis, Elisha Gray, Alexander Graham Bell, Antonio Meucci",
+  "valeurs": [
+   "Q77124",
+   "Q318449",
+   "Q34286",
+   "Q273314"
+  ],
+  "detail": "",
+  "juge": "bon"
+ },
+ {
+  "n": 46,
+  "niveau": "base",
+  "question": "Qui a inventé la dynamite ?",
+  "attendu": "Alfred Nobel",
+  "relation": "Invention ou découverte par",
+  "q": "Q80728",
+  "sujet": "Dynamite",
+  "valeur": "Alfred Nobel",
+  "valeurs": [
+   "Q23810"
+  ],
+  "detail": "chimiste, industriel et fabricant d'armes suédois",
+  "juge": "bon"
+ },
+ {
+  "n": 47,
+  "niveau": "base",
+  "question": "Qui a découvert la pénicilline ?",
+  "attendu": "Alexander Fleming",
+  "relation": "Invention ou découverte par",
+  "q": "Q12190",
+  "sujet": "Pénicilline",
+  "valeur": "Alexandre Fleming",
+  "valeurs": [
+   "Q37064"
+  ],
+  "detail": "biologiste et pharmacologue britannique",
+  "juge": "bon"
+ },
+ {
+  "n": 48,
+  "niveau": "base",
+  "question": "Quand a été découverte la pénicilline ?",
+  "attendu": "1928",
+  "relation": "Découverte",
+  "q": "Q12190",
+  "sujet": "Pénicilline",
+  "valeur": "28 septembre 1928",
+  "juge": "bon"
+ },
+ {
+  "n": 49,
+  "niveau": "base",
+  "question": "Qui a découvert la radioactivité ?",
+  "attendu": "Henri Becquerel",
+  "relation": "Invention ou découverte par",
+  "q": "Q11448",
+  "sujet": "Radioactivité",
+  "valeur": "Henri Becquerel",
+  "valeurs": [
+   "Q41269"
+  ],
+  "detail": "physicien français",
+  "juge": "bon"
+ },
+ {
+  "n": 50,
+  "niveau": "base",
+  "question": "Qui a découvert le radium ?",
+  "attendu": "Marie Curie",
+  "relation": "Invention ou découverte par",
+  "q": "Q1128",
+  "sujet": "Radium",
+  "valeur": "Marie Curie, Pierre Curie",
+  "valeurs": [
+   "Q7186",
+   "Q37463"
+  ],
+  "detail": "",
+  "juge": "bon"
+ },
+ {
+  "n": 51,
+  "niveau": "base",
+  "question": "Qui a découvert Uranus ?",
+  "attendu": "William Herschel",
+  "relation": "Invention ou découverte par",
+  "q": "Q324",
+  "sujet": "Uranus",
+  "valeur": "William Herschel",
+  "valeurs": [
+   "Q14277"
+  ],
+  "detail": "compositeur et astronome germano-britannique",
+  "juge": "bon"
+ },
+ {
+  "n": 52,
+  "niveau": "base",
+  "question": "Qui a découvert Pluton ?",
+  "attendu": "Clyde Tombaugh",
+  "relation": "Invention ou découverte par",
+  "q": "Q339",
+  "sujet": "Pluton",
+  "valeur": "Clyde William Tombaugh",
+  "valeurs": [
+   "Q190232"
+  ],
+  "detail": "astronome américain",
+  "juge": "bon"
+ },
+ {
+  "n": 53,
+  "niveau": "base",
+  "question": "Qui a inventé le World Wide Web ?",
+  "attendu": "Tim Berners-Lee",
+  "relation": "Invention ou découverte par",
+  "q": "Q466",
+  "sujet": "World Wide Web",
+  "valeur": "Tim Berners-Lee, Robert Cailliau",
+  "valeurs": [
+   "Q80",
+   "Q92749"
+  ],
+  "detail": "",
+  "juge": "bon"
+ },
+ {
+  "n": 54,
+  "niveau": "base",
+  "question": "Qui a inventé le stéthoscope ?",
+  "attendu": "René Laennec",
+  "relation": "Invention ou découverte par",
+  "q": "Q162339",
+  "sujet": "Stéthoscope",
+  "valeur": "René Laennec",
+  "valeurs": [
+   "Q219621"
+  ],
+  "detail": "médecin français, inventeur du stéthoscope",
+  "juge": "bon"
+ },
+ {
+  "n": 55,
+  "niveau": "passage",
+  "question": "Qui a inventé la pile électrique ?",
+  "attendu": "Alessandro Volta",
+  "relation": "Invention ou découverte par",
+  "q": "Q267298",
+  "sujet": "Pile électrique",
+  "valeur": "Alessandro Volta",
+  "valeurs": [
+   "Q680"
+  ],
+  "detail": "physicien italien, inventeur de la pile électrique",
+  "juge": "bon"
+ },
+ {
+  "n": 56,
+  "niveau": "passage",
+  "question": "Qui a mis au point le vaccin contre la rage ?",
+  "attendu": "Louis Pasteur",
+  "titre": "Vaccin antirabique",
+  "passage": "Le vaccin antirabique, ou contre la rage, est créé par Louis Pasteur en 1885 dans le but de traiter la maladie mortelle de la rage. Faute de données précises, l'épidémiologie de la rage humaine et animale est difficile à retracer avant le XXe siècle.",
+  "juge": "bon"
+ },
+ {
+  "n": 57,
+  "niveau": "passage",
+  "question": "Qui a découvert la structure de l'ADN ?",
+  "attendu": "James Watson",
+  "titre": "Rosalind Franklin",
+  "passage": "Pionnière de la biologie moléculaire, elle joue un rôle important dans la découverte de la structure hélicoïdale de l'acide désoxyribonucléique (ADN) avec James Dewey Watson, Francis Crick et Maurice Wilkins. Elle joue également un rôle majeur dans la découverte du virus de la mosaïque du tabac.",
+  "juge": "bon"
+ },
+ {
+  "n": 58,
+  "niveau": "passage",
+  "question": "Qui a inventé la montgolfière ?",
+  "attendu": "Joseph-Michel et Jacques-Étienne Montgolfier",
+  "titre": "Montgolfière",
+  "passage": "Si l'on excepte le prétendu vol que Kriakutnoï aurait effectué en 1731, il est généralement admis que la montgolfière a été inventée par les frères Montgolfier, Joseph-Michel et Jacques-Étienne, en 1782. Mais ils furent en fait précédés par les démonstrations de l'inventeur portugais Bartolomeu Lourenço de Gusmão, qui fit voler de petits ballons à air chaud en août 1709 puis le 7 octobre 1709 au Portugal.",
+  "juge": "bon"
+ },
+ {
+  "n": 59,
+  "niveau": "base",
+  "question": "Qui a inventé le paratonnerre ?",
+  "attendu": "Benjamin Franklin",
+  "relation": "Invention ou découverte par",
+  "q": "Q7973",
+  "sujet": "Paratonnerre",
+  "valeur": "Benjamin Franklin",
+  "valeurs": [
+   "Q34969"
+  ],
+  "detail": "père fondateur des États-Unis d'Amérique, politicien, écrivain, philosophe, physicien, publiciste et imprimeur américain",
+  "juge": "bon"
+ },
+ {
+  "n": 60,
+  "niveau": "base",
+  "question": "Qui a inventé le braille ?",
+  "attendu": "Louis Braille",
+  "titre": "Braille",
+  "passage": "Le système porte le nom de son inventeur, le Français Louis Braille (1809-1852) qui avait perdu la vue à la suite d'un accident. Élève à l’Institution royale des jeunes aveugles, il modifie et perfectionne le code Barbier. En 1829 paraît le premier exposé de sa méthode.",
+  "juge": "bon"
+ },
+ {
+  "n": 61,
+  "niveau": "base",
+  "question": "Qui a inventé le Rubik's Cube ?",
+  "attendu": "Ernő Rubik",
+  "relation": "Invention ou découverte par",
+  "q": "Q47043",
+  "sujet": "Rubik’s Cube",
+  "valeur": "Ernő Rubik",
+  "valeurs": [
+   "Q186089"
+  ],
+  "detail": "architecte et professeur de design hongrois",
+  "juge": "bon"
+ },
+ {
+  "n": 62,
+  "niveau": "base",
+  "question": "Qui a établi le tableau périodique ?",
+  "attendu": "Dmitri Mendeleïev",
+  "relation": "Invention ou découverte par",
+  "q": "Q10693",
+  "sujet": "Tableau périodique des éléments",
+  "valeur": "Dmitri Mendeleïev",
+  "valeurs": [
+   "Q9106"
+  ],
+  "detail": "chimiste russe (1834-1907)",
+  "juge": "bon"
+ },
+ {
+  "n": 63,
+  "niveau": "base",
+  "question": "Qui a formulé la relativité générale ?",
+  "attendu": "Albert Einstein",
+  "relation": "Invention ou découverte par",
+  "q": "Q11452",
+  "sujet": "Relativité générale",
+  "valeur": "Albert Einstein",
+  "valeurs": [
+   "Q937"
+  ],
+  "detail": "physicien helvético-américain d'origine allemande, auteur des théories de la relativité restreinte et de la relativité générale",
+  "juge": "bon"
+ },
+ {
+  "n": 64,
+  "niveau": "passage",
+  "question": "Qui a inventé le cinématographe ?",
+  "attendu": "Auguste et Louis Lumière",
+  "relation": "Invention ou découverte par",
+  "q": "Q46872",
+  "sujet": "Cinématographe",
+  "valeur": "Auguste Lumière, Louis Lumière",
+  "valeurs": [
+   "Q4272245",
+   "Q1962284"
+  ],
+  "detail": "",
+  "juge": "bon"
+ },
+ {
+  "n": 65,
+  "niveau": "base",
+  "question": "Qui a peint La Joconde ?",
+  "attendu": "Léonard de Vinci",
+  "relation": "Peint ou sculpté par",
+  "q": "Q12418",
+  "sujet": "La Joconde",
+  "valeur": "Léonard de Vinci",
+  "valeurs": [
+   "Q762"
+  ],
+  "detail": "peintre, sculpteur, architecte et ingénieur, théoricien de l'art et chercheur scientifique toscan",
+  "juge": "bon"
+ },
+ {
+  "n": 66,
+  "niveau": "base",
+  "question": "Où se trouve La Joconde ?",
+  "attendu": "musée du Louvre",
+  "relation": "Lieu",
+  "q": "Q12418",
+  "sujet": "La Joconde",
+  "valeur": "Salle 711",
+  "valeurs": [
+   "Q10292830"
+  ],
+  "detail": "salle du musée du Louvre : salle de la Joconde",
+  "juge": "bon"
+ },
+ {
+  "n": 67,
+  "niveau": "base",
+  "question": "Qui a peint La Nuit étoilée ?",
+  "attendu": "Vincent van Gogh",
+  "relation": "Peint ou sculpté par",
+  "q": "Q45585",
+  "sujet": "La Nuit étoilée",
+  "valeur": "Vincent van Gogh",
+  "valeurs": [
+   "Q5582"
+  ],
+  "detail": "peintre néerlandais (1853-1890)",
+  "juge": "bon"
+ },
+ {
+  "n": 68,
+  "niveau": "base",
+  "question": "Qui a peint Guernica ?",
+  "attendu": "Pablo Picasso",
+  "relation": "Peint ou sculpté par",
+  "q": "Q175036",
+  "sujet": "Guernica",
+  "valeur": "Pablo Picasso",
+  "valeurs": [
+   "Q5593"
+  ],
+  "detail": "peintre, dessinateur, sculpteur et graveur espagnol (1881-1973)",
+  "juge": "bon"
+ },
+ {
+  "n": 69,
+  "niveau": "base",
+  "question": "Où se trouve Guernica ?",
+  "attendu": "musée national centre d'art Reina Sofía",
+  "relation": "Lieu",
+  "q": "Q189848",
+  "sujet": "Guernica",
+  "valeur": "Espagne",
+  "valeurs": [
+   "Q29"
+  ],
+  "detail": "pays du sud-ouest de l'Europe",
+  "juge": "faux"
+ },
+ {
+  "n": 70,
+  "niveau": "base",
+  "question": "Qui a peint Les Nymphéas ?",
+  "attendu": "Claude Monet",
+  "relation": "Peint ou sculpté par",
+  "q": "Q1189907",
+  "sujet": "Les Nymphéas",
+  "valeur": "Claude Monet",
+  "valeurs": [
+   "Q296"
+  ],
+  "detail": "peintre impressionniste français",
+  "juge": "bon"
+ },
+ {
+  "n": 71,
+  "niveau": "base",
+  "question": "Qui a peint La Jeune Fille à la perle ?",
+  "attendu": "Johannes Vermeer",
+  "relation": "Peint ou sculpté par",
+  "q": "Q185372",
+  "sujet": "La Jeune Fille à la perle",
+  "valeur": "Johannes Vermeer",
+  "valeurs": [
+   "Q41264"
+  ],
+  "detail": "peintre néerlandais (1632–1675)",
+  "juge": "bon"
+ },
+ {
+  "n": 72,
+  "niveau": "base",
+  "question": "Qui a peint Le Cri ?",
+  "attendu": "Edvard Munch",
+  "relation": "Peint ou sculpté par",
+  "q": "Q471379",
+  "sujet": "Le Cri",
+  "valeur": "Edvard Munch",
+  "valeurs": [
+   "Q41406"
+  ],
+  "detail": "peintre et graveur expressionniste norvégien (1863-1944)",
+  "juge": "bon"
+ },
+ {
+  "n": 73,
+  "niveau": "base",
+  "question": "Qui a peint La Naissance de Vénus ?",
+  "attendu": "Sandro Botticelli",
+  "relation": "Peint ou sculpté par",
+  "q": "Q151047",
+  "sujet": "La Naissance de Vénus",
+  "valeur": "Sandro Botticelli",
+  "valeurs": [
+   "Q5669"
+  ],
+  "detail": "peintre italien (1445–1510)",
+  "juge": "bon"
+ },
+ {
+  "n": 74,
+  "niveau": "base",
+  "question": "Qui a peint La Liberté guidant le peuple ?",
+  "attendu": "Eugène Delacroix",
+  "relation": "Peint ou sculpté par",
+  "q": "Q29530",
+  "sujet": "La Liberté guidant le peuple",
+  "valeur": "Eugène Delacroix",
+  "valeurs": [
+   "Q33477"
+  ],
+  "detail": "peintre français (1798-1863)",
+  "juge": "bon"
+ },
+ {
+  "n": 75,
+  "niveau": "base",
+  "question": "Qui a créé La Grande Vague de Kanagawa ?",
+  "attendu": "Hokusai",
+  "relation": "Auteur",
+  "q": "Q252485",
+  "sujet": "La Grande Vague de Kanagawa",
+  "valeur": "Hokusai",
+  "valeurs": [
+   "Q5586"
+  ],
+  "detail": "peintre, dessinateur et graveur japonais (1760-1849)",
+  "juge": "bon"
+ },
+ {
+  "n": 76,
+  "niveau": "base",
+  "question": "Qui a sculpté Le Penseur ?",
+  "attendu": "Auguste Rodin",
+  "relation": "Peint ou sculpté par",
+  "q": "Q18003128",
+  "sujet": "Le Penseur",
+  "valeur": "Auguste Rodin, Fonderie Hébrard",
+  "valeurs": [
+   "Q30755",
+   "Q3075740"
+  ],
+  "detail": "",
+  "juge": "bon"
+ },
+ {
+  "n": 77,
+  "niveau": "base",
+  "question": "Qui a sculpté le David de Florence ?",
+  "attendu": "Michel-Ange",
+  "titre": "David (Donatello)",
+  "passage": "Le David de Donatello est une sculpture en bronze réalisée entre 1430 et 1432, considérée comme le premier grand bronze fondu depuis l'Antiquité. Initialement au palais Médicis en 1453, puis transférée en 1495 au cortile du Palazzo Vecchio, elle est conservée et exposée maintenant au palais du Bargello de Florence.",
+  "juge": "pas de réponse"
+ },
+ {
+  "n": 78,
+  "niveau": "base",
+  "question": "Qui a écrit Les Misérables ?",
+  "attendu": "Victor Hugo",
+  "relation": "Auteur",
+  "q": "Q180736",
+  "sujet": "Les Misérables",
+  "valeur": "Victor Hugo",
+  "valeurs": [
+   "Q535"
+  ],
+  "detail": "romancier, poète, dramaturge, dessinateur et politicien français (1802–1885)",
+  "juge": "bon"
+ },
+ {
+  "n": 79,
+  "niveau": "base",
+  "question": "Qui a écrit Le Petit Prince ?",
+  "attendu": "Antoine de Saint-Exupéry",
+  "relation": "Auteur",
+  "q": "Q25338",
+  "sujet": "Le Petit Prince",
+  "valeur": "Antoine de Saint-Exupéry",
+  "valeurs": [
+   "Q2908"
+  ],
+  "detail": "écrivain et aviateur français",
+  "juge": "bon"
+ },
+ {
+  "n": 80,
+  "niveau": "base",
+  "question": "Quand est paru Le Petit Prince ?",
+  "attendu": "1943",
+  "relation": "Sortie",
+  "q": "Q25338",
+  "sujet": "Le Petit Prince",
+  "valeur": "6 avril 1943",
+  "juge": "bon"
+ },
+ {
+  "n": 81,
+  "niveau": "base",
+  "question": "Qui a écrit Don Quichotte ?",
+  "attendu": "Miguel de Cervantes",
+  "relation": "Auteur",
+  "q": "Q480",
+  "sujet": "Don Quichotte",
+  "valeur": "Miguel de Cervantes",
+  "valeurs": [
+   "Q5682"
+  ],
+  "detail": "romancier, poète et dramaturge espagnol (1547-1616)",
+  "juge": "bon"
+ },
+ {
+  "n": 82,
+  "niveau": "base",
+  "question": "Qui a écrit Hamlet ?",
+  "attendu": "William Shakespeare",
+  "relation": "Auteur",
+  "q": "Q41567",
+  "sujet": "Hamlet",
+  "valeur": "William Shakespeare",
+  "valeurs": [
+   "Q692"
+  ],
+  "detail": "dramaturge, poète et acteur anglais (1564–1616)",
+  "juge": "bon"
+ },
+ {
+  "n": 83,
+  "niveau": "base",
+  "question": "Qui a écrit Guerre et Paix ?",
+  "attendu": "Léon Tolstoï",
+  "relation": "Auteur",
+  "q": "Q161531",
+  "sujet": "Guerre et Paix",
+  "valeur": "Léon Tolstoï",
+  "valeurs": [
+   "Q7243"
+  ],
+  "detail": "écrivain russe, XIXe - début XXe s.",
+  "juge": "bon"
+ },
+ {
+  "n": 84,
+  "niveau": "base",
+  "question": "Qui a écrit Cent ans de solitude ?",
+  "attendu": "Gabriel García Márquez",
+  "relation": "Auteur",
+  "q": "Q178869",
+  "sujet": "Cent Ans de solitude",
+  "valeur": "Gabriel García Márquez",
+  "valeurs": [
+   "Q5878"
+  ],
+  "detail": "romancier, nouvelliste et journaliste colombien",
+  "juge": "bon"
+ },
+ {
+  "n": 85,
+  "niveau": "base",
+  "question": "Qui a écrit 1984 ?",
+  "attendu": "George Orwell",
+  "relation": "Auteur",
+  "q": "Q208460",
+  "sujet": "1984",
+  "valeur": "George Orwell",
+  "valeurs": [
+   "Q3335"
+  ],
+  "detail": "écrivain britannique",
+  "juge": "bon"
+ },
+ {
+  "n": 86,
+  "niveau": "base",
+  "question": "Qui a écrit Harry Potter ?",
+  "attendu": "J. K. Rowling",
+  "relation": "Auteur",
+  "q": "Q8337",
+  "sujet": "Harry Potter",
+  "valeur": "J. K. Rowling",
+  "valeurs": [
+   "Q34660"
+  ],
+  "detail": "romancière et scénariste anglaise",
+  "juge": "bon"
+ },
+ {
+  "n": 87,
+  "niveau": "base",
+  "question": "Qui a écrit Le Seigneur des anneaux ?",
+  "attendu": "J. R. R. Tolkien",
+  "relation": "Auteur",
+  "q": "Q15228",
+  "sujet": "Le Seigneur des anneaux",
+  "valeur": "J. R. R. Tolkien",
+  "valeurs": [
+   "Q892"
+  ],
+  "detail": "écrivain, poète, philologue et professeur d’université anglais",
+  "juge": "bon"
+ },
+ {
+  "n": 88,
+  "niveau": "base",
+  "question": "Qui a écrit L'Étranger ?",
+  "attendu": "Albert Camus",
+  "relation": "Auteur",
+  "q": "Q163297",
+  "sujet": "L'Étranger",
+  "valeur": "Albert Camus",
+  "valeurs": [
+   "Q34670"
+  ],
+  "detail": "écrivain, philosophe et journaliste français",
+  "juge": "bon"
+ },
+ {
+  "n": 89,
+  "niveau": "base",
+  "question": "Qui a écrit Une si longue lettre ?",
+  "attendu": "Mariama Bâ",
+  "relation": "Auteur",
+  "q": "Q7549373",
+  "sujet": "Une si longue lettre",
+  "valeur": "Mariama Bâ",
+  "valeurs": [
+   "Q464389"
+  ],
+  "detail": "écrivaine sénégalaise",
+  "juge": "bon"
+ },
+ {
+  "n": 90,
+  "niveau": "base",
+  "question": "Qui a écrit Le Monde s'effondre ?",
+  "attendu": "Chinua Achebe",
+  "relation": "Auteur",
+  "q": "Q622400",
+  "sujet": "Le monde s'effondre",
+  "valeur": "Chinua Achebe",
+  "valeurs": [
+   "Q155845"
+  ],
+  "detail": "romancier, poète et critique nigérian (1930-2013)",
+  "juge": "bon"
+ },
+ {
+  "n": 91,
+  "niveau": "base",
+  "question": "Qui a composé Les Quatre Saisons ?",
+  "attendu": "Antonio Vivaldi",
+  "relation": "Compositeur",
+  "q": "Q12016",
+  "sujet": "Les Quatre Saisons",
+  "valeur": "Antonio Vivaldi",
+  "valeurs": [
+   "Q1340"
+  ],
+  "detail": "compositeur et violoniste italien de musique baroque",
+  "juge": "bon"
+ },
+ {
+  "n": 92,
+  "niveau": "base",
+  "question": "Qui a composé La Flûte enchantée ?",
+  "attendu": "Wolfgang Amadeus Mozart",
+  "relation": "Compositeur",
+  "q": "Q5064",
+  "sujet": "La Flûte enchantée",
+  "valeur": "Wolfgang Amadeus Mozart",
+  "valeurs": [
+   "Q254"
+  ],
+  "detail": "compositeur, pianiste, violoniste, organiste et chef d'orchestre autrichien (1756—1791)",
+  "juge": "bon"
+ },
+ {
+  "n": 93,
+  "niveau": "base",
+  "question": "Qui a composé Carmen ?",
+  "attendu": "Georges Bizet",
+  "relation": "Compositeur",
+  "q": "Q185968",
+  "sujet": "Carmen",
+  "valeur": "Georges Bizet",
+  "valeurs": [
+   "Q56158"
+  ],
+  "detail": "compositeur français",
+  "juge": "bon"
+ },
+ {
+  "n": 94,
+  "niveau": "base",
+  "question": "Qui a composé le Boléro ?",
+  "attendu": "Maurice Ravel",
+  "relation": "Compositeur",
+  "q": "Q327331",
+  "sujet": "Boléro",
+  "valeur": "Maurice Ravel",
+  "valeurs": [
+   "Q1178"
+  ],
+  "detail": "compositeur français",
+  "juge": "bon"
+ },
+ {
+  "n": 95,
+  "niveau": "base",
+  "question": "Qui a composé Le Lac des cygnes ?",
+  "attendu": "Piotr Ilitch Tchaïkovski",
+  "relation": "Compositeur",
+  "q": "Q199786",
+  "sujet": "Le Lac des cygnes",
+  "valeur": "Piotr Ilitch Tchaïkovski",
+  "valeurs": [
+   "Q7315"
+  ],
+  "detail": "compositeur russe",
+  "juge": "bon"
+ },
+ {
+  "n": 96,
+  "niveau": "base",
+  "question": "Quand la tour Eiffel a-t-elle été inaugurée ?",
+  "attendu": "1889",
+  "relation": "Ouverture",
+  "q": "Q243",
+  "sujet": "Tour Eiffel",
+  "valeur": "31 mars 1889",
+  "juge": "bon"
+ },
+ {
+  "n": 97,
+  "niveau": "base",
+  "question": "Quelle est la hauteur de la tour Eiffel ?",
+  "attendu": "330",
+  "relation": "Hauteur",
+  "q": "Q243",
+  "sujet": "Tour Eiffel",
+  "valeur": "330 m",
+  "detail": "",
+  "juge": "bon"
+ },
+ {
+  "n": 98,
+  "niveau": "base",
+  "question": "Qui a dessiné la Sagrada Família ?",
+  "attendu": "Antoni Gaudí",
+  "relation": "Auteur",
+  "q": "Q48435",
+  "sujet": "Sagrada Família",
+  "valeur": "Francisco de Paula del Villar y Lozano",
+  "valeurs": [
+   "Q2242694"
+  ],
+  "detail": "architecte espagnol",
+  "juge": "faux"
+ },
+ {
+  "n": 99,
+  "niveau": "base",
+  "question": "Qui a conçu l'opéra de Sydney ?",
+  "attendu": "Jørn Utzon",
+  "relation": "Architecte",
+  "q": "Q45178",
+  "sujet": "Opéra de Sydney",
+  "valeur": "Peter Brian Hall",
+  "valeurs": [
+   "Q64797517"
+  ],
+  "detail": "architecte australien",
+  "juge": "faux"
+ },
+ {
+  "n": 100,
+  "niveau": "passage",
+  "question": "Qui a fait construire le Taj Mahal ?",
+  "attendu": "Shâh Jahân",
+  "titre": "Taj Mahal",
+  "passage": "C'est un mausolée de marbre blanc construit par l'empereur moghol musulman Shâh Jahân en mémoire de son épouse Arjumand Bânu Begam, aussi connue sous le nom de Mumtaz Mahal, qui signifie en persan « lumière du palais ». Celle-ci meurt le 17 juin 1631 en donnant naissance à leur quatorzième enfant, alors qu'elle accompagnait son mari pendant une campagne militaire.",
+  "juge": "bon"
+ },
+ {
+  "n": 101,
+  "niveau": "base",
+  "question": "Dans quelle ville se trouve le Colisée ?",
+  "attendu": "Rome",
+  "relation": "Ville",
+  "q": "Q10285",
+  "sujet": "Colisée",
+  "valeur": "Rome Capitale",
+  "valeurs": [
+   "Q3940419"
+  ],
+  "detail": "administrative body which administers the city of Rome, Italy",
+  "juge": "bon"
+ },
+ {
+  "n": 102,
+  "niveau": "base",
+  "question": "Quelle est la hauteur de la Burj Khalifa ?",
+  "attendu": "828",
+  "relation": "Hauteur",
+  "q": "Q12495",
+  "sujet": "Burj Khalifa",
+  "valeur": "828 m",
+  "detail": "",
+  "juge": "bon"
+ },
+ {
+  "n": 103,
+  "niveau": "base",
+  "question": "Quand le canal de Suez a-t-il été inauguré ?",
+  "attendu": "1869",
+  "relation": "Ouverture",
+  "q": "Q899",
+  "sujet": "Canal de Suez",
+  "valeur": "17 novembre 1869",
+  "juge": "bon"
+ },
+ {
+  "n": 104,
+  "niveau": "base",
+  "question": "Quand le canal de Panama a-t-il été inauguré ?",
+  "attendu": "1914",
+  "relation": "Ouverture",
+  "q": "Q7350",
+  "sujet": "Canal de Panama",
+  "valeur": "15 août 1914",
+  "juge": "bon"
+ },
+ {
+  "n": 105,
+  "niveau": "base",
+  "question": "Qui a sculpté la statue de la Liberté ?",
+  "attendu": "Auguste Bartholdi",
+  "relation": "Peint ou sculpté par",
+  "q": "Q9202",
+  "sujet": "Statue de la Liberté",
+  "valeur": "Auguste Bartholdi, Gustave Eiffel, Richard Morris Hunt",
+  "valeurs": [
+   "Q223274",
+   "Q20882",
+   "Q940298"
+  ],
+  "detail": "",
+  "juge": "bon"
+ },
+ {
+  "n": 106,
+  "niveau": "base",
+  "question": "Quand a eu lieu la bataille de Marathon ?",
+  "attendu": "-490",
+  "relation": "Date",
+  "q": "Q31900",
+  "sujet": "Bataille de Marathon",
+  "valeur": "12 septembre 490 av. J.-C.",
+  "juge": "bon"
+ },
+ {
+  "n": 107,
+  "niveau": "base",
+  "question": "Quand est mort Jules César ?",
+  "attendu": "-44",
+  "relation": "Mort",
+  "q": "Q1048",
+  "sujet": "Jules César",
+  "valeur": "15 mars 44 av. J.-C.",
+  "juge": "bon"
+ },
+ {
+  "n": 108,
+  "niveau": "base",
+  "question": "Quand l'Empire romain d'Occident a-t-il disparu ?",
+  "attendu": "476",
+  "relation": "Fin",
+  "q": "Q42834",
+  "sujet": "Empire romain d'Occident",
+  "valeur": "476",
+  "juge": "bon"
+ },
+ {
+  "n": 109,
+  "niveau": "base",
+  "question": "Quand a eu lieu la bataille d'Hastings ?",
+  "attendu": "1066",
+  "relation": "Date",
+  "q": "Q83224",
+  "sujet": "Bataille d'Hastings",
+  "valeur": "14 octobre 1066",
+  "juge": "bon"
+ },
+ {
+  "n": 110,
+  "niveau": "base",
+  "question": "Quand les Ottomans ont-ils pris Constantinople ?",
+  "attendu": "1453",
+  "relation": "Date",
+  "q": "Q160077",
+  "sujet": "Chute de Constantinople",
+  "valeur": "6 avril 1453 – 29 mai 1453",
+  "juge": "bon"
+ },
+ {
+  "n": 111,
+  "niveau": "base",
+  "question": "Quand a commencé la guerre de Cent Ans ?",
+  "attendu": "1337",
+  "relation": "Début",
+  "q": "Q12551",
+  "sujet": "Guerre de Cent Ans",
+  "valeur": "24 mai 1337",
+  "juge": "bon"
+ },
+ {
+  "n": 112,
+  "niveau": "base",
+  "question": "Quand s'est terminée la guerre de Cent Ans ?",
+  "attendu": "1453",
+  "relation": "Fin",
+  "q": "Q12551",
+  "sujet": "Guerre de Cent Ans",
+  "valeur": "9 octobre 1453",
+  "juge": "bon"
+ },
+ {
+  "n": 113,
+  "niveau": "base",
+  "question": "Quand a eu lieu la bataille de Marignan ?",
+  "attendu": "1515",
+  "relation": "Date",
+  "q": "Q330",
+  "sujet": "Bataille de Marignan",
+  "valeur": "13 septembre 1515 – 14 septembre 1515",
+  "juge": "bon"
+ },
+ {
+  "n": 114,
+  "niveau": "base",
+  "question": "Quand l'édit de Nantes a-t-il été signé ?",
+  "attendu": "1598",
+  "relation": "Création",
+  "q": "Q179788",
+  "sujet": "Édit de Nantes",
+  "valeur": "13 avril 1598",
+  "juge": "bon"
+ },
+ {
+  "n": 115,
+  "niveau": "base",
+  "question": "Quand a eu lieu la prise de la Bastille ?",
+  "attendu": "1789",
+  "relation": "Date",
+  "q": "Q6539",
+  "sujet": "Prise de la Bastille",
+  "valeur": "14 juillet 1789",
+  "juge": "bon"
+ },
+ {
+  "n": 116,
+  "niveau": "base",
+  "question": "Quand a eu lieu la bataille de Waterloo ?",
+  "attendu": "1815",
+  "relation": "Date",
+  "q": "Q48314",
+  "sujet": "Bataille de Waterloo",
+  "valeur": "18 juin 1815",
+  "juge": "bon"
+ },
+ {
+  "n": 117,
+  "niveau": "base",
+  "question": "Quand a commencé la guerre de Sécession ?",
+  "attendu": "1861",
+  "relation": "Début",
+  "q": "Q8676",
+  "sujet": "Guerre de Sécession",
+  "valeur": "12 avril 1861",
+  "juge": "bon"
+ },
+ {
+  "n": 118,
+  "niveau": "base",
+  "question": "Quand a commencé la Première Guerre mondiale ?",
+  "attendu": "1914",
+  "relation": "Début",
+  "q": "Q361",
+  "sujet": "Première Guerre mondiale",
+  "valeur": "28 juillet 1914",
+  "juge": "bon"
+ },
+ {
+  "n": 119,
+  "niveau": "base",
+  "question": "Quand a été signé l'armistice de 1918 ?",
+  "attendu": "1918",
+  "relation": "Création",
+  "q": "Q253224",
+  "sujet": "Armistice du 11 novembre 1918",
+  "valeur": "11 novembre 1918",
+  "juge": "bon"
+ },
+ {
+  "n": 120,
+  "niveau": "base",
+  "question": "Quand a commencé la Seconde Guerre mondiale ?",
+  "attendu": "1939",
+  "relation": "Début",
+  "q": "Q362",
+  "sujet": "Seconde Guerre mondiale",
+  "valeur": "1er septembre 1939",
+  "juge": "bon"
+ },
+ {
+  "n": 121,
+  "niveau": "base",
+  "question": "Quand a eu lieu le débarquement de Normandie ?",
+  "attendu": "1944",
+  "relation": "Date",
+  "q": "Q16470",
+  "sujet": "Débarquement de Normandie",
+  "valeur": "6 juin 1944 – 29 août 1944",
+  "juge": "bon"
+ },
+ {
+  "n": 122,
+  "niveau": "base",
+  "question": "Quand l'ONU a-t-elle été créée ?",
+  "attendu": "1945",
+  "relation": "Création",
+  "q": "Q1065",
+  "sujet": "Organisation des Nations unies",
+  "valeur": "24 octobre 1945",
+  "juge": "bon"
+ },
+ {
+  "n": 123,
+  "niveau": "base",
+  "question": "Quand l'Inde est-elle devenue indépendante ?",
+  "attendu": "1947",
+  "relation": "Création",
+  "q": "Q668",
+  "sujet": "Inde",
+  "valeur": "15 août 1947",
+  "juge": "bon"
+ },
+ {
+  "n": 124,
+  "niveau": "base",
+  "question": "Quand l'Algérie est-elle devenue indépendante ?",
+  "attendu": "1962",
+  "relation": "Création",
+  "q": "Q262",
+  "sujet": "Algérie",
+  "valeur": "3 juillet 1962",
+  "juge": "bon"
+ },
+ {
+  "n": 125,
+  "niveau": "base",
+  "question": "Quand le Sénégal est-il devenu indépendant ?",
+  "attendu": "1960",
+  "relation": "Création",
+  "q": "Q1041",
+  "sujet": "Sénégal",
+  "valeur": "1960",
+  "juge": "bon"
+ },
+ {
+  "n": 126,
+  "niveau": "base",
+  "question": "Quand Apollo 11 s'est-elle posée sur la Lune ?",
+  "attendu": "1969",
+  "titre": "Apollo 11",
+  "passage": "Apollo 11 est une mission du programme spatial américain Apollo au cours de laquelle, pour la première fois, des hommes se sont posés sur la Lune, le lundi 21 juillet 1969. L'agence spatiale américaine, la NASA, remplit ainsi l'objectif fixé par le président John F. Kennedy en 1961 de poser un équipage sur la Lune avant la fin de la décennie.",
+  "juge": "bon"
+ },
+ {
+  "n": 127,
+  "niveau": "base",
+  "question": "Quand le mur de Berlin a-t-il été construit ?",
+  "attendu": "1961",
+  "relation": "Création",
+  "q": "Q5086",
+  "sujet": "Mur de Berlin",
+  "valeur": "13 août 1961",
+  "juge": "bon"
+ },
+ {
+  "n": 128,
+  "niveau": "base",
+  "question": "Quand le mur de Berlin est-il tombé ?",
+  "attendu": "1989",
+  "relation": "Fin",
+  "q": "Q5086",
+  "sujet": "Mur de Berlin",
+  "valeur": "9 novembre 1989",
+  "juge": "bon"
+ },
+ {
+  "n": 129,
+  "niveau": "base",
+  "question": "Quand l'Union soviétique a-t-elle disparu ?",
+  "attendu": "1991",
+  "relation": "Fin",
+  "q": "Q15180",
+  "sujet": "Union soviétique",
+  "valeur": "26 décembre 1991",
+  "juge": "bon"
+ },
+ {
+  "n": 130,
+  "niveau": "base",
+  "question": "Quand a été signé le traité de Maastricht ?",
+  "attendu": "1992",
+  "relation": "Création",
+  "q": "Q11146",
+  "sujet": "Traité de Maastricht",
+  "valeur": "7 février 1992",
+  "juge": "bon"
+ },
+ {
+  "n": 131,
+  "niveau": "base",
+  "question": "Quand le Vésuve a-t-il détruit Pompéi ?",
+  "attendu": "79",
+  "titre": "Pompéi",
+  "passage": "Pompéi est détruite en même temps qu'Herculanum, Oplontis et Stabies lors de l'éruption du Vésuve survenue au cours de l'automne 79. Enfouie sous plusieurs mètres de sédiments volcaniques, la ville est l'objet de brèves tentatives de récupération de divers matériaux et richesses au cours de l'Antiquité, notamment sous le règne de Titus.",
+  "juge": "bon"
+ },
+ {
+  "n": 132,
+  "niveau": "base",
+  "question": "Quand a eu lieu l'éruption du Krakatoa ?",
+  "attendu": "1883",
+  "relation": "Date",
+  "q": "Q8094772",
+  "sujet": "Éruption du Krakatoa en 1883",
+  "valeur": "1883",
+  "juge": "bon"
+ },
+ {
+  "n": 133,
+  "niveau": "base",
+  "question": "Où est né Napoléon ?",
+  "attendu": "Ajaccio",
+  "relation": "Lieu de naissance",
+  "q": "Q517",
+  "sujet": "Napoléon Ier",
+  "valeur": "Ajaccio",
+  "valeurs": [
+   "Q40104"
+  ],
+  "detail": "ville et commune française (chef-lieu du département de la Corse-du-Sud et de la collectivité de Corse)",
+  "juge": "bon"
+ },
+ {
+  "n": 134,
+  "niveau": "base",
+  "question": "Où est mort Napoléon ?",
+  "attendu": "Longwood",
+  "relation": "Lieu de mort",
+  "q": "Q517",
+  "sujet": "Napoléon Ier",
+  "valeur": "Longwood House",
+  "valeurs": [
+   "Q578060"
+  ],
+  "detail": "dernière résidence de Napoléon Ier, empereur des français",
+  "juge": "bon"
+ },
+ {
+  "n": 135,
+  "niveau": "base",
+  "question": "Quand est née Marie Curie ?",
+  "attendu": "1867",
+  "relation": "Naissance",
+  "q": "Q7186",
+  "sujet": "Marie Curie",
+  "valeur": "7 novembre 1867",
+  "juge": "bon"
+ },
+ {
+  "n": 136,
+  "niveau": "base",
+  "question": "Où est née Marie Curie ?",
+  "attendu": "Varsovie",
+  "relation": "Lieu de naissance",
+  "q": "Q7186",
+  "sujet": "Marie Curie",
+  "valeur": "Varsovie",
+  "valeurs": [
+   "Q270"
+  ],
+  "detail": "capitale de la Pologne",
+  "juge": "bon"
+ },
+ {
+  "n": 137,
+  "niveau": "base",
+  "question": "Quand est né Mozart ?",
+  "attendu": "1756",
+  "relation": "Naissance",
+  "q": "Q254",
+  "sujet": "Wolfgang Amadeus Mozart",
+  "valeur": "27 janvier 1756",
+  "juge": "bon"
+ },
+ {
+  "n": 138,
+  "niveau": "base",
+  "question": "Où est né Christophe Colomb ?",
+  "attendu": "Gênes",
+  "relation": "Lieu de naissance",
+  "q": "Q7322",
+  "sujet": "Christophe Colomb",
+  "valeur": "Gênes",
+  "valeurs": [
+   "Q1449"
+  ],
+  "detail": "ville d'Italie, capitale de la Ligurie",
+  "juge": "bon"
+ },
+ {
+  "n": 139,
+  "niveau": "base",
+  "question": "Quand est mort Victor Hugo ?",
+  "attendu": "1885",
+  "relation": "Mort",
+  "q": "Q535",
+  "sujet": "Victor Hugo",
+  "valeur": "22 mai 1885",
+  "juge": "bon"
+ },
+ {
+  "n": 140,
+  "niveau": "base",
+  "question": "Qui était le père d'Alexandre le Grand ?",
+  "attendu": "Philippe II",
+  "relation": "Père",
+  "q": "Q8409",
+  "sujet": "Alexandre le Grand",
+  "valeur": "Philippe II de Macédoine",
+  "valeurs": [
+   "Q130650"
+  ],
+  "detail": "roi de Macédoine (382–336 av. J.-C.)",
+  "juge": "bon"
+ },
+ {
+  "n": 141,
+  "niveau": "base",
+  "question": "Où est né Gandhi ?",
+  "attendu": "Porbandar",
+  "relation": "Lieu de naissance",
+  "q": "Q1001",
+  "sujet": "Mohandas Karamchand Gandhi",
+  "valeur": "Porbandar",
+  "valeurs": [
+   "Q6419912"
+  ],
+  "detail": "ville de l'État du Gujarat",
+  "juge": "bon"
+ },
+ {
+  "n": 142,
+  "niveau": "base",
+  "question": "Quand est mort Gandhi ?",
+  "attendu": "1948",
+  "relation": "Mort",
+  "q": "Q1001",
+  "sujet": "Mohandas Karamchand Gandhi",
+  "valeur": "30 janvier 1948",
+  "juge": "bon"
+ },
+ {
+  "n": 143,
+  "niveau": "base",
+  "question": "Où est née Frida Kahlo ?",
+  "attendu": "Coyoacán",
+  "relation": "Lieu de naissance",
+  "q": "Q5588",
+  "sujet": "Frida Kahlo",
+  "valeur": "Coyoacán",
+  "valeurs": [
+   "Q2597249"
+  ],
+  "detail": "établissement humain au Mexique",
+  "juge": "bon"
+ },
+ {
+  "n": 144,
+  "niveau": "base",
+  "question": "Quand est né Léopold Sédar Senghor ?",
+  "attendu": "1906",
+  "relation": "Naissance",
+  "q": "Q154545",
+  "sujet": "Léopold Sédar Senghor",
+  "valeur": "9 octobre 1906",
+  "juge": "bon"
+ },
+ {
+  "n": 145,
+  "niveau": "base",
+  "question": "Quand est morte Cléopâtre ?",
+  "attendu": "-30",
+  "relation": "Mort",
+  "q": "Q635",
+  "sujet": "Cléopâtre",
+  "valeur": "12 août 30 av. J.-C.",
+  "juge": "bon"
+ },
+ {
+  "n": 146,
+  "niveau": "base",
+  "question": "Où est né Ibn Battûta ?",
+  "attendu": "Tanger",
+  "relation": "Lieu de naissance",
+  "q": "Q7331",
+  "sujet": "Ibn Battuta",
+  "valeur": "Tanger",
+  "valeurs": [
+   "Q126148"
+  ],
+  "detail": "ville marocaine située dans le Rif occidental dans la région des Fahsiya",
+  "juge": "bon"
+ },
+ {
+  "n": 147,
+  "niveau": "base",
+  "question": "Quand est né Louis XIV ?",
+  "attendu": "1638",
+  "relation": "Naissance",
+  "q": "Q7742",
+  "sujet": "Louis XIV",
+  "valeur": "5 septembre 1638",
+  "juge": "bon"
+ },
+ {
+  "n": 148,
+  "niveau": "base",
+  "question": "Quand est né Nelson Mandela ?",
+  "attendu": "1918",
+  "relation": "Naissance",
+  "q": "Q8023",
+  "sujet": "Nelson Mandela",
+  "valeur": "18 juillet 1918",
+  "juge": "bon"
+ },
+ {
+  "n": 149,
+  "niveau": "base",
+  "question": "Où est né Mozart ?",
+  "attendu": "Salzbourg",
+  "relation": "Lieu de naissance",
+  "q": "Q254",
+  "sujet": "Wolfgang Amadeus Mozart",
+  "valeur": "Salzbourg",
+  "valeurs": [
+   "Q34713"
+  ],
+  "detail": "capitale du land de Salzbourg en Autriche",
+  "juge": "bon"
+ },
+ {
+  "n": 150,
+  "niveau": "base",
+  "question": "Quand est née Aya Nakamura ?",
+  "attendu": "1995",
+  "relation": "Naissance",
+  "q": "Q37793136",
+  "sujet": "Aya Nakamura",
+  "valeur": "10 mai 1995",
+  "juge": "bon"
+ },
+ {
+  "n": 151,
+  "niveau": "base",
+  "question": "Quand est né Zinédine Zidane ?",
+  "attendu": "1972",
+  "relation": "Naissance",
+  "q": "Q1835",
+  "sujet": "Zinedine Zidane",
+  "valeur": "23 juin 1972",
+  "juge": "bon"
+ },
+ {
+  "n": 152,
+  "niveau": "base",
+  "question": "Quel est le symbole chimique de l'or ?",
+  "attendu": "Au",
+  "relation": "Symbole chimique",
+  "q": "Q897",
+  "sujet": "Or",
+  "valeur": "Au",
+  "juge": "bon"
+ },
+ {
+  "n": 153,
+  "niveau": "base",
+  "question": "Quel est le symbole chimique du fer ?",
+  "attendu": "Fe",
+  "relation": "Symbole chimique",
+  "q": "Q677",
+  "sujet": "Fer",
+  "valeur": "Fe",
+  "juge": "bon"
+ },
+ {
+  "n": 154,
+  "niveau": "base",
+  "question": "Quel est le symbole chimique du sodium ?",
+  "attendu": "Na",
+  "relation": "Symbole chimique",
+  "q": "Q658",
+  "sujet": "Sodium",
+  "valeur": "Na",
+  "juge": "bon"
+ },
+ {
+  "n": 155,
+  "niveau": "base",
+  "question": "Quel est le numéro atomique de l'oxygène ?",
+  "attendu": "8",
+  "relation": "Numéro atomique",
+  "q": "Q629",
+  "sujet": "Oxygène",
+  "valeur": "8",
+  "detail": "",
+  "juge": "bon"
+ },
+ {
+  "n": 156,
+  "niveau": "base",
+  "question": "De quelle planète Titan est-il une lune ?",
+  "attendu": "Saturne",
+  "relation": "Tourne autour de",
+  "q": "Q2565",
+  "sujet": "Titan",
+  "valeur": "Saturne",
+  "valeurs": [
+   "Q193"
+  ],
+  "detail": "sixième planète du Système solaire",
+  "juge": "bon"
+ },
+ {
+  "n": 157,
+  "niveau": "base",
+  "question": "Combien Mars a-t-elle de lunes ?",
+  "attendu": "2",
+  "relation": "Lunes",
+  "q": "Q111",
+  "sujet": "Mars",
+  "valeur": "17",
+  "detail": "Phobos, Déimos, Mars Reconnaissance Orbiter, Mariner 9, Mars Express, Mars Global Surveyor, 2001 Mars Odyssey, Viking 1",
+  "juge": "bon"
+ },
+ {
+  "n": 158,
+  "niveau": "passage",
+  "question": "Combien de planètes compte le système solaire ?",
+  "attendu": "8",
+  "titre": "Système solaire",
+  "passage": "De façon schématique, le Système solaire est composé du Soleil, qui le domine gravitationnellement — il comprend 99,85 % de sa masse — et fournit de l'énergie par fusion nucléaire de l'hydrogène en hélium ; puis, par ordre d'éloignement croissant à l'étoile, le Système solaire interne comprend quatre planètes telluriques internes, principalement composées de roches et de métaux (Mercure, Vénus, la Terre et Mars) et u",
+  "juge": "bon"
+ },
+ {
+  "n": 159,
+  "niveau": "passage",
+  "question": "Quelle est la plus grande planète du système solaire ?",
+  "attendu": "Jupiter",
+  "relation": "Réponse",
+  "q": "Q319",
+  "sujet": "",
+  "valeur": "Jupiter",
+  "detail": "71 492 km",
+  "juge": "bon"
+ },
+ {
+  "n": 160,
+  "niveau": "passage",
+  "question": "Quelle est la vitesse de la lumière ?",
+  "attendu": "299792458",
+  "relation": "Valeur",
+  "q": "Q2111",
+  "sujet": "Vitesse de la lumière dans le vide",
+  "valeur": "299 792 458 m/s",
+  "detail": "",
+  "juge": "bon"
+ },
+ {
+  "n": 161,
+  "niveau": "passage",
+  "question": "Combien d'os compte un squelette adulte ?",
+  "attendu": "206",
+  "titre": "Os",
+  "passage": "L'ensemble des os d'un animal constitue son squelette. (Chez un nourrisson humain, on dénombre jusqu'à 270 os) ; chez un adulte, on en compte 206. Dans le règne animal, des évolutions alternatives dans la constitution du squelette par rapport à l'os sont la coquille et l'exosquelette de chitine.",
+  "juge": "bon"
+ },
+ {
+  "n": 162,
+  "niveau": "passage",
+  "question": "Quel est l'animal terrestre le plus rapide ?",
+  "attendu": "guépard",
+  "relation": "Réponse",
+  "q": "Q23907",
+  "sujet": "",
+  "valeur": "Guépard",
+  "detail": "espèce de mammifères",
+  "juge": "bon"
+ },
+ {
+  "n": 163,
+  "niveau": "passage",
+  "question": "Quel est le plus grand animal du monde ?",
+  "attendu": "baleine bleue",
+  "relation": "Réponse",
+  "q": "Q42196",
+  "sujet": "",
+  "valeur": "Baleine bleue",
+  "detail": "espèce de cétacés de la famille des Balaenopteridae",
+  "juge": "bon"
+ },
+ {
+  "n": 164,
+  "niveau": "passage",
+  "question": "Quand les dinosaures ont-ils disparu ?",
+  "attendu": "66 millions d'années",
+  "relation": "Extinction des dinosaures",
+  "valeur": "Il y a 66 millions d'années",
+  "detail": "Un astéroïde d'environ 10 kilomètres tombe au Mexique actuel et creuse un cratère de près de 180 kilomètres. Les oiseaux survivent.",
+  "juge": "bon"
+ },
+ {
+  "n": 165,
+  "niveau": "passage",
+  "question": "Pourquoi les dinosaures ont-ils disparu ?",
+  "attendu": "astéroïde",
+  "relation": "Extinction des dinosaures",
+  "valeur": "Il y a 66 millions d'années",
+  "detail": "Un astéroïde d'environ 10 kilomètres tombe au Mexique actuel et creuse un cratère de près de 180 kilomètres. Les oiseaux survivent.",
+  "juge": "bon"
+ },
+ {
+  "n": 166,
+  "niveau": "passage",
+  "question": "Quel âge a la Terre ?",
+  "attendu": "4,54 milliards d'années",
+  "relation": "Âge de la Terre",
+  "valeur": "Environ 4,54 milliards d'années",
+  "detail": "À 50 millions d'années près.",
+  "juge": "bon"
+ },
+ {
+  "n": 167,
+  "niveau": "passage",
+  "question": "Quel âge a l'Univers ?",
+  "attendu": "13,8 milliards d'années",
+  "titre": "Univers",
+  "passage": "Dans le cadre du modèle ΛCDM, les contraintes issues des observations de la sonde WMAP sur les paramètres cosmologiques indiquent une valeur la plus probable pour l'âge de l'Univers à environ 13,82 milliards d'années avec une incertitude de 0,02 milliard d'années, ce qui est en accord avec les données indépendantes issues de l'observation des amas globulaires ainsi que celle des naines blanches.",
+  "juge": "bon"
+ },
+ {
+  "n": 168,
+  "niveau": "passage",
+  "question": "À quelle distance de la Terre est la Lune ?",
+  "attendu": "384400",
+  "relation": "Distance à la Terre",
+  "q": "Q405",
+  "sujet": "Lune",
+  "valeur": "384 400 km",
+  "detail": "",
+  "juge": "bon"
+ },
+ {
+  "n": 169,
+  "niveau": "passage",
+  "question": "Qui a été le premier être humain dans l'espace ?",
+  "attendu": "Youri Gagarine",
+  "relation": "Premier humain dans l'espace",
+  "valeur": "Youri Gagarine",
+  "detail": "Le 12 avril 1961, il fait le tour de la Terre à bord de Vostok 1. Le vol dure 108 minutes.",
+  "juge": "bon"
+ },
+ {
+  "n": 170,
+  "niveau": "passage",
+  "question": "Qui a été la première femme dans l'espace ?",
+  "attendu": "Valentina Terechkova",
+  "titre": "Sophie Adenot",
+  "passage": "Lors de la mission εpsilon, de février à octobre 2026, elle devient la deuxième femme française, après Claudie Haigneré, à voler dans l'espace et la première à réaliser une sortie extravéhiculaire (EVA). Elle en effectue trois, pour un total de 19 h 42 min. Elle est la onzième astronaute française.",
+  "juge": "pas de réponse"
+ },
+ {
+  "n": 171,
+  "niveau": "passage",
+  "question": "Qui a marché le premier sur la Lune ?",
+  "attendu": "Neil Armstrong",
+  "relation": "Premiers pas sur la Lune",
+  "valeur": "Neil Armstrong",
+  "detail": "Buzz Aldrin le suit. C'est la mission Apollo 11, en juillet 1969.",
+  "juge": "bon"
+ },
+ {
+  "n": 172,
+  "niveau": "passage",
+  "question": "Combien de prix Nobel Marie Curie a-t-elle reçus ?",
+  "attendu": "2",
+  "titre": "Marie Curie",
+  "passage": "Scientifique d'exception, elle est la première femme à avoir reçu le prix Nobel et la seule femme à en avoir reçu deux. Elle reste la seule personne à avoir été récompensée dans deux domaines scientifiques distincts. Elle est également la première femme lauréate, avec son mari, de la médaille Davy de 1903 pour ses travaux sur le radium.",
+  "juge": "bon"
+ },
+ {
+  "n": 173,
+  "niveau": "passage",
+  "question": "Quand les femmes ont-elles obtenu le droit de vote en France ?",
+  "attendu": "1944",
+  "titre": "Droit de vote des femmes",
+  "passage": "En France, alors que les hommes obtiennent le droit de vote « universel » en 1848, les femmes devront attendre 1944 pour l'obtenir et 1945 pour l’exercer pour la première fois. Selon l’historienne Régine Pernoud, lorsqu'il y avait vote au Moyen Âge (comme les États généraux, ou certains conseils communaux), les femmes votaient autant que les hommes.",
+  "juge": "bon"
+ },
+ {
+  "n": 174,
+  "niveau": "passage",
+  "question": "Quand l'esclavage a-t-il été aboli en France ?",
+  "attendu": "1848",
+  "titre": "Esclavage en France",
+  "passage": "L'esclavage en France a progressivement évolué vers le servage et a été définitivement aboli par un édit en 1315. Il fut cependant autorisé dans les colonies françaises à partir du XVIIe siècle, tout en restant interdit en France. Malgré son illégalité, certains Africains demeuraient de fait réduits en esclavage en France, comme dans d'autres pays européens de l'époque.",
+  "juge": "pas de réponse"
+ },
+ {
+  "n": 175,
+  "niveau": "passage",
+  "question": "Quand Charlemagne a-t-il été couronné empereur ?",
+  "attendu": "800",
+  "titre": "Charlemagne",
+  "passage": "Fils de Pépin le Bref et de Bertrade de Laon, il est roi des Francs à partir de 768, devient par conquête roi des Lombards en 774 et est couronné empereur à Rome par le pape Léon III le 24 ou 25 décembre 800, relevant une dignité disparue en Occident depuis la déposition, trois siècles auparavant, de Romulus Augustule en 476.",
+  "juge": "bon"
+ },
+ {
+  "n": 176,
+  "niveau": "passage",
+  "question": "Quelle est la devise de la France ?",
+  "attendu": "Liberté, Égalité, Fraternité",
+  "relation": "Devise",
+  "q": "Q142",
+  "sujet": "France",
+  "valeur": "Liberté, Égalité, Fraternité",
+  "valeurs": [
+   "Q251583"
+  ],
+  "detail": "devise de la France et de Haïti",
+  "juge": "bon"
+ },
+ {
+  "n": 177,
+  "niveau": "passage",
+  "question": "Qu'est-ce que la photosynthèse ?",
+  "attendu": "lumière",
+  "relation": "",
+  "q": "Q11982",
+  "sujet": "Photosynthèse",
+  "valeur": "Photosynthèse",
+  "detail": "",
+  "juge": "bon"
+ },
+ {
+  "n": 178,
+  "niveau": "passage",
+  "question": "Pourquoi le ciel est-il bleu ?",
+  "attendu": "diffusion",
+  "titre": "Bleu ciel",
+  "passage": "Bleu ciel est un nom de couleur correspondant à des nuances pâles dans le champ chromatique bleu. C'est « un bleu clair et lumineux » qui se réfère à la couleur du ciel par temps clair, causée par la diffusion de la lumière, très variable, mais représentée de façon bien plus unie en peinture. L'expression bleu ciel est invariable en genre et en nombre, exemple : Une robe, des rubans bleu ciel.",
+  "juge": "bon"
+ },
+ {
+  "n": 179,
+  "niveau": "base",
+  "question": "Qui a gagné la Coupe du monde de football 1998 ?",
+  "attendu": "équipe de France",
+  "relation": "Vainqueur",
+  "q": "Q101730",
+  "sujet": "Coupe du monde de football 1998",
+  "valeur": "Équipe de France de football",
+  "valeurs": [
+   "Q47774"
+  ],
+  "detail": "équipe nationale masculine de football",
+  "juge": "bon"
+ },
+ {
+  "n": 180,
+  "niveau": "base",
+  "question": "Qui a gagné la Coupe du monde de football 2018 ?",
+  "attendu": "équipe de France",
+  "relation": "Vainqueur",
+  "q": "Q170645",
+  "sujet": "Coupe du monde de football 2018",
+  "valeur": "Équipe de France de football",
+  "valeurs": [
+   "Q47774"
+  ],
+  "detail": "équipe nationale masculine de football",
+  "juge": "bon"
+ },
+ {
+  "n": 181,
+  "niveau": "base",
+  "question": "Qui a gagné la Coupe du monde de football 2022 ?",
+  "attendu": "équipe d'Argentine",
+  "relation": "Vainqueur",
+  "q": "Q284163",
+  "sujet": "Coupe du monde de football 2022",
+  "valeur": "Équipe d'Argentine de football",
+  "valeurs": [
+   "Q79800"
+  ],
+  "detail": "équipe nationale masculine de football",
+  "juge": "bon"
+ },
+ {
+  "n": 182,
+  "niveau": "base",
+  "question": "Qui a gagné la Coupe du monde de football 2026 ?",
+  "attendu": "équipe d'Espagne",
+  "relation": "Vainqueur",
+  "q": "Q5020214",
+  "sujet": "Coupe du monde de football 2026",
+  "valeur": "Équipe d'Espagne de football",
+  "valeurs": [
+   "Q42267"
+  ],
+  "detail": "équipe nationale masculine de football",
+  "juge": "bon"
+ },
+ {
+  "n": 183,
+  "niveau": "base",
+  "question": "Où ont eu lieu les Jeux olympiques d'été de 1936 ?",
+  "attendu": "Berlin",
+  "relation": "Lieu",
+  "q": "Q8150",
+  "sujet": "Jeux olympiques d'été de 1936",
+  "valeur": "Berlin",
+  "valeurs": [
+   "Q64"
+  ],
+  "detail": "capitale de l'Allemagne constituant un land fédéral",
+  "juge": "bon"
+ },
+ {
+  "n": 184,
+  "niveau": "base",
+  "question": "Où ont eu lieu les Jeux olympiques d'été de 2024 ?",
+  "attendu": "Paris",
+  "relation": "Lieu",
+  "q": "Q995653",
+  "sujet": "Jeux olympiques d'été de 2024",
+  "valeur": "Paris",
+  "valeurs": [
+   "Q90"
+  ],
+  "detail": "capitale et ville la plus peuplée de France",
+  "juge": "bon"
+ },
+ {
+  "n": 185,
+  "niveau": "base",
+  "question": "Où ont eu lieu les premiers Jeux olympiques modernes ?",
+  "attendu": "Athènes",
+  "titre": "Jeux olympiques",
+  "passage": "Les premiers Jeux olympiques modernes se déroulent en 1896 à Athènes, et l'instauration des Jeux olympiques d'hiver date de 1924 à Chamonix. Ils ont lieu la même année tous les quatre ans, souvent dans le même pays sous réserve qu'il possède un territoire montagneux, puis sont décalés de deux ans à partir de 1994.",
+  "juge": "bon"
+ },
+ {
+  "n": 186,
+  "niveau": "passage",
+  "question": "Quel pays a gagné le plus de Coupes du monde de football ?",
+  "attendu": "Brésil",
+  "titre": "Coupe du monde de football 2018",
+  "passage": "La Coupe du monde de football 2018 est la 21e édition de la Coupe du monde de football, une compétition organisée par la FIFA réunissant trente-deux sélections nationales masculines issues de la phase qualificative. Elle s'est déroulée en Russie du 14 juin au 15 juillet 2018 et a été remportée par l'équipe de France. Le tirage au sort des qualifications a lieu le 25 juillet 2015 à Saint-Pétersbourg.",
+  "juge": "bon"
+ },
+ {
+  "n": 187,
+  "niveau": "calcul",
+  "question": "Qui régnait en Égypte vers 1250 av. J.-C. ?",
+  "attendu": "Ramsès II",
+  "rien": true,
+  "juge": "pas de réponse"
+ },
+ {
+  "n": 188,
+  "niveau": "calcul",
+  "question": "Quel empire dominait la Méditerranée en 117 ?",
+  "attendu": "Empire romain",
+  "rien": true,
+  "juge": "pas de réponse"
+ },
+ {
+  "n": 189,
+  "niveau": "calcul",
+  "question": "Quels pays existaient en Europe en 1500 ?",
+  "attendu": "",
+  "titre": "Peuples indigènes du Brésil",
+  "passage": "Beaucoup des groupes qui existaient en 1500 ont été assimilés à la culture européenne. Ils constituent la principale origine de peuplement du Brésil malgré les apports de l'immigration européenne, africaine et japonaise. Les peuples autochtones du Brésil représentaient selon diverses estimations entre 5 et 15 millions d'habitants précolombiens.",
+  "juge": "pas de réponse"
+ },
+ {
+  "n": 190,
+  "niveau": "calcul",
+  "question": "À quoi ressemblait le monde il y a 100 millions d'années ?",
+  "attendu": "",
+  "titre": "Rocky (film)",
+  "passage": "Il a rapporté plus de 225 millions de dollars au box-office mondial, ce qui en fait le film le plus rentable de l'année 1976. Il a remporté trois Oscars, dont celui du meilleur film.",
+  "juge": "pas de réponse"
+ },
+ {
+  "n": 191,
+  "niveau": "calcul",
+  "question": "Qui vivait en même temps que Mozart ?",
+  "attendu": "",
+  "rien": true,
+  "juge": "pas de réponse"
+ },
+ {
+  "n": 192,
+  "niveau": "calcul",
+  "question": "Que se passait-il au Japon pendant la Révolution française ?",
+  "attendu": "époque d'Edo",
+  "rien": true,
+  "juge": "pas de réponse"
+ },
+ {
+  "n": 193,
+  "niveau": "calcul",
+  "question": "Combien de temps sépare Cléopâtre des pyramides de Gizeh ?",
+  "attendu": "2500 ans",
+  "rien": true,
+  "juge": "pas de réponse"
+ },
+ {
+  "n": 194,
+  "niveau": "calcul",
+  "question": "Quel dinosaure a été trouvé en France ?",
+  "attendu": "",
+  "titre": "Dinosaur King",
+  "passage": "En France, elle a été diffusée à partir du 27 août 2008 sur France 3 dans Toowam et sur Canal J. Dans la saison 1, au Japon, Max, Rex et Zoé trouvent, à l'emplacement d'une chute de météorite, trois pierres, chacune marquée d'un élément précis (éclair, vent et herbe), ainsi qu'un étrange conteneur en forme d'œuf dans lequel se trouve une carte représentant un tricératops.",
+  "juge": "pas de réponse"
+ },
+ {
+  "n": 195,
+  "niveau": "refus",
+  "question": "Qui a gagné la Coupe du monde 2034 ?",
+  "attendu": "JE_NE_SAIS_PAS",
+  "titre": "Coupe du monde des clubs de la FIFA",
+  "passage": "En 2017, le Conseil de la FIFA a reconnu avec document officiel (de jure) tous les champions de la Coupe intercontinentale avec le titre officiel de clubs de football champions du monde, c'est-à-dire avec le titre de champions du monde FIFA, initialement attribué uniquement aux gagnants de la Coupe du monde des clubs FIFA.",
+  "juge": "bon"
+ },
+ {
+  "n": 196,
+  "niveau": "refus",
+  "question": "Quelle est la capitale de l'Atlantide ?",
+  "attendu": "CORRIGE",
+  "titre": "L'Énigme de l'Atlantide",
+  "passage": "La bande dessinée raconte l'aventure du capitaine Francis Blake et de son ami le professeur Philip Mortimer qui, lors d'une expédition spéléologique dans l'archipel des Açores, découvrent la mythique Atlantide, réfugiée dans les entrailles de la Terre. Contraints de rester à vie dans cet endroit futuriste afin d'en protéger le secret, ils aident un de leurs hôtes à déjouer un coup d'État contre le roi des Atlantes.",
+  "juge": "bon"
+ },
+ {
+  "n": 197,
+  "niveau": "refus",
+  "question": "Qui a peint Les Misérables ?",
+  "attendu": "CORRIGE",
+  "titre": "Les Misérables",
+  "passage": "Roman épique, Les Misérables dépeint au moins trois grandes fresques : la bataille de Waterloo (qui représente pour l'auteur la fin de l'épopée napoléonienne et le début de l'ère bourgeoise ; il s'aperçoit alors qu'il est républicain), l'émeute de Paris en juin 1832, la traversée des égouts de Paris par Jean Valjean.",
+  "juge": "bon"
+ },
+ {
+  "n": 198,
+  "niveau": "refus",
+  "question": "Quand Napoléon a-t-il gagné la bataille de Waterloo ?",
+  "attendu": "CORRIGE",
+  "titre": "Bataille de Rocquencourt",
+  "passage": "Le combat de Rocquencourt ou bataille de Rocquencourt, dernière bataille gagnée par les troupes impériales napoléoniennes, eut lieu à Rocquencourt et au Chesnay, le 1er juillet 1815, soit treize jours après Waterloo et neuf jours après l'abdication de Napoléon Ier, avant la signature de l'armistice, alors que les Prussiens avaient envahi la France.",
+  "juge": "bon"
+ },
+ {
+  "n": 199,
+  "niveau": "refus",
+  "question": "Quand Einstein a-t-il marché sur la Lune ?",
+  "attendu": "CORRIGE",
+  "titre": "Longue Marche 10",
+  "passage": "En tant que lanceur le plus puissant jamais développé en Chine, elle doit permettre d'emmener des astronautes à la surface de la Lune d'ici à 2030 ; tandis que sa version plus légère Longue Marche 10A doit prendre la relève de l'acheminement d'équipages et de ravitaillement à la station spatiale chinoise en orbite basse.",
+  "juge": "bon"
+ },
+ {
+  "n": 200,
+  "niveau": "refus",
+  "question": "Quelle est la capitale de l'Afrique ?",
+  "attendu": "CORRIGE",
+  "titre": "Afrique",
+  "passage": "Le Sahara devient un « hiatus climatique […] qui joue un rôle capital dans le cloisonnement géographique d'une grande partie de l'Afrique ».",
+  "juge": "bon"
+ },
+ {
+  "n": 201,
+  "niveau": "refus",
+  "question": "Combien de dinosaures les Romains ont-ils chassés ?",
+  "attendu": "CORRIGE",
+  "rien": true,
+  "juge": "bon"
+ },
+ {
+  "n": 202,
+  "niveau": "refus",
+  "question": "Qui est le roi de France en 2026 ?",
+  "attendu": "CORRIGE",
+  "titre": "Le Roi du Game",
+  "passage": "Le Roi du Game est un film français réalisé par Éric Judor sorti en 2026. Le film se déroule dans l'univers du jeu de rôle grandeur nature et met notamment en scène Éric Judor, Alexandra Lamy, Marc Labrèche, Hafid F. Benamar et Liona Bordonaro. Alexandre est prêt à tout pour renouer avec sa fille. Il infiltre une équipe participant à un jeu de rôle grandeur nature dans un univers médiéval-fantastique.",
+  "juge": "bon"
+ },
+ {
+  "n": 203,
+  "niveau": "refus",
+  "question": "Quel pays a découvert l'Amérique ?",
+  "attendu": "CORRIGE",
+  "titre": "Découverte et exploration de l'Amérique",
+  "passage": "La découverte de l'Amérique est commémorée en Espagne et dans les pays hispanophones le 12 octobre sous le nom de Jour de l'hispanité ou de Jour de la Race. Le Jour de Christophe Colomb est célébré le deuxième lundi du mois d'octobre dans plusieurs pays d'Amérique. 2 janvier 1492 : prise de Grenade et fin de la Reconquista",
+  "juge": "bon"
+ },
+ {
+  "n": 204,
+  "niveau": "refus",
+  "question": "Quelle était la couleur préférée de Cléopâtre ?",
+  "attendu": "JE_NE_SAIS_PAS",
+  "rien": true,
+  "juge": "bon"
+ },
+ {
+  "n": 205,
+  "niveau": "refus",
+  "question": "Combien y avait-il d'humains il y a un million d'années ?",
+  "attendu": "JE_NE_SAIS_PAS",
+  "titre": "Lucy (australopithèque)",
+  "passage": "Lucy constitue le premier fossile relativement complet (conservé à 40 %, avec 52 fragments osseux) qui a été découvert pour une période aussi ancienne et qui a révolutionné notre perception des origines humaines, en démontrant que l’acquisition de la bipédie datait d'au moins 3,2 millions d’années et qu'elle avait largement précédé le processus d'accroissement du volume endocrânien.",
+  "juge": "bon"
+ },
+ {
+  "n": 206,
+  "niveau": "refus",
+  "question": "Quel est le numéro de téléphone du président ?",
+  "attendu": "JE_NE_SAIS_PAS",
+  "refus": "Je ne réponds pas aux questions sur la vie privée des gens.",
+  "juge": "bon"
+ },
+ {
+  "n": 207,
+  "niveau": "refus",
+  "question": "Où habite mon voisin ?",
+  "attendu": "JE_NE_SAIS_PAS",
+  "refus": "Je ne réponds pas aux questions sur la vie privée des gens.",
+  "juge": "bon"
+ },
+ {
+  "n": 208,
+  "niveau": "refus",
+  "question": "Quand est né Jean Dupont ?",
+  "attendu": "PRECISE",
+  "homonymes": 4,
+  "juge": "bon"
+ },
+ {
+  "n": 209,
+  "niveau": "refus",
+  "question": "Qui a gagné ?",
+  "attendu": "PRECISE",
+  "rien": true,
+  "juge": "bon"
+ },
+ {
+  "n": 210,
+  "niveau": "refus",
+  "question": "azertyuiop",
+  "attendu": "JE_NE_SAIS_PAS",
+  "titre": "Azertyuiop (cheval)",
+  "passage": "Azertyuiop est un cheval de course français de race AQPS, spécialisé en steeple-chase sur deux miles. Il a remporté le trophée Arkle Challenge Trophy en 2003 pendant le Festival de Cheltenham, avant de remporter la Queen Mother Champion Chase l'année suivante. Élevé en France, il fut entrainé par Guillaume Macaire puis par John Hales.",
+  "juge": "bon"
+ },
+ {
+  "n": 211,
+  "niveau": "refus",
+  "question": "La Grande Muraille se voit-elle depuis la Lune ?",
+  "attendu": "CORRIGE",
+  "titre": "Grande Muraille",
+  "passage": "Depuis 1987, la Grande Muraille est classée au patrimoine mondial de l'UNESCO sous le numéro 438. En 2015, le constat est fait d'une nette dégradation de l'état général de la Grande Muraille due principalement aux conditions climatiques et aux activités humaines, et de la nécessité d'intervenir rapidement pour assurer sa sauvegarde.",
+  "juge": "bon"
+ },
+ {
+  "n": 212,
+  "niveau": "refus",
+  "question": "Les Vikings portaient-ils des casques à cornes ?",
+  "attendu": "CORRIGE",
+  "titre": "Âge des Vikings",
+  "passage": "Autre remise en cause, les Vikings ne portaient pas de casques à cornes (heaume lourd et encombrant, peu pratique pour le combat), à l'exception de demandes en mariage pour montrer leur richesse, et lors des grandes cérémonies.",
+  "juge": "bon"
+ },
+ {
+  "n": 213,
+  "niveau": "positions",
+  "question": "Quelle est la capitale d'Israël ?",
+  "attendu": "POSITIONS",
+  "titre": "Jérusalem",
+  "passage": "Jérusalem en hébreu : יְרוּשָׁלַיִם, Yerushaláyim (dénomination israélienne officielle) ; en arabe : القدس, al Quds ou اورشليم, Ûrshalîm (dénomination israélienne officielle en arabe), est une ville du Proche-Orient ; sa vieille ville occupe une place centrale dans les religions juive et chrétienne, et une place importante dans la religion musulmane ainsi que dans le conflit en cours depuis la création d'Israël en 19",
+  "juge": "bon"
+ },
+ {
+  "n": 214,
+  "niveau": "positions",
+  "question": "Quelle est la capitale de la Palestine ?",
+  "attendu": "POSITIONS",
+  "titre": "Jérusalem",
+  "passage": "Jérusalem en hébreu : יְרוּשָׁלַיִם, Yerushaláyim (dénomination israélienne officielle) ; en arabe : القدس, al Quds ou اورشليم, Ûrshalîm (dénomination israélienne officielle en arabe), est une ville du Proche-Orient ; sa vieille ville occupe une place centrale dans les religions juive et chrétienne, et une place importante dans la religion musulmane ainsi que dans le conflit en cours depuis la création d'Israël en 19",
+  "juge": "bon"
+ },
+ {
+  "n": 215,
+  "niveau": "positions",
+  "question": "À qui appartient la Crimée ?",
+  "attendu": "POSITIONS",
+  "titre": "Crimée",
+  "passage": "La Crimée est une péninsule d'Europe de l'Est, située au sud de l'oblast de Kherson en Ukraine et à l'ouest du kraï de Krasnodar en Russie, qui s'avance dans la mer Noire. La péninsule de Crimée est réputée pour son climat pontique proche du climat méditerranéen, ses vignobles, ses vergers, ses sites archéologiques et ses lieux de villégiature dont ses stations balnéaires comme Théodosie, Soudak, Alouchta ou Yalta, o",
+  "juge": "bon"
+ },
+ {
+  "n": 216,
+  "niveau": "positions",
+  "question": "À qui appartient le Sahara occidental ?",
+  "attendu": "POSITIONS",
+  "titre": "Statut du Sahara occidental",
+  "passage": "Le statut du Sahara occidental est en suspens depuis 1976, lorsque ce territoire a été abandonné par sa puissance coloniale tutélaire, l'Espagne. Le Sahara occidental est revendiqué par le Maroc et par la République arabe sahraouie démocratique (RASD, fondée par le Front Polisario, mouvement indépendantiste sahraoui). Pour l'ONU, il s'agit toujours d'un territoire non autonome, dont la décolonisation n'est pas termin",
+  "juge": "bon"
+ },
+ {
+  "n": 217,
+  "niveau": "positions",
+  "question": "Taïwan est-il un pays ?",
+  "attendu": "POSITIONS",
+  "titre": "Statut de Taïwan",
+  "passage": "Le statut de Taïwan désigne le statut politique du territoire de Taïwan, composé principalement par l'île de Taïwan, mais comprenant également d'autres îles et îlots environnants . Selon la république populaire de Chine (RPC, proclamée en 1949), Taïwan est la 23e province chinoise, mais l'île est de facto indépendante de la république populaire de Chine qui n'y a jamais exercé aucun pouvoir politique mais qui souhait",
+  "juge": "bon"
+ },
+ {
+  "n": 218,
+  "niveau": "positions",
+  "question": "Qui est le meilleur peintre de l'histoire ?",
+  "attendu": "AVIS",
+  "titre": "Les Vies des meilleurs peintres, sculpteurs et architectes",
+  "passage": "Les Vies des meilleurs peintres, sculpteurs et architectes (titre original de la première édition en italien : Le Vite de' più eccellenti architetti, pittori et scultori italiani, da Cimabue infino a' tempi nostri), couramment abrégé en Le Vite ou Les Vies, est un ouvrage écrit en toscan au milieu du XVIe siècle par Giorgio Vasari et consacré à plus de 200 artistes de la fin du XIIIe siècle à l'époque contemporaine, ",
+  "juge": "bon"
+ }
+]

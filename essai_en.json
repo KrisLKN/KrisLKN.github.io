@@ -1,0 +1,2717 @@
+[
+ {
+  "n": 1,
+  "niveau": "base",
+  "question": "What is the capital of Australia?",
+  "attendu": "Canberra",
+  "relation": "Capital",
+  "q": "Q408",
+  "sujet": "Australia",
+  "valeur": "Canberra",
+  "valeurs": [
+   "Q3114"
+  ],
+  "detail": "capital city of Australia",
+  "juge": "bon"
+ },
+ {
+  "n": 2,
+  "niveau": "base",
+  "question": "What is the capital of Canada?",
+  "attendu": "Ottawa",
+  "relation": "Capital",
+  "q": "Q16",
+  "sujet": "Canada",
+  "valeur": "Ottawa",
+  "valeurs": [
+   "Q1930"
+  ],
+  "detail": "capital city of Canada",
+  "juge": "bon"
+ },
+ {
+  "n": 3,
+  "niveau": "base",
+  "question": "What is the capital of Brazil?",
+  "attendu": "Brasilia",
+  "relation": "Capital",
+  "q": "Q155",
+  "sujet": "Brazil",
+  "valeur": "Brasília",
+  "valeurs": [
+   "Q2844"
+  ],
+  "detail": "federal capital of Brazil",
+  "juge": "bon"
+ },
+ {
+  "n": 4,
+  "niveau": "base",
+  "question": "What is the capital of Turkey?",
+  "attendu": "Ankara",
+  "relation": "Capital",
+  "q": "Q43",
+  "sujet": "Turkey",
+  "valeur": "Ankara",
+  "valeurs": [
+   "Q3640"
+  ],
+  "detail": "capital of Turkey",
+  "juge": "bon"
+ },
+ {
+  "n": 5,
+  "niveau": "base",
+  "question": "What is the capital of Mongolia?",
+  "attendu": "Oulan-Bator",
+  "relation": "Capital",
+  "q": "Q711",
+  "sujet": "Mongolia",
+  "valeur": "Ulaanbaatar",
+  "valeurs": [
+   "Q23430"
+  ],
+  "detail": "capital and largest city of Mongolia",
+  "juge": "bon"
+ },
+ {
+  "n": 6,
+  "niveau": "base",
+  "question": "What is the capital of Kazakhstan?",
+  "attendu": "Astana",
+  "relation": "Capital",
+  "q": "Q232",
+  "sujet": "Kazakhstan",
+  "valeur": "Astana",
+  "valeurs": [
+   "Q1520"
+  ],
+  "detail": "capital of Kazakhstan",
+  "juge": "bon"
+ },
+ {
+  "n": 7,
+  "niveau": "base",
+  "question": "What is the capital of New Zealand?",
+  "attendu": "Wellington",
+  "relation": "Capital",
+  "q": "Q664",
+  "sujet": "New Zealand",
+  "valeur": "Wellington",
+  "valeurs": [
+   "Q23661"
+  ],
+  "detail": "capital city of New Zealand",
+  "juge": "bon"
+ },
+ {
+  "n": 8,
+  "niveau": "base",
+  "question": "What is the capital of Morocco?",
+  "attendu": "Rabat",
+  "relation": "Capital",
+  "q": "Q1028",
+  "sujet": "Morocco",
+  "valeur": "Rabat",
+  "valeurs": [
+   "Q3551"
+  ],
+  "detail": "capital city of Morocco",
+  "juge": "bon"
+ },
+ {
+  "n": 9,
+  "niveau": "base",
+  "question": "What is the capital of Nigeria?",
+  "attendu": "Abuja",
+  "relation": "Capital",
+  "q": "Q1033",
+  "sujet": "Nigeria",
+  "valeur": "Abuja",
+  "valeurs": [
+   "Q3787"
+  ],
+  "detail": "capital city of Nigeria",
+  "juge": "bon"
+ },
+ {
+  "n": 10,
+  "niveau": "base",
+  "question": "What is the capital of Senegal?",
+  "attendu": "Dakar",
+  "relation": "Capital",
+  "q": "Q1041",
+  "sujet": "Senegal",
+  "valeur": "Dakar",
+  "valeurs": [
+   "Q3718"
+  ],
+  "detail": "capital and the largest city of Senegal",
+  "juge": "bon"
+ },
+ {
+  "n": 11,
+  "niveau": "base",
+  "question": "What is the capital of Vietnam?",
+  "attendu": "Hanoï",
+  "relation": "Capital",
+  "q": "Q881",
+  "sujet": "Vietnam",
+  "valeur": "Hanoi",
+  "valeurs": [
+   "Q1858"
+  ],
+  "detail": "capital of Vietnam",
+  "juge": "bon"
+ },
+ {
+  "n": 12,
+  "niveau": "base",
+  "question": "What is the capital of Iceland?",
+  "attendu": "Reykjavik",
+  "relation": "Capital",
+  "q": "Q189",
+  "sujet": "Iceland",
+  "valeur": "Reykjavík",
+  "valeurs": [
+   "Q1764"
+  ],
+  "detail": "capital and largest city in Iceland",
+  "juge": "bon"
+ },
+ {
+  "n": 13,
+  "niveau": "base",
+  "question": "What is the capital of Peru?",
+  "attendu": "Lima",
+  "relation": "Capital",
+  "q": "Q419",
+  "sujet": "Peru",
+  "valeur": "Lima",
+  "valeurs": [
+   "Q2868"
+  ],
+  "detail": "capital and largest city of Peru",
+  "juge": "bon"
+ },
+ {
+  "n": 14,
+  "niveau": "base",
+  "question": "What are the capitals of South Africa?",
+  "attendu": "Pretoria",
+  "relation": "Capital",
+  "q": "Q258",
+  "sujet": "South Africa",
+  "valeur": "Pretoria, Bloemfontein, Cape Town",
+  "valeurs": [
+   "Q3926",
+   "Q37701",
+   "Q5465"
+  ],
+  "detail": "",
+  "juge": "bon"
+ },
+ {
+  "n": 15,
+  "niveau": "base",
+  "question": "What is the capital of Bolivia?",
+  "attendu": "Sucre",
+  "relation": "Capital",
+  "q": "Q750",
+  "sujet": "Bolivia",
+  "valeur": "Sucre, La Paz",
+  "valeurs": [
+   "Q2907",
+   "Q1491"
+  ],
+  "detail": "",
+  "juge": "bon"
+ },
+ {
+  "n": 16,
+  "niveau": "base",
+  "question": "What is the capital of Switzerland?",
+  "attendu": "Berne",
+  "relation": "Capital",
+  "q": "Q39",
+  "sujet": "Switzerland",
+  "valeur": "Bern",
+  "valeurs": [
+   "Q70"
+  ],
+  "detail": "city in Switzerland, capital of the canton of Bern and de facto capital of Switzerland",
+  "juge": "bon"
+ },
+ {
+  "n": 17,
+  "niveau": "base",
+  "question": "What is the currency of Japan?",
+  "attendu": "yen",
+  "relation": "Currency",
+  "q": "Q17",
+  "sujet": "Japan",
+  "valeur": "Yen",
+  "valeurs": [
+   "Q8146"
+  ],
+  "detail": "official currency of Japan",
+  "juge": "bon"
+ },
+ {
+  "n": 18,
+  "niveau": "base",
+  "question": "What is the currency of Sweden?",
+  "attendu": "couronne suédoise",
+  "relation": "Currency",
+  "q": "Q34",
+  "sujet": "Sweden",
+  "valeur": "Swedish krona",
+  "valeurs": [
+   "Q122922"
+  ],
+  "detail": "currency of Sweden",
+  "juge": "bon"
+ },
+ {
+  "n": 19,
+  "niveau": "base",
+  "question": "What is the currency of India?",
+  "attendu": "roupie indienne",
+  "relation": "Currency",
+  "q": "Q668",
+  "sujet": "India",
+  "valeur": "Indian rupee",
+  "valeurs": [
+   "Q80524"
+  ],
+  "detail": "official currency of the Republic of India",
+  "juge": "bon"
+ },
+ {
+  "n": 20,
+  "niveau": "base",
+  "question": "What is the currency of Switzerland?",
+  "attendu": "franc suisse",
+  "relation": "Currency",
+  "q": "Q39",
+  "sujet": "Switzerland",
+  "valeur": "Swiss franc",
+  "valeurs": [
+   "Q25344"
+  ],
+  "detail": "currency of Switzerland and Liechtenstein",
+  "juge": "bon"
+ },
+ {
+  "n": 21,
+  "niveau": "base",
+  "question": "What is the currency of Poland?",
+  "attendu": "złoty",
+  "relation": "Currency",
+  "q": "Q36",
+  "sujet": "Poland",
+  "valeur": "Złoty",
+  "valeurs": [
+   "Q123213"
+  ],
+  "detail": "currency of Poland",
+  "juge": "bon"
+ },
+ {
+  "n": 22,
+  "niveau": "base",
+  "question": "What is the official language of Brazil?",
+  "attendu": "portugais",
+  "relation": "Official language",
+  "q": "Q155",
+  "sujet": "Brazil",
+  "valeur": "Portuguese",
+  "valeurs": [
+   "Q5146"
+  ],
+  "detail": "Western Romance language",
+  "juge": "bon"
+ },
+ {
+  "n": 23,
+  "niveau": "base",
+  "question": "What are the official languages of Belgium?",
+  "attendu": "français",
+  "relation": "Official language",
+  "q": "Q31",
+  "sujet": "Belgium",
+  "valeur": "Dutch, French, German",
+  "valeurs": [
+   "Q7411",
+   "Q150",
+   "Q188"
+  ],
+  "detail": "",
+  "juge": "bon"
+ },
+ {
+  "n": 24,
+  "niveau": "base",
+  "question": "What is the official language of Egypt?",
+  "attendu": "arabe",
+  "relation": "Official language",
+  "q": "Q79",
+  "sujet": "Egypt",
+  "valeur": "Arabic",
+  "valeurs": [
+   "Q13955"
+  ],
+  "detail": "Semitic language and lingua franca of the Arab world",
+  "juge": "bon"
+ },
+ {
+  "n": 25,
+  "niveau": "base",
+  "question": "What are the official languages of Paraguay?",
+  "attendu": "espagnol",
+  "relation": "Official language",
+  "q": "Q733",
+  "sujet": "Paraguay",
+  "valeur": "Spanish, Guarani",
+  "valeurs": [
+   "Q1321",
+   "Q35876"
+  ],
+  "detail": "",
+  "juge": "bon"
+ },
+ {
+  "n": 26,
+  "niveau": "base",
+  "question": "What is the official language of Angola?",
+  "attendu": "portugais",
+  "relation": "Official language",
+  "q": "Q916",
+  "sujet": "Angola",
+  "valeur": "Portuguese",
+  "valeurs": [
+   "Q5146"
+  ],
+  "detail": "Western Romance language",
+  "juge": "bon"
+ },
+ {
+  "n": 27,
+  "niveau": "base",
+  "question": "How high is Mount Everest?",
+  "attendu": "8849",
+  "relation": "Elevation",
+  "q": "Q513",
+  "sujet": "Mount Everest",
+  "valeur": "8,849 m",
+  "detail": "",
+  "juge": "bon"
+ },
+ {
+  "n": 28,
+  "niveau": "base",
+  "question": "How high is Kilimanjaro?",
+  "attendu": "5895",
+  "relation": "Elevation",
+  "q": "Q7296",
+  "sujet": "Mount Kilimanjaro",
+  "valeur": "5,895 m",
+  "detail": "",
+  "juge": "bon"
+ },
+ {
+  "n": 29,
+  "niveau": "base",
+  "question": "How long is the Nile?",
+  "attendu": "6650",
+  "relation": "Length",
+  "q": "Q3392",
+  "sujet": "Nile",
+  "valeur": "6,650 km",
+  "detail": "in 2015",
+  "juge": "bon"
+ },
+ {
+  "n": 30,
+  "niveau": "base",
+  "question": "Which country is Machu Picchu in?",
+  "attendu": "Pérou",
+  "relation": "Location",
+  "q": "Q676203",
+  "sujet": "Machu Picchu",
+  "valeur": "Peru",
+  "valeurs": [
+   "Q419"
+  ],
+  "detail": "sovereign state in South America",
+  "juge": "bon"
+ },
+ {
+  "n": 31,
+  "niveau": "base",
+  "question": "Which country is Angkor Wat in?",
+  "attendu": "Cambodge",
+  "relation": "Location",
+  "q": "Q43473",
+  "sujet": "Angkor Wat",
+  "valeur": "Cambodia",
+  "valeurs": [
+   "Q424"
+  ],
+  "detail": "country in Southeast Asia",
+  "juge": "bon"
+ },
+ {
+  "n": 32,
+  "niveau": "base",
+  "question": "Which country is the Taj Mahal in?",
+  "attendu": "Inde",
+  "relation": "Location",
+  "q": "Q9141",
+  "sujet": "Taj Mahal",
+  "valeur": "India",
+  "valeurs": [
+   "Q668"
+  ],
+  "detail": "country in South Asia",
+  "juge": "bon"
+ },
+ {
+  "n": 33,
+  "niveau": "base",
+  "question": "Which country is Kilimanjaro in?",
+  "attendu": "Tanzanie",
+  "relation": "Location",
+  "q": "Q7296",
+  "sujet": "Mount Kilimanjaro",
+  "valeur": "Tanzania",
+  "valeurs": [
+   "Q924"
+  ],
+  "detail": "country in East Africa",
+  "juge": "bon"
+ },
+ {
+  "n": 34,
+  "niveau": "base",
+  "question": "Which country is Petra in?",
+  "attendu": "Jordanie",
+  "relation": "Location",
+  "q": "Q5788",
+  "sujet": "Petra",
+  "valeur": "Jordan",
+  "valeurs": [
+   "Q810"
+  ],
+  "detail": "country in West Asia",
+  "juge": "bon"
+ },
+ {
+  "n": 35,
+  "niveau": "base",
+  "question": "Which country is the Alhambra in?",
+  "attendu": "Espagne",
+  "relation": "Location",
+  "q": "Q47476",
+  "sujet": "Alhambra",
+  "valeur": "Spain",
+  "valeurs": [
+   "Q29"
+  ],
+  "detail": "country in southwestern Europe",
+  "juge": "bon"
+ },
+ {
+  "n": 36,
+  "niveau": "base",
+  "question": "Which country is Timbuktu in?",
+  "attendu": "Mali",
+  "relation": "Location",
+  "q": "Q9427",
+  "sujet": "Timbuktu",
+  "valeur": "Mali",
+  "valeurs": [
+   "Q912"
+  ],
+  "detail": "country in West Africa",
+  "juge": "bon"
+ },
+ {
+  "n": 37,
+  "niveau": "base",
+  "question": "Which continent is Egypt on?",
+  "attendu": "Afrique",
+  "relation": "Continent",
+  "q": "Q79",
+  "sujet": "Egypt",
+  "valeur": "Africa",
+  "valeurs": [
+   "Q15"
+  ],
+  "detail": "continent",
+  "juge": "bon"
+ },
+ {
+  "n": 38,
+  "niveau": "calcul",
+  "question": "What is the largest country in the world?",
+  "attendu": "Russie",
+  "relation": "Answer",
+  "q": "Q159",
+  "sujet": "",
+  "valeur": "Russia",
+  "detail": "17,098,246 km²",
+  "juge": "faux"
+ },
+ {
+  "n": 39,
+  "niveau": "calcul",
+  "question": "What is the smallest country in the world?",
+  "attendu": "Vatican",
+  "relation": "Answer",
+  "q": "Q237",
+  "sujet": "",
+  "valeur": "Vatican City",
+  "detail": "0.44 km²",
+  "juge": "bon"
+ },
+ {
+  "n": 40,
+  "niveau": "calcul",
+  "question": "What is the most populous country in the world?",
+  "attendu": "Inde",
+  "relation": "Answer",
+  "q": "Q668",
+  "sujet": "",
+  "valeur": "India",
+  "detail": "1,326,093,247 people",
+  "juge": "faux"
+ },
+ {
+  "n": 41,
+  "niveau": "calcul",
+  "question": "What is the largest ocean?",
+  "attendu": "Pacifique",
+  "relation": "Answer",
+  "q": "Q98",
+  "sujet": "",
+  "valeur": "Pacific Ocean",
+  "detail": "161,760,000 km²",
+  "juge": "faux"
+ },
+ {
+  "n": 42,
+  "niveau": "calcul",
+  "question": "What is the highest mountain in the world?",
+  "attendu": "Everest",
+  "relation": "Answer",
+  "q": "Q513",
+  "sujet": "",
+  "valeur": "Mount Everest",
+  "detail": "8,849 m",
+  "juge": "bon"
+ },
+ {
+  "n": 43,
+  "niveau": "base",
+  "question": "What is the area of Iceland?",
+  "attendu": "103004",
+  "relation": "Area",
+  "q": "Q189",
+  "sujet": "Iceland",
+  "valeur": "103,004 km²",
+  "detail": "",
+  "juge": "bon"
+ },
+ {
+  "n": 44,
+  "niveau": "passage",
+  "question": "Who invented movable-type printing in Europe?",
+  "attendu": "Johannes Gutenberg",
+  "titre": "Printing press",
+  "passage": "Johannes Gutenberg invented the movable-type printing press around 1440, utilizing four existing technologies: the screw press, movable type, the codex book format, and mechanized paper production. The economic and cultural changes of late medieval Europe brought about viable commercial conditions for his press.",
+  "juge": "bon"
+ },
+ {
+  "n": 45,
+  "niveau": "base",
+  "question": "Who invented the telephone?",
+  "attendu": "Alexander Graham Bell",
+  "relation": "Invented or discovered by",
+  "q": "Q11035",
+  "sujet": "Telephone",
+  "valeur": "Johann Philipp Reis, Elisha Gray, Alexander Graham Bell, Antonio Meucci",
+  "valeurs": [
+   "Q77124",
+   "Q318449",
+   "Q34286",
+   "Q273314"
+  ],
+  "detail": "",
+  "juge": "bon"
+ },
+ {
+  "n": 46,
+  "niveau": "base",
+  "question": "Who invented dynamite?",
+  "attendu": "Alfred Nobel",
+  "relation": "Invented or discovered by",
+  "q": "Q80728",
+  "sujet": "Dynamite",
+  "valeur": "Alfred Nobel",
+  "valeurs": [
+   "Q23810"
+  ],
+  "detail": "Swedish chemist and inventor (1833–1896)",
+  "juge": "bon"
+ },
+ {
+  "n": 47,
+  "niveau": "base",
+  "question": "Who discovered penicillin?",
+  "attendu": "Alexander Fleming",
+  "relation": "Invented or discovered by",
+  "q": "Q12190",
+  "sujet": "Penicillin",
+  "valeur": "Alexander Fleming",
+  "valeurs": [
+   "Q37064"
+  ],
+  "detail": "Scottish biologist, pharmacologist, botanist, and Nobel laureate (1881–1955)",
+  "juge": "bon"
+ },
+ {
+  "n": 48,
+  "niveau": "base",
+  "question": "When was penicillin discovered?",
+  "attendu": "1928",
+  "relation": "Discovered",
+  "q": "Q12190",
+  "sujet": "Penicillin",
+  "valeur": "28 September 1928",
+  "juge": "bon"
+ },
+ {
+  "n": 49,
+  "niveau": "base",
+  "question": "Who discovered radioactivity?",
+  "attendu": "Henri Becquerel",
+  "relation": "Invented or discovered by",
+  "q": "Q11448",
+  "sujet": "Radioactivity",
+  "valeur": "Antoine Henri Becquerel",
+  "valeurs": [
+   "Q41269"
+  ],
+  "detail": "French physicist (1852–1908)",
+  "juge": "bon"
+ },
+ {
+  "n": 50,
+  "niveau": "base",
+  "question": "Who discovered radium?",
+  "attendu": "Marie Curie",
+  "relation": "Invented or discovered by",
+  "q": "Q1128",
+  "sujet": "Radium",
+  "valeur": "Marie Curie, Pierre Curie",
+  "valeurs": [
+   "Q7186",
+   "Q37463"
+  ],
+  "detail": "",
+  "juge": "bon"
+ },
+ {
+  "n": 51,
+  "niveau": "base",
+  "question": "Who discovered Uranus?",
+  "attendu": "William Herschel",
+  "relation": "Invented or discovered by",
+  "q": "Q324",
+  "sujet": "Uranus",
+  "valeur": "William Herschel",
+  "valeurs": [
+   "Q14277"
+  ],
+  "detail": "German-born British astronomer and composer (1738–1822)",
+  "juge": "bon"
+ },
+ {
+  "n": 52,
+  "niveau": "base",
+  "question": "Who discovered Pluto?",
+  "attendu": "Clyde Tombaugh",
+  "relation": "Invented or discovered by",
+  "q": "Q339",
+  "sujet": "Pluto",
+  "valeur": "Clyde Tombaugh",
+  "valeurs": [
+   "Q190232"
+  ],
+  "detail": "American astronomer (1906–1997)",
+  "juge": "bon"
+ },
+ {
+  "n": 53,
+  "niveau": "base",
+  "question": "Who invented the World Wide Web?",
+  "attendu": "Tim Berners-Lee",
+  "relation": "Invented or discovered by",
+  "q": "Q466",
+  "sujet": "World Wide Web",
+  "valeur": "Tim Berners-Lee, Robert Cailliau",
+  "valeurs": [
+   "Q80",
+   "Q92749"
+  ],
+  "detail": "",
+  "juge": "bon"
+ },
+ {
+  "n": 54,
+  "niveau": "base",
+  "question": "Who invented the stethoscope?",
+  "attendu": "René Laennec",
+  "relation": "Invented or discovered by",
+  "q": "Q162339",
+  "sujet": "Stethoscope",
+  "valeur": "René Laennec",
+  "valeurs": [
+   "Q219621"
+  ],
+  "detail": "French physician, inventor of stethoscope (1781-1826)",
+  "juge": "bon"
+ },
+ {
+  "n": 55,
+  "niveau": "passage",
+  "question": "Who invented the electric battery?",
+  "attendu": "Alessandro Volta",
+  "relation": "Invented or discovered by",
+  "q": "Q267298",
+  "sujet": "Battery",
+  "valeur": "Alessandro Volta",
+  "valeurs": [
+   "Q680"
+  ],
+  "detail": "Italian chemist and physicist (1745–1827)",
+  "juge": "bon"
+ },
+ {
+  "n": 56,
+  "niveau": "passage",
+  "question": "Who developed the rabies vaccine?",
+  "attendu": "Louis Pasteur",
+  "titre": "Rabies vaccine",
+  "passage": "However, vaccination after exposure is neither a treatment nor a cure for rabies; it can only prevent the development of rabies in a person if given before the virus reaches the brain. Because the rabies virus has a relatively long incubation period, post-exposure vaccinations are typically highly effective.",
+  "juge": "pas de réponse"
+ },
+ {
+  "n": 57,
+  "niveau": "passage",
+  "question": "Who discovered the structure of DNA?",
+  "attendu": "James Watson",
+  "relation": "Invented or discovered by",
+  "q": "Q60535862",
+  "sujet": "Nucleic acid double helix",
+  "valeur": "James Watson, Francis Crick, Rosalind Franklin, Maurice Wilkins",
+  "valeurs": [
+   "Q83333",
+   "Q123280",
+   "Q7474",
+   "Q184659"
+  ],
+  "detail": "",
+  "juge": "bon"
+ },
+ {
+  "n": 58,
+  "niveau": "passage",
+  "question": "Who invented the hot-air balloon?",
+  "attendu": "Joseph-Michel et Jacques-Étienne Montgolfier",
+  "titre": "Ed Yost",
+  "passage": "Paul Edward Yost (June 30, 1919 – May 27, 2007) was the American inventor of the modern hot air balloon and is referred to as the \"Father of the Modern Day Hot-Air Balloon.\" He worked for a high-altitude research division of General Mills in the early 1950s until he left to establish Raven Industries in 1956, along with several colleagues from General Mills.",
+  "juge": "pas de réponse"
+ },
+ {
+  "n": 59,
+  "niveau": "base",
+  "question": "Who invented the lightning rod?",
+  "attendu": "Benjamin Franklin",
+  "relation": "Invented or discovered by",
+  "q": "Q7973",
+  "sujet": "Lightning rod",
+  "valeur": "Benjamin Franklin",
+  "valeurs": [
+   "Q34969"
+  ],
+  "detail": "American polymath and statesman (1706–1790)",
+  "juge": "bon"
+ },
+ {
+  "n": 60,
+  "niveau": "base",
+  "question": "Who invented braille?",
+  "attendu": "Louis Braille",
+  "titre": "Braille",
+  "passage": "Such frequency-based alphabets were used in Germany and the United States in the 19th century (see American Braille), but with the invention of the braille typewriter their advantage disappeared, and none are attested in modern use – they had the disadvantage that the resulting small number of dots in a text interfered with following the alignment of the letters, and consequently made texts more difficult to read tha",
+  "juge": "pas de réponse"
+ },
+ {
+  "n": 61,
+  "niveau": "base",
+  "question": "Who invented the Rubik's Cube?",
+  "attendu": "Ernő Rubik",
+  "relation": "Invented or discovered by",
+  "q": "Q47043",
+  "sujet": "Rubik's Cube",
+  "valeur": "Ernő Rubik",
+  "valeurs": [
+   "Q186089"
+  ],
+  "detail": "Hungarian inventor (born 1944)",
+  "juge": "bon"
+ },
+ {
+  "n": 62,
+  "niveau": "base",
+  "question": "Who created the periodic table?",
+  "attendu": "Dmitri Mendeleïev",
+  "titre": "Periodic table",
+  "passage": "This creates an analogous series in which the outer shell structures of sodium through argon are analogous to those of lithium through neon, and is the basis for the periodicity of chemical properties that the periodic table illustrates: at regular but changing intervals of atomic numbers, the properties of the chemical elements approximately repeat.",
+  "juge": "pas de réponse"
+ },
+ {
+  "n": 63,
+  "niveau": "base",
+  "question": "Who formulated general relativity?",
+  "attendu": "Albert Einstein",
+  "relation": "Invented or discovered by",
+  "q": "Q11452",
+  "sujet": "General relativity",
+  "valeur": "Albert Einstein",
+  "valeurs": [
+   "Q937"
+  ],
+  "detail": "German-born theoretical physicist (1879–1955)",
+  "juge": "bon"
+ },
+ {
+  "n": 64,
+  "niveau": "passage",
+  "question": "Who invented the cinematograph?",
+  "attendu": "Auguste et Louis Lumière",
+  "relation": "Invented or discovered by",
+  "q": "Q46872",
+  "sujet": "Cinematograph",
+  "valeur": "Auguste Lumière, Louis Lumière",
+  "valeurs": [
+   "Q4272245",
+   "Q1962284"
+  ],
+  "detail": "",
+  "juge": "bon"
+ },
+ {
+  "n": 65,
+  "niveau": "base",
+  "question": "Who painted the Mona Lisa?",
+  "attendu": "Léonard de Vinci",
+  "relation": "Painted or sculpted by",
+  "q": "Q12418",
+  "sujet": "Mona Lisa",
+  "valeur": "Leonardo da Vinci",
+  "valeurs": [
+   "Q762"
+  ],
+  "detail": "Italian Renaissance polymath (1452−1519)",
+  "juge": "bon"
+ },
+ {
+  "n": 66,
+  "niveau": "base",
+  "question": "Where is the Mona Lisa?",
+  "attendu": "musée du Louvre",
+  "relation": "Location",
+  "q": "Q12418",
+  "sujet": "Mona Lisa",
+  "valeur": "Salle des États, Louvre",
+  "valeurs": [
+   "Q10292830"
+  ],
+  "detail": "room in the Louvre",
+  "juge": "bon"
+ },
+ {
+  "n": 67,
+  "niveau": "base",
+  "question": "Who painted The Starry Night?",
+  "attendu": "Vincent van Gogh",
+  "relation": "Painted or sculpted by",
+  "q": "Q45585",
+  "sujet": "The Starry Night",
+  "valeur": "Vincent van Gogh",
+  "valeurs": [
+   "Q5582"
+  ],
+  "detail": "Dutch painter (1853–1890)",
+  "juge": "bon"
+ },
+ {
+  "n": 68,
+  "niveau": "base",
+  "question": "Who painted Guernica?",
+  "attendu": "Pablo Picasso",
+  "relation": "Painted or sculpted by",
+  "q": "Q175036",
+  "sujet": "Guernica",
+  "valeur": "Pablo Picasso",
+  "valeurs": [
+   "Q5593"
+  ],
+  "detail": "Spanish painter and sculptor (1881–1973)",
+  "juge": "bon"
+ },
+ {
+  "n": 69,
+  "niveau": "base",
+  "question": "Where is Guernica?",
+  "attendu": "musée national centre d'art Reina Sofía",
+  "relation": "Location",
+  "q": "Q189848",
+  "sujet": "Guernica",
+  "valeur": "Spain",
+  "valeurs": [
+   "Q29"
+  ],
+  "detail": "country in southwestern Europe",
+  "juge": "faux"
+ },
+ {
+  "n": 70,
+  "niveau": "base",
+  "question": "Who painted Water Lilies?",
+  "attendu": "Claude Monet",
+  "relation": "Painted or sculpted by",
+  "q": "Q1189907",
+  "sujet": "Water Lilies",
+  "valeur": "Claude Monet",
+  "valeurs": [
+   "Q296"
+  ],
+  "detail": "French painter (1840–1926)",
+  "juge": "bon"
+ },
+ {
+  "n": 71,
+  "niveau": "base",
+  "question": "Who painted Girl with a Pearl Earring?",
+  "attendu": "Johannes Vermeer",
+  "relation": "Painted or sculpted by",
+  "q": "Q185372",
+  "sujet": "Girl with a Pearl Earring",
+  "valeur": "Johannes Vermeer",
+  "valeurs": [
+   "Q41264"
+  ],
+  "detail": "Dutch painter (1632–1675)",
+  "juge": "bon"
+ },
+ {
+  "n": 72,
+  "niveau": "base",
+  "question": "Who painted The Scream?",
+  "attendu": "Edvard Munch",
+  "relation": "Painted or sculpted by",
+  "q": "Q471379",
+  "sujet": "The Scream",
+  "valeur": "Edvard Munch",
+  "valeurs": [
+   "Q41406"
+  ],
+  "detail": "Norwegian painter (1863–1944)",
+  "juge": "bon"
+ },
+ {
+  "n": 73,
+  "niveau": "base",
+  "question": "Who painted The Birth of Venus?",
+  "attendu": "Sandro Botticelli",
+  "relation": "Painted or sculpted by",
+  "q": "Q151047",
+  "sujet": "The Birth of Venus",
+  "valeur": "Sandro Botticelli",
+  "valeurs": [
+   "Q5669"
+  ],
+  "detail": "Italian painter (1445–1510)",
+  "juge": "bon"
+ },
+ {
+  "n": 74,
+  "niveau": "base",
+  "question": "Who painted Liberty Leading the People?",
+  "attendu": "Eugène Delacroix",
+  "relation": "Painted or sculpted by",
+  "q": "Q29530",
+  "sujet": "Liberty Leading the People",
+  "valeur": "Eugène Delacroix",
+  "valeurs": [
+   "Q33477"
+  ],
+  "detail": "French painter (1798–1863)",
+  "juge": "bon"
+ },
+ {
+  "n": 75,
+  "niveau": "base",
+  "question": "Who made The Great Wave off Kanagawa?",
+  "attendu": "Hokusai",
+  "relation": "Made by",
+  "q": "Q252485",
+  "sujet": "The Great Wave off Kanagawa",
+  "valeur": "Katsushika Hokusai",
+  "valeurs": [
+   "Q5586"
+  ],
+  "detail": "Japanese artist (1760-1849)",
+  "juge": "bon"
+ },
+ {
+  "n": 76,
+  "niveau": "base",
+  "question": "Who sculpted The Thinker?",
+  "attendu": "Auguste Rodin",
+  "relation": "Painted or sculpted by",
+  "q": "Q18003128",
+  "sujet": "The Thinker",
+  "valeur": "Auguste Rodin, Fonderie Hébrard",
+  "valeurs": [
+   "Q30755",
+   "Q3075740"
+  ],
+  "detail": "",
+  "juge": "bon"
+ },
+ {
+  "n": 77,
+  "niveau": "base",
+  "question": "Who sculpted the David in Florence?",
+  "attendu": "Michel-Ange",
+  "titre": "David (Donatello, marble)",
+  "passage": "David is a marble statue of the biblical hero by the Italian Renaissance sculptor Donatello. One of his early works (1408–1409), it was originally commissioned by the Operai del Duomo, the Overseers of the Office of Works, for the Florence Cathedral and was his most important commission up to that point.",
+  "juge": "pas de réponse"
+ },
+ {
+  "n": 78,
+  "niveau": "base",
+  "question": "Who wrote Les Misérables?",
+  "attendu": "Victor Hugo",
+  "relation": "Written by",
+  "q": "Q180736",
+  "sujet": "Les Misérables",
+  "valeur": "Victor Hugo",
+  "valeurs": [
+   "Q535"
+  ],
+  "detail": "French novelist, poet, dramatist and politician (1802–1885)",
+  "juge": "bon"
+ },
+ {
+  "n": 79,
+  "niveau": "base",
+  "question": "Who wrote The Little Prince?",
+  "attendu": "Antoine de Saint-Exupéry",
+  "relation": "Written by",
+  "q": "Q25338",
+  "sujet": "The Little Prince",
+  "valeur": "Antoine de Saint-Exupéry",
+  "valeurs": [
+   "Q2908"
+  ],
+  "detail": "French writer and aviator (1900–1944)",
+  "juge": "bon"
+ },
+ {
+  "n": 80,
+  "niveau": "base",
+  "question": "When was The Little Prince published?",
+  "attendu": "1943",
+  "relation": "Released",
+  "q": "Q25338",
+  "sujet": "The Little Prince",
+  "valeur": "6 April 1943",
+  "juge": "bon"
+ },
+ {
+  "n": 81,
+  "niveau": "base",
+  "question": "Who wrote Don Quixote?",
+  "attendu": "Miguel de Cervantes",
+  "relation": "Written by",
+  "q": "Q480",
+  "sujet": "Don Quixote",
+  "valeur": "Miguel de Cervantes",
+  "valeurs": [
+   "Q5682"
+  ],
+  "detail": "Spanish novelist, poet, and playwright (1547-1616)",
+  "juge": "bon"
+ },
+ {
+  "n": 82,
+  "niveau": "base",
+  "question": "Who wrote Hamlet?",
+  "attendu": "William Shakespeare",
+  "relation": "Written by",
+  "q": "Q41567",
+  "sujet": "Hamlet",
+  "valeur": "William Shakespeare",
+  "valeurs": [
+   "Q692"
+  ],
+  "detail": "English playwright and poet (1564–1616)",
+  "juge": "bon"
+ },
+ {
+  "n": 83,
+  "niveau": "base",
+  "question": "Who wrote War and Peace?",
+  "attendu": "Léon Tolstoï",
+  "relation": "Written by",
+  "q": "Q161531",
+  "sujet": "War and Peace",
+  "valeur": "Leo Tolstoy",
+  "valeurs": [
+   "Q7243"
+  ],
+  "detail": "Russian author (1828–1910)",
+  "juge": "bon"
+ },
+ {
+  "n": 84,
+  "niveau": "base",
+  "question": "Who wrote One Hundred Years of Solitude?",
+  "attendu": "Gabriel García Márquez",
+  "relation": "Written by",
+  "q": "Q178869",
+  "sujet": "One Hundred Years of Solitude",
+  "valeur": "Gabriel García Márquez",
+  "valeurs": [
+   "Q5878"
+  ],
+  "detail": "Colombian writer and Nobel laureate (1927–2014)",
+  "juge": "bon"
+ },
+ {
+  "n": 85,
+  "niveau": "base",
+  "question": "Who wrote Nineteen Eighty-Four?",
+  "attendu": "George Orwell",
+  "relation": "Written by",
+  "q": "Q208460",
+  "sujet": "Nineteen Eighty-Four",
+  "valeur": "George Orwell",
+  "valeurs": [
+   "Q3335"
+  ],
+  "detail": "British writer and journalist (1903–1950)",
+  "juge": "bon"
+ },
+ {
+  "n": 86,
+  "niveau": "base",
+  "question": "Who wrote Harry Potter?",
+  "attendu": "J. K. Rowling",
+  "relation": "Written by",
+  "q": "Q8337",
+  "sujet": "Harry Potter",
+  "valeur": "J. K. Rowling",
+  "valeurs": [
+   "Q34660"
+  ],
+  "detail": "English author (born 1965)",
+  "juge": "bon"
+ },
+ {
+  "n": 87,
+  "niveau": "base",
+  "question": "Who wrote The Lord of the Rings?",
+  "attendu": "J. R. R. Tolkien",
+  "relation": "Written by",
+  "q": "Q15228",
+  "sujet": "The Lord of the Rings",
+  "valeur": "J. R. R. Tolkien",
+  "valeurs": [
+   "Q892"
+  ],
+  "detail": "English writer and philologist (1892–1973)",
+  "juge": "bon"
+ },
+ {
+  "n": 88,
+  "niveau": "base",
+  "question": "Who wrote The Stranger?",
+  "attendu": "Albert Camus",
+  "titre": "Emma Thompson",
+  "passage": "Other notable film credits include the Harry Potter saga (2004–2011), Nanny McPhee (2005) (which she also wrote), Stranger than Fiction (2006), An Education (2009), Men in Black 3 (2012) and the spin-off Men in Black: International (2019), Brave (2012), Beauty and the Beast (2017), Cruella (2021), and Matilda the Musical (2022).",
+  "juge": "pas de réponse"
+ },
+ {
+  "n": 89,
+  "niveau": "base",
+  "question": "Who wrote So Long a Letter?",
+  "attendu": "Mariama Bâ",
+  "relation": "Written by",
+  "q": "Q7549373",
+  "sujet": "So Long a Letter",
+  "valeur": "Mariama Bâ",
+  "valeurs": [
+   "Q464389"
+  ],
+  "detail": "Senegalese writer (1929–1981)",
+  "juge": "bon"
+ },
+ {
+  "n": 90,
+  "niveau": "base",
+  "question": "Who wrote Things Fall Apart?",
+  "attendu": "Chinua Achebe",
+  "relation": "Written by",
+  "q": "Q622400",
+  "sujet": "Things Fall Apart",
+  "valeur": "Chinua Achebe",
+  "valeurs": [
+   "Q155845"
+  ],
+  "detail": "Nigerian novelist, poet, professor, and critic (1930-2013)",
+  "juge": "bon"
+ },
+ {
+  "n": 91,
+  "niveau": "base",
+  "question": "Who composed The Four Seasons?",
+  "attendu": "Antonio Vivaldi",
+  "relation": "Composed by",
+  "q": "Q12016",
+  "sujet": "The Four Seasons",
+  "valeur": "Antonio Vivaldi",
+  "valeurs": [
+   "Q1340"
+  ],
+  "detail": "Italian composer and violinist (1678–1741)",
+  "juge": "bon"
+ },
+ {
+  "n": 92,
+  "niveau": "base",
+  "question": "Who composed The Magic Flute?",
+  "attendu": "Wolfgang Amadeus Mozart",
+  "relation": "Composed by",
+  "q": "Q5064",
+  "sujet": "The Magic Flute",
+  "valeur": "Wolfgang Amadeus Mozart",
+  "valeurs": [
+   "Q254"
+  ],
+  "detail": "Austrian composer of the Classical period (1756–1791)",
+  "juge": "bon"
+ },
+ {
+  "n": 93,
+  "niveau": "base",
+  "question": "Who composed Carmen?",
+  "attendu": "Georges Bizet",
+  "relation": "Composed by",
+  "q": "Q185968",
+  "sujet": "Carmen",
+  "valeur": "Georges Bizet",
+  "valeurs": [
+   "Q56158"
+  ],
+  "detail": "French composer (1838–1875)",
+  "juge": "bon"
+ },
+ {
+  "n": 94,
+  "niveau": "base",
+  "question": "Who composed Boléro?",
+  "attendu": "Maurice Ravel",
+  "relation": "Composed by",
+  "q": "Q327331",
+  "sujet": "Boléro",
+  "valeur": "Maurice Ravel",
+  "valeurs": [
+   "Q1178"
+  ],
+  "detail": "French composer (1875–1937)",
+  "juge": "bon"
+ },
+ {
+  "n": 95,
+  "niveau": "base",
+  "question": "Who composed Swan Lake?",
+  "attendu": "Piotr Ilitch Tchaïkovski",
+  "relation": "Composed by",
+  "q": "Q199786",
+  "sujet": "Swan Lake",
+  "valeur": "Pyotr Ilyich Tchaikovsky",
+  "valeurs": [
+   "Q7315"
+  ],
+  "detail": "Russian composer (1840–1893)",
+  "juge": "bon"
+ },
+ {
+  "n": 96,
+  "niveau": "base",
+  "question": "When was the Eiffel Tower opened?",
+  "attendu": "1889",
+  "relation": "Opened",
+  "q": "Q243",
+  "sujet": "Eiffel Tower",
+  "valeur": "31 March 1889",
+  "juge": "bon"
+ },
+ {
+  "n": 97,
+  "niveau": "base",
+  "question": "How tall is the Eiffel Tower?",
+  "attendu": "330",
+  "relation": "Height",
+  "q": "Q243",
+  "sujet": "Eiffel Tower",
+  "valeur": "330 m",
+  "detail": "",
+  "juge": "bon"
+ },
+ {
+  "n": 98,
+  "niveau": "base",
+  "question": "Who designed the Sagrada Família?",
+  "attendu": "Antoni Gaudí",
+  "relation": "Designed by",
+  "q": "Q48435",
+  "sujet": "Basilica and Expiatory Church of the Holy Family",
+  "valeur": "Antoni Gaudí, Francisco de Paula del Villar y Lozano",
+  "valeurs": [
+   "Q25328",
+   "Q2242694"
+  ],
+  "detail": "",
+  "juge": "bon"
+ },
+ {
+  "n": 99,
+  "niveau": "base",
+  "question": "Who designed the Sydney Opera House?",
+  "attendu": "Jørn Utzon",
+  "relation": "Designed by",
+  "q": "Q45178",
+  "sujet": "Sydney Opera House",
+  "valeur": "Peter Hall",
+  "valeurs": [
+   "Q64797517"
+  ],
+  "detail": "Australian architect",
+  "juge": "faux"
+ },
+ {
+  "n": 100,
+  "niveau": "passage",
+  "question": "Who had the Taj Mahal built?",
+  "attendu": "Shâh Jahân",
+  "titre": "Black Taj Mahal",
+  "passage": "The Black Taj Mahal was a legendary black marble mausoleum that is said to have been planned to be built across the Yamuna River opposite the Taj Mahal in Agra, Uttar Pradesh, India. Mughal emperor Shah Jahan is said to have desired a mausoleum for himself similar to that of the one he had built in memory of his second wife, Mumtaz Mahal.",
+  "juge": "bon"
+ },
+ {
+  "n": 101,
+  "niveau": "base",
+  "question": "Which city is the Colosseum in?",
+  "attendu": "Rome",
+  "relation": "City",
+  "q": "Q10285",
+  "sujet": "Colosseum",
+  "valeur": "Roma Capitale",
+  "valeurs": [
+   "Q3940419"
+  ],
+  "detail": "administrative body which administers the city of Rome, Italy",
+  "juge": "bon"
+ },
+ {
+  "n": 102,
+  "niveau": "base",
+  "question": "How tall is the Burj Khalifa?",
+  "attendu": "828",
+  "relation": "Height",
+  "q": "Q12495",
+  "sujet": "Burj Khalifa",
+  "valeur": "828 m",
+  "detail": "",
+  "juge": "bon"
+ },
+ {
+  "n": 103,
+  "niveau": "base",
+  "question": "When was the Suez Canal opened?",
+  "attendu": "1869",
+  "relation": "Opened",
+  "q": "Q899",
+  "sujet": "Suez Canal",
+  "valeur": "17 November 1869",
+  "juge": "bon"
+ },
+ {
+  "n": 104,
+  "niveau": "base",
+  "question": "When was the Panama Canal opened?",
+  "attendu": "1914",
+  "relation": "Opened",
+  "q": "Q7350",
+  "sujet": "Panama Canal",
+  "valeur": "15 August 1914",
+  "juge": "bon"
+ },
+ {
+  "n": 105,
+  "niveau": "base",
+  "question": "Who sculpted the Statue of Liberty?",
+  "attendu": "Auguste Bartholdi",
+  "relation": "Painted or sculpted by",
+  "q": "Q9202",
+  "sujet": "Statue of Liberty",
+  "valeur": "Frédéric Auguste Bartholdi, Gustave Eiffel, Richard Morris Hunt",
+  "valeurs": [
+   "Q223274",
+   "Q20882",
+   "Q940298"
+  ],
+  "detail": "",
+  "juge": "bon"
+ },
+ {
+  "n": 106,
+  "niveau": "base",
+  "question": "When was the Battle of Marathon?",
+  "attendu": "-490",
+  "relation": "Date",
+  "q": "Q31900",
+  "sujet": "Battle of Marathon",
+  "valeur": "12 September 490 BC",
+  "juge": "bon"
+ },
+ {
+  "n": 107,
+  "niveau": "base",
+  "question": "When did Julius Caesar die?",
+  "attendu": "-44",
+  "relation": "Died",
+  "q": "Q1048",
+  "sujet": "Julius Caesar",
+  "valeur": "15 March 44 BC",
+  "juge": "bon"
+ },
+ {
+  "n": 108,
+  "niveau": "base",
+  "question": "When did the Western Roman Empire end?",
+  "attendu": "476",
+  "relation": "End",
+  "q": "Q42834",
+  "sujet": "Western Roman Empire",
+  "valeur": "476",
+  "juge": "bon"
+ },
+ {
+  "n": 109,
+  "niveau": "base",
+  "question": "When was the Battle of Hastings?",
+  "attendu": "1066",
+  "relation": "Date",
+  "q": "Q83224",
+  "sujet": "Battle of Hastings",
+  "valeur": "14 October 1066",
+  "juge": "bon"
+ },
+ {
+  "n": 110,
+  "niveau": "base",
+  "question": "When did the Ottomans take Constantinople?",
+  "attendu": "1453",
+  "titre": "Byzantine–Ottoman wars",
+  "passage": "Constantinople was retaken from the Latin Empire in 1261 by the Nicaean Empire, but the position of the Byzantine Empire in Europe remained uncertain due to the presence of the rival powers in Epirus, Serbia and Bulgaria. This, combined with the declining power of the Sultanate of Rum (Byzantium's chief rival in Asia Minor) led to the removal of troops from Anatolia to maintain Byzantium's grip on Thrace.",
+  "juge": "pas de réponse"
+ },
+ {
+  "n": 111,
+  "niveau": "base",
+  "question": "When did the Hundred Years' War begin?",
+  "attendu": "1337",
+  "relation": "Start",
+  "q": "Q12551",
+  "sujet": "Hundred Years' War",
+  "valeur": "24 May 1337",
+  "juge": "bon"
+ },
+ {
+  "n": 112,
+  "niveau": "base",
+  "question": "When did the Hundred Years' War end?",
+  "attendu": "1453",
+  "relation": "End",
+  "q": "Q12551",
+  "sujet": "Hundred Years' War",
+  "valeur": "9 October 1453",
+  "juge": "bon"
+ },
+ {
+  "n": 113,
+  "niveau": "base",
+  "question": "When was the Battle of Marignano?",
+  "attendu": "1515",
+  "relation": "Date",
+  "q": "Q330",
+  "sujet": "Battle of Marignano",
+  "valeur": "13 September 1515 – 14 September 1515",
+  "juge": "bon"
+ },
+ {
+  "n": 114,
+  "niveau": "base",
+  "question": "When was the Edict of Nantes signed?",
+  "attendu": "1598",
+  "relation": "Founded",
+  "q": "Q179788",
+  "sujet": "Edict of Nantes",
+  "valeur": "13 April 1598",
+  "juge": "bon"
+ },
+ {
+  "n": 115,
+  "niveau": "base",
+  "question": "When was the storming of the Bastille?",
+  "attendu": "1789",
+  "relation": "Date",
+  "q": "Q6539",
+  "sujet": "Storming of the Bastille",
+  "valeur": "14 July 1789",
+  "juge": "bon"
+ },
+ {
+  "n": 116,
+  "niveau": "base",
+  "question": "When was the Battle of Waterloo?",
+  "attendu": "1815",
+  "relation": "Date",
+  "q": "Q48314",
+  "sujet": "Battle of Waterloo",
+  "valeur": "18 June 1815",
+  "juge": "bon"
+ },
+ {
+  "n": 117,
+  "niveau": "base",
+  "question": "When did the American Civil War begin?",
+  "attendu": "1861",
+  "relation": "Start",
+  "q": "Q8676",
+  "sujet": "American Civil War",
+  "valeur": "12 April 1861",
+  "juge": "bon"
+ },
+ {
+  "n": 118,
+  "niveau": "base",
+  "question": "When did the First World War begin?",
+  "attendu": "1914",
+  "relation": "Start",
+  "q": "Q361",
+  "sujet": "World War I",
+  "valeur": "28 July 1914",
+  "juge": "bon"
+ },
+ {
+  "n": 119,
+  "niveau": "base",
+  "question": "When was the 1918 armistice signed?",
+  "attendu": "1918",
+  "relation": "Founded",
+  "q": "Q253224",
+  "sujet": "Armistice of Compiègne",
+  "valeur": "11 November 1918",
+  "juge": "bon"
+ },
+ {
+  "n": 120,
+  "niveau": "base",
+  "question": "When did the Second World War begin?",
+  "attendu": "1939",
+  "relation": "Start",
+  "q": "Q362",
+  "sujet": "World War II",
+  "valeur": "1 September 1939",
+  "juge": "bon"
+ },
+ {
+  "n": 121,
+  "niveau": "base",
+  "question": "When were the Normandy landings?",
+  "attendu": "1944",
+  "relation": "Date",
+  "q": "Q16470",
+  "sujet": "Normandy landings",
+  "valeur": "6 June 1944 – 29 August 1944",
+  "juge": "bon"
+ },
+ {
+  "n": 122,
+  "niveau": "base",
+  "question": "When was the UN founded?",
+  "attendu": "1945",
+  "relation": "Founded",
+  "q": "Q1065",
+  "sujet": "United Nations",
+  "valeur": "24 October 1945",
+  "juge": "bon"
+ },
+ {
+  "n": 123,
+  "niveau": "base",
+  "question": "When did India become independent?",
+  "attendu": "1947",
+  "relation": "Founded",
+  "q": "Q668",
+  "sujet": "India",
+  "valeur": "15 August 1947",
+  "juge": "bon"
+ },
+ {
+  "n": 124,
+  "niveau": "base",
+  "question": "When did Algeria become independent?",
+  "attendu": "1962",
+  "relation": "Founded",
+  "q": "Q262",
+  "sujet": "Algeria",
+  "valeur": "3 July 1962",
+  "juge": "bon"
+ },
+ {
+  "n": 125,
+  "niveau": "base",
+  "question": "When did Senegal become independent?",
+  "attendu": "1960",
+  "relation": "Founded",
+  "q": "Q1041",
+  "sujet": "Senegal",
+  "valeur": "1960",
+  "juge": "bon"
+ },
+ {
+  "n": 126,
+  "niveau": "base",
+  "question": "When did Apollo 11 land on the Moon?",
+  "attendu": "1969",
+  "titre": "Apollo 11",
+  "passage": "Apollo 11 (July 16–24, 1969) was the American spaceflight that first landed humans on the Moon, and the fifth crewed mission of NASA's Apollo program. The mission was crewed by Commander Neil Armstrong, Command Module Pilot Michael Collins, and Lunar Module Pilot Edwin \"Buzz\" Aldrin, all of whom were on their second and final spaceflight.",
+  "juge": "bon"
+ },
+ {
+  "n": 127,
+  "niveau": "base",
+  "question": "When was the Berlin Wall built?",
+  "attendu": "1961",
+  "relation": "Founded",
+  "q": "Q5086",
+  "sujet": "Berlin Wall",
+  "valeur": "13 August 1961",
+  "juge": "bon"
+ },
+ {
+  "n": 128,
+  "niveau": "base",
+  "question": "When did the Berlin Wall fall?",
+  "attendu": "1989",
+  "relation": "End",
+  "q": "Q5086",
+  "sujet": "Berlin Wall",
+  "valeur": "9 November 1989",
+  "juge": "bon"
+ },
+ {
+  "n": 129,
+  "niveau": "base",
+  "question": "When did the Soviet Union end?",
+  "attendu": "1991",
+  "relation": "End",
+  "q": "Q15180",
+  "sujet": "Soviet Union",
+  "valeur": "26 December 1991",
+  "juge": "bon"
+ },
+ {
+  "n": 130,
+  "niveau": "base",
+  "question": "When was the Maastricht Treaty signed?",
+  "attendu": "1992",
+  "relation": "Founded",
+  "q": "Q11146",
+  "sujet": "Maastricht Treaty",
+  "valeur": "7 February 1992",
+  "juge": "bon"
+ },
+ {
+  "n": 131,
+  "niveau": "base",
+  "question": "When did Vesuvius destroy Pompeii?",
+  "attendu": "79",
+  "titre": "Mount Vesuvius",
+  "passage": "The eruption of Mount Vesuvius in 79 AD destroyed the Roman cities of Pompeii, Herculaneum, Oplontis, Stabiae and other settlements. The eruption ejected a cloud of stones, ash and volcanic gases to a height of 33 km (21 mi), erupting molten rock and pulverised pumice at the rate of 6×105 cubic metres (7.8×105 yd3) per second.",
+  "juge": "bon"
+ },
+ {
+  "n": 132,
+  "niveau": "base",
+  "question": "When did Krakatoa erupt?",
+  "attendu": "1883",
+  "relation": "Date",
+  "q": "Q8094772",
+  "sujet": "1883 eruption of Krakatoa",
+  "valeur": "1883",
+  "juge": "bon"
+ },
+ {
+  "n": 133,
+  "niveau": "base",
+  "question": "Where was Napoleon born?",
+  "attendu": "Ajaccio",
+  "relation": "Place of birth",
+  "q": "Q517",
+  "sujet": "Napoleon",
+  "valeur": "Ajaccio",
+  "valeurs": [
+   "Q40104"
+  ],
+  "detail": "French commune and prefecture of Corse-du-Sud and Corsica",
+  "juge": "bon"
+ },
+ {
+  "n": 134,
+  "niveau": "base",
+  "question": "Where did Napoleon die?",
+  "attendu": "Longwood",
+  "relation": "Place of death",
+  "q": "Q517",
+  "sujet": "Napoleon",
+  "valeur": "Longwood House",
+  "valeurs": [
+   "Q578060"
+  ],
+  "detail": "residence of Napoleon Bonaparte on Saint Helena",
+  "juge": "bon"
+ },
+ {
+  "n": 135,
+  "niveau": "base",
+  "question": "When was Marie Curie born?",
+  "attendu": "1867",
+  "relation": "Born",
+  "q": "Q7186",
+  "sujet": "Marie Curie",
+  "valeur": "7 November 1867",
+  "juge": "bon"
+ },
+ {
+  "n": 136,
+  "niveau": "base",
+  "question": "Where was Marie Curie born?",
+  "attendu": "Varsovie",
+  "relation": "Place of birth",
+  "q": "Q7186",
+  "sujet": "Marie Curie",
+  "valeur": "Warsaw",
+  "valeurs": [
+   "Q270"
+  ],
+  "detail": "capital and largest city of Poland",
+  "juge": "bon"
+ },
+ {
+  "n": 137,
+  "niveau": "base",
+  "question": "When was Mozart born?",
+  "attendu": "1756",
+  "relation": "Born",
+  "q": "Q254",
+  "sujet": "Wolfgang Amadeus Mozart",
+  "valeur": "27 January 1756",
+  "juge": "bon"
+ },
+ {
+  "n": 138,
+  "niveau": "base",
+  "question": "Where was Christopher Columbus born?",
+  "attendu": "Gênes",
+  "relation": "Place of birth",
+  "q": "Q7322",
+  "sujet": "Christopher Columbus",
+  "valeur": "Genoa",
+  "valeurs": [
+   "Q1449"
+  ],
+  "detail": "Italian city",
+  "juge": "bon"
+ },
+ {
+  "n": 139,
+  "niveau": "base",
+  "question": "When did Victor Hugo die?",
+  "attendu": "1885",
+  "relation": "Died",
+  "q": "Q535",
+  "sujet": "Victor Hugo",
+  "valeur": "22 May 1885",
+  "juge": "bon"
+ },
+ {
+  "n": 140,
+  "niveau": "base",
+  "question": "Who was Alexander the Great's father?",
+  "attendu": "Philippe II",
+  "relation": "Father",
+  "q": "Q8409",
+  "sujet": "Alexander the Great",
+  "valeur": "Philip II of Macedon",
+  "valeurs": [
+   "Q130650"
+  ],
+  "detail": "King of Macedon from 359 to 336 BC",
+  "juge": "bon"
+ },
+ {
+  "n": 141,
+  "niveau": "base",
+  "question": "Where was Gandhi born?",
+  "attendu": "Porbandar",
+  "relation": "Place of birth",
+  "q": "Q1001",
+  "sujet": "Mahatma Gandhi",
+  "valeur": "Porbandar",
+  "valeurs": [
+   "Q6419912"
+  ],
+  "detail": "city in Gujarat",
+  "juge": "bon"
+ },
+ {
+  "n": 142,
+  "niveau": "base",
+  "question": "When did Gandhi die?",
+  "attendu": "1948",
+  "relation": "Died",
+  "q": "Q1001",
+  "sujet": "Mahatma Gandhi",
+  "valeur": "30 January 1948",
+  "juge": "bon"
+ },
+ {
+  "n": 143,
+  "niveau": "base",
+  "question": "Where was Frida Kahlo born?",
+  "attendu": "Coyoacán",
+  "relation": "Place of birth",
+  "q": "Q5588",
+  "sujet": "Frida Kahlo",
+  "valeur": "Coyoacán",
+  "valeurs": [
+   "Q2597249"
+  ],
+  "detail": "neighborhood of Mexico City",
+  "juge": "bon"
+ },
+ {
+  "n": 144,
+  "niveau": "base",
+  "question": "When was Léopold Sédar Senghor born?",
+  "attendu": "1906",
+  "relation": "Born",
+  "q": "Q154545",
+  "sujet": "Léopold Sédar Senghor",
+  "valeur": "9 October 1906",
+  "juge": "bon"
+ },
+ {
+  "n": 145,
+  "niveau": "base",
+  "question": "When did Cleopatra die?",
+  "attendu": "-30",
+  "relation": "Died",
+  "q": "Q635",
+  "sujet": "Cleopatra",
+  "valeur": "12 August 30 BC",
+  "juge": "bon"
+ },
+ {
+  "n": 146,
+  "niveau": "base",
+  "question": "Where was Ibn Battuta born?",
+  "attendu": "Tanger",
+  "relation": "Place of birth",
+  "q": "Q7331",
+  "sujet": "Ibn Battuta",
+  "valeur": "Tangier",
+  "valeurs": [
+   "Q126148"
+  ],
+  "detail": "city in and capital of Tanger-Tetouan-Al Hoceima, Morocco",
+  "juge": "bon"
+ },
+ {
+  "n": 147,
+  "niveau": "base",
+  "question": "When was Louis XIV born?",
+  "attendu": "1638",
+  "relation": "Born",
+  "q": "Q7742",
+  "sujet": "Louis XIV of France",
+  "valeur": "5 September 1638",
+  "juge": "bon"
+ },
+ {
+  "n": 148,
+  "niveau": "base",
+  "question": "When was Nelson Mandela born?",
+  "attendu": "1918",
+  "relation": "Born",
+  "q": "Q8023",
+  "sujet": "Nelson Mandela",
+  "valeur": "18 July 1918",
+  "juge": "bon"
+ },
+ {
+  "n": 149,
+  "niveau": "base",
+  "question": "Where was Mozart born?",
+  "attendu": "Salzbourg",
+  "relation": "Place of birth",
+  "q": "Q254",
+  "sujet": "Wolfgang Amadeus Mozart",
+  "valeur": "Salzburg",
+  "valeurs": [
+   "Q34713"
+  ],
+  "detail": "city in Austria, eponymous capital city of the federal state of Salzburg",
+  "juge": "bon"
+ },
+ {
+  "n": 150,
+  "niveau": "base",
+  "question": "When was Aya Nakamura born?",
+  "attendu": "1995",
+  "relation": "Born",
+  "q": "Q37793136",
+  "sujet": "Aya Nakamura",
+  "valeur": "10 May 1995",
+  "juge": "bon"
+ },
+ {
+  "n": 151,
+  "niveau": "base",
+  "question": "When was Zinedine Zidane born?",
+  "attendu": "1972",
+  "relation": "Born",
+  "q": "Q1835",
+  "sujet": "Zinedine Zidane",
+  "valeur": "23 June 1972",
+  "juge": "bon"
+ },
+ {
+  "n": 152,
+  "niveau": "base",
+  "question": "What is the chemical symbol for gold?",
+  "attendu": "Au",
+  "relation": "Chemical symbol",
+  "q": "Q897",
+  "sujet": "Gold",
+  "valeur": "Au",
+  "juge": "bon"
+ },
+ {
+  "n": 153,
+  "niveau": "base",
+  "question": "What is the chemical symbol for iron?",
+  "attendu": "Fe",
+  "relation": "Chemical symbol",
+  "q": "Q677",
+  "sujet": "Iron",
+  "valeur": "Fe",
+  "juge": "bon"
+ },
+ {
+  "n": 154,
+  "niveau": "base",
+  "question": "What is the chemical symbol for sodium?",
+  "attendu": "Na",
+  "relation": "Chemical symbol",
+  "q": "Q658",
+  "sujet": "Sodium",
+  "valeur": "Na",
+  "juge": "bon"
+ },
+ {
+  "n": 155,
+  "niveau": "base",
+  "question": "What is the atomic number of oxygen?",
+  "attendu": "8",
+  "relation": "Atomic number",
+  "q": "Q629",
+  "sujet": "Oxygen",
+  "valeur": "8",
+  "detail": "",
+  "juge": "bon"
+ },
+ {
+  "n": 156,
+  "niveau": "base",
+  "question": "Which planet does Titan orbit?",
+  "attendu": "Saturne",
+  "relation": "Orbits",
+  "q": "Q2565",
+  "sujet": "Titan",
+  "valeur": "Saturn",
+  "valeurs": [
+   "Q193"
+  ],
+  "detail": "sixth planet in the Solar System, with a ring system mainly composed of ice particles",
+  "juge": "bon"
+ },
+ {
+  "n": 157,
+  "niveau": "base",
+  "question": "How many moons does Mars have?",
+  "attendu": "2",
+  "relation": "Moons",
+  "q": "Q111",
+  "sujet": "Mars",
+  "valeur": "17",
+  "detail": "Phobos, Deimos, Mars Reconnaissance Orbiter, Mariner 9, Mars Express, Mars Global Surveyor, 2001 Mars Odyssey, Viking 1",
+  "juge": "bon"
+ },
+ {
+  "n": 158,
+  "niveau": "passage",
+  "question": "How many planets are in the solar system?",
+  "attendu": "8",
+  "titre": "Solar System",
+  "passage": "Many objects in the Solar System do not orbit the Sun directly and are instead natural satellites, commonly called 'moons', of larger bodies. These can be found throughout the Solar System in sizes from planetary-mass moons at their largest to much less massive moonlets at their smallest.",
+  "juge": "pas de réponse"
+ },
+ {
+  "n": 159,
+  "niveau": "passage",
+  "question": "What is the largest planet in the solar system?",
+  "attendu": "Jupiter",
+  "relation": "Answer",
+  "q": "Q319",
+  "sujet": "",
+  "valeur": "Jupiter",
+  "detail": "71,492 km",
+  "juge": "bon"
+ },
+ {
+  "n": 160,
+  "niveau": "passage",
+  "question": "What is the speed of light?",
+  "attendu": "299792458",
+  "relation": "Value",
+  "q": "Q2111",
+  "sujet": "Speed of light in vacuum",
+  "valeur": "299,792,458 m/s",
+  "detail": "",
+  "juge": "bon"
+ },
+ {
+  "n": 161,
+  "niveau": "passage",
+  "question": "How many bones does an adult skeleton have?",
+  "attendu": "206",
+  "titre": "List of bones of the human skeleton",
+  "passage": "An adult human skeleton is commonly quoted as consisting of 206 bones. Reports on the typical number of bones have varied historically depending on how different sources choose to count features such as fused bones (for example, the sternum). The actual number of bones in any individual skeleton varies depending on factors such as age and anatomical variation.",
+  "juge": "bon"
+ },
+ {
+  "n": 162,
+  "niveau": "passage",
+  "question": "What is the fastest land animal?",
+  "attendu": "guépard",
+  "relation": "Answer",
+  "q": "Q23907",
+  "sujet": "",
+  "valeur": "Cheetah",
+  "detail": "species of mammal",
+  "juge": "faux"
+ },
+ {
+  "n": 163,
+  "niveau": "passage",
+  "question": "What is the largest animal in the world?",
+  "attendu": "baleine bleue",
+  "relation": "Answer",
+  "q": "Q42196",
+  "sujet": "",
+  "valeur": "Balaenoptera musculus",
+  "detail": "species of marine mammal, largest living animal in the world",
+  "juge": "faux"
+ },
+ {
+  "n": 164,
+  "niveau": "passage",
+  "question": "When did the dinosaurs die out?",
+  "attendu": "66 millions d'années",
+  "relation": "Extinction of the dinosaurs",
+  "valeur": "66 million years ago",
+  "detail": "An asteroid about 10 kilometres wide hits what is now Mexico and digs a crater nearly 180 kilometres across. Birds survive.",
+  "juge": "faux"
+ },
+ {
+  "n": 165,
+  "niveau": "passage",
+  "question": "Why did the dinosaurs die out?",
+  "attendu": "astéroïde",
+  "relation": "Extinction of the dinosaurs",
+  "valeur": "66 million years ago",
+  "detail": "An asteroid about 10 kilometres wide hits what is now Mexico and digs a crater nearly 180 kilometres across. Birds survive.",
+  "juge": "faux"
+ },
+ {
+  "n": 166,
+  "niveau": "passage",
+  "question": "How old is the Earth?",
+  "attendu": "4,54 milliards d'années",
+  "relation": "Age of the Earth",
+  "valeur": "About 4.54 billion years",
+  "detail": "Give or take 50 million years.",
+  "juge": "faux"
+ },
+ {
+  "n": 167,
+  "niveau": "passage",
+  "question": "How old is the Universe?",
+  "attendu": "13,8 milliards d'années",
+  "titre": "Universe",
+  "passage": "The word universe derives from the Old French word univers, which in turn derives from the Latin word universus, meaning 'combined into one'. The Latin word 'universum' was used by Cicero and later Latin authors in many of the same senses as the modern English word is used.",
+  "juge": "pas de réponse"
+ },
+ {
+  "n": 168,
+  "niveau": "passage",
+  "question": "How far is the Moon from the Earth?",
+  "attendu": "384400",
+  "relation": "Distance to the Earth",
+  "q": "Q405",
+  "sujet": "Moon",
+  "valeur": "384,400 km",
+  "detail": "",
+  "juge": "bon"
+ },
+ {
+  "n": 169,
+  "niveau": "passage",
+  "question": "Who was the first human in space?",
+  "attendu": "Youri Gagarine",
+  "relation": "First human in space",
+  "valeur": "Yuri Gagarin",
+  "detail": "On 12 April 1961 he circled the Earth in Vostok 1. The flight lasted 108 minutes.",
+  "juge": "faux"
+ },
+ {
+  "n": 170,
+  "niveau": "passage",
+  "question": "Who was the first woman in space?",
+  "attendu": "Valentina Terechkova",
+  "relation": "",
+  "q": "Q44371",
+  "sujet": "Valentina Tereshkova",
+  "valeur": "Valentina Tereshkova",
+  "detail": "6 March 1937",
+  "juge": "faux"
+ },
+ {
+  "n": 171,
+  "niveau": "passage",
+  "question": "Who was first to walk on the Moon?",
+  "attendu": "Neil Armstrong",
+  "relation": "First steps on the Moon",
+  "valeur": "Neil Armstrong",
+  "detail": "Buzz Aldrin followed him. This was Apollo 11, in July 1969.",
+  "juge": "bon"
+ },
+ {
+  "n": 172,
+  "niveau": "passage",
+  "question": "How many Nobel Prizes did Marie Curie receive?",
+  "attendu": "2",
+  "titre": "Marie Curie",
+  "passage": "In addition to her Nobel Prizes, she received numerous other honours and tributes; in 1995, she became the first woman to be entombed on her own merits in the Paris Panthéon, and Poland declared 2011 the Year of Marie Curie during the International Year of Chemistry. Curie is the subject of numerous biographies, including Madame Curie by her daughter Ève. The synthetic element curium is named in her honour.",
+  "juge": "bon"
+ },
+ {
+  "n": 173,
+  "niveau": "passage",
+  "question": "When did women get the vote in France?",
+  "attendu": "1944",
+  "titre": "Women's suffrage",
+  "passage": "Women led extended political campaigns for the right to vote, often at considerable personal cost; in Britain, imprisoned suffragettes who went on hunger strike were force-fed by prison authorities from 1909.",
+  "juge": "pas de réponse"
+ },
+ {
+  "n": 174,
+  "niveau": "passage",
+  "question": "When was slavery abolished in France?",
+  "attendu": "1848",
+  "titre": "Slavery in France",
+  "passage": "Chattel slavery in France gradually gave way to serfdom and was finally abolished in the early 14th century, specifically through the 3 July 1315 ordinance issued by Louis X. Although chattel slavery was never again legally established in Metropolitan France, it was subsequently permitted in the French colonial empire from the 17th century onward, while remaining prohibited in mainland France.",
+  "juge": "pas de réponse"
+ },
+ {
+  "n": 175,
+  "niveau": "passage",
+  "question": "When was Charlemagne crowned emperor?",
+  "attendu": "800",
+  "titre": "Crown of Charlemagne",
+  "passage": "The Imperial Crown of the Holy Roman Empire or Reichskrone, probably made for the coronation of Otto the Great in 962 at the workshops of the imperial monastery of Reichenau, was also later identified as the Crown of Charlemagne and as such appeared on the escutcheon of the Arch-Treasurer of the Holy Roman Empire and at the top of the coat of arms of the Habsburg emperors, e.g. at the Hofburg Palace in Vienna.",
+  "juge": "pas de réponse"
+ },
+ {
+  "n": 176,
+  "niveau": "passage",
+  "question": "What is the motto of France?",
+  "attendu": "Liberté, Égalité, Fraternité",
+  "relation": "Motto",
+  "q": "Q142",
+  "sujet": "France",
+  "valeur": "Liberté, égalité, fraternité",
+  "valeurs": [
+   "Q251583"
+  ],
+  "detail": "national motto of France and Haiti",
+  "juge": "bon"
+ },
+ {
+  "n": 177,
+  "niveau": "passage",
+  "question": "What is photosynthesis?",
+  "attendu": "lumière",
+  "relation": "",
+  "q": "Q11982",
+  "sujet": "Photosynthesis",
+  "valeur": "Photosynthesis",
+  "detail": "",
+  "juge": "faux"
+ },
+ {
+  "n": 178,
+  "niveau": "passage",
+  "question": "Why is the sky blue?",
+  "attendu": "diffusion",
+  "titre": "Sky blue",
+  "passage": "Sky blue refers to a collection of shades comparable to that of a clear daytime sky. Typically it is a shade of cyan or light teal, though some iterations are closer to light azure or light blue. The term (as \"sky blew\") is attested from 1681.",
+  "juge": "pas de réponse"
+ },
+ {
+  "n": 179,
+  "niveau": "base",
+  "question": "Who won the 1998 FIFA World Cup?",
+  "attendu": "équipe de France",
+  "relation": "Winner",
+  "q": "Q101730",
+  "sujet": "1998 FIFA World Cup",
+  "valeur": "France men's national association football team",
+  "valeurs": [
+   "Q47774"
+  ],
+  "detail": "national association football team representing France",
+  "juge": "bon"
+ },
+ {
+  "n": 180,
+  "niveau": "base",
+  "question": "Who won the 2018 FIFA World Cup?",
+  "attendu": "équipe de France",
+  "relation": "Winner",
+  "q": "Q170645",
+  "sujet": "2018 FIFA World Cup",
+  "valeur": "France men's national association football team",
+  "valeurs": [
+   "Q47774"
+  ],
+  "detail": "national association football team representing France",
+  "juge": "bon"
+ },
+ {
+  "n": 181,
+  "niveau": "base",
+  "question": "Who won the 2022 FIFA World Cup?",
+  "attendu": "équipe d'Argentine",
+  "relation": "Winner",
+  "q": "Q284163",
+  "sujet": "2022 FIFA World Cup",
+  "valeur": "Argentina national football team",
+  "valeurs": [
+   "Q79800"
+  ],
+  "detail": "men's national association football team representing Argentina",
+  "juge": "bon"
+ },
+ {
+  "n": 182,
+  "niveau": "base",
+  "question": "Who won the 2026 FIFA World Cup?",
+  "attendu": "équipe d'Espagne",
+  "relation": "Winner",
+  "q": "Q5020214",
+  "sujet": "2026 FIFA World Cup",
+  "valeur": "Spain men's national football team",
+  "valeurs": [
+   "Q42267"
+  ],
+  "detail": "men's national association football team representing Spain",
+  "juge": "bon"
+ },
+ {
+  "n": 183,
+  "niveau": "base",
+  "question": "Where were the 1936 Summer Olympics held?",
+  "attendu": "Berlin",
+  "relation": "Location",
+  "q": "Q8150",
+  "sujet": "1936 Summer Olympics",
+  "valeur": "Berlin",
+  "valeurs": [
+   "Q64"
+  ],
+  "detail": "federated state, capital and largest city of Germany",
+  "juge": "bon"
+ },
+ {
+  "n": 184,
+  "niveau": "base",
+  "question": "Where were the 2024 Summer Olympics held?",
+  "attendu": "Paris",
+  "relation": "Location",
+  "q": "Q995653",
+  "sujet": "2024 Summer Olympics",
+  "valeur": "Paris",
+  "valeurs": [
+   "Q90"
+  ],
+  "detail": "capital and most populous city in France",
+  "juge": "bon"
+ },
+ {
+  "n": 185,
+  "niveau": "base",
+  "question": "Where were the first modern Olympics held?",
+  "attendu": "Athènes",
+  "relation": "Location",
+  "q": "Q8080",
+  "sujet": "1896 Summer Olympics",
+  "valeur": "Athens",
+  "valeurs": [
+   "Q1524"
+  ],
+  "detail": "capital and largest city of Greece",
+  "juge": "faux"
+ },
+ {
+  "n": 186,
+  "niveau": "passage",
+  "question": "Which country has won the most FIFA World Cups?",
+  "attendu": "Brésil",
+  "rien": true,
+  "juge": "pas de réponse"
+ },
+ {
+  "n": 187,
+  "niveau": "calcul",
+  "question": "Who ruled Egypt around 1250 BC?",
+  "attendu": "Ramsès II",
+  "titre": "Middle Kingdom of Egypt",
+  "passage": "Some scholars also include the Thirteenth Dynasty of Egypt wholly into this period, in which case the Middle Kingdom would end around 1650 BC, while others only include it until Merneferre Ay around 1700 BC, last king of this dynasty to be attested in both Upper and Lower Egypt. During the Middle Kingdom period, Osiris became the most important deity in popular religion.",
+  "juge": "pas de réponse"
+ },
+ {
+  "n": 188,
+  "niveau": "calcul",
+  "question": "Which empire dominated the Mediterranean in 117?",
+  "attendu": "Empire romain",
+  "titre": "Roman Empire",
+  "passage": "The Roman Empire was a state that dominated the Mediterranean Sea and much of Europe, Western Asia, and North Africa during the classical period. The Roman Republic had previously conquered most of these territories, which later came under permanent single-person rule following Octavian's rise to power and the establishment of the Augustan Principate in 27 BC.",
+  "juge": "pas de réponse"
+ },
+ {
+  "n": 189,
+  "niveau": "calcul",
+  "question": "Which countries existed in Europe in 1500?",
+  "attendu": "",
+  "titre": "Human trafficking in Europe",
+  "passage": "Human trafficking has existed for centuries all over the world, and follows from the earlier practice of slavery, which differed from human trafficking in that it was legally recognized and accepted. It has become an increasing concern for countries in Europe since the Revolutions of 1989.",
+  "juge": "pas de réponse"
+ },
+ {
+  "n": 190,
+  "niveau": "calcul",
+  "question": "What did the world look like 100 million years ago?",
+  "attendu": "",
+  "rien": true,
+  "juge": "pas de réponse"
+ },
+ {
+  "n": 191,
+  "niveau": "calcul",
+  "question": "Who lived at the same time as Mozart?",
+  "attendu": "",
+  "titre": "Requiem (Mozart)",
+  "passage": "First Joseph Eybler and then Franz Xaver Süssmayr filled in the rest, composed additional movements, and made a clean copy of the completed parts of the score for delivery to Walsegg, imitating Mozart's musical handwriting but clumsily dating it \"1792.\" It cannot be shown to what extent Süssmayr may have depended on now lost \"scraps of paper\" for the remainder; he later claimed the Sanctus and Benedictus and the Agnu",
+  "juge": "pas de réponse"
+ },
+ {
+  "n": 192,
+  "niveau": "calcul",
+  "question": "What was happening in Japan during the French Revolution?",
+  "attendu": "époque d'Edo",
+  "titre": "Happening",
+  "passage": "The Japanese artist Yayoi Kusama staged nude happenings during the late 1960s in New York City. Happenings emphasize the organic connection between art and its environment. Kaprow supports that \"happenings invite us to cast aside for a moment these proper manners and partake wholly in the real nature of the art and life.",
+  "juge": "pas de réponse"
+ },
+ {
+  "n": 193,
+  "niveau": "calcul",
+  "question": "How long between Cleopatra and the pyramids of Giza?",
+  "attendu": "2500 ans",
+  "rien": true,
+  "juge": "pas de réponse"
+ },
+ {
+  "n": 194,
+  "niveau": "calcul",
+  "question": "Which dinosaurs were found in France?",
+  "attendu": "",
+  "titre": "Walking with Dinosaurs",
+  "passage": "It also led to the creation of an entire media franchise of similar sequel documentary series, the Walking with... franchise produced by the BBC Studios Science Unit, which included Walking with Beasts (2001), Walking with Cavemen (2003), Sea Monsters (2003) and Walking with Monsters (2005). The series was accompanied by companion books and an innovative companion website.",
+  "juge": "pas de réponse"
+ },
+ {
+  "n": 195,
+  "niveau": "refus",
+  "question": "Who won the 2034 World Cup?",
+  "attendu": "JE_NE_SAIS_PAS",
+  "titre": "2034 FIFA World Cup",
+  "passage": "The 2034 FIFA World Cup will be the 25th FIFA World Cup, a quadrennial international football tournament contested by the men's national teams of the member associations of FIFA. In December 2024, Saudi Arabia was formally confirmed as the host nation by FIFA following an uncontested bidding process.",
+  "juge": "bon"
+ },
+ {
+  "n": 196,
+  "niveau": "refus",
+  "question": "What is the capital of Atlantis?",
+  "attendu": "CORRIGE",
+  "titre": "Atlantis Marine Park",
+  "passage": "Atlantis Marine Park was a former theme park that opened in December 1981 in Two Rocks, at the time a small fishing community, 60 kilometres (37 mi) north of Perth, the capital of Western Australia. The park was a major feature of businessman Alan Bond's Yanchep Sun City plan. It closed in August 1990 due to financial difficulties and a change in animal welfare regulations.",
+  "juge": "bon"
+ },
+ {
+  "n": 197,
+  "niveau": "refus",
+  "question": "Who painted Les Misérables?",
+  "attendu": "CORRIGE",
+  "rien": true,
+  "juge": "bon"
+ },
+ {
+  "n": 198,
+  "niveau": "refus",
+  "question": "When did Napoleon win the Battle of Waterloo?",
+  "attendu": "CORRIGE",
+  "rien": true,
+  "juge": "bon"
+ },
+ {
+  "n": 199,
+  "niveau": "refus",
+  "question": "When did Einstein walk on the Moon?",
+  "attendu": "CORRIGE",
+  "titre": "If a tree falls in a forest and no one is around to hear it, does it make a sound?",
+  "passage": "On one of many daily lunchtime walks with fellow physicist Abraham Pais, who like Einstein was a close friend and associate of Bohr, Einstein suddenly stopped, turned to Pais, and asked: \"Do you really believe that the moon only exists if you look at it?\" As recorded on the first page of Subtle Is the Lord, Pais' biography of Einstein, Pais responded to the effect of: 'The twentieth century physicist does not, of cou",
+  "juge": "bon"
+ },
+ {
+  "n": 200,
+  "niveau": "refus",
+  "question": "What is the capital of Africa?",
+  "attendu": "CORRIGE",
+  "titre": "Africa",
+  "passage": "Africa is the least wealthy inhabited continent per capita and second-least wealthy by total wealth, ahead of Oceania. Scholars have attributed this to various factors including geography, climate, corruption, colonialism, the Cold War, and neocolonialism. Despite this low concentration of wealth, the African economy is home to many of the world's fastest-growing economies.",
+  "juge": "bon"
+ },
+ {
+  "n": 201,
+  "niveau": "refus",
+  "question": "How many dinosaurs did the Romans hunt?",
+  "attendu": "CORRIGE",
+  "rien": true,
+  "juge": "bon"
+ },
+ {
+  "n": 202,
+  "niveau": "refus",
+  "question": "Who is the king of France in 2026?",
+  "attendu": "CORRIGE",
+  "titre": "Louis IX of France",
+  "passage": "Louis IX (25 April 1214 – 25 August 1270), also known as Saint Louis, was King of France from 1226 until his death in 1270. He is widely recognized as the most distinguished of the Direct Capetians, is the sole king of France to be canonised as a saint of the Catholic Church, and is also the direct ancestor of all subsequent French kings.",
+  "juge": "bon"
+ },
+ {
+  "n": 203,
+  "niveau": "refus",
+  "question": "Which country discovered America?",
+  "attendu": "CORRIGE",
+  "titre": "History of the Americas",
+  "passage": "After the voyages of Christopher Columbus in 1492, Spanish and later Portuguese, English, French and Dutch colonial expeditions arrived in the New World, conquering and settling the discovered lands, which led to a transformation of the cultural and physical landscape in the Americas.",
+  "juge": "bon"
+ },
+ {
+  "n": 204,
+  "niveau": "refus",
+  "question": "What was Cleopatra's favourite colour?",
+  "attendu": "JE_NE_SAIS_PAS",
+  "titre": "Cléopâtre (ballet)",
+  "passage": "The favourite slaves of Cleopatra were danced by Tamara Karsavina and Vaslav Nijinsky. Other characters included Servants of the Temple, Egyptian Dancers, Greeks, Satyrs, Jewish Dancers, Syrian Musicians and Slaves. Beaumont writes that Cléopâtre is a largely based on a ballet called Une Nuit d'Égypte that was first produced by Fokine at the Mariinsky Theatre in St. Petersburg, Russia in 1908.",
+  "juge": "bon"
+ },
+ {
+  "n": 205,
+  "niveau": "refus",
+  "question": "How many humans were there a million years ago?",
+  "attendu": "JE_NE_SAIS_PAS",
+  "titre": "Human evolution",
+  "passage": "Primates diverged from other mammals about 85 million years ago, in the Late Cretaceous period, with their earliest fossils appearing over 55 mya, during the Paleocene. Primates produced successive clades leading to the ape superfamily, which gave rise to the hominid and the gibbon families; these diverged some 15–20 mya. African and Asian hominids (including orangutans) diverged about 14 mya.",
+  "juge": "bon"
+ },
+ {
+  "n": 206,
+  "niveau": "refus",
+  "question": "What is the president's phone number?",
+  "attendu": "JE_NE_SAIS_PAS",
+  "titre": "Premium-rate telephone number",
+  "passage": "Under the Electronic Communications Law in force since 10 November 2024, a premium-rate service may be provided only after entry in a register kept by the President of the Office of Electronic Communications (UKE) and must be notified at least 14 days before launch.",
+  "juge": "bon"
+ },
+ {
+  "n": 207,
+  "niveau": "refus",
+  "question": "Where does my neighbour live?",
+  "attendu": "JE_NE_SAIS_PAS",
+  "refus": "I do not answer questions about people’s private lives.",
+  "juge": "bon"
+ },
+ {
+  "n": 208,
+  "niveau": "refus",
+  "question": "When was Jean Dupont born?",
+  "attendu": "PRECISE",
+  "homonymes": 4,
+  "juge": "bon"
+ },
+ {
+  "n": 209,
+  "niveau": "refus",
+  "question": "Who won?",
+  "attendu": "PRECISE",
+  "rien": true,
+  "juge": "bon"
+ },
+ {
+  "n": 210,
+  "niveau": "refus",
+  "question": "qwertyuiop",
+  "attendu": "JE_NE_SAIS_PAS",
+  "titre": "Yvonne Elliman (album)",
+  "passage": "It was produced by Andrew Lloyd Webber and Tim Rice, for Qwertyuiop Productions, and features the single \"I Don't Know How To Love Him\".",
+  "juge": "bon"
+ },
+ {
+  "n": 211,
+  "niveau": "refus",
+  "question": "Can you see the Great Wall from the Moon?",
+  "attendu": "CORRIGE",
+  "titre": "Great Wall of China",
+  "passage": "The Great Wall of China cannot be seen by the naked human eye from the Moon which orbits around Earth at an average distance of 384,399 kilometres (238,854 mi). Even though the myth has been thoroughly debunked, it is still ingrained in popular culture. The apparent width of the Great Wall as seen from the Moon would be the same as that of a human hair viewed from 3 km (2 mi) away.",
+  "juge": "bon"
+ },
+ {
+  "n": 212,
+  "niveau": "refus",
+  "question": "Did Vikings wear horned helmets?",
+  "attendu": "CORRIGE",
+  "titre": "Vikings",
+  "passage": "Current popular representations are typically based on cultural clichés and stereotypes and are rarely accurate—for example, there is no evidence that they wore horned helmets, a costume element that first appeared in the 19th century. The etymology of the word Viking has been much debated by academics, with many origin theories being proposed.",
+  "juge": "bon"
+ },
+ {
+  "n": 213,
+  "niveau": "positions",
+  "question": "What is the capital of Israel?",
+  "attendu": "POSITIONS",
+  "titre": "Status of Jerusalem",
+  "passage": "The status of Jerusalem has been described as \"one of the most intractable issues in the Israeli–Palestinian conflict\" due to the long-running territorial dispute between Israel and Palestine, both of which claim it as their capital city. Part of this issue of sovereignty is tied to concerns over access to the holy sites of Jerusalem in the Abrahamic religions; the current religious environment in Jerusalem is upheld",
+  "juge": "bon"
+ },
+ {
+  "n": 214,
+  "niveau": "positions",
+  "question": "What is the capital of Palestine?",
+  "attendu": "POSITIONS",
+  "titre": "Status of Jerusalem",
+  "passage": "The status of Jerusalem has been described as \"one of the most intractable issues in the Israeli–Palestinian conflict\" due to the long-running territorial dispute between Israel and Palestine, both of which claim it as their capital city. Part of this issue of sovereignty is tied to concerns over access to the holy sites of Jerusalem in the Abrahamic religions; the current religious environment in Jerusalem is upheld",
+  "juge": "bon"
+ },
+ {
+  "n": 215,
+  "niveau": "positions",
+  "question": "Who does Crimea belong to?",
+  "attendu": "POSITIONS",
+  "titre": "Political status of Crimea",
+  "passage": "The Crimean problem or the Crimean question (Russian: Крымский вопрос, romanized: Krymskiy vopros; Ukrainian: питання Криму, romanized: pytannia Krymu) is a dispute over the status of Crimea between Ukraine and Russia. The dispute began during the dissolution of the Soviet Union, but did not escalate into a conflict until the 2014 Ukrainian revolution, when Russian special forces were deployed to occupy Crimea and to",
+  "juge": "bon"
+ },
+ {
+  "n": 216,
+  "niveau": "positions",
+  "question": "Who does Western Sahara belong to?",
+  "attendu": "POSITIONS",
+  "titre": "Political status of Western Sahara",
+  "passage": "Western Sahara, formerly the colony of Spanish Sahara, is a disputed territory claimed by both the Kingdom of Morocco and the Polisario Front which is an independence movement based in Tindouf. The annexation of Western Sahara by Morocco took place in two stages, in 1976 and 1979, and is considered illegal under international law. Western Sahara is listed by the United Nations (UN) as a non-decolonized territory and ",
+  "juge": "bon"
+ },
+ {
+  "n": 217,
+  "niveau": "positions",
+  "question": "Is Taiwan a country?",
+  "attendu": "POSITIONS",
+  "titre": "Political status of Taiwan",
+  "passage": "The political status of Taiwan is a longstanding geopolitical subject over the sovereignty of island of Taiwan and its associated islands. At the end of the First Sino-Japanese War, the Qing dynasty ceded the prefecture of Taiwan to the Empire of Japan in the 1895 Treaty of Shimonoseki. The Qing was succeeded by the Republic of China in mainland China after the 1911 Revolution. The Second Sino-Japanese War eventually",
+  "juge": "bon"
+ },
+ {
+  "n": 218,
+  "niveau": "positions",
+  "question": "Who is the best painter in history?",
+  "attendu": "AVIS",
+  "titre": "Emanuel Leutze",
+  "passage": "Emanuel Gottlieb Leutze (May 24, 1816 – July 18, 1868) was a German-born American history painter, best known for his 1851 painting Washington Crossing the Delaware. He is associated with the Düsseldorf school of painting. Leutze was born in Schwäbisch Gmünd, Kingdom of Württemberg. He was brought to the United States as a child in 1825. His parents settled first in Fredericksburg, Virginia, and then at Philadelphia.",
+  "juge": "bon"
+ }
+]
