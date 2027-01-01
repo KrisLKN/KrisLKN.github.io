@@ -261,7 +261,7 @@ def images():
             if i.get("mime") not in ("image/jpeg", "image/png", "image/webp") or not LIBRE.match(v("LicenseShortName")) or (i.get("width") or 0) < 900: continue
             R.append({"f": p["title"], "w": i["width"], "h": i["height"], "lic": v("LicenseShortName"), "aut": v("Artist")[:120], "date": v("DateTimeOriginal")[:40], "dit": v("ImageDescription")[:260], "cat": v("Categories")[:300], "page": i.get("descriptionurl"), "t": i.get("thumburl"), "u": i.get("url")})
         return R
-    Q = dict(prop="imageinfo", iiprop="url|size|mime|extmetadata", iiurlwidth=400); T = {}
+    Q = dict(prop="imageinfo", iiprop="url|size|mime|extmetadata", iiurlwidth=500); T = {}
     for l in liste("images.txt"):
         k, pages, cats = [x.strip() for x in l.split("|")]; R = []; C = [c.strip() for c in cats.split(";") if c.strip()]
         for page in [p.strip() for p in pages.split(";") if p.strip()]:
@@ -287,7 +287,7 @@ def images():
 def choix():
     (S / "grandes").mkdir(exist_ok=True); D = {}
     for l in liste("choix.txt"):
-        k, f = l.split("|", 1); j = api("commons", action="query", titles=f.strip(), prop="imageinfo", iiprop="url|size|extmetadata", iiurlwidth=1100); i = ((j.get("query", {}).get("pages") or [{}])[0].get("imageinfo") or [{}])[0]; b = lire(i.get("thumburl") or i.get("url") or "https://commons.wikimedia.org/404"); m = i.get("extmetadata") or {}
+        k, f = l.split("|", 1); j = api("commons", action="query", titles=f.strip(), prop="imageinfo", iiprop="url|size|extmetadata", iiurlwidth=960); i = ((j.get("query", {}).get("pages") or [{}])[0].get("imageinfo") or [{}])[0]; b = lire(i.get("thumburl") or i.get("url") or "https://commons.wikimedia.org/404"); m = i.get("extmetadata") or {}
         if b: (S / "grandes" / f"{k.strip()}.jpg").write_bytes(b); D[k.strip()] = {"f": f.strip(), "page": i.get("descriptionurl"), **{a: re.sub(r"<[^>]+>|\s+", " ", str((m.get(c) or {}).get("value", ""))).strip()[:200] for a, c in (("lic", "LicenseShortName"), ("licu", "LicenseUrl"), ("aut", "Artist"))}}
         else: print("manque", k, f, flush=True)
         time.sleep(.5)
