@@ -173,6 +173,22 @@ def pages():
         time.sleep(.8)
     ranger("wikidata", {"f": F, "n": N})
 
+def eutyn():
+    d = json.loads(lire("https://www.data.gouv.fr/api/1/datasets/scrutins-publics-et-votes-des-deputes-a-lassemblee-nationale-depuis-2012/")); ranger("jeu", d); print(d["license"], d["description"][:3000])
+    for r in d["resources"]:
+        u = r["url"]; print(r["title"], u, flush=True)
+        if "scrutins_L" in u or re.search(r"(deputes|groupes|acteurs|organes)[^/]*\.csv$", u) and "votes" not in u:
+            b = lire(u); b and ((S / (u.split("/")[-1] + ".gz")).write_bytes(gzip.compress(b)), print(b[:700]))
+        elif u.endswith("votes_deputes_L14_2012.csv") or u.endswith(".json") or u.endswith(".md"):
+            b = lire(u); b and print(b[:1500])
+    for o in ("datan",):
+        for d in json.loads(lire(f"https://www.data.gouv.fr/api/1/organizations/{o}/datasets/?page_size=40"))["data"]:
+            print(d["slug"], d["license"])
+            for r in d["resources"]:
+                b = lire(r["url"]); b and ((S / (r["url"].split("/")[-1] + ".gz")).write_bytes(gzip.compress(b)), print(b[:900]))
+    for q in ("affaires judiciaires élus", "poligraph", "HATVP déclarations", "prêts partis politiques", "aide publique aux partis", "gouvernements Ve République ministres", "sondages présidentielle 2027", "programmes candidats présidentielle 2027", "programme électoral"):
+        for d in json.loads(lire("https://www.data.gouv.fr/api/1/datasets/?" + urllib.parse.urlencode({"q": q, "page_size": 12})) or b'{"data":[]}')["data"]:
+            print("  *", q, "|", d["slug"], "|", (d.get("organization") or {}).get("name"), d.get("license"), [(x["title"][:50], x["format"], x["url"]) for x in d["resources"]][:5])
 def sonde():
     U = """https://data.assemblee-nationale.fr/static/openData/repository/17/loi/scrutins/Scrutins.json.zip
 https://data.assemblee-nationale.fr/static/openData/repository/14/loi/scrutins/Scrutins_XIV.json.zip
@@ -208,4 +224,4 @@ https://www.data.gouv.fr/api/1/datasets/?q=r%C3%A9sultats+%C3%A9lection+pr%C3%A9
                 else: print(b[:900])
             else: print("  ", b[:700] if "html" in (r.headers.get("Content-Type") or "") else b[:60])
         except Exception as e: print("==", u, repr(e)[:160])
-{"sonde": sonde, "votes": votes, "senat": senat, "discours": discours, "argent": argent, "pages": pages}[quoi]()
+{"eutyn": eutyn, "sonde": sonde, "votes": votes, "senat": senat, "discours": discours, "argent": argent, "pages": pages}[quoi]()
