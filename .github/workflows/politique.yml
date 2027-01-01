@@ -2,7 +2,7 @@ name: Comment on vote et avec qui
 on:
   push: {branches: [monde-atelier], paths: ["politique/**"]}
 permissions: {contents: write}
-concurrency: {group: politique-${{ github.sha }}, cancel-in-progress: false}
+concurrency: {group: politique-verif, cancel-in-progress: false}
 jobs:
   source:
     runs-on: ubuntu-latest
