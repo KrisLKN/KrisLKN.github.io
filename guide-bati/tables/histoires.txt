@@ -1,0 +1,165 @@
+# parti | année | ce qui change
+sfio|1905|Les socialistes s'unissent derrière Jean Jaurès et Jules Guesde.
+sfio|1914|Jaurès est assassiné. Les socialistes soutiennent la guerre.
+sfio|1920|À Tours, la majorité part fonder le Parti communiste.
+sfio|1936|Léon Blum gouverne avec le Front populaire.
+sfio|1956|Guy Mollet gouverne et intensifie la guerre en Algérie.
+sfio|1969|Après un score de 5 %, le parti laisse la place au Parti socialiste.
+pcf|1920|Il naît au congrès de Tours et suit Moscou.
+pcf|1936|Il soutient le Front populaire, sans entrer au gouvernement.
+pcf|1945|Très présent dans la Résistance, il devient le premier parti de France, avec plus d'un quart des voix.
+pcf|1947|Ses ministres sont renvoyés du gouvernement. La guerre froide commence.
+pcf|1976|Il abandonne l'idée de « dictature du prolétariat ».
+pcf|1981|Quatre ministres communistes entrent au gouvernement. Ils partent en 1984.
+pcf|1997|Il revient au gouvernement avec Lionel Jospin.
+pcf|2012|Il soutient Jean-Luc Mélenchon, comme en 2017.
+pcf|2022|Il présente son propre candidat, Fabien Roussel, puis rejoint la NUPES aux législatives.
+ps|1971|Au congrès d'Épinay, François Mitterrand prend la tête du parti.
+ps|1972|Il signe un programme commun avec les communistes.
+ps|1981|Mitterrand est élu. Retraite à 60 ans, nationalisations, fin de la peine de mort.
+ps|1983|Le tournant de la rigueur : le parti accepte l'économie de marché.
+ps|1997|La « gauche plurielle » gouverne : 35 heures, PACS.
+ps|2002|Lionel Jospin est éliminé au premier tour.
+ps|2005|Le parti se déchire sur la Constitution européenne.
+ps|2012|François Hollande est élu. Le parti se divise ensuite sur la loi Travail.
+ps|2017|Benoît Hamon fait 6,4 %. Beaucoup d'élus partent chez Emmanuel Macron.
+ps|2022|Anne Hidalgo fait 1,7 %. Le parti rejoint la NUPES, l'alliance de la gauche.
+ps|2024|Il entre dans le Nouveau Front populaire et double son nombre de députés.
+ps|2025|Il ne renverse pas Sébastien Lecornu, en échange de la suspension de la réforme des retraites.
+rn|1972|Jean-Marie Le Pen prend la tête du Front national, créé avec le mouvement Ordre nouveau.
+rn|1984|Premier grand score : 11 % aux européennes.
+rn|1986|Avec la proportionnelle, 35 députés entrent à l'Assemblée.
+rn|1998|Bruno Mégret part avec une grande partie des cadres.
+rn|2002|Jean-Marie Le Pen est au second tour de la présidentielle.
+rn|2011|Marine Le Pen prend la tête du parti et cherche à changer son image.
+rn|2015|Jean-Marie Le Pen est exclu par sa fille.
+rn|2018|Le Front national devient le Rassemblement national.
+rn|2022|89 députés. Le parti ne demande plus la sortie de l'euro. Jordan Bardella devient président.
+rn|2024|Premier aux européennes avec 31 %. Le parti et ses alliés ont plus de 140 députés.
+rpr|1976|Jacques Chirac fonde le parti et s'oppose vite à Giscard.
+rpr|1986|Première cohabitation : il gouverne sous Mitterrand.
+rpr|1992|Le parti est coupé en deux sur Maastricht : Chirac dit oui, Pasqua et Séguin disent non.
+rpr|1995|Chirac est élu président.
+udf|1978|Giscard rassemble les partis qui le soutiennent.
+udf|2002|La plupart des élus rejoignent l'UMP. François Bayrou refuse.
+udf|2007|Bayrou fait 18,6 % et transforme le parti en Mouvement démocrate.
+ump|2002|La droite et une partie du centre s'unissent derrière Jacques Chirac.
+ump|2007|Nicolas Sarkozy est élu président.
+ump|2012|Guerre des chefs entre Jean-François Copé et François Fillon.
+ump|2014|L'affaire Bygmalion éclate.
+ump|2015|Le parti devient Les Républicains.
+lr|2017|François Fillon est éliminé au premier tour. Une partie des élus rejoint Emmanuel Macron.
+lr|2022|Valérie Pécresse fait 4,8 %.
+lr|2024|Son président, Éric Ciotti, s'allie au Rassemblement national. Le parti se coupe en deux.
+lr|2025|Bruno Retailleau prend la présidence du parti.
+renaissance|2016|Emmanuel Macron lance En marche, « ni de droite ni de gauche ».
+renaissance|2017|Il gagne la présidentielle, puis la majorité absolue.
+renaissance|2022|Macron est réélu, mais perd la majorité absolue.
+renaissance|2024|Après la dissolution, le parti passe derrière la gauche unie. Gabriel Attal en prend la tête.
+lfi|2016|Jean-Luc Mélenchon crée un mouvement, sans adhérents payants ni votes de congrès.
+lfi|2017|Il fait 19,6 %. Le mouvement a 17 députés.
+lfi|2022|Il fait 22 %, tout près du second tour. La NUPES unit la gauche autour de lui.
+lfi|2024|Plusieurs figures sont écartées, comme Alexis Corbière et Raquel Garrido. François Ruffin part.
+lfi|2026|Le mouvement gagne des mairies, dont Roubaix et Creil.
+verts|1984|Plusieurs groupes écologistes s'unissent.
+verts|1989|Plus de 10 % aux européennes.
+verts|1997|Les Verts entrent au gouvernement avec Dominique Voynet.
+eelv|2010|Les Verts s'unissent aux listes Europe Écologie, qui ont fait 16 % en 2009.
+eelv|2012|Deux ministres au gouvernement. Cécile Duflot part en 2014.
+eelv|2020|Ils gagnent Lyon, Bordeaux et Strasbourg.
+eelv|2022|Yannick Jadot fait 4,6 %. Le parti rejoint la NUPES.
+eelv|2026|Les adhérents choisissent de soutenir Jean-Luc Mélenchon pour 2027.
+modem|2007|François Bayrou fonde le parti après son score de 18,6 %.
+modem|2017|Il s'allie à Emmanuel Macron et retrouve un groupe à l'Assemblée.
+modem|2024|François Bayrou devient Premier ministre.
+horizons|2021|Édouard Philippe lance son parti, allié d'Emmanuel Macron.
+horizons|2024|Il se déclare candidat à la prochaine présidentielle.
+horizons|2026|Édouard Philippe quitte la présidence du parti pour élargir sa candidature.
+reconquete|2021|Éric Zemmour annonce sa candidature et crée le parti.
+reconquete|2022|Il fait 7,1 % à la présidentielle.
+reconquete|2024|Marion Maréchal est exclue après avoir appelé à voter pour l'alliance du RN.
+udr|2024|Après son départ des Républicains, l'association devient un parti.
+udr|2026|Éric Ciotti est élu maire de Nice.
+pp|2018|Raphaël Glucksmann et d'autres lancent le mouvement.
+pp|2024|Sa liste avec le PS fait près de 14 % aux européennes.
+pp|2026|Raphaël Glucksmann gagne la primaire des socialistes, le 11 octobre. Il est leur candidat pour 2027.
+gaullistes|1947|De Gaulle crée le Rassemblement du peuple français.
+gaullistes|1958|Les gaullistes fondent l'UNR et gagnent les législatives.
+gaullistes|1968|Après Mai 68, ils ont la majorité absolue à eux seuls.
+gaullistes|1976|Jacques Chirac transforme le parti en RPR.
+mrp|1946|Il est un temps le premier parti de France.
+mrp|1950|Robert Schuman lance la construction de l'Europe.
+radical|1901|Il est le premier grand parti organisé du pays.
+radical|1924|Il gouverne avec le Cartel des gauches.
+radical|1936|Il participe au Front populaire.
+radical|1972|Il se coupe en deux : une partie rejoint la gauche.
+lo|1974|Arlette Laguiller est la première femme candidate à une présidentielle.
+lo|2002|Elle fait 5,7 %.
+npa|2009|La LCR d'Alain Krivine et Olivier Besancenot se dissout pour créer le parti.
+npa|2022|Le parti se coupe en deux.
+psf|1936|Né après l'interdiction des Croix-de-Feu, il devient un très grand parti.
+af|1926|Le pape condamne le mouvement.
+af|1936|Les ligues de l'Action française sont dissoutes.
+udca|1956|Le mouvement fait élire une cinquantaine de députés, dont Jean-Marie Le Pen.
+guesde|1882|Jules Guesde fonde un parti d'ouvriers, inspiré de Karl Marx.
+guesde|1905|Ses membres entrent dans le parti socialiste unifié, la SFIO.
+ad|1901|Des républicains modérés créent le parti.
+fr|1903|Les républicains les plus à droite se regroupent contre les radicaux.
+fr|1948|Le parti disparaît.
+cdf|1927|Des anciens combattants décorés créent l'association.
+cdf|1931|François de La Rocque en prend la tête.
+cdf|1936|Le Front populaire dissout les Croix-de-Feu. Elles deviennent le Parti social français.
+ppf|1936|Jacques Doriot, ancien communiste, fonde un parti d'inspiration fasciste.
+ppf|1941|Il fonde une légion de volontaires pour combattre aux côtés des Allemands en Russie.
+cnip|1949|Des élus de droite modérée créent le parti.
+cnip|1958|Il soutient le retour du général de Gaulle.
+cnip|1962|Il rompt avec de Gaulle. Les amis de Giscard partent et créent les Républicains indépendants.
+ri|1962|Valéry Giscard d'Estaing et ses amis quittent le CNIP pour rester avec de Gaulle.
+psu|1960|Des socialistes opposés à la guerre d'Algérie fondent le parti.
+psu|1967|Michel Rocard en prend la tête. Il part au Parti socialiste en 1974.
+psu|1989|Le parti se dissout.
+lcr|1969|Des trotskistes, autour d'Alain Krivine, créent la Ligue communiste.
+lcr|1973|L'État dissout la Ligue. Elle renaît sous un autre nom en 1974.
+lcr|2002|Olivier Besancenot, facteur, fait 4,25 % à la présidentielle.
+lcr|2009|La Ligue se dissout dans le Nouveau Parti anticapitaliste.
+prg|1972|Des radicaux quittent leur parti pour s'allier aux socialistes et aux communistes.
+prg|2017|Il commence à fusionner avec le Parti radical.
+prg|2019|Il reprend son indépendance.
+ge|1990|Brice Lalonde et d'autres créent un parti écologiste, à côté des Verts.
+ge|2018|Delphine Batho en prend la tête et défend la décroissance.
+mrc|1993|Opposés au traité de Maastricht, des socialistes partent avec Jean-Pierre Chevènement.
+mrc|2002|Jean-Pierre Chevènement fait 5,3 % à la présidentielle.
+mrc|2003|Le mouvement prend son nom actuel.
+mpf|1994|La liste de Philippe de Villiers fait 12,3 % aux européennes. Il fonde le parti.
+mpf|2018|Le parti disparaît.
+mnr|1999|Bruno Mégret, exclu du Front national, crée son parti.
+mnr|2008|Bruno Mégret se met en retrait de la politique.
+dlf|1999|Nicolas Dupont-Aignan crée un courant à l'intérieur du RPR.
+dlf|2008|Le courant devient un parti.
+dlf|2017|Nicolas Dupont-Aignan fait 4,7 % et soutient Marine Le Pen au second tour.
+upr|2007|François Asselineau crée le parti pour sortir de l'Union européenne.
+nc|2007|Des centristes refusent la ligne de François Bayrou et soutiennent Nicolas Sarkozy.
+nc|2016|Le parti prend le nom Les Centristes.
+nc|2026|Il reprend le nom Nouveau Centre et soutient David Lisnard pour 2027.
+pg|2008|Jean-Luc Mélenchon quitte le Parti socialiste et fonde le parti.
+pg|2012|Avec les communistes, il forme le Front de gauche. Mélenchon est leur candidat.
+pg|2016|Le parti aide à lancer La France insoumise.
+udi|2012|Jean-Louis Borloo rassemble plusieurs partis du centre.
+udi|2022|Hervé Marseille en prend la tête.
+patriotes|2017|Florian Philippot quitte le Front national et crée le parti.
+generations|2017|Benoît Hamon quitte le Parti socialiste et fonde le mouvement.
+generations|2022|Il rejoint la NUPES, puis le Nouveau Front populaire en 2024.
+agir|2017|Des élus exclus des Républicains, favorables à Emmanuel Macron, créent le parti.
+agir|2022|Le parti est intégré à Renaissance.
+identite|2024|Marion Maréchal, exclue de Reconquête, prend la tête d'un petit parti et le renomme.
+nouvelle-energie|2014|David Lisnard crée une structure locale, à Cannes.
+nouvelle-energie|2026|Il quitte Les Républicains et se présente à la présidentielle.
+debout|2017|François Ruffin crée Picardie debout.
+debout|2025|Le mouvement s'étend à tout le pays et prend le nom Debout !
+lfi|2026|Jean-Luc Mélenchon se présente pour la quatrième fois. Les Écologistes choisissent de le soutenir.
+pcf|2018|Fabien Roussel prend la tête du parti.
+pcf|2026|Fabien Roussel est de nouveau désigné candidat.
+lr|2026|Bruno Retailleau est désigné candidat pour 2027 par les adhérents.
+reconquete|2026|Éric Zemmour se présente de nouveau.
+udr|2012|Éric Ciotti crée une association d'amis, dont le parti est issu.
+eelv|2026|En novembre, Yannick Jadot quitte le parti et soutient Raphaël Glucksmann.

@@ -1,0 +1,51 @@
+# clé | nom | sigle | début | fin | couleur | place (0 à gauche de l'hémicycle, 10 à droite) | vient de | page Wikipédia | compte CNCCFP | en une phrase
+guesde|Parti ouvrier français|POF|1882|1902|#b23a48|1.6||||Le premier parti socialiste organisé en France.
+sfio|Section française de l'Internationale ouvrière|SFIO|1905|1969|#d6336c|3.4|guesde|Section française de l'Internationale ouvrière||Le parti des socialistes, de Jaurès à Blum et Mollet.
+pcf|Parti communiste français|PCF|1920||#c8102e|1.5|sfio|Parti communiste français|60|Il défend les salariés et les services publics. Il a longtemps été lié à Moscou.
+radical|Parti radical|RAD|1901||#c98a12|4.7||Parti radical (France)|70|Le plus vieux parti de France : la République, la laïcité, l'école.
+ad|Alliance démocratique|AD|1901|1949|#8a8f98|6.2||Alliance démocratique (France)||Des républicains modérés, entre les radicaux et la droite.
+af|Action française|AF|1899||#6b5b95|9.8||Action française||Un mouvement royaliste et nationaliste, qui refuse la République.
+fr|Fédération républicaine|FR|1903|1940|#5f7ea8|7.6||Fédération républicaine||La droite classique et catholique d'avant 1940.
+cdf|Croix-de-Feu|CDF|1927|1936|#7c6a5a|8.6||Croix-de-Feu||Des anciens combattants devenus un grand mouvement de rue.
+psf|Parti social français|PSF|1936|1940|#7c6a5a|8.3|cdf|Parti social français||Un parti de masse de droite, né de l'interdiction des Croix-de-Feu.
+ppf|Parti populaire français|PPF|1936|1945|#4a4038|9.4||Parti populaire français||Un parti fasciste fondé par un ancien communiste, Jacques Doriot.
+mrp|Mouvement républicain populaire|MRP|1944|1967|#4a90c2|5.7||Mouvement républicain populaire||Des catholiques issus de la Résistance, très favorables à l'Europe.
+gaullistes|Partis gaullistes (RPF, UNR, UDR)|UNR-UDR|1947|1976|#2f5d9b|7||Union des démocrates pour la République||Les partis qui soutiennent le général de Gaulle, puis Georges Pompidou.
+cnip|Centre national des indépendants|CNIP|1949||#6f88b5|7.7||Centre national des indépendants et paysans|13|Une droite libérale et rurale, très forte dans les années 1950.
+udca|Mouvement Poujade|UDCA|1953|1962|#8c6d46|9||Union de défense des commerçants et artisans||La révolte des petits commerçants contre les impôts.
+ri|Républicains indépendants|RI|1962|1977|#5a86c5|6.9|cnip|Fédération nationale des républicains indépendants||Le parti de Valéry Giscard d'Estaing avant son élection.
+psu|Parti socialiste unifié|PSU|1960|1990|#b5527e|2.6|sfio|Parti socialiste unifié (France)||Une gauche nouvelle, celle de Michel Rocard, opposée à la guerre d'Algérie.
+lcr|Ligue communiste révolutionnaire|LCR|1969|2009|#b02a37|0.6||Ligue communiste révolutionnaire||Un parti trotskiste né de Mai 68.
+lo|Lutte ouvrière|LO|1968||#a11f2b|0.2||Lutte ouvrière|96|Il veut que les travailleurs renversent le capitalisme.
+ps|Parti socialiste|PS|1969||#d6336c|3.4|sfio,psu|Parti socialiste (France)|76|Il veut réduire les inégalités par des réformes. Il a gouverné avec Mitterrand, Jospin et Hollande.
+prg|Parti radical de gauche|PRG|1972||#dca11d|4.2|radical|Parti radical de gauche|52|Des radicaux qui ont choisi l'alliance avec les socialistes.
+rn|Front national, puis Rassemblement national|RN|1972||#15284f|9.1||Rassemblement national|40|Il veut réduire fortement l'immigration et réserver des aides aux Français.
+rpr|Rassemblement pour la République|RPR|1976|2002|#27549b|7.3|gaullistes|Rassemblement pour la République||Le parti fondé par Jacques Chirac.
+udf|Union pour la démocratie française|UDF|1978|2007|#4a90c2|6|ri,mrp,radical|Union pour la démocratie française||Le rassemblement du centre et de la droite libérale autour de Giscard.
+verts|Les Verts|Verts|1984|2010|#2e8b57|2.8||Les Verts (France)|104|Le premier grand parti écologiste.
+ge|Génération écologie|GE|1990||#6aa84f|3.9||Génération écologie|42|Un petit parti écologiste, aujourd'hui favorable à la décroissance.
+mrc|Mouvement républicain et citoyen|MRC|1993||#a9476b|4|ps|Mouvement républicain et citoyen|127|Une gauche attachée à la nation, autour de Jean-Pierre Chevènement.
+mpf|Mouvement pour la France|MPF|1994|2018|#5b6fa3|8.3|udf|Mouvement pour la France|177|Un parti contre l'Europe fédérale, autour de Philippe de Villiers.
+mnr|Mouvement national républicain|MNR|1999||#3c3f58|9.6|rn|Mouvement national républicain|305|La scission du Front national menée par Bruno Mégret.
+dlf|Debout la France|DLF|1999||#4464a0|8|ump|Debout la France|410|Un parti gaulliste et souverainiste.
+ump|Union pour un mouvement populaire|UMP|2002|2015|#1f5fa8|7.3|rpr,udf|Union pour un mouvement populaire|401|Le grand parti de droite de Chirac puis de Sarkozy.
+upr|Union populaire républicaine|UPR|2007||#4b7a8c|8.1||Union populaire républicaine (2007)|806|Il veut sortir de l'Union européenne, de l'euro et de l'OTAN.
+modem|Mouvement démocrate|MoDem|2007||#e8711a|5.6|udf|Mouvement démocrate (France)|529|Un parti du centre, pour l'Europe et les comptes en ordre.
+nc|Nouveau Centre, puis Les Centristes|LC|2007||#56a3c9|6.3|udf|Nouveau Centre|531|Des centristes restés alliés à la droite.
+pg|Parti de gauche|PG|2009||#b3344d|1.9|ps|Parti de gauche (France)|519|Le premier parti fondé par Jean-Luc Mélenchon.
+npa|Nouveau Parti anticapitaliste|NPA|2009||#c23b3b|0.6|lcr|Nouveau Parti anticapitaliste|578|Il veut rompre avec le capitalisme. Il s'est coupé en deux en 2022.
+eelv|Europe Écologie Les Verts, puis Les Écologistes|ÉCO|2010||#2e8b57|2.8|verts|Les Écologistes|104|L'écologie, la sortie du nucléaire, une Europe plus forte.
+udi|Union des démocrates et indépendants|UDI|2012||#6f7fd1|6.2|nc,radical|Union des démocrates et indépendants|709|Un regroupement de partis du centre droit.
+lr|Les Républicains|LR|2015||#1f5fa8|7.3|ump|Les Républicains|401|La droite de gouvernement : moins d'impôts, plus d'autorité, moins d'immigration.
+renaissance|En Marche, puis Renaissance|REN|2016||#d99a00|5.2||Renaissance (parti)|910|Le parti fondé par Emmanuel Macron : Europe, entreprises, réformes.
+lfi|La France insoumise|LFI|2016||#a3195b|1.8|pg|La France insoumise|976|Une Sixième République, la retraite à 60 ans, une forte hausse des impôts des plus riches.
+patriotes|Les Patriotes|LP|2017||#3f4f7f|8.8|rn|Les Patriotes|1027|Il veut quitter l'Union européenne.
+generations|Génération.s|G.s|2017||#2aa198|2.9|ps|Génération.s|945|Le mouvement de Benoît Hamon : revenu universel et écologie.
+agir|Agir|AGIR|2017|2022|#4fa3d8|6.4|lr|Agir (parti politique)|1054|Des élus de droite alliés à Emmanuel Macron.
+pp|Place publique|PP|2018||#e07a9f|3.8||Place publique (parti politique)|1098|Une gauche très européenne, autour de Raphaël Glucksmann.
+identite|Identité-Libertés|IDL|2017||#54477a|9.3||Identité-Libertés||Le parti présidé par Marion Maréchal depuis 2024.
+reconquete|Reconquête|REC|2021||#5b4a3f|9.7||Reconquête (parti politique)|1307|Le parti d'Éric Zemmour, centré sur l'immigration et l'identité.
+horizons|Horizons|HOR|2021||#2a9fd6|6||Horizons (parti politique)|1344|Le parti d'Édouard Philippe, au centre droit.
+nouvelle-energie|Nouvelle Énergie|NE|2014||#6c8ebf|7.5|lr||834|Le parti de David Lisnard : moins d'État et moins de normes.
+udr|Union des droites pour la République|UDR|2024||#2b3f8f|8.4|lr|Union des droites pour la République|702|Le parti d'Éric Ciotti, allié au Rassemblement national.
+debout|Debout !|DEBOUT|2017||#7a4b94|2.5||Debout ! (parti politique)|1157|Le mouvement de François Ruffin.

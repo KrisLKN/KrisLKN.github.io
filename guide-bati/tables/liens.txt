@@ -1,0 +1,218 @@
+# A | B | genre (famille, equipe, allie, rival, maitre, argent) | phrase
+Georges Jacques Danton|Maximilien de Robespierre|rival|Alliés au début de la République, puis ennemis. Danton est exécuté en 1794.
+Victor Hugo|Napoléon III|rival|Hugo l'a soutenu en 1848, puis l'attaque depuis l'exil : il l'appelle « Napoléon le Petit ».
+Alphonse de Lamartine|Napoléon III|rival|Tous deux candidats en 1848. Lamartine est écrasé.
+Adolphe Thiers|Louise Michel|rival|Il fait écraser la Commune, elle se bat sur les barricades.
+Léon Gambetta|Jules Ferry|allie|Deux chefs des républicains qui installent le régime.
+Georges Clemenceau|Jules Ferry|rival|Clemenceau l'attaque sur les conquêtes coloniales et contribue à sa chute en 1885.
+Georges Clemenceau|Jean Jaurès|rival|Ils s'opposent sur les grèves, à la Chambre, en 1906.
+Jean Jaurès|Jules Guesde|allie|Longtemps opposés, ils s'unissent dans le même parti en 1905.
+Jean Jaurès|Léon Blum|maitre|Jaurès convainc le jeune Blum de devenir socialiste.
+Aristide Briand|Jean Jaurès|allie|Ils travaillent ensemble à la loi de 1905.
+Léon Blum|Maurice Thorez|allie|Le chef communiste soutient le gouvernement Blum en 1936, sans y entrer.
+Léon Blum|Édouard Daladier|allie|Ils gouvernent ensemble pendant le Front populaire.
+Léon Blum|Jean Zay|equipe|Blum le nomme ministre de l'Éducation à 31 ans.
+Maurice Thorez|Jacques Doriot|rival|Ils se disputent la tête du Parti communiste. Doriot est exclu en 1934.
+Philippe Pétain|Pierre Laval|equipe|Laval est le chef de son gouvernement à Vichy.
+Philippe Pétain|Charles Maurras|allie|Maurras soutient son régime.
+Charles de Gaulle|Philippe Pétain|rival|De Gaulle a servi sous ses ordres. En 1940, Pétain signe l'armistice, de Gaulle le refuse depuis Londres.
+Charles de Gaulle|Jean Moulin|equipe|De Gaulle l'envoie unir la Résistance.
+Charles de Gaulle|Michel Debré|equipe|Debré rédige la Constitution et devient son Premier ministre.
+Charles de Gaulle|Georges Pompidou|equipe|Son Premier ministre pendant six ans. Ils se brouillent après Mai 68.
+Charles de Gaulle|François Mitterrand|rival|Ils s'affrontent au second tour en 1965.
+Charles de Gaulle|Jacques Foccart|equipe|Son conseiller pour l'Afrique.
+Robert Schuman|Jean Monnet|allie|Monnet écrit le plan, Schuman l'annonce : c'est le début de l'Europe.
+Pierre Mendès France|François Mitterrand|equipe|Mitterrand est son ministre de l'Intérieur en 1954.
+Pierre Poujade|Jean-Marie Le Pen|maitre|Poujade le fait élire député en 1956, à 27 ans.
+Jean-Louis Tixier-Vignancour|Jean-Marie Le Pen|equipe|Le Pen dirige sa campagne présidentielle en 1965.
+Georges Pompidou|Jacques Chirac|maitre|Pompidou le fait entrer au gouvernement et le surnomme « mon bulldozer ».
+Georges Pompidou|Jacques Chaban-Delmas|equipe|Son premier Premier ministre, remplacé en 1972.
+Valéry Giscard d'Estaing|Jacques Chirac|rival|Chirac l'aide à gagner en 1974 et devient son Premier ministre. Il démissionne en 1976 et devient son adversaire.
+Valéry Giscard d'Estaing|Simone Veil|equipe|Il la nomme ministre de la Santé.
+Valéry Giscard d'Estaing|François Mitterrand|rival|Deux duels : Giscard gagne en 1974, Mitterrand en 1981.
+Jacques Chirac|Simone Veil|equipe|Elle défend la loi sur l'avortement dans son gouvernement.
+François Mitterrand|Georges Marchais|allie|Ils signent le programme commun en 1972, puis se disputent en 1977.
+François Mitterrand|Michel Rocard|rival|Rivaux dans le même parti. Mitterrand le nomme Premier ministre, puis le renvoie en 1991.
+François Mitterrand|Robert Badinter|equipe|Il le nomme ministre pour abolir la peine de mort.
+François Mitterrand|Laurent Fabius|maitre|Il en fait le plus jeune Premier ministre de l'époque.
+François Mitterrand|Lionel Jospin|maitre|Il lui confie la direction du parti en 1981.
+François Mitterrand|Jacques Chirac|rival|Première cohabitation en 1986, puis duel en 1988. Mitterrand gagne.
+François Mitterrand|Jacques Séguéla|argent|Le publicitaire travaille sur sa campagne de 1981, avec le slogan « La force tranquille ».
+François Mitterrand|Bernard Tapie|equipe|Il en fait un ministre de la Ville en 1992.
+François Mitterrand|Liliane Bettencourt|argent|Il est l'ami de son mari André, plus tard ministre, depuis leur jeunesse.
+Jacques Delors|Martine Aubry|famille|Père et fille.
+Jacques Chirac|Édouard Balladur|rival|« Amis de trente ans », ils s'affrontent à la présidentielle de 1995.
+Jacques Chirac|Alain Juppé|equipe|« Le meilleur d'entre nous », dit Chirac, qui le nomme Premier ministre.
+Jacques Chirac|Nicolas Sarkozy|rival|Sarkozy choisit Balladur en 1995. Il revient comme ministre en 2002.
+Jacques Chirac|Dominique de Villepin|equipe|Son bras droit à l'Élysée, puis son Premier ministre.
+Jacques Chirac|Philippe Séguin|allie|Séguin l'aide à gagner en 1995 sur le thème de la « fracture sociale ».
+Jacques Chirac|Lionel Jospin|rival|Duel en 1995, puis cinq ans de cohabitation.
+Jacques Chirac|Jean-Marie Le Pen|rival|Second tour en 2002. Chirac refuse de débattre avec lui.
+Jacques Chirac|François Pinault|argent|Ils se rencontrent en 1976. À la fin de sa vie, Chirac habite un hôtel particulier que Pinault met à sa disposition.
+Jacques Chirac|Marcel Dassault|argent|Ami de son père, l'industriel le recommande à Pompidou et paie un journal pour sa première campagne.
+Jacques Chirac|Robert Bourgi|argent|L'avocat affirme en 2011 avoir porté pour lui de l'argent de chefs d'État africains. Chirac dément. L'enquête est classée sans suite.
+Charles Pasqua|Philippe Séguin|allie|Ensemble contre Maastricht en 1992.
+Charles Pasqua|Philippe de Villiers|allie|Leur liste commune dépasse celle du RPR aux européennes de 1999.
+Nicolas Sarkozy|Dominique de Villepin|rival|Rivaux pour succéder à Chirac. L'affaire Clearstream les oppose au tribunal.
+Nicolas Sarkozy|François Fillon|equipe|Cinq ans à Matignon sous ses ordres. Puis rivaux à la primaire de 2016.
+Nicolas Sarkozy|Brice Hortefeux|allie|Son ami depuis les années 1970.
+Nicolas Sarkozy|Claude Guéant|equipe|Son plus proche collaborateur à l'Élysée.
+Nicolas Sarkozy|Rachida Dati|equipe|Sa porte-parole de campagne, puis sa ministre de la Justice.
+Nicolas Sarkozy|Ségolène Royal|rival|Second tour de 2007.
+Nicolas Sarkozy|Édouard Balladur|maitre|Sarkozy est son ministre du Budget et le soutient en 1995.
+Nicolas Sarkozy|Martin Bouygues|argent|Témoin de son mariage en 1996 et parrain de son fils Louis.
+Nicolas Sarkozy|Vincent Bolloré|argent|Juste après son élection, il passe quelques jours sur son yacht.
+Nicolas Sarkozy|Bernard Arnault|argent|Témoin de son mariage en 1996, invité au Fouquet's le soir de sa victoire en 2007.
+Nicolas Sarkozy|Arnaud Lagardère|argent|Lagardère le considère comme son « frère ». Après la présidence, Sarkozy entre au conseil du groupe.
+Nicolas Sarkozy|Patrick Buisson|equipe|Conseiller secret, il enregistrait leurs réunions.
+Nicolas Sarkozy|Patrick Balkany|allie|Deux maires voisins des Hauts-de-Seine. Balkany le soutient jusqu'à la primaire de 2016.
+Jean-François Copé|François Fillon|rival|Ils se disputent la présidence de l'UMP en 2012.
+François Fillon|Robert Bourgi|argent|L'avocat lui offre des vêtements de luxe. La justice s'y intéresse en 2017.
+François Fillon|Bruno Retailleau|allie|Retailleau dirige sa campagne de 2017.
+François Hollande|Ségolène Royal|famille|Ancien couple.
+François Hollande|Martine Aubry|rival|Face à face à la primaire socialiste de 2011.
+François Hollande|Manuel Valls|equipe|Son Premier ministre. Valls veut se présenter à sa place en 2017.
+François Hollande|Emmanuel Macron|maitre|Conseiller, puis ministre de Hollande. Il démissionne en 2016 et prend sa suite.
+François Hollande|Christiane Taubira|equipe|Sa ministre de la Justice. Elle démissionne sur la déchéance de nationalité.
+François Hollande|Jérôme Cahuzac|equipe|Son ministre du Budget, parti en mars 2013.
+Dominique Strauss-Kahn|Matthieu Pigasse|argent|Le banquier a travaillé dans son cabinet de ministre, puis dans celui de Laurent Fabius.
+Lionel Jospin|Dominique Voynet|equipe|Sa ministre de l'Environnement.
+Lionel Jospin|Jean-Luc Mélenchon|equipe|Son ministre de l'Enseignement professionnel.
+Lionel Jospin|Martine Aubry|equipe|Sa ministre des 35 heures.
+Jean-Luc Mélenchon|Manuel Bompard|equipe|Bompard dirige ses campagnes.
+Jean-Luc Mélenchon|Mathilde Panot|equipe|Elle dirige les députés de son mouvement.
+Jean-Luc Mélenchon|Sophia Chikirou|equipe|Elle dirige la communication de ses campagnes.
+Jean-Luc Mélenchon|François Ruffin|rival|Élu avec lui, Ruffin rompt en 2024.
+Jean-Luc Mélenchon|Clémentine Autain|rival|Alliés puis séparés en 2024.
+Jean-Luc Mélenchon|Alexis Corbière|rival|Trente ans de combat commun, rupture en 2024.
+Jean-Luc Mélenchon|Fabien Roussel|rival|Roussel se présente seul en 2022. Mélenchon manque le second tour de peu.
+Jean-Luc Mélenchon|Marine Tondelier|allie|Les adhérents écologistes choisissent de le soutenir pour 2027.
+Emmanuel Macron|Édouard Philippe|equipe|Son premier Premier ministre, remplacé en 2020. Philippe veut lui succéder.
+Emmanuel Macron|François Bayrou|allie|Bayrou le rejoint en février 2017.
+Emmanuel Macron|Gabriel Attal|equipe|Il le nomme Premier ministre. Attal prend ses distances après la dissolution.
+Emmanuel Macron|Alexis Kohler|equipe|Son bras droit pendant près de huit ans.
+Emmanuel Macron|Richard Ferrand|equipe|Un des premiers à le suivre. Macron le nomme au Conseil constitutionnel.
+Emmanuel Macron|Sébastien Lecornu|equipe|Ministre sans interruption depuis 2017, puis Premier ministre.
+Emmanuel Macron|Élisabeth Borne|equipe|Sa Première ministre pendant vingt mois.
+Emmanuel Macron|Marine Le Pen|rival|Deux seconds tours : 2017 et 2022.
+Emmanuel Macron|Xavier Niel|argent|En 2014, avant d'être ministre, il visite avec lui des jeunes entreprises en Californie.
+Emmanuel Macron|Bernard Arnault|argent|Le patron de LVMH le soutient publiquement en 2017.
+Emmanuel Macron|Nicolas Hulot|equipe|Son ministre de l'Écologie, parti en direct à la radio.
+Edgar Faure|Pierre Mendès France|rival|Ministre de Mendès France, il prend sa place à la tête du gouvernement en 1955.
+Alain Juppé|Édouard Philippe|maitre|Juppé le lance en politique.
+Alain Krivine|Olivier Besancenot|maitre|Krivine le choisit comme candidat en 2002.
+Arlette Laguiller|Nathalie Arthaud|maitre|Arthaud prend sa suite comme candidate.
+Georges Marchais|Robert Hue|maitre|Hue lui succède à la tête du parti en 1994.
+Robert Hue|Marie-George Buffet|maitre|Elle lui succède à la tête du parti.
+Jean-Marie Le Pen|Marine Le Pen|famille|Père et fille. Elle lui succède en 2011 et le fait exclure en 2015.
+Jean-Marie Le Pen|Marion Maréchal|famille|Grand-père et petite-fille.
+Jean-Marie Le Pen|Bruno Mégret|rival|Son numéro deux, qui le quitte en 1998.
+Marine Le Pen|Marion Maréchal|famille|Tante et nièce.
+Marine Le Pen|Jordan Bardella|equipe|Elle lui confie la présidence du parti en 2022.
+Marine Le Pen|Florian Philippot|rival|Son bras droit, parti en 2017.
+Marine Le Pen|Louis Aliot|famille|Ancien couple.
+Marine Le Pen|Éric Ciotti|allie|Alliés depuis juin 2024.
+Marine Le Pen|Éric Zemmour|rival|Concurrents en 2022 et en 2027.
+Marine Le Pen|Nicolas Dupont-Aignan|allie|Il la soutient au second tour de 2017.
+Marine Le Pen|Gilbert Collard|equipe|Élu avec elle en 2012, il part chez Zemmour en 2022.
+Marine Le Pen|Jean-Philippe Tanguy|equipe|Il travaille sur le budget de son programme.
+Éric Zemmour|Marion Maréchal|rival|Elle le rejoint en 2022. Il l'exclut en 2024.
+Éric Zemmour|Vincent Bolloré|argent|Il était une vedette de CNews, la chaîne du groupe Bolloré.
+Éric Ciotti|Christian Estrosi|rival|Ancien collaborateur d'Estrosi, il le bat à Nice en 2026.
+Éric Ciotti|Vincent Bolloré|argent|En juin 2024, il prépare avec lui son alliance avec le RN, la veille de l'annonce.
+Bruno Retailleau|Philippe de Villiers|maitre|Il débute au Puy du Fou, puis rompt avec lui.
+Bruno Retailleau|Laurent Wauquiez|rival|Face à face pour la présidence du parti en 2025.
+Valérie Pécresse|Éric Ciotti|rival|Elle le bat à la primaire de 2021.
+Yannick Jadot|Sandrine Rousseau|rival|Il la bat de peu à la primaire écologiste de 2021.
+Yannick Jadot|Raphaël Glucksmann|allie|Il le soutient pour 2027.
+Raphaël Glucksmann|Olivier Faure|allie|Listes communes aux européennes de 2019 et de 2024.
+Michel Barnier|Marine Le Pen|rival|Ses voix font tomber son gouvernement en 2024.
+Michel Barnier|Emmanuel Macron|equipe|Macron le nomme après la dissolution.
+Anne Hidalgo|Emmanuel Grégoire|equipe|Son premier adjoint, élu maire après elle.
+Anne Hidalgo|Rachida Dati|rival|Dati est battue par elle en 2020, puis par Emmanuel Grégoire en 2026.
+Dominique de Villepin|Robert Bourgi|argent|L'avocat l'accuse en 2011. Il dément. L'enquête est classée.
+Dominique de Villepin|Alexandre Djouhri|argent|Djouhri est proche de lui sous Chirac, puis rejoint en 2006 l'entourage de Sarkozy.
+Claude Guéant|Alexandre Djouhri|argent|Tous deux condamnés en appel dans l'affaire libyenne.
+Loïk Le Floch-Prigent|François Mitterrand|argent|Nommé à la tête d'Elf en 1989, sous sa présidence.
+Loïk Le Floch-Prigent|Alfred Sirven|argent|Le patron d'Elf et son homme de l'ombre.
+Serge Dassault|Marcel Dassault|famille|Fils et père.
+Bernard Tapie|Christiane Taubira|allie|Elle est sur sa liste aux européennes de 1994.
+Jean-Pierre Chevènement|Lionel Jospin|rival|Son ministre, parti sur la Corse. Sa candidature en 2002 lui prend des voix.
+Delphine Batho|François Hollande|rival|Sa ministre, renvoyée en 2013 après avoir critiqué le budget.
+Éric Dupond-Moretti|Emmanuel Macron|equipe|Il le nomme ministre en 2020.
+Jean Castex|Emmanuel Macron|equipe|Son Premier ministre pendant le Covid.
+Éric Coquerel|Jean-Luc Mélenchon|equipe|Compagnon de route depuis le Parti de gauche.
+David Lisnard|Bruno Retailleau|rival|Il quitte Les Républicains en 2026 pour se présenter.
+Bertrand Pancher|Charles de Courson|allie|Même groupe, même motion de censure en 2023.
+Emmanuel Macron|Rodolphe Saadé|argent|Le patron de CMA CGM, propriétaire de BFM TV, est vu comme proche de lui. Ils se parlent régulièrement.
+Emmanuel Macron|Patrick Drahi|argent|Ministre de l'Économie, il autorise en octobre 2014 le rachat de SFR par son groupe.
+Nicolas Dupont-Aignan|Jean-Philippe Tanguy|rival|Son proche collaborateur pendant huit ans, parti au Rassemblement national en 2020.
+Honoré-Gabriel Riqueti de Mirabeau|Gilbert du Motier de La Fayette|allie|En juillet 1789, La Fayette appuie la motion de Mirabeau contre les troupes du roi autour de Paris.
+Olympe de Gouges|Maximilien de Robespierre|rival|Elle écrit contre lui. Elle est arrêtée puis exécutée en 1793.
+Gilbert du Motier de La Fayette|Louis-Philippe Ier|allie|Il l'aide à devenir roi en 1830, puis rompt vite avec lui.
+Napoléon Ier|Napoléon III|famille|Oncle et neveu.
+Louis-Philippe Ier|François Guizot|equipe|Guizot est le ministre du roi.
+Louis-Philippe Ier|Adolphe Thiers|equipe|Thiers le pousse vers le trône en 1830. Le roi le choisit ensuite comme ministre.
+François Guizot|Adolphe Thiers|rival|Le roi les fait se remplacer au gouvernement.
+Victor Schœlcher|Alphonse de Lamartine|allie|En 1848, le gouvernement de Lamartine signe le décret de Schœlcher qui abolit l'esclavage.
+Adolphe Thiers|Patrice de Mac Mahon|rival|En 1873, les députés royalistes font tomber Thiers et élisent Mac Mahon.
+Léon Gambetta|Patrice de Mac Mahon|rival|En 1877, on prête à Gambetta cette phrase : le président doit « se soumettre ou se démettre ».
+Georges Clemenceau|Georges Boulanger|rival|Ils étaient au même lycée à Nantes. Clemenceau appuie sa nomination comme ministre en 1886, puis le combat.
+Georges Boulanger|Maurice Barrès|allie|Barrès est élu député en 1889 dans le camp de Boulanger.
+Pierre Waldeck-Rousseau|Émile Combes|maitre|En 1902, Waldeck-Rousseau conseille au président de choisir Combes pour lui succéder.
+Raymond Poincaré|Georges Clemenceau|equipe|En 1917, le président Poincaré appelle Clemenceau à la tête du gouvernement.
+Joseph Caillaux|Georges Clemenceau|equipe|Caillaux est son ministre des Finances de 1906 à 1909 et propose un impôt sur le revenu.
+Édouard Herriot|Édouard Daladier|rival|Ils dirigent le Parti radical chacun leur tour entre 1919 et 1957.
+François de La Rocque|Léon Blum|rival|En juin 1936, le gouvernement de Blum dissout les Croix-de-Feu de La Rocque.
+Paul Reynaud|Charles de Gaulle|allie|De Gaulle lui écrit soixante-dix lettres sur les chars. Reynaud défend ses idées.
+Georges Bidault|Jean Moulin|maitre|En 1943, après la disparition de Jean Moulin, Bidault préside le Conseil national de la Résistance.
+Guy Mollet|Pierre Mendès France|allie|Ils font campagne ensemble en 1956, dans le Front républicain.
+Guy Mollet|François Mitterrand|equipe|Mitterrand est ministre de la Justice dans son gouvernement, en 1956.
+Jean Lecanuet|Charles de Gaulle|rival|Lecanuet se présente contre lui en 1965.
+Jean Lecanuet|François Bayrou|maitre|Bayrou débute en politique à ses côtés.
+Raymond Barre|Jacques Chirac|rival|Barre le remplace à Matignon en 1976. Tous deux sont candidats en 1988.
+Raymond Barre|François Mitterrand|rival|Barre se présente contre lui en 1988. Il finit troisième.
+Pierre Bérégovoy|Édith Cresson|maitre|Il est son ministre de l'Économie, puis la remplace en 1992.
+Jack Lang|François Mitterrand|equipe|Il le suit dès 1974 et devient son ministre de la Culture.
+René Dumont|Brice Lalonde|equipe|Lalonde dirige sa campagne présidentielle de 1974.
+Noël Mamère|Brice Lalonde|allie|Ils créent ensemble Génération écologie en 1990.
+Antoine Waechter|Dominique Voynet|rival|En 1993, elle le met en minorité à la tête des Verts.
+Daniel Cohn-Bendit|Eva Joly|allie|Numéros un et deux de la liste Europe Écologie en Île-de-France, en 2009.
+Daniel Cohn-Bendit|José Bové|allie|Sur les listes Europe Écologie en 2009.
+Cécile Duflot|Yannick Jadot|rival|Il la bat à la primaire écologiste de 2016.
+Hervé Morin|François Bayrou|rival|Son proche pendant des années. Il part en 2007 pour soutenir Nicolas Sarkozy.
+Jean Lassalle|François Bayrou|rival|Proches pendant des années, jusqu'à son départ du parti en 2016.
+Christine Boutin|Nicolas Sarkozy|allie|Elle le soutient dès le premier tour en 2007.
+Jean-Louis Borloo|Nicolas Sarkozy|allie|Il le soutient en 2007.
+Xavier Bertrand|Nicolas Sarkozy|allie|Porte-parole de sa campagne en 2007.
+Xavier Bertrand|Valérie Pécresse|rival|Concurrents à la primaire de 2021. Il la soutient ensuite.
+Gérard Larcher|Jean-Pierre Raffarin|rival|Larcher le bat en 2008 dans la course à la présidence du Sénat.
+Éric Woerth|Nicolas Sarkozy|equipe|Trésorier de son parti et de sa campagne, puis ministre.
+Jean-Marc Ayrault|Manuel Valls|rival|Valls prend sa place à Matignon en 2014.
+Bernard Cazeneuve|Manuel Valls|maitre|Son ministre de l'Intérieur. Il le remplace à Matignon en 2016.
+Arnaud Montebourg|Emmanuel Macron|rival|En 2014, Macron le remplace au ministère de l'Économie.
+Arnaud Montebourg|François Hollande|rival|Son ministre, sorti du gouvernement en août 2014 après avoir critiqué sa politique.
+Benoît Hamon|Manuel Valls|rival|Hamon le bat à la primaire socialiste de 2017.
+Benoît Hamon|Jean-Luc Mélenchon|rival|Deux candidats de gauche en 2017. Mélenchon arrive loin devant.
+Benoît Hamon|Yannick Jadot|allie|Jadot retire sa candidature pour lui en 2017.
+Boris Vallaud|Olivier Faure|rival|Ils se disputent la direction du Parti socialiste en 2025.
+Bruno Le Maire|Dominique de Villepin|maitre|Le Maire dirige son cabinet à Matignon.
+Gérald Darmanin|Xavier Bertrand|maitre|Il a été son conseiller à l'UMP.
+Gérald Darmanin|Nicolas Sarkozy|equipe|Porte-parole de sa campagne pour diriger l'UMP, en 2014.
+Agnès Pannier-Runacher|Emmanuel Macron|equipe|Une des premières à le soutenir, en 2016.
+Roland Lescure|Emmanuel Macron|equipe|Il participe à sa campagne de 2017.
+Marc Fesneau|François Bayrou|equipe|Il organise une partie de sa campagne de 2012.
+André Chassaigne|Fabien Roussel|allie|Leur texte commun gagne au congrès communiste de 2018.
+François Asselineau|Charles Pasqua|maitre|Il dirige son cabinet dans les Hauts-de-Seine de 2001 à 2004.
+Philippe Poutou|Olivier Besancenot|maitre|Poutou prend sa suite comme candidat en 2012.
+Daniel Křetínský|Matthieu Pigasse|argent|En 2018, Pigasse lui vend une partie de ses parts dans Le Monde.
+Xavier Niel|Matthieu Pigasse|argent|En 2010, ils achètent ensemble le groupe Le Monde, avec Pierre Bergé.
+Patrick Drahi|Rodolphe Saadé|argent|En 2024, Drahi lui vend BFM TV et RMC.
+Pierre-Édouard Stérin|Éric Ciotti|argent|Le bras droit de Stérin est en contact avec lui.
+Pierre-Édouard Stérin|Bruno Retailleau|argent|Ils se sont rencontrés.
+Pierre-Édouard Stérin|David Lisnard|argent|Ils se sont rencontrés.
+Pierre-Édouard Stérin|Éric Zemmour|argent|Ils se sont rencontrés.
+Pierre-Édouard Stérin|Marion Maréchal|argent|Ils se sont rencontrés.
+Ziad Takieddine|Claude Guéant|argent|Tous deux poursuivis dans l'affaire du financement libyen.
+Ziad Takieddine|Alexandre Djouhri|argent|Deux intermédiaires poursuivis dans l'affaire du financement libyen.
+Robert Hersant|Serge Dassault|argent|En 2004, Dassault prend le contrôle du groupe de presse bâti par Hersant, avec Le Figaro.

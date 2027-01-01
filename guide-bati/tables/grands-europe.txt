@@ -1,0 +1,16 @@
+# Parlement européen : id | thème | titre simple | ce que ça change
+127632|argent|Le plan de relance après le Covid|L'Europe emprunte en commun et prête ou donne aux pays.
+137235|agri|La politique agricole commune|Le budget et les règles des aides aux agriculteurs jusqu'en 2027.
+146649|medias|Les règles pour les grandes plateformes|Google, Facebook ou TikTok doivent mieux contrôler ce qu'ils diffusent.
+147342|travail|Le salaire minimum en Europe|Chaque pays doit vérifier que son salaire minimum permet de vivre.
+154173|climat|Le marché du carbone|Les usines paient plus cher le droit de polluer.
+154187|climat|Contre la déforestation importée|Plus de café ou de soja venant de terres déboisées.
+164499|climat|La restauration de la nature|Réparer une partie des forêts, rivières et sols abîmés.
+164536|monde|Cinquante milliards pour l'Ukraine|Des prêts et des dons sur quatre ans.
+166051|medias|La loi sur l'intelligence artificielle|Certains usages sont interdits, d'autres surveillés.
+167531|immigration|Le pacte sur la migration et l'asile|Contrôle aux frontières et partage des demandeurs d'asile entre pays.
+168054|famille|L'avortement dans la Charte européenne|Un vœu, sans force de loi.
+168307|travail|Le devoir de vigilance des entreprises|Les grands groupes répondent des abus chez leurs fournisseurs.
+168573|famille|Contre les violences faites aux femmes|Une première loi commune.
+184172|immigration|La liste des pays « sûrs »|Les demandes d'asile venant de ces pays sont traitées plus vite.
+184191|europe|La clause de sauvegarde avec le Mercosur|Protéger les agriculteurs si les importations d'Amérique du Sud montent trop vite.

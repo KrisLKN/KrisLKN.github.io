@@ -1,0 +1,19 @@
+# thème | la question | d'un côté | de l'autre
+retraites|Faut-il travailler plus longtemps ?|Oui : on vit plus vieux, et moins d'actifs paient pour plus de retraités.|Non : ceux qui ont commencé tôt ou font un métier dur paient le plus. Il faut trouver d'autres recettes.
+immigration|Faut-il accueillir moins d'étrangers ?|Oui : l'État doit mieux contrôler les entrées et réserver certaines aides.|Non : les droits des personnes passent d'abord, et des métiers ont besoin d'elles.
+argent|Comment réduire la dette ?|En dépensant moins : la France a déjà des impôts élevés.|En taxant davantage les plus riches et les grandes entreprises, pour garder les services publics.
+travail|Comment créer des emplois et mieux payer ?|En baissant les charges et en assouplissant les règles pour les entreprises.|En augmentant les salaires et en protégeant mieux les salariés.
+sante|Comment soigner tout le monde ?|En organisant mieux, avec le privé et l'hôpital, et en limitant les dépenses.|En donnant plus d'argent à l'hôpital public et en obligeant les médecins à s'installer partout.
+ecole|Comment faire réussir les élèves ?|Plus d'autorité, des groupes par niveau, un savoir exigeant.|Plus de professeurs, des classes moins chargées et plus mélangées.
+climat|Comment polluer moins ?|Avec le nucléaire et le progrès technique, sans trop contraindre.|Avec les énergies renouvelables et en consommant moins, même s'il faut des règles.
+agri|Comment aider les agriculteurs ?|En enlevant des normes pour qu'ils restent compétitifs.|En aidant à sortir des pesticides et en garantissant des prix.
+securite|Comment lutter contre la délinquance ?|Des peines plus dures et plus de moyens pour la police.|Plus de prévention, une justice plus rapide et un meilleur contrôle de la police.
+famille|Jusqu'où étendre les droits ?|Chacun doit pouvoir décider de sa vie, de son couple et de sa mort.|Certaines limites protègent les plus fragiles et les enfants.
+laicite|Où s'arrête la neutralité ?|Elle doit s'appliquer à plus de lieux, comme l'université ou le sport.|Elle oblige l'État, pas les personnes, qui restent libres.
+europe|Faut-il plus ou moins d'Europe ?|Plus : seuls, les pays pèsent peu face aux États-Unis et à la Chine.|Moins : la France doit décider elle-même de ses lois et de ses frontières.
+monde|Faut-il dépenser plus pour l'armée ?|Oui : la guerre est revenue en Europe.|Il faut d'abord chercher la paix et ne pas prendre cet argent aux services publics.
+institutions|Le président a-t-il trop de pouvoir ?|Oui : il faut un Parlement plus fort, et peut-être une Sixième République.|Non : ce système permet de décider, même en temps de crise.
+honnetete|Faut-il contrôler davantage les élus ?|Oui : la confiance vient de la transparence.|Attention à ne pas décourager les candidats ni juger avant les juges.
+logement|Comment loger tout le monde ?|En construisant plus, avec moins de règles pour les propriétaires.|En encadrant les loyers et en construisant plus de HLM.
+medias|Faut-il limiter ce qu'on voit en ligne ?|Oui, pour protéger les enfants et lutter contre la haine.|Attention à la liberté d'expression et à la vie privée.
+territoires|Qui doit décider, Paris ou les régions ?|Les villes et les régions connaissent mieux leurs besoins.|L'État garantit les mêmes règles partout.

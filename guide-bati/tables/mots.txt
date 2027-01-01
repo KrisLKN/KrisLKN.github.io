@@ -1,0 +1,62 @@
+49.3|Un article de la Constitution. Le gouvernement fait passer un texte sans vote. Les députés peuvent répondre en renversant le gouvernement.
+motion de censure|Un vote des députés pour renverser le gouvernement. Il faut 289 voix sur 577.
+vote de confiance|Le Premier ministre demande aux députés s'ils le soutiennent. S'il perd, il démissionne.
+dissolution|Le président renvoie tous les députés. On revote dans les 20 à 40 jours.
+cohabitation|Le président est d'un camp, le Premier ministre de l'autre.
+projet de loi|Un texte proposé par le gouvernement.
+proposition de loi|Un texte proposé par des députés ou des sénateurs.
+amendement|Une modification proposée sur un texte, avant le vote.
+résolution|Un vœu voté par les parlementaires. Il n'a pas la force d'une loi.
+première lecture|Le premier passage d'un texte devant une chambre.
+nouvelle lecture|Un passage de plus, quand l'Assemblée et le Sénat ne sont pas d'accord.
+lecture définitive|Le dernier vote. L'Assemblée a le dernier mot.
+commission mixte paritaire|Sept députés et sept sénateurs cherchent une version commune du texte.
+abstention|Voter, mais ni pour ni contre.
+groupe parlementaire|Des députés ou des sénateurs qui travaillent et votent ensemble. Il faut 15 députés ou 10 sénateurs.
+majorité absolue|Plus de la moitié des sièges. À l'Assemblée : 289 sur 577.
+majorité relative|Être les plus nombreux, mais sans dépasser la moitié.
+proportionnelle|Chaque parti reçoit des sièges selon son nombre de voix.
+scrutin majoritaire|Celui qui arrive en tête gagne le siège. Les autres n'ont rien.
+parrainage|La signature d'un élu pour un candidat à la présidentielle. Il en faut 500.
+référendum|Les citoyens répondent par oui ou par non à une question.
+Conseil constitutionnel|Neuf membres, plus les anciens présidents qui le souhaitent. Ils vérifient que les lois respectent la Constitution.
+Constitution|Le texte au-dessus de tous les autres. Il dit qui décide quoi.
+inéligibilité|L'interdiction de se présenter à une élection, décidée par un juge.
+sursis|La peine n'est pas exécutée, sauf si la personne recommence.
+mise en examen|Un juge soupçonne quelqu'un et enquête. Ce n'est pas une condamnation.
+relaxe|Le tribunal juge que la personne n'est pas coupable.
+non-lieu|Le juge arrête l'affaire avant le procès, faute de preuves suffisantes.
+appel|On demande à une autre cour de rejuger l'affaire.
+cassation|Le dernier recours. La Cour de cassation vérifie que la loi a été bien appliquée.
+détournement de fonds publics|Utiliser l'argent de l'État ou d'une institution pour autre chose que ce qui est prévu.
+emploi fictif|Un salaire versé à quelqu'un qui ne fait pas le travail.
+prise illégale d'intérêts|Un élu décide sur un dossier où il a un intérêt personnel.
+abus de biens sociaux|Un dirigeant utilise l'argent de son entreprise pour lui.
+trafic d'influence|Se faire payer pour user de son pouvoir ou de ses relations.
+recel|Profiter d'argent ou de biens qui viennent d'un délit.
+laïcité|L'État ne reconnaît aucune religion. Chacun est libre de croire ou de ne pas croire.
+souverainisme|L'idée que la France doit décider seule, sans transférer de pouvoir à l'Europe.
+libéralisme|L'idée qu'il faut plus de liberté pour les entreprises et moins d'intervention de l'État.
+social-démocratie|Une gauche qui accepte le marché, mais veut le corriger par l'impôt et les droits sociaux.
+gaullisme|Les idées du général de Gaulle : un État fort, une France indépendante.
+droite|À l'origine, les députés assis à droite du président en 1789. Aujourd'hui, souvent : autorité, entreprise, tradition.
+gauche|À l'origine, les députés assis à gauche du président en 1789. Aujourd'hui, souvent : égalité, services publics, droits sociaux.
+front républicain|Des partis opposés s'unissent au second tour pour battre le Front national ou le Rassemblement national.
+déficit|L'État dépense plus qu'il ne gagne dans l'année.
+dette publique|Tout l'argent que l'État, la Sécurité sociale et les collectivités doivent encore.
+RSA|Le revenu de solidarité active : une aide pour ceux qui n'ont presque rien.
+CSG|Un impôt sur tous les revenus, qui paie la Sécurité sociale.
+ISF|L'impôt sur la fortune. Supprimé en 2018 et remplacé par un impôt sur l'immobilier.
+circonscription|Le morceau de territoire qui élit un député. Il y en a 577.
+grands électeurs|Les élus qui votent pour choisir les sénateurs.
+ordonnance|Le gouvernement écrit lui-même une règle, avec l'autorisation du Parlement.
+décret|Une décision signée par le président ou le Premier ministre.
+Matignon|Le bureau du Premier ministre.
+Élysée|Le bureau du président.
+Palais Bourbon|Le bâtiment de l'Assemblée nationale.
+aide publique|L'argent que l'État verse chaque année aux partis, selon leurs voix et leurs parlementaires.
+micro-parti|Un petit parti créé autour d'une seule personne, souvent pour recevoir des dons.
+comptes de campagne|La liste de ce qu'un candidat a reçu et dépensé. Une commission la contrôle.
+lobby|Un groupe qui cherche à convaincre les élus de défendre ses intérêts.
+NUPES|L'alliance de la gauche aux législatives de 2022.
+Nouveau Front populaire|L'alliance de la gauche aux législatives de 2024.

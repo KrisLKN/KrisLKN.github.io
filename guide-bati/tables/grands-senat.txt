@@ -1,0 +1,6 @@
+# Sénat : session | numéro | thème | titre simple | ce que ça change
+2007|85|europe|Le traité de Lisbonne|Il reprend une grande partie du texte refusé par les Français en 2005.
+2008|52|sante|La création du RSA|Il remplace le RMI et complète les petits salaires.
+2010|89|retraites|La retraite à 62 ans|La réforme d'Éric Woerth et de Nicolas Sarkozy repousse l'âge légal de 60 à 62 ans.
+2011|66|immigration|Le vote des étrangers aux élections municipales|Adopté au Sénat, le texte n'ira jamais au bout.
+2013|42|retraites|La réforme des retraites de 2013|Le Sénat rejette le texte à l'unanimité des votants : la gauche n'en voulait plus après les changements.

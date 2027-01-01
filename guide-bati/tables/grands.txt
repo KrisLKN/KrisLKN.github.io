@@ -1,0 +1,45 @@
+# AN : identifiant | thème | titre simple | ce que ça change
+L14V30|europe|Le traité budgétaire européen|La France s'engage avec ses voisins à limiter son déficit.
+L14V511|famille|Le mariage pour tous|Deux femmes ou deux hommes peuvent se marier et adopter.
+L14V594|honnetete|La transparence de la vie publique|Après l'affaire Cahuzac, les élus et les ministres doivent déclarer leur patrimoine et leurs intérêts.
+L14V726|retraites|La réforme des retraites de 2013|Il faudra cotiser plus longtemps, jusqu'à 43 ans. L'âge légal ne bouge pas.
+L14V970|territoires|Treize grandes régions|On passe de 22 régions à 13 en métropole.
+L14V1070|famille|La fin de vie, loi Claeys-Leonetti|Un malade en fin de vie peut demander à être endormi jusqu'à sa mort.
+L14V1109|securite|La loi sur le renseignement|Les services secrets ont un cadre légal, et plus de moyens d'écoute.
+L14V1120|climat|La transition énergétique|Objectif : ramener le nucléaire à la moitié de l'électricité.
+L14V1191|securite|L'état d'urgence après le 13 novembre 2015|Il est prolongé de trois mois, six jours après les attentats.
+L14V1237|immigration|La déchéance de nationalité|Retirer la nationalité à un terroriste. Le texte sera abandonné, faute d'accord avec le Sénat.
+L14V1270|travail|Faut-il renverser le gouvernement sur la loi Travail ?|Manuel Valls a utilisé le 49.3. La motion de censure échoue : le texte passe.
+L15V107|honnetete|La confiance dans la vie politique|Un parlementaire ne peut plus employer son conjoint ou ses enfants.
+L15V138|securite|La loi antiterroriste de 2017|Des mesures de l'état d'urgence entrent dans la loi ordinaire.
+L15V578|immigration|La loi asile et immigration de 2018|Délais plus courts pour demander l'asile, rétention plus longue.
+L15V942|climat|La réforme de la SNCF|Les nouveaux cheminots n'ont plus le statut. La concurrence arrive.
+L15V2059|europe|Le CETA, accord de commerce avec le Canada|Les droits de douane baissent entre l'Europe et le Canada.
+L15V2706|retraites|Faut-il renverser le gouvernement sur la retraite à points ?|Édouard Philippe a utilisé le 49.3. La motion échoue. La réforme sera abandonnée avec le Covid.
+L15V3855|famille|La PMA pour toutes|Les couples de femmes et les femmes seules ont accès à la procréation médicalement assistée.
+L15V3254|securite|La loi sécurité globale|Elle encadre les images de policiers. Un article sera annulé par le Conseil constitutionnel.
+L15V3421|laicite|La loi contre le « séparatisme »|Plus de contrôle sur les associations, l'école à la maison et les lieux de culte.
+L15V3738|climat|La loi climat et résilience|Elle reprend une partie des idées de la Convention citoyenne pour le climat.
+L15V3749|institutions|Élire les députés à la proportionnelle|Chaque parti aurait des sièges selon ses voix. Texte rejeté.
+L15V4321|sante|Le passe vaccinal|Il faut être vacciné contre le Covid pour entrer au restaurant ou au cinéma.
+L16V186|travail|La loi pouvoir d'achat de 2022|Retraites et aides revalorisées, prix de l'énergie limités.
+L16V652|monde|Le soutien à l'Ukraine|L'Assemblée condamne la guerre menée par la Russie.
+L16V1240|retraites|Faut-il renverser le gouvernement sur la retraite à 64 ans ?|Élisabeth Borne a utilisé le 49.3. Il manque 9 voix pour la renverser : la loi passe.
+L16V1533|climat|Construire de nouveaux réacteurs nucléaires|Les démarches pour construire sont accélérées.
+L16V1778|monde|Le budget de l'armée jusqu'en 2030|413 milliards d'euros sur sept ans.
+L16V2717|travail|La loi plein emploi|Quinze heures d'activité par semaine pour toucher le RSA.
+L16V3213|immigration|La loi immigration de 2023|Aides et séjour plus durs à obtenir. Le Conseil constitutionnel en annulera une grande partie.
+CONGRES|famille|L'avortement dans la Constitution|La liberté d'avorter est inscrite dans le texte au-dessus de tous les autres.
+L16V3966|agri|La loi d'orientation agricole|Installer de jeunes agriculteurs et simplifier les règles.
+L17V519|argent|La chute du gouvernement Barnier|Il a utilisé le 49.3 sur le budget de la Sécurité sociale. Il est renversé : une première depuis 1962.
+L17V881|argent|La « taxe Zucman »|Un impôt d'au moins 2 % sur les fortunes de plus de 100 millions d'euros. Adopté ici, puis rejeté par le Sénat.
+L17V1473|securite|La loi contre le narcotrafic|Un parquet spécialisé et des prisons de haute sécurité.
+L17V2107|famille|L'aide à mourir, premier vote|Un malade incurable pourrait demander une substance pour mourir.
+L17V2257|retraites|Demander l'abrogation de la retraite à 64 ans|Un vœu, sans force de loi.
+L17V2957|agri|La loi Duplomb|Elle voulait réautoriser un pesticide interdit. Le Conseil constitutionnel a annulé ce point.
+L17V3054|institutions|La chute du gouvernement Bayrou|Il demandait la confiance des députés. Il la perd.
+L17V3260|immigration|Dénoncer l'accord de 1968 avec l'Algérie|Un vœu, sans force de loi. Adopté à une voix près.
+L17V4758|retraites|Le budget de la Sécurité sociale 2026|Il suspend la réforme des retraites de 2023.
+L17V7454|territoires|L'autonomie de la Corse|Une première étape : la Constitution doit encore être modifiée par les deux chambres.
+L17V8280|famille|L'aide à mourir, vote final|Les députés ont le dernier mot et adoptent le texte.
+L17V9759|argent|Le budget 2027 rejeté par tous|Aucune voix pour. Il passera ensuite avec le 49.3.

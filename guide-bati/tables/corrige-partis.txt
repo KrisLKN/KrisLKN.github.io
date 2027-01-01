@@ -1,0 +1,9 @@
+# nom | parti à enlever (les données de Wikidata sont fausses, trop vagues ou sans nuance)
+Jacques Chirac|Parti communiste français
+Georges Bidault|Rassemblement national
+Philippe Pétain|Indépendant
+Jean Monnet|Indépendant
+Nicolas Hulot|Indépendant
+Emmanuel Macron|Indépendant
+Valérie Pécresse|Rassemblement pour la République
+Aristide Briand|Parti socialiste

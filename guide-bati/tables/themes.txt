@@ -1,0 +1,18 @@
+retraites|Retraites|À quel âge s'arrêter de travailler, et qui paie|retrait(?!é du)|pension(?!nat)
+immigration|Immigration|Entrer en France, y rester, devenir français|immigr|asile|étranger|nationalité|franco-alg|réfugié|séjour
+argent|Impôts et budget|Ce que l'État prélève, et ce qu'il dépense|finances|budget|impôt|impot|fiscal|taxe|dette|règlement des comptes|patrimoine des|superprofit|comptes de l'année
+travail|Travail et pouvoir d'achat|Salaires, chômage, entreprises|travail(?!leurs de)|emploi|chômage|salar|pouvoir d'achat|entreprise|croissance|dialogue social|économi|industri|commerc|consommat|artisan|épargne|assurance|banc
+sante|Santé et solidarité|Hôpital, Sécurité sociale, handicap, grand âge|santé|sécurité sociale|médic|soign|soins|hôpital|sanitaire|vaccin|handicap|autonomie|maladie|covid|infirm|solidarité|revenu de|pauvreté|cancer|tabac|alcool|drépano|pharmac
+ecole|École et jeunesse|De la maternelle à l'université|école|éducation|enseign|universit|étudiant|élève|recherche|jeunes|sport|apprenti
+climat|Climat et énergie|Nucléaire, éoliennes, pollution, transports|climat|énergé|énergie|nucléaire|environnement|écolog|pollu|biodivers|eau potable|forêt|déchet|plastique|ferrovi|mobilité|transport|routier|hydroc|incendie|PFAS|animal|animaux
+agri|Agriculture et alimentation|Paysans, pesticides, prix|agric|aliment|pêche|pesticid|élevage|viti|vin|chasse|loup|foncier rural
+securite|Sécurité et justice|Police, tribunaux, prison, terrorisme|sécurité|justice|pénal|police|terroris|renseignement|délinqu|crimin|narco|prison|récidive|état d'urgence|violences lors|squat|illicite|magistrat|juge|gendarm|stupéf|peine|judiciaire|homicide
+famille|Famille et droits|Mariage, avortement, fin de vie, égalité|mariage|famille|enfant|grossesse|bioéth|fin de vie|aide à mourir|femmes|hommes|sexuel|conjugal|parent|adoption|filiation|discrimin|procréation|deuil|décès|mineurs|nom de
+laicite|Laïcité et religions|L'État, les Églises, les signes religieux|laïc|religi|principes de la république|\bculte|dissimulation du visage
+europe|Europe|L'Union européenne et ses traités|europé|traité|euro\b|lisbonne|maastricht|CETA|global entre l'Union|stabilité, la coord
+monde|Guerre et diplomatie|L'armée, l'Ukraine, les accords avec d'autres pays|militaire|armée|défense|ukraine|accord|convention|ratification|approbation|protocole|article 35|OTAN|anciens combattants|génocide|restitution
+institutions|Les règles du jeu|Élections, Parlement, gouvernement, Constitution|élection|électoral|constitution|scrutin|parlement|censure|confiance|politique générale|règlement de l'assemblée|référendum|partis politiques|conseil supérieur|démocratie (locale|représent|partic)|mandat
+honnetete|Argent et politique|Contrôler les élus et les comptes|transparence|corruption|confiance dans la vie|moralis|conflits d'intérêts|fraude|lanceurs d'alerte
+logement|Logement|Loyers, HLM, construction|logement|urbanis|loyer|habitat|locati|immobil|foncier
+medias|Internet, culture et médias|Télévision, réseaux sociaux, création|internet|numérique|audiovis|presse|réseaux sociaux|cultur|création|œuvre|livre|patrimoine|haine|cinéma|radio|données personnelles|droits voisins|influenceur|manipulation de l.information|cathédrale
+territoires|Régions, Corse et outre-mer|Communes, départements, îles|territoir|collectivit|commun(e|al)|région|départem|corse|mayotte|outre-mer|calédonie|polynés|montagne|métropole|réunion|guadeloupe|martinique|guyane|alsac|maire|élus loca

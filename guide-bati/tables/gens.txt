@@ -1,0 +1,202 @@
+# nom | parti principal (clé) | en une phrase
+Honoré-Gabriel Riqueti de Mirabeau|-|Grande voix du début de la Révolution, il veut garder un roi, mais avec une Constitution.
+Gilbert du Motier de La Fayette|-|Héros de la guerre d'Amérique, il propose une Déclaration des droits de l'homme en 1789.
+Georges Jacques Danton|-|Avocat et orateur, il pousse à défendre la République, puis est guillotiné en 1794.
+Maximilien de Robespierre|-|Député défenseur du peuple, il gouverne pendant la Terreur et finit guillotiné.
+Olympe de Gouges|-|Autrice, elle réclame dès 1791 les mêmes droits pour les femmes.
+Napoléon Ier|-|Général, il prend le pouvoir en 1799, devient empereur et crée l'État moderne.
+Louis-Philippe Ier|-|Dernier roi de France, chassé par la révolution de 1848.
+François Guizot|-|Chef du gouvernement de Louis-Philippe, il refuse d'élargir le droit de vote.
+Adolphe Thiers|-|Il écrase la Commune en 1871 et devient le premier président de la Troisième République.
+Alphonse de Lamartine|-|Poète, il dirige de fait le gouvernement au début de la révolution de 1848.
+Victor Schœlcher|-|Il fait signer l'abolition de l'esclavage dans les colonies en 1848.
+Victor Hugo|-|Écrivain et député, il passe de la droite à la gauche et s'exile sous Napoléon III.
+Napoléon III|-|Premier président élu en 1848, il fait un coup d'État et devient empereur.
+Louise Michel|-|Institutrice et figure de la Commune de Paris, déportée en Nouvelle-Calédonie.
+Patrice de Mac Mahon|-|Maréchal monarchiste, président de la République, il perd son bras de fer avec les députés en 1877.
+Léon Gambetta|-|Il proclame la République en 1870 et la fait accepter dans tout le pays.
+Jules Ferry|-|Père de l'école gratuite, laïque et obligatoire, et partisan des colonies.
+Georges Boulanger|-|Général populaire, il fait trembler la République vers 1889, puis s'enfuit.
+Jules Guesde|sfio|Il fait connaître les idées de Marx en France.
+Jean Jaurès|sfio|Chef des socialistes, il défend Dreyfus et la paix. Il est assassiné le 31 juillet 1914.
+Maurice Barrès|-|Écrivain et député, une des grandes voix du nationalisme.
+Charles Maurras|af|Chef de l'Action française, il veut le retour du roi et combat la République.
+Pierre Waldeck-Rousseau|ad|Il fait voter la liberté de créer un syndicat en 1884, puis une association en 1901.
+Émile Combes|radical|Il mène la lutte contre le pouvoir des congrégations religieuses avant la loi de 1905.
+Georges Clemenceau|radical|Surnommé « le Tigre », il dirige le pays à la fin de la Première Guerre mondiale.
+Aristide Briand|-|Il prépare la loi de 1905 et cherche la paix avec l'Allemagne après 1918.
+Raymond Poincaré|ad|Président pendant la Première Guerre mondiale, puis sauveur du franc en 1926.
+Joseph Caillaux|radical|Il crée l'impôt sur le revenu.
+Léon Blum|sfio|Chef du Front populaire, il gouverne en 1936 avec les congés payés et les 40 heures.
+Édouard Herriot|radical|Maire de Lyon pendant près de cinquante ans et chef des radicaux.
+Édouard Daladier|radical|Chef du gouvernement qui signe les accords de Munich, puis déclare la guerre à l'Allemagne.
+Pierre Laval|-|Venu de la gauche, il dirige le gouvernement de Vichy. Il est condamné à mort et fusillé en 1945.
+Maurice Thorez|pcf|Chef du Parti communiste pendant plus de trente ans.
+François de La Rocque|psf|Colonel, chef des Croix-de-Feu puis du Parti social français.
+Jacques Doriot|ppf|Communiste passé au fascisme, il collabore avec l'Allemagne nazie.
+Paul Reynaud|ad|Chef du gouvernement en juin 1940, il refuse l'armistice et démissionne.
+Jean Zay|radical|Ministre de l'Éducation du Front populaire, assassiné par la Milice en 1944.
+Philippe Pétain|-|Vainqueur de Verdun, il dirige le régime de Vichy, qui collabore avec l'Allemagne.
+Charles de Gaulle|gaullistes|Chef de la France libre, il fonde la Cinquième République et la préside jusqu'en 1969.
+Jean Moulin|-|Préfet, il unifie la Résistance. Arrêté et torturé, il meurt en 1943.
+Georges Bidault|mrp|Résistant et chef de gouvernement, il s'oppose ensuite à l'indépendance de l'Algérie.
+Robert Schuman|mrp|Sa déclaration du 9 mai 1950 lance la construction de l'Europe.
+Jean Monnet|-|Jamais élu, il imagine la première communauté européenne.
+Antoine Pinay|cnip|Chef d'entreprise et ministre des Finances, il lance le nouveau franc.
+Guy Mollet|sfio|Socialiste, chef du gouvernement pendant la guerre d'Algérie.
+Pierre Mendès France|radical|Il met fin à la guerre d'Indochine en 1954. Il ne gouverne que sept mois.
+Edgar Faure|radical|Ministre de nombreuses fois, célèbre pour son habileté.
+Pierre Poujade|udca|Papetier, il mène la révolte des petits commerçants contre les impôts.
+Michel Debré|gaullistes|Premier chef de gouvernement de la Cinquième République, et l'un des auteurs de sa Constitution.
+Georges Pompidou|gaullistes|Président de 1969 à sa mort, en 1974. Il modernise l'industrie.
+Jacques Chaban-Delmas|gaullistes|Maire de Bordeaux et Premier ministre, il promet une « nouvelle société ».
+Pierre Messmer|gaullistes|Premier ministre, il lance le grand programme de centrales nucléaires en 1974.
+Gaston Defferre|ps|Maire de Marseille, il donne plus de pouvoir aux villes et aux régions en 1982.
+Jean Lecanuet|mrp|Candidat du centre en 1965, il empêche de Gaulle de gagner au premier tour.
+Jean-Louis Tixier-Vignancour|-|Avocat, candidat de l'extrême droite en 1965.
+Jacques Foccart|gaullistes|Conseiller de l'ombre de de Gaulle pour l'Afrique.
+Georges Marchais|pcf|Chef du Parti communiste de 1972 à 1994, connu pour ses passages à la télévision.
+Valéry Giscard d'Estaing|udf|Président de 1974 à 1981 : vote à 18 ans, avortement autorisé, divorce plus simple.
+Simone Veil|udf|Rescapée d'Auschwitz, elle fait voter le droit à l'avortement et préside le Parlement européen.
+Raymond Barre|udf|Économiste et Premier ministre, il mène une politique de rigueur.
+René Dumont|-|Premier candidat écologiste à la présidentielle, en 1974. Il boit un verre d'eau à la télévision.
+Alain Krivine|lcr|Figure de Mai 68 et de la gauche trotskiste.
+Arlette Laguiller|lo|Employée de banque, six fois candidate à la présidentielle pour Lutte ouvrière.
+François Mitterrand|ps|Premier président socialiste de la Cinquième République, de 1981 à 1995.
+Pierre Mauroy|ps|Premier ministre en 1981 : retraite à 60 ans, cinquième semaine de congés. Maire de Lille.
+Robert Badinter|ps|Avocat et ministre, il fait abolir la peine de mort en 1981.
+Laurent Fabius|ps|Premier ministre à 37 ans, puis ministre, puis président du Conseil constitutionnel.
+Jacques Delors|ps|Président de la Commission européenne, il prépare le marché unique et l'euro.
+Michel Rocard|ps|Premier ministre, il crée le RMI et la CSG, et fait la paix en Nouvelle-Calédonie.
+Édith Cresson|ps|Première femme à diriger un gouvernement en France, en 1991.
+Pierre Bérégovoy|ps|Ancien ouvrier devenu Premier ministre, mort en mai 1993.
+Jack Lang|ps|Ministre de la Culture, il crée la Fête de la musique.
+Jacques Chirac|rpr|Maire de Paris, deux fois Premier ministre, président de 1995 à 2007.
+Édouard Balladur|rpr|Premier ministre de cohabitation, il se présente contre Chirac en 1995.
+Charles Pasqua|rpr|Ministre de l'Intérieur, auteur de lois dures sur l'immigration.
+Philippe Séguin|rpr|Gaulliste social, il mène la campagne du non à Maastricht en 1992.
+Alain Juppé|lr|Premier ministre en 1995, sa réforme des retraites met des millions de gens dans la rue.
+Jean-Marie Le Pen|rn|Cofondateur du Front national, il atteint le second tour de la présidentielle en 2002.
+Bruno Mégret|mnr|Numéro deux du Front national, il le quitte avec une partie des cadres en 1998.
+Philippe de Villiers|mpf|Créateur du Puy du Fou, il défend la souveraineté de la France face à l'Europe.
+Jean-Pierre Chevènement|mrc|Plusieurs fois ministre, il démissionne trois fois par désaccord.
+Lionel Jospin|ps|Premier ministre de 1997 à 2002 : 35 heures, PACS, emplois-jeunes. Battu dès le premier tour en 2002.
+Martine Aubry|ps|Ministre des 35 heures, puis maire de Lille.
+Robert Hue|pcf|Chef du Parti communiste après Georges Marchais.
+Marie-George Buffet|pcf|Ministre des Sports, puis première femme à la tête du Parti communiste.
+Antoine Waechter|verts|Candidat des Verts en 1988, il refuse de choisir entre gauche et droite.
+Brice Lalonde|ge|Écologiste et ministre de l'Environnement, il fonde Génération écologie.
+Dominique Voynet|eelv|Elle fait entrer les Verts au gouvernement en 1997.
+Noël Mamère|eelv|Maire de Bègles, il célèbre le premier mariage entre deux hommes, en 2004. La justice l'annule.
+Daniel Cohn-Bendit|eelv|Figure de Mai 68, devenu député européen écologiste.
+José Bové|eelv|Éleveur et militant, il démonte un McDonald's à Millau en 1999.
+Eva Joly|eelv|Juge de l'affaire Elf, puis candidate écologiste en 2012.
+Bernard Tapie|prg|Homme d'affaires, patron de l'Olympique de Marseille, puis ministre.
+Jean-Pierre Raffarin|lr|Premier ministre de Jacques Chirac, il réforme les retraites en 2003.
+Dominique de Villepin|dvd|Il dit non à la guerre en Irak à l'ONU en 2003. Candidat en 2027.
+Nicolas Sarkozy|lr|Président de 2007 à 2012 : retraite à 62 ans, crise financière de 2008.
+François Fillon|lr|Premier ministre pendant cinq ans, candidat de la droite en 2017.
+Jean-François Copé|lr|Maire de Meaux, ancien chef de l'UMP.
+Éric Woerth|renaissance|Ministre du Budget de Nicolas Sarkozy, passé chez Emmanuel Macron en 2022.
+Claude Guéant|-|Bras droit de Nicolas Sarkozy à l'Élysée, puis ministre de l'Intérieur.
+Brice Hortefeux|lr|Ami de longue date de Nicolas Sarkozy et ministre de l'Intérieur.
+Patrick Balkany|lr|Maire de Levallois-Perret pendant plus de trente ans, proche de Nicolas Sarkozy.
+Jean-Louis Borloo|udi|Ministre de la Rénovation urbaine et de l'Écologie, il fonde l'UDI.
+Hervé Morin|nc|Ministre de la Défense, président de la région Normandie.
+Ségolène Royal|ps|Première femme au second tour d'une présidentielle, en 2007.
+Dominique Strauss-Kahn|ps|Ministre de l'Économie et chef du FMI. Son arrestation à New York, en 2011, met fin à sa carrière.
+Olivier Besancenot|npa|Facteur, deux fois candidat de la gauche anticapitaliste.
+Christine Boutin|-|Ministre du Logement, opposée au PACS et au mariage pour tous.
+François Hollande|ps|Président de 2012 à 2017 : mariage pour tous, attentats, loi Travail. Il ne se représente pas.
+Jean-Marc Ayrault|ps|Maire de Nantes et Premier ministre de 2012 à 2014.
+Manuel Valls|ps|Premier ministre, il utilise le 49.3 pour la loi Travail. Revenu au gouvernement en 2024.
+Bernard Cazeneuve|ps|Ministre de l'Intérieur pendant les attentats de 2015, puis Premier ministre.
+Christiane Taubira|prg|Elle porte la loi sur l'esclavage en 2001 et celle sur le mariage pour tous en 2013.
+Arnaud Montebourg|ps|Ministre du « redressement productif », il quitte le gouvernement en 2014.
+Benoît Hamon|generations|Candidat socialiste en 2017 avec l'idée d'un revenu universel.
+Jérôme Cahuzac|ps|Ministre du Budget, il démissionne en 2013 à cause d'un compte caché à l'étranger.
+Olivier Faure|ps|Premier secrétaire du Parti socialiste depuis 2018.
+Boris Vallaud|ps|Chef des députés socialistes.
+Anne Hidalgo|ps|Maire de Paris de 2014 à 2026.
+Emmanuel Grégoire|ps|Maire de Paris depuis 2026.
+Raphaël Glucksmann|pp|Essayiste et député européen, candidat en 2027 après une primaire.
+Emmanuel Macron|renaissance|Président depuis 2017, réélu en 2022. Il dit dépasser la gauche et la droite.
+Édouard Philippe|horizons|Maire du Havre et Premier ministre de 2017 à 2020. Candidat en 2027.
+Jean Castex|-|Premier ministre pendant le Covid, puis patron des transports parisiens et de la SNCF.
+Élisabeth Borne|renaissance|Première ministre, elle fait passer la retraite à 64 ans avec le 49.3.
+Gabriel Attal|renaissance|Plus jeune Premier ministre de la Cinquième République, à 34 ans. Candidat en 2027.
+Michel Barnier|lr|Négociateur du Brexit, puis Premier ministre renversé au bout de trois mois.
+François Bayrou|modem|Centriste, trois fois candidat, Premier ministre renversé en septembre 2025.
+Sébastien Lecornu|renaissance|Premier ministre depuis septembre 2025, sans majorité à l'Assemblée.
+Richard Ferrand|renaissance|Proche d'Emmanuel Macron, président du Conseil constitutionnel depuis 2025.
+Alexis Kohler|-|Bras droit d'Emmanuel Macron à l'Élysée de 2017 à 2025.
+Gérald Darmanin|renaissance|Venu de la droite, ministre de l'Intérieur puis de la Justice.
+Bruno Le Maire|renaissance|Ministre de l'Économie pendant sept ans, de 2017 à 2024.
+Éric Dupond-Moretti|-|Avocat célèbre devenu ministre de la Justice.
+Agnès Pannier-Runacher|renaissance|Ministre de l'Industrie, de l'Énergie, puis de l'Écologie.
+Nicolas Hulot|-|Animateur de télévision, ministre de l'Écologie, il démissionne à la radio en 2018.
+Yaël Braun-Pivet|renaissance|Première femme à présider l'Assemblée nationale, depuis 2022.
+Laurent Nuñez|-|Préfet de police de Paris, puis ministre de l'Intérieur depuis 2025.
+Roland Lescure|renaissance|Ministre de l'Économie depuis 2025.
+Marc Fesneau|modem|Ministre de l'Agriculture, puis chef des députés du MoDem.
+Gérard Larcher|lr|Président du Sénat, le deuxième personnage de l'État.
+Bruno Retailleau|lr|Président des Républicains et ministre de l'Intérieur en 2024-2025. Candidat en 2027.
+Laurent Wauquiez|lr|Chef des députés de droite, ancien président de la région Auvergne-Rhône-Alpes.
+Xavier Bertrand|lr|Président de la région Hauts-de-France, ancien ministre du Travail.
+Valérie Pécresse|lr|Présidente de la région Île-de-France, candidate de la droite en 2022.
+Rachida Dati|lr|Ministre de la Justice, puis de la Culture, maire du 7e arrondissement de Paris.
+Éric Ciotti|udr|Président des Républicains, il s'allie au Rassemblement national en 2024. Maire de Nice depuis 2026.
+Christian Estrosi|horizons|Maire de Nice jusqu'en 2026, passé de la droite à Horizons.
+David Lisnard|nouvelle-energie|Maire de Cannes, partisan de moins d'État. Candidat en 2027.
+Jean-Luc Mélenchon|lfi|Ancien socialiste, fondateur de La France insoumise, candidat en 2012, 2017, 2022 et 2027.
+Manuel Bompard|lfi|Coordinateur de La France insoumise.
+Mathilde Panot|lfi|Cheffe des députés insoumis.
+François Ruffin|debout|Journaliste et réalisateur de « Merci patron ! », député de la Somme.
+Clémentine Autain|eelv|Députée, elle quitte La France insoumise en 2024.
+Éric Coquerel|lfi|Président de la commission des finances de l'Assemblée depuis 2022.
+Alexis Corbière|eelv|Professeur et député, écarté de La France insoumise en 2024.
+Fabien Roussel|pcf|Secrétaire national du Parti communiste. Candidat en 2022 et en 2027.
+André Chassaigne|pcf|Chef des députés communistes de 2012 à 2025.
+Cécile Duflot|eelv|Ministre du Logement, autrice d'une loi sur les loyers.
+Yannick Jadot|-|Candidat écologiste en 2022. En 2026, il quitte Les Écologistes et soutient Raphaël Glucksmann.
+Sandrine Rousseau|eelv|Députée écologiste et féministe.
+Marine Tondelier|eelv|Secrétaire nationale des Écologistes depuis 2022.
+Delphine Batho|ge|Ministre de l'Écologie en 2012, elle défend la décroissance. Candidate en 2027.
+Marine Le Pen|rn|Députée, cheffe du parti de 2011 à 2021. Candidate en 2012, 2017, 2022 et 2027.
+Jordan Bardella|rn|Président du Rassemblement national depuis 2022.
+Louis Aliot|rn|Maire de Perpignan, la plus grande ville dirigée par le Rassemblement national.
+Gilbert Collard|reconquete|Avocat, élu avec le Front national, passé chez Éric Zemmour.
+Marion Maréchal|identite|Petite-fille de Jean-Marie Le Pen, élue députée à 22 ans.
+Florian Philippot|patriotes|Ancien bras droit de Marine Le Pen, il veut sortir de l'Union européenne.
+Éric Zemmour|reconquete|Journaliste et essayiste, fondateur de Reconquête. Candidat en 2022 et en 2027.
+Nicolas Dupont-Aignan|dlf|Gaulliste, il soutient Marine Le Pen au second tour de 2017.
+François Asselineau|upr|Haut fonctionnaire, partisan d'une sortie de l'Union européenne.
+Jean Lassalle|-|Berger, maire et député, candidat en 2017 et 2022.
+Nathalie Arthaud|lo|Professeure, candidate de Lutte ouvrière depuis 2012.
+Philippe Poutou|npa|Ouvrier de Ford, trois fois candidat.
+Jean-Philippe Tanguy|rn|Député, spécialiste du budget au Rassemblement national.
+Charles de Courson|-|Député de la Marne depuis 1993, spécialiste du budget.
+Bertrand Pancher|-|Député de la Meuse, auteur de la motion de censure qui échoue à neuf voix en 2023.
+Sophia Chikirou|lfi|Conseillère en communication, puis députée insoumise de Paris.
+Marcel Dassault|argent|Constructeur d'avions, patron de presse et député gaulliste.
+Serge Dassault|argent|Patron de Dassault et du Figaro, maire de Corbeil-Essonnes et sénateur.
+Liliane Bettencourt|argent|Héritière de L'Oréal, au cœur d'une affaire de dons à la droite.
+Martin Bouygues|argent|Patron du bâtiment, son groupe possède TF1.
+Arnaud Lagardère|argent|Héritier d'un groupe de presse et d'édition.
+Vincent Bolloré|argent|Homme d'affaires, sa famille contrôle CNews, Europe 1 et le JDD.
+Bernard Arnault|argent|Patron de LVMH, propriétaire des Échos et du Parisien.
+François Pinault|argent|Fondateur de Kering, ami de Jacques Chirac. Sa famille possède Le Point.
+Xavier Niel|argent|Fondateur de Free, actionnaire du Monde.
+Patrick Drahi|argent|Patron de SFR, il a possédé BFM TV et Libération.
+Matthieu Pigasse|argent|Banquier, proche de la gauche, propriétaire des Inrockuptibles et de Radio Nova.
+Rodolphe Saadé|argent|Patron du transporteur CMA CGM, propriétaire de BFM TV et de La Provence.
+Daniel Křetínský|argent|Homme d'affaires tchèque, propriétaire de médias et de Casino.
+Pierre-Édouard Stérin|argent|Homme d'affaires, il finance des projets de la droite conservatrice.
+Ziad Takieddine|argent|Intermédiaire dans des contrats d'armement, il accuse puis dédouane Nicolas Sarkozy.
+Alexandre Djouhri|argent|Intermédiaire d'affaires, proche de plusieurs ministres de droite.
+Robert Bourgi|argent|Avocat, il dit avoir porté de l'argent de chefs d'État africains à la droite.
+Patrick Buisson|argent|Conseiller de Nicolas Sarkozy, il enregistrait leurs réunions.
+Jacques Séguéla|argent|Publicitaire, auteur du slogan « La force tranquille » pour François Mitterrand.
+Robert Hersant|argent|Patron du Figaro et de France-Soir, et député.
+Alfred Sirven|argent|Homme clé de l'affaire Elf.
+Loïk Le Floch-Prigent|argent|Patron du groupe pétrolier Elf de 1989 à 1993.
