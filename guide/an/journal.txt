@@ -1,0 +1,47 @@
+rangé manifeste 5346
+deputes_legislature_L12.csv 125333 b'legislature_number,deputy_auid,civility,firstname,lastname,birth,profession,socio_professional_category,region,department,department_number,district_number,firs'
+deputes_legislature_L13.csv 152190 b'legislature_number,deputy_auid,civility,firstname,lastname,birth,profession,socio_professional_category,region,department,department_number,district_number,firs'
+deputes_legislature_L14.csv 148304 b'legislature_number,deputy_auid,civility,firstname,lastname,birth,profession,socio_professional_category,region,department,department_number,district_number,firs'
+deputes_legislature_L15.csv 147201 b'legislature_number,deputy_auid,civility,firstname,lastname,birth,profession,socio_professional_category,region,department,department_number,district_number,firs'
+deputes_legislature_L16.csv 141934 b'legislature_number,deputy_auid,civility,firstname,lastname,birth,profession,socio_professional_category,region,department,department_number,district_number,firs'
+deputes_legislature_L17.csv 148381 b'legislature_number,deputy_auid,civility,firstname,lastname,birth,profession,socio_professional_category,region,department,department_number,district_number,firs'
+deputes.csv 416153 b'uuid,auid,civility,firstname,lastname,birth,death,profession,socio_professional_category,socio_professional_family\n019e506a-3e09-765f-aee2-b92fe09913a2,PA1001,M'
+mandats.csv 325599 b'mandate_auid,deputy_auid,legislature_number,start_date,end_date,hemicycle,region,department,department_number,district_number,active\nPM313904,PA1001,12,2005-09-'
+appartenances_groupes.csv 400457 b'deputy_auid,organ_auid,role,start_date,end_date\nPA1001,PO270903,member,2005-09-28,2007-06-19\nPA1001,PO387155,non_registered_deputy,2007-06-20,2007-06-26\nPA1001,'
+groupes_legislature_L12.csv 411 b'legislature_number,organ_auid,name,start_date,end_date,member_count,related_member_count,president_auid\n12,PO270903,Union pour un Mouvement Populaire,2002-06-25'
+groupes_legislature_L13.csv 421 b'legislature_number,organ_auid,name,start_date,end_date,member_count,related_member_count,president_auid\n13,PO389395,Union pour un Mouvement Populaire,2007-06-26'
+groupes_legislature_L14.csv 852 b'legislature_number,organ_auid,name,start_date,end_date,member_count,related_member_count,president_auid\n14,PO656002,"Socialiste, r\xc3\xa9publicain et citoyen",2012-0'
+groupes_legislature_L15.csv 1327 b'legislature_number,organ_auid,name,start_date,end_date,member_count,related_member_count,president_auid\n15,PO730934,Les R\xc3\xa9publicains,2017-06-27,2022-06-21,100,'
+groupes_legislature_L16.csv 1021 b'legislature_number,organ_auid,name,start_date,end_date,member_count,related_member_count,president_auid\n16,PO800484,D\xc3\xa9mocrate (MoDem et Ind\xc3\xa9pendants),2022-06-'
+groupes_legislature_L17.csv 969 b'legislature_number,organ_auid,name,start_date,end_date,member_count,related_member_count,president_auid\n17,PO845401,Rassemblement National,2024-07-18,,120,3,PA7'
+groupes.csv 5902 b"uuid,auid,code,name,parent_auid\n019e5060-56a8-7825-9216-39212b771060,PO266900,political_group,D\xc3\xa9put\xc3\xa9s n'appartenant \xc3\xa0 aucun groupe,\n019e5060-98d6-780f-b649-0"
+scrutins_L14.csv 411488 b'uuid,auid,legislature_number,title,ballot_date,session_reference,legislative_file_reference,vote_type,vote_publication_mode,fate,number_of_voters,expressed,requ'
+scrutins_L15.csv 1398321 b'uuid,auid,legislature_number,title,ballot_date,session_reference,legislative_file_reference,vote_type,vote_publication_mode,fate,number_of_voters,expressed,requ'
+scrutins_L16.csv 1363503 b'uuid,auid,legislature_number,title,ballot_date,session_reference,legislative_file_reference,vote_type,vote_publication_mode,fate,number_of_voters,expressed,requ'
+scrutins_L17.csv 3348766 b'uuid,auid,legislature_number,title,ballot_date,session_reference,legislative_file_reference,vote_type,vote_publication_mode,fate,number_of_voters,expressed,requ'
+votes_groupes_L14.csv 382414 b'vote_auid,organ_auid,majority_position,votes_for,against,abstained,non_voters,voluntary_non_voters\nVTANR5L14V1,PO645633,against,1,6,1,0,0\nVTANR5L14V1,PO656002,f'
+votes_groupes_L15.csv 1611776 b'vote_auid,organ_auid,majority_position,votes_for,against,abstained,non_voters,voluntary_non_voters\nVTANR5L15V1,PO723569,against,3,10,4,0,4\nVTANR5L15V1,PO730934,'
+votes_groupes_L16.csv 1809264 b'vote_auid,organ_auid,majority_position,votes_for,against,abstained,non_voters,voluntary_non_voters\nVTANR5L16V1,PO793087,for,1,0,0,0,0\nVTANR5L16V1,PO800484,for,0'
+votes_groupes_L17.csv 5188204 b'vote_auid,organ_auid,majority_position,votes_for,against,abstained,non_voters,voluntary_non_voters\nVTANR5L17V1,PO840056,not_for_censure,1,0,0,0,0\nVTANR5L17V1,PO'
+1609 scrutins nominatifs
+votes_deputes_L14_2012.csv 5992
+votes_deputes_L14_2013.csv 28293
+votes_deputes_L14_2014.csv 18173
+votes_deputes_L14_2015.csv 11105
+votes_deputes_L14_2016.csv 15543
+votes_deputes_L15_2017.csv 21313
+votes_deputes_L15_2018.csv 26510
+votes_deputes_L15_2019.csv 22152
+votes_deputes_L15_2020.csv 28944
+votes_deputes_L15_2021.csv 20202
+votes_deputes_L15_2022.csv 4877
+votes_deputes_L16_2022.csv 11467
+votes_deputes_L16_2023.csv 31713
+votes_deputes_L16_2024.csv 15667
+votes_deputes_L17_2024.csv 5524
+votes_deputes_L17_2025.csv 40260
+votes_deputes_L17_2026.csv 52700
+rangé nominatif-14 53136
+rangé nominatif-15 141382
+rangé nominatif-16 85413
+rangé nominatif-17 124520
