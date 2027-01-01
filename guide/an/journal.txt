@@ -23,7 +23,7 @@ votes_groupes_L14.csv 382414 b'vote_auid,organ_auid,majority_position,votes_for,
 votes_groupes_L15.csv 1611776 b'vote_auid,organ_auid,majority_position,votes_for,against,abstained,non_voters,voluntary_non_voters\nVTANR5L15V1,PO723569,against,3,10,4,0,4\nVTANR5L15V1,PO730934,'
 votes_groupes_L16.csv 1809264 b'vote_auid,organ_auid,majority_position,votes_for,against,abstained,non_voters,voluntary_non_voters\nVTANR5L16V1,PO793087,for,1,0,0,0,0\nVTANR5L16V1,PO800484,for,0'
 votes_groupes_L17.csv 5188204 b'vote_auid,organ_auid,majority_position,votes_for,against,abstained,non_voters,voluntary_non_voters\nVTANR5L17V1,PO840056,not_for_censure,1,0,0,0,0\nVTANR5L17V1,PO'
-1609 scrutins nominatifs
+1613 scrutins nominatifs
 votes_deputes_L14_2012.csv 5992
 votes_deputes_L14_2013.csv 28293
 votes_deputes_L14_2014.csv 18173
@@ -36,12 +36,12 @@ votes_deputes_L15_2020.csv 28944
 votes_deputes_L15_2021.csv 20202
 votes_deputes_L15_2022.csv 4877
 votes_deputes_L16_2022.csv 11467
-votes_deputes_L16_2023.csv 31713
+votes_deputes_L16_2023.csv 31981
 votes_deputes_L16_2024.csv 15667
 votes_deputes_L17_2024.csv 5524
-votes_deputes_L17_2025.csv 40260
+votes_deputes_L17_2025.csv 41401
 votes_deputes_L17_2026.csv 52700
 rangé nominatif-14 53136
 rangé nominatif-15 141382
-rangé nominatif-16 85413
-rangé nominatif-17 124520
+rangé nominatif-16 86017
+rangé nominatif-17 125874
