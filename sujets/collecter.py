@@ -2,7 +2,7 @@
 """Collecte tout sur un sujet. python scripts/collecter.py <dossier du sujet> [étape …]
 
 Lit  <dossier>/fiche.json ; écrit <dossier>/brut/*.json.gz et <dossier>/images/*.webp.
-Étapes, dans l'ordre : graines voisins textes faits lieux images oeuvres sources livres. Chacune reprend là où elle s'est arrêtée.
+Étapes, dans l'ordre : graines voisins textes faits lieux images oeuvres sources bases chiffres. Chacune reprend là où elle s'est arrêtée.
 Une demande à la fois, avec l'attente que le serveur demande. Bibliothèques : Pillow seulement.
 """
 import collections, gzip, html, io, json, os, re, sys, time, urllib.error, urllib.parse, urllib.request, urllib.robotparser
@@ -13,6 +13,7 @@ LG = F.get("langue", "fr"); TAILLE = {"court": 120, "normal": 400, "grand": 1200
 AGENT = {"User-Agent": f"PrepareUnSujet/1.0 ({F.get('contact') or 'https://github.com/'})"}
 lire_json = lambda f, v=None: json.load(gzip.open(B / f, "rt", encoding="utf8")) if (B / f).exists() else ({} if v is None else v)
 ecrire = lambda f, x: json.dump(x, gzip.open(B / f, "wt", encoding="utf8"), ensure_ascii=False, separators=(",", ":"))
+nu = lambda t: re.sub(r"[^a-z0-9]+", " ", t.lower()).strip()
 lots = lambda l, n: (l[i:i + n] for i in range(0, len(l), n))
 LIBRE = re.compile(r"^(cc0|cc[- ]by([- ]sa)?\b|public domain|pd\b|domaine public|no restrictions|attribution)", re.I); PAS_LIBRE = re.compile(r"\b(nc|nd)\b|fair use|non[- ]?free", re.I)
 PAS_UNE_IMAGE = re.compile(r"\.(svg|gif|pdf|tiff?|webm|og[vg]|djvu|mid|wav|mp3)$|logo|icon|flag of|drapeau|blason|coat of arms|signature|autograph|locator|map of|carte de", re.I)
@@ -268,7 +269,7 @@ def oeuvres():
 def sources():
     """Les pages web citées par les articles de départ, les plus citées d'abord. On garde le titre, la présentation, la date et le lien, jamais le texte entier. Le fichier robots.txt de chaque site est respecté."""
     n, T = F.get("pages_web", 150), lire_json("textes.json.gz"); C, R = collections.Counter(), []; robots = {}
-    NON = re.compile(r"wikipedia|wikimedia|wikidata|archive\.(org|is|ph|today)|google\.|worldcat|viaf\.org|d-nb\.info|isni|idref|facebook|twitter|instagram|youtube|amazon|doi\.org|jstor|geonames|toollabs|toolforge|\.(pdf|jpg|png|zip)$", re.I)
+    NON = re.compile(r"wikipedia|wikimedia|issn\.org|bnf\.fr/(ark|cb)|id\.loc\.gov|getty\.edu/(page|vow)|musicbrainz|imdb|discogs|britannica\.com/(topic|biography)$|wikidata|archive\.(org|is|ph|today)|google\.|worldcat|viaf\.org|d-nb\.info|isni|idref|facebook|twitter|instagram|youtube|amazon|doi\.org|jstor|geonames|toollabs|toolforge|\.(pdf|jpg|png|zip)$", re.I)
     for x in T.values():
         for u in {re.sub(r"#.*", "", l if l.startswith("http") else "https:" + l) for l in x.get("liens", []) if l}:
             if not NON.search(u) and len(urllib.parse.urlparse(u).path) > 3:
@@ -278,6 +279,7 @@ def sources():
         h = urllib.parse.urlparse(u).netloc.removeprefix("www.")
         if par[h] < 6:
             par[h] += 1; ordre.append((u, h, k))
+    f = D / "liens.txt"; ordre = [(u.strip(), urllib.parse.urlparse(u.strip()).netloc.removeprefix("www."), 9) for u in (f.read_text(encoding="utf8").split("\n") if f.exists() else []) if u.strip().startswith("http")] + ordre
     for u, h, k in ordre[:n * 3]:
         if len(R) >= n:
             break
@@ -296,23 +298,65 @@ def sources():
             continue
         m = lambda *c: next((propre(z[1] or z[2]) for k in c for z in [re.search(rf"<meta[^>]+(?:name|property)=[\"']{k}[\"'][^>]+content=(?:\"([^\"]*)\"|'([^']*)')", t, re.I) or re.search(rf"<meta[^>]+content=(?:\"([^\"]*)\"|'([^']*)')[^>]+(?:name|property)=[\"']{k}[\"']", t, re.I)] if z), "")
         titre = m("og:title", "citation_title") or propre((re.search(r"<title[^>]*>(.*?)</title>", t, re.I | re.S) or ["", ""])[1])
-        if titre and not re.search(r"404|not found|introuvable|just a moment|access denied|attention required", titre, re.I):
+        if titre and not re.search(r"404|not found|introuvable|just a moment|access denied|attention required|client challenge|error|erreur|captcha|are you (a )?(human|robot)|forbidden|page unavailable|^(home|accueil|index|login|connexion)$", titre, re.I):
             R.append({"u": u, "s": m("og:site_name") or h, "t": titre[:160], "d": m("og:description", "description")[:260], "q": m("author", "citation_author")[:80], "le": m("article:published_time", "citation_publication_date", "date")[:10], "n": k})
         time.sleep(.4)
     ecrire("sources.json.gz", R); print(len(R), "pages web retenues sur", len(ordre), "citées")
 
 
-def livres():
-    R = []
-    for q in F.get("recherches") or [F["sujet"]]:
-        for u, lire_un in ((f"https://openlibrary.org/search.json?q={urllib.parse.quote(q)}&limit=25&fields=title,author_name,first_publish_year,key,edition_count,language", lambda j: [{"t": x["title"], "q": ", ".join(x.get("author_name", [])[:2]), "an": x.get("first_publish_year"), "u": "https://openlibrary.org" + x["key"], "n": x.get("edition_count", 0), "s": "Open Library"} for x in j["docs"]]),
-                           (f"https://gutendex.com/books?search={urllib.parse.quote(q)}&languages={LG},en", lambda j: [{"t": x["title"], "q": ", ".join(a["name"] for a in x["authors"][:2]), "u": f"https://www.gutenberg.org/ebooks/{x['id']}", "n": x["download_count"], "s": "Projet Gutenberg, à lire gratuitement"} for x in j["results"][:12]])):
+def prendre(x, chemin):
+    """« a.b.0.c » ou « auteurs.*.nom » dans une réponse JSON."""
+    for i, k in enumerate(chemin.split(".")):
+        if k == "*":
+            reste = ".".join(chemin.split(".")[i + 1:]); return ", ".join(str(y) for y in (prendre(z, reste) for z in (x or [])[:3]) if y)
+        x = x[int(k)] if isinstance(x, list) and k.isdigit() and len(x) > int(k) else x.get(k) if isinstance(x, dict) else None
+        if x is None:
+            return None
+    return ", ".join(map(str, x[:3])) if isinstance(x, list) else x
+
+
+def bases():
+    """Toutes les sources de bases/bases.json : une ligne par source, la requête est déjà écrite."""
+    f = next(f for f in (ICI.parent / "bases" / "bases.json", ICI / "bases.json") if f.exists()); R, bilan = {}, {}; sujet = " ".join([F["sujet"], *F.get("recherches", [])]).lower()
+    for s in json.load(open(f, encoding="utf8")):
+        if s.get("dans") or s["pour"] != "*" and F["mode"] not in s["pour"] or s.get("si") and not re.search(s["si"], sujet):
+            continue
+        n = 0
+        for q in (F.get("recherches") or [F["sujet"]])[:3]:
             try:
-                R += lire_un(json.loads(lire(u, 3)))
+                l = prendre2(json.loads(lire(s["url"].replace("{q}", urllib.parse.quote(q)).replace("{lg}", LG), 2, 40)), s["liste"])
             except Exception as e:
-                print("  ", repr(e)[:80])
-            time.sleep(1)
-    vus = set(); R = [x for x in sorted(R, key=lambda x: -x["n"]) if not (x["t"].lower() in vus or vus.add(x["t"].lower()))][:60]; ecrire("livres.json.gz", R); print(len(R), "livres")
+                bilan[s["nom"]] = repr(e)[:70]; continue
+            for x in l or []:
+                y = {k: re.sub(r"\{([^}]+)\}", lambda m: LG if m[1] == "lg" else urllib.parse.quote(str(prendre(x, m[1]) or "")), c[1:]) if c[0] == "=" else prendre(x, c) for k, c in s["champs"].items()}
+                if y.get("t") and str(y.get("u", "")).startswith("http"):
+                    y["t"] = propre(str(y["t"]))[:170]; y["s"] = s["nom"]; R.setdefault(s["genre"], {}).setdefault(nu(y["t"]), y); n += 1
+            time.sleep(1.2)
+        bilan[s["nom"]] = n or bilan.get(s["nom"], 0); print("  ", s["nom"], bilan[s["nom"]], flush=True)
+    ecrire("bases.json.gz", {g: list(l.values())[:60] for g, l in R.items()}); print({g: len(l) for g, l in R.items()})
+
+
+def prendre2(x, chemin):
+    for k in filter(None, chemin.split(".")):
+        x = x[k]
+    return x
+
+
+SERIES = {"SP.POP.TOTL": ["Habitants", ""], "SP.DYN.LE00.IN": ["Durée de vie", "ans"], "SH.DYN.MORT": ["Enfants morts avant 5 ans", "sur 1 000"], "SP.DYN.TFRT.IN": ["Enfants par femme", ""], "SP.POP.0014.TO.ZS": ["Moins de 15 ans", "%"], "SP.POP.65UP.TO.ZS": ["Plus de 65 ans", "%"], "SP.URB.TOTL.IN.ZS": ["Vivent en ville", "%"], "SE.SEC.ENRR": ["Au collège ou au lycée", "%"], "SE.TER.ENRR": ["Dans le supérieur", "%"], "EG.ELC.ACCS.ZS": ["Ont l'électricité", "%"], "IT.NET.USER.ZS": ["Utilisent internet", "%"], "NY.GDP.PCAP.KD": ["Richesse par habitant", "dollars de 2015"], "SL.UEM.TOTL.ZS": ["Au chômage", "%"], "SI.POV.GINI": ["Inégalités (Gini)", "sur 100"], "SG.GEN.PARL.ZS": ["Femmes au Parlement", "%"], "MS.MIL.XPND.GD.ZS": ["Dépenses d'armée", "% de la richesse"], "AG.LND.FRST.ZS": ["Forêts", "% du territoire"], "EN.GHG.CO2.PC.CE.AR5": ["CO2 par habitant", "tonnes"]}
+
+
+def chiffres():
+    """Pour un pays : la Banque mondiale, année par année."""
+    R = []
+    for k, (n, u) in SERIES.items() if F.get("code") else []:
+        try:
+            l = sorted([int(x["date"]), x["value"]] for x in (json.loads(lire(f"https://api.worldbank.org/v2/country/{F['code']}/indicator/{k}?format=json&per_page=100", 3)) + [[]])[1] or [] if x["value"] is not None)
+        except Exception as e:
+            print("  ", k, repr(e)[:70]); continue
+        if len(l) > 4:
+            R.append([n, u, l])
+        time.sleep(.6)
+    ecrire("chiffres.json.gz", R); print(len(R), "courbes")
 
 
 def lieux():
@@ -327,7 +371,7 @@ def lieux():
     ecrire("lieux.json.gz", R); print(len(R), "lieux")
 
 
-ETAPES = {"graines": graines, "voisins": voisins, "textes": textes, "faits": faits, "lieux": lieux, "images": images, "oeuvres": oeuvres, "sources": sources, "livres": livres, "portraits": lambda: images(True)}
+ETAPES = {"graines": graines, "voisins": voisins, "textes": textes, "faits": faits, "lieux": lieux, "images": images, "oeuvres": oeuvres, "sources": sources, "bases": bases, "chiffres": chiffres, "portraits": lambda: images(True)}
 if __name__ == "__main__":
     for e in sys.argv[2:] or [k for k in ETAPES if k != "portraits"]:
         t = time.time(); print("==", e, flush=True)
