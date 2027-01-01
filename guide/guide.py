@@ -175,7 +175,7 @@ def pages():
 
 def an():
     """Les votes des députés depuis 2012, lus chez Eutyn (Licence Ouverte 2.0). On garde tous les scrutins, et le vote de chaque député pour les textes entiers, les motions et les confiances."""
-    m = json.loads(lire("https://data.eutyn.fr/open-data/latest/manifest.json")); F = [f for d in m["datasets"] for f in d["files"]]; ranger("manifeste", m); cles = {}
+    m = json.loads(lire("https://data.eutyn.fr/open-data/latest/manifest.json")); F = [f for d in m["datasets"] for f in d["files"]]; ranger("manifeste", m); cles = {x: 1 for x in liste("plus-ids.txt")}
     for f in F:
         n = f["fileName"]
         if re.match(r"(deputes|mandats|groupes|appartenances|scrutins|votes_groupes|dossiers|textes)", n) and n.endswith(".csv") and f["bytes"] < 90_000_000:
